@@ -2620,6 +2620,24 @@
   let VIEW = { v: "rest" };
   let SH = null; /* { key, o, layer, ks, tiles, units, io, W, visible } */
   let RM = null; /* { k, from, c, room } */
+  /* every room put on the stage, until it is taken off (3 Nov 2026, his
+     "when closing it the reel stays even after navigating to a new
+     project"). A room was taken off only by the step after it, once that
+     step's curtain had landed, so a click, Close, Escape or Back while a
+     curtain was still down left the room before it on the stage: on the
+     glass, its cover still playing, and the cover's player drawn over the
+     next room's cover. Now whatever closes or replaces a room takes every
+     room left behind with it */
+  const ROOMS_ON = new Set();
+  const takeOff = (R) => { if (!R || !ROOMS_ON.delete(R)) return; R.room.destroy(); R.c.remove(); };
+  /* every room but this one and the open one: out of sight at once; on
+     the glass, when asked, lowered as a closing room is */
+  const takeOffRest = (keep, lower) => ROOMS_ON.forEach((R) => {
+    if (R === keep || R === RM) return;
+    if (!lower || still() || phone() || R.c.style.visibility === "hidden") { takeOff(R); return; }
+    R.c.style.pointerEvents = "none";
+    R.c.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 460, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" }).finished.then(() => takeOff(R), () => takeOff(R));
+  });
   const staged = () => document.body.classList.contains("staged");
   const setStaged = (on) => {
     document.body.classList.toggle("staged", on);
@@ -3440,7 +3458,7 @@
     if (P) {
       setTimeout(() => {
         if (old && old !== SH) destroyShelf(old);
-        if (oldRoom) { oldRoom.room.destroy(); oldRoom.c.remove(); }
+        takeOffRest(null);
       }, 520);
       return;
     }
@@ -3462,7 +3480,7 @@
          and the one it came from stays under it until the glide is spent */
       const src = how.home ? from && from.closest(".home") : old && old.layer;
       let gone = false;
-      const drop = () => { if (gone) return; gone = true; if (old && old !== SH) destroyShelf(old); };
+      const drop = () => { if (gone) return; gone = true; if (old && old !== SH) destroyShelf(old); takeOffRest(null); };
       if (how.glide && src) ride(S, src, drop);
       else setTimeout(drop, 240);
       return;
@@ -3476,7 +3494,7 @@
       S.contd = true;
       footScroll(S);
       if (!still()) S.layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease" });
-      setTimeout(() => { if (old && old !== SH) destroyShelf(old); }, 240);
+      setTimeout(() => { if (old && old !== SH) destroyShelf(old); takeOffRest(null); }, 240);
       return;
     }
     const rise = !still() && !(phone() && !was);
@@ -3484,7 +3502,7 @@
     shelfEnter(S, { delay: rise ? 160 : phone() && !was ? 220 : 60 });
     setTimeout(() => {
       if (old && old !== SH) destroyShelf(old);
-      if (oldRoom) { oldRoom.room.destroy(); oldRoom.c.remove(); }
+      takeOffRest(null);
     }, rise ? 580 : 520);
   };
   /* a shelf held behind a room, for Close to return to */
@@ -3520,13 +3538,16 @@
       /* its words wait to rise until the room is on stage (play, below) */
       hold: true,
     });
-    RM = { k, from, c, room };
+    RM = { k, from, c, room }; ROOMS_ON.add(RM);
+    const me = RM;
     if (room.cover && liveOf(leadOf(k))) liveReel(leadOf(k), room.cover);
+    /* on the glass: the room before goes, and so does any a click passed
+       over while its curtain was down */
     const reveal = () => {
       clearTimeout(revealT);
       c.style.visibility = "";
       if (SH && SH.visible && RM && RM.c === c) { SH.visible = false; SH.layer.style.visibility = "hidden"; }
-      if (prev) { prev.room.destroy(); prev.c.remove(); }
+      takeOffRest(me);
     };
     /* opened from a locator: the room starts at that place, marked */
     if (how.at && room.find(how.at)) { room.scrollTo(how.at); room.mark([how.at]); }
@@ -3671,7 +3692,8 @@
     R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: still() ? 0 : 300, easing: EXIT, fill: "forwards" });
     const lower = still() ? R.c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 0, fill: "forwards" })
       : R.c.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 480, delay: 90, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
-    lower.finished.then(() => { R.room.destroy(); R.c.remove(); });
+    lower.finished.then(() => takeOff(R), () => takeOff(R));
+    takeOffRest(R, true);
   };
   /* all the way back to rest */
   const closeStage = (how) => {
@@ -3684,7 +3706,8 @@
     const was = staged();
     setStaged(false);
     paint(null); render();
-    if (!was) return;
+    /* closed before its curtain landed: the room never reached the glass */
+    if (!was) { takeOffRest(null); return; }
     const drop = (node, then) => {
       if (still() || phone()) { setTimeout(then, phone() ? 520 : 0); return; }
       node.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 460, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" }).finished.then(then);
@@ -3692,8 +3715,9 @@
     if (R) {
       R.c.style.pointerEvents = "none";
       if (!still() && !phone()) R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: 300, easing: EXIT, fill: "forwards" });
-      drop(R.c, () => { R.room.destroy(); R.c.remove(); });
+      drop(R.c, () => takeOff(R));
     }
+    takeOffRest(R, true);
     if (S && up && S.visible && !still()) { S.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease", fill: "forwards" }).finished.then(() => destroyShelf(S)); return; }
     if (S) { if (S.visible) drop(S.layer, () => destroyShelf(S)); else destroyShelf(S); }
   };
