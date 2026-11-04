@@ -91,6 +91,25 @@
 
   /* the same sentence end as the page's: not after an initial */
   const twoTone = (S, t) => { const m = /[a-z0-9%)"'\u2019\u201d][.!?]\s+(?=[A-Z])/.exec(t); return m ? S.esc(t.slice(0, m.index + 2)) + ' <span class="g">' + S.esc(t.slice(m.index + m[0].length)) + "</span>" : S.esc(t); };
+  /* an index's cross-references: the entries worth reading next */
+  const seeEl = (S, e) => el("p", "xk-see", '<span class="xk-sl caps">' + S.esc(S.lbl("See also")) + "</span>" +
+    e.see.map((x) => '<a href="#' + S.esc(x.key) + '" data-see="' + S.esc(x.key) + '">' + S.esc(x.name) + "</a>").join('<span class="xk-sd">·</span>'));
+  /* ?shelfhead=run (3 Nov 2026, his ask to try the case-study style, an
+     Ivy Park screenshot as the model): a capability, a tool, a figure and
+     an About section set their head as a line's is, the name in ink and
+     the sentence after it in grey, one block at the statement's size, in
+     place of a name over a 13px body. A name that ends on its own stop
+     takes no second one, and a sentence that opens on the name carries on
+     from it, so it is said once ("Claude Code is Anthropic's coding
+     agent", not "Claude Code. Claude Code is"). The label a figure's
+     sentence carries (the column it came from, a chart's title) and See
+     also stay under it. A foot sets the same run (crossref2.js runOf) */
+  const RUNS = ["cap", "tool", "fig", "about"];
+  const runOf = (S, e) => {
+    const n = e.name || "", t = e.sentence, rest = t.slice(n.length);
+    if (n && t.slice(0, n.length).toLowerCase() === n.toLowerCase() && /^[\s,'’]/.test(rest)) return S.esc(t.slice(0, n.length)) + '<span class="g">' + S.esc(rest) + "</span>";
+    return S.esc(n) + (/[.!?]$/.test(n) ? "" : ".") + ' <span class="g">' + S.esc(t) + "</span>";
+  };
   const headEl = (S) => {
     const e = S.ctx.entry || {};
     const h = el("header", "xk-head");
@@ -107,6 +126,15 @@
       S.nm = null;
       return h;
     }
+    if (e.sentence && RUNS.includes(e.kind) && headMode() === "run") {
+      top.appendChild(el("h2", "xk-stand", runOf(S, e)));
+      if (S.ks.length) top.appendChild(el("span", "xk-n caps", S.esc(S.lbl("Work")) + "<b>" + S.ks.length + "</b>"));
+      h.appendChild(top);
+      if (e.label) h.appendChild(el("p", "xk-lbl caps", S.esc(S.lbl(e.label))));
+      if (e.see && e.see.length) h.appendChild(seeEl(S, e));
+      S.nm = null;
+      return h;
+    }
     const nm = el("h2", "xk-name" + (e.kind === "year" || e.kind === "fig" ? " num" : ""), S.esc(e.name || ""));
     top.appendChild(nm);
     if (S.ks.length) top.appendChild(el("span", "xk-n caps", S.esc(S.lbl("Work")) + "<b>" + S.ks.length + "</b>"));
@@ -115,9 +143,7 @@
     /* a homepage line (entry-lines.js) is set two-tone, as a study's lead:
        its first sentence ink, the rest grey */
     if (e.sentence) h.appendChild(el("p", "xk-sent" + (e.lead ? " lead" : ""), e.lead ? twoTone(S, e.sentence) : S.esc(e.sentence)));
-    /* an index's cross-references: the entries worth reading next */
-    if (e.see && e.see.length) h.appendChild(el("p", "xk-see", '<span class="xk-sl caps">' + S.esc(S.lbl("See also")) + "</span>" +
-      e.see.map((x) => '<a href="#' + S.esc(x.key) + '" data-see="' + S.esc(x.key) + '">' + S.esc(x.name) + "</a>").join('<span class="xk-sd">·</span>')));
+    if (e.see && e.see.length) h.appendChild(seeEl(S, e));
     S.nm = nm;
     return h;
   };
@@ -133,11 +159,13 @@
      fifth of the glass up to 118px, then down until it keeps to three
      lines, four for a long name, with no word broken); ?shelfhead=old the
      64px name. A foot sets the next name by the same hand (crossref2.js
-     fitFoot), so the carry-on lands true */
+     fitFoot), so the carry-on lands true. ?shelfhead=run sets a head with
+     a sentence as one run (RUNS, above); a name with none stands as "sub"
+     sets it */
   const headMode = () => {
     const H = document.documentElement;
     if (!H.classList.contains("st-one") || H.dataset.type === "bold" || H.classList.contains("sh-old")) return "old";
-    return H.classList.contains("sh-title") ? "title" : "sub";
+    return H.classList.contains("sh-title") ? "title" : H.classList.contains("sh-run") ? "run" : "sub";
   };
   const fitTitle = (nm, W) => {
     if (!nm || !W) return;
@@ -154,7 +182,7 @@
   const fitName = (S) => {
     const nm = S.nm; if (!nm) return;
     const m = headMode();
-    if (m === "sub") { nm.style.fontSize = ""; return; }
+    if (m === "sub" || m === "run") { nm.style.fontSize = ""; return; }
     if (m === "title") { const c = S.ctx || {}; fitTitle(nm, (c.scroller && c.scroller.clientWidth) || (c.width || 0) + (S.ph ? 0 : 20)); return; }
     nm.style.fontSize = "";
     let fs = parseFloat(getComputedStyle(nm).fontSize) || 64;

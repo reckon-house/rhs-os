@@ -599,9 +599,12 @@
      styling is more like this second screenshot", shelf-stack.css SHELF
      HEAD). ?shelfhead=title keeps the name at a room title's size and the
      line in the statement, as it went live first; ?shelfhead=old the 64px
-     name and the 15px line */
+     name and the 15px line. ?shelfhead=run (3 Nov 2026, his ask to try the
+     case-study style) sets a capability's, tool's, figure's or About's
+     head as a line's is, name and sentence one two-tone run (shelf-stack.js
+     RUNS), and its foot the same */
   { const q = (new URLSearchParams(location.search).get("shelfhead") || "").toLowerCase();
-    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); }
+    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); else if (q === "run") HTML.classList.add("sh-run"); }
   /* the cover's small line over the statement is his name and the contact
      (4 Oct 2026, his "Work by Jeremy Prasatik hello@reckon.house LinkedIn
      in the small section above the main statement - nothing at the top?").
@@ -2935,16 +2938,30 @@
      is set in (the stack's .xk-stand), so the scroll into it lands on the
      same words. A shelf's foot carries the next entry under "Next"; the
      home's carries the first line under the name of the lines */
+  /* a run as the stack sets it (shelf-stack.js runOf): the name in ink,
+     the sentence after it in grey, said once if the sentence opens on it */
+  const runOf = (nm, t) => {
+    const rest = t.slice(nm.length);
+    if (nm && t.slice(0, nm.length).toLowerCase() === nm.toLowerCase() && /^[\s,'’]/.test(rest)) return esc(t.slice(0, nm.length)) + '<span class="g">' + esc(rest) + "</span>";
+    return esc(nm) + (/[.!?]$/.test(nm) ? "" : ".") + ' <span class="g">' + esc(t) + "</span>";
+  };
   const footEl = (nx, label) => {
     const a = el("a", "sh-foot"); a.href = "#" + nx.key; a.dataset.key = nx.key;
     const ns = shelfSentence(nx), n = shelfOrder(nx).length;
-    const run = nx.g.id === "lines" && ns && ns.text;
+    /* under ?shelfhead=run a capability, tool, figure or About comes as
+       the run its shelf sets, from the shelf's own words (entryInfo, so a
+       longer line written for the shelf is the one it lands on), its label
+       under it */
+    const ei = HTML.classList.contains("sh-run") && ["capabilities", "tools", "figures", "about"].includes(nx.g.id) ? entryInfo(nx) : null;
+    const asRun = !!(ei && ei.sentence);
+    const run = asRun || (nx.g.id === "lines" && ns && ns.text);
+    const lb = asRun ? ei.label : !run && ns ? ns.label : null;
     a.innerHTML = '<span class="sh-foot-k caps"><span>' + esc(LBL(label || "Next")) + '</span><i></i></span>' +
-      '<span class="sh-foot-hl">' + (run
-        ? '<span class="sh-foot-t stand">' + esc(nameOf(nx)) + '. <span class="g">' + esc(clean(ns.text)) + "</span></span>"
+      '<span class="sh-foot-hl">' + (asRun ? '<span class="sh-foot-t stand">' + runOf(ei.name, ei.sentence) + "</span>"
+        : run ? '<span class="sh-foot-t stand">' + esc(nameOf(nx)) + '. <span class="g">' + esc(clean(ns.text)) + "</span></span>"
         : '<span class="sh-foot-t' + (nx.g.id === "years" || nx.g.id === "figures" ? " num" : "") + '">' + esc(nameOf(nx)) + "</span>") +
       (n ? '<span class="sh-foot-n caps">' + esc(LBL("Work")) + "<b>" + n + "</b></span>" : "") + "</span>" +
-      (!run && ns && ns.label ? '<span class="sh-foot-l caps">' + esc(LBL(clean(ns.label))) + "</span>" : "") +
+      (lb ? '<span class="sh-foot-l caps">' + esc(LBL(clean(lb))) + "</span>" : "") +
       (!run && ns && ns.text ? '<span class="sh-foot-s' + (ns.lead ? " lead" : "") + '">' + (ns.lead ? twoTone(clean(ns.text)) : esc(clean(ns.text))) + "</span>" : "");
     return a;
   };
@@ -3153,7 +3170,7 @@
     /* since 11 Oct the stack's own hand: a section head's size, which is
        the CSS's alone, or under ?shelfhead=title a room title's, fitted */
     const ST = SHELVES.stack, m = ST && ST.headMode ? ST.headMode() : "old";
-    if (m === "sub") { t.style.fontSize = ""; return; }
+    if (m === "sub" || m === "run") { t.style.fontSize = ""; return; }
     if (m === "title" && ST.fitTitle) { ST.fitTitle(t, S.layer.clientWidth); return; }
     t.style.fontSize = ""; let fs = parseFloat(getComputedStyle(t).fontSize) || 64;
     const over = () => t.scrollWidth > t.clientWidth + 1 || t.offsetHeight > fs * 2.05;
