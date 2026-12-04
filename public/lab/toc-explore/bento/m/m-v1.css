@@ -1,0 +1,100 @@
+/* ?m=bento&mv=v1 : THE FIRST PHONE BENTO (3 Dec 2026), kept to compare with m.css. Loaded instead of m.css.
+   (Below, as it was:) THE BENTO ON A PHONE (in the lab: /?m=bento on a phone, or in a window 760px and under).
+   The laptop's bento is untouched (every rule here is under html.tab.bento-m), and a phone without the flag keeps
+   the index as it was. The cards are the laptop's own (bento.js and the Transit x Dots look): this sheet lays them
+   for a phone's width and fits their faces and opened bodies to it. m.js does what a phone needs of their motion.
+
+   The grid: two columns, 12px from the glass's edges and 10px between cards. On a laptop a card one column wide is
+   about 170px and a card two wide about 345px; on a 390 phone the columns are 178px and the row 366px, so every card
+   keeps the face it was drawn for at very nearly its own width. What changes is how they stack: What I Make,
+   Figures and Work take a row each, Say hi and Tools share one, then Range, Worked With and About. */
+
+/* ── the index is the whole window ─────────────────────────────────────────────
+   No sliver of the cover at its edge (it read as the cover peeking in beside the cards): the tab at the foot and a
+   sideways swipe still go to the cover. No wires either: on a desk they run from an entry to the right side, which a
+   phone's index never shows beside it. */
+html.tab.bento-m { --sl: 0px; --pm: 12px; }
+html.tab.bento-m #idx { left: 0 !important; width: 100vw !important; padding: 0 !important; overscroll-behavior-y: contain; }
+html.tab.bento-m :is(#wires, #wiresBack) { display: none !important; }
+html.tab.bento-m #toc .top { display: none; }
+html.tab.bento-m #bx { --cols: 2; --g: 10px; padding: var(--pm) var(--pm) 0; margin-bottom: 0; }
+/* room at the foot for the tab, so About clears it */
+html.tab.bento-m #toc::after { content: ''; display: block; height: calc(84px + env(safe-area-inset-bottom)); }
+html.tab.bento-m body { background: var(--ground); }
+
+/* ── at rest ─────────────────────────────────────────────────────────────────── */
+html.tab.bento-m .tile[data-g="lines"], html.tab.bento-m .tile[data-g="figures"] { --c: 2; --h: 226px; }
+html.tab.bento-m .tile[data-g="work"] { --c: 2; --h: 236px; }
+html.tab.bento-m .tile[data-g="years"], html.tab.bento-m .tile[data-g="tools"] { --c: 1; --h: 226px; }
+html.tab.bento-m .tile[data-g="capabilities"] { --c: 2; --h: 206px; }
+html.tab.bento-m .tile[data-g="credits"] { --c: 2; --h: 256px; }
+html.tab.bento-m .tile[data-g="about"] { --c: 2; --h: 132px; }
+/* What I Make's six words one to a line, as on a laptop (the phone's wider card had set Digital and Apps on one) */
+html.tab.bento-m .td-lines .td-2t .tw { display: block; }
+html.tab.bento-m .td-lines .td-2t { font-size: 24px; }
+
+/* ?mv=pairs: Worked With and About share a row, square, so two rows are pairs instead of one */
+html.tab.bento-m[data-mv~="pairs"] .tile[data-g="credits"], html.tab.bento-m[data-mv~="pairs"] .tile[data-g="about"] { --c: 1; --h: 226px; }
+html.tab.bento-m[data-mv~="pairs"] .tile[data-g="about"] .dt-ab { left: 16px; top: 46px; right: 50px; }
+html.tab.bento-m[data-mv~="pairs"] .tile[data-g="about"] .dt-ab .tw { display: block; }
+html.tab.bento-m[data-mv~="pairs"] .tile[data-g="about"] .dt-big { top: auto; bottom: -26px; left: 8px; }
+html.tab.bento-m[data-mv~="pairs"] .tile[data-g="about"] .dt-big .stk-i { top: auto; bottom: 0; font-size: 104px; }
+/* a finger has no hover: the press is the feedback, a small give on the card */
+html.tab.bento-m .tile:not(.open):not(.ghost) { transition: transform .32s cubic-bezier(.2, .8, .2, 1), background-color .3s, color .3s; }
+html.tab.bento-m .tile:not(.open):not(.ghost):active { transform: scale(.985); }
+html.tab.bento-m.still .tile:not(.open):not(.ghost) { transition: background-color .3s, color .3s; }
+html.tab.bento-m.still .tile:not(.open):not(.ghost):active { transform: none; }
+/* the + is a target a thumb can find: 30px drawn, 44px to the touch */
+html.tab.bento-m .tg::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+
+/* ── opened ──────────────────────────────────────────────────────────────────
+   An opened card takes the row at its own height, as on a desk; its body is laid for a phone's measure (about 334px
+   inside a 390 phone's card). Lead-ins and sentences keep their sizes; what changes is how many go across. */
+html.tab.bento-m .tile.open { padding-bottom: 20px; }
+html.tab.bento-m .ol-lead { font-size: 16px; margin-bottom: 18px; }
+
+/* What I Make: the six one under another, each its bullet and word, its meter and sentence, its studies in a row */
+html.tab.bento-m .td-bl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+html.tab.bento-m .td-l { gap: 9px; padding: 14px 14px 16px; }
+html.tab.bento-m .td-l .sen { max-width: 36ch; }
+html.tab.bento-m .td-l .td-th { margin-top: 3px; }
+html.tab.bento-m .td-lh .w { font-size: 32px; }
+
+/* Figures: the four boards two by two, the rest of the readouts three across */
+html.tab.bento-m .td-fl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+html.tab.bento-m .td-bd { height: 84px; }
+html.tab.bento-m .td-fb .sen { -webkit-line-clamp: 5; }
+html.tab.bento-m .td-fc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.tab.bento-m .ol-figs { margin-top: 26px; }
+
+/* Work: the six two across, the rest two across under them */
+html.tab.bento-m .td-bw .td-wf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+/* the other twenty-five three across, a step smaller than the six, so there are two steps and not a cliff */
+html.tab.bento-m .td-bw .td-wl { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px 10px !important; margin-top: 26px; }
+html.tab.bento-m .td-bw .td-wr .td-wx .t { font-size: 12.5px; }
+html.tab.bento-m .td-bw .td-wr .td-wx em { font-size: 11px; }
+
+/* Range: the eight pictures two across, the groups in two columns (as the card's own narrow rules have it) */
+html.tab.bento-m .ol-caps .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+html.tab.bento-m .oc-groups { columns: 2; column-gap: 18px; }
+/* each group's bars on a finer step, so a skill's name has the room to stay on one line */
+html.tab.bento-m .oc-bar { width: calc(var(--m) * 2.6px); background-size: 2.6px 4px; }
+html.tab.bento-m .oc-bar b { width: calc(var(--k) * 2.6px); background-size: 2.6px 4px; }
+html.tab.bento-m #bx .oc-w { font-size: 12.5px; }
+
+/* Tools: Claude Code's ticker across the card, its words under it, the four meters under them; the groups two across */
+html.tab.bento-m .td-tl { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+html.tab.bento-m .td-tk.dt-tk { height: 72px; }
+html.tab.bento-m .td-tb { padding-top: 0; }
+html.tab.bento-m .ol-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; margin-top: 24px; }
+
+/* Worked With: the honeycomb as three across, each partner on its own place of the dot ground */
+html.tab.bento-m .td-bk { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+html.tab.bento-m .td-bk .td-k { grid-column: auto !important; }
+html.tab.bento-m .td-k .td-ka { width: 68px; height: 68px; }
+html.tab.bento-m .td-k .w { font-size: 14px; }
+
+/* About: the five words at a size their longest ("AI & Technology") fits, its lede under each */
+html.tab.bento-m .td-a { grid-template-columns: 26px minmax(0, 1fr); column-gap: 10px; }
+html.tab.bento-m .td-aw { font-size: min(56px, 11.2cqw); }
+html.tab.bento-m .td-a .sen { font-size: 13px; }

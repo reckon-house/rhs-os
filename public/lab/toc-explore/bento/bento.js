@@ -62,7 +62,10 @@
   /* ── the words and pictures ─────────────────────────────── */
   const en = (e, cls, inner, attr = '') => `<span class="en ${cls || ''}" data-key="${e.key}"${attr}>${inner != null ? inner : esc(e.label)}</span>`;
   const sup = (n) => `<sup>${n}</sup>`;
-  const th = (k, cls = 'th') => `<img class="${cls}" data-study="${k}" alt="" src="${esc(sm(S(k).pic))}">`;
+  /* an opened card's thumbnails; on a phone (?m=bento) they wait until the cards are first shown (m/m.js), since the
+     phone opens on the cover. A desk is as it was */
+  const ML = window.BENTO_M ? ' loading="lazy" data-ml' : '';
+  const th = (k, cls = 'th') => `<img class="${cls}" data-study="${k}" alt=""${ML} src="${esc(sm(S(k).pic))}">`;
   const split = (s) => { const i = s.indexOf(' '); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)]; };
   const figure = (e) => { const [a, b] = split(e.label); return `<b>${esc(a)}</b>${b ? ` <em>${esc(b)}</em>` : ''}`; };
   const meter = (p) => `<i class="meter"><b style="--p:${Math.min(1, p).toFixed(3)}"></b></i>`;
