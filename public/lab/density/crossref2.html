@@ -334,7 +334,7 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   var css = ["/lab/toc-explore/bento/bento.css", "/lab/toc-explore/bento/looks/looks.css", "/lab/toc-explore/bento/looks/transit.css", "/lab/toc-explore/bento/looks/hifi.css", "/lab/toc-explore/bento/looks/dots.css", "/lab/toc-explore/bento/looks/sleeves.css", "/lab/toc-explore/bento/looks/mix.css", "/lab/toc-explore/bento/looks/td.css", "/lab/toc-explore/bento/looks/td-fit.css", "/lab/toc-explore/bento/live-bridge.css", "/lab/toc-explore/bento/live-skin.css", "/lab/toc-explore/bento/depth.css", "/lab/toc-explore/bento/figs.css", "/lab/toc-explore/bento/work-open.css", "/lab/toc-explore/bento/hi.css", "/lab/toc-explore/bento/nums.css", "/lab/toc-explore/bento/open-lists.css", "/lab/toc-explore/bento/xk-skin.css", "/lab/toc-explore/bento/loader.css", "/lab/toc-explore/bento/fit-bottom.css", "/lab/toc-explore/bento/weights.css"];
   if (q.get("weight") !== "full") css.push("/lab/toc-explore/bento/weights.css");
   css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
-  if (!q.has("deck")) document.write("<style>.mo { display: none !important; }</style>");
+  if (!q.has("deck")) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
 })();</script>
 </head>
 <body>
