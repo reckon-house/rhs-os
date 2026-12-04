@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nu-tally · every entry is a number</title>
+<!--
+nu-tally (Numeral lane, boards 1 and 6): every entry is a number.
+
+The idea. The index as a tally. Each of the 233 entries is one cell on one
+nine-column grid: its count set as a numeral with its name tiny beneath (18
+Art Direction, 8 2023, 12 Design, 5 Nordstrom), and the 60 figures split
+into their number and their unit (2,000+ stores, three minutes, 400 square
+feet). Each section opens with its own count set huge in pale grey, the way
+"+26.8%" sits on the ruler card. Two blocks: a pale grey upper block holds
+the six disciplines as six large numerals with their sentences; the white
+block below holds everything else, starting with the 31 studies as a contact
+sheet, the only cells that are pictures instead of numbers.
+
+What got calmer. One cell grammar for everything (number over name, a
+hairline above), so there are no cards, lists, clouds, bars or pips to tell
+apart. Three sizes: the section counts (56px), the cell numerals (21px) and
+the names (10px). The grey sentences are down to the six disciplines, the
+five ledes and the three card sentences. Nothing is boxed; the rows of
+hairlines do the ruling.
+
+How density was kept. All 233 entries on the grid, each a hover target;
+Capabilities (63) is eight rows, Figures (60) is nine, and the first screen
+shows the whole of What I Make, all 31 studies and the years. 31 pictures,
+one per study, eight across, all the same size, in the order the site lists
+them.
+
+Accent: one orange (#E4581B), used once: the entry you rest on sits on an
+orange disc (a pill when the numeral is wide); a work cell gets a small disc
+on its picture. Wires are grey.
+
+Next. Try the contact sheet at two sizes (the six leads at 2x2 cells); try
+the section counts as live tallies that re-count on hover; try the figures
+sorted by their number instead of by study.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --acc: #E4581B; --t: 10px; --grey2: rgba(0,0,0,.5); --block: #E8E8E8; }
+  .toc { background: #fff; --xr-wire: rgba(0, 0, 0, .3); font-size: var(--t); line-height: 1.25; }
+  .mark { display: block; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* the grey upper block */
+  .ub { background: var(--block); padding: 20px 20px 22px; }
+  .ub .mark { margin-bottom: 26px; }
+  /* the white block */
+  .wb { padding: 0 20px 60px; }
+
+  .sh { display: flex; align-items: baseline; gap: 10px; padding: 20px 0 4px; }
+  .ub .sh { padding-top: 0; }
+  .sh b { font-size: 56px; font-weight: 400; letter-spacing: -0.05em; line-height: 0.85; color: rgba(0,0,0,.22); font-variant-numeric: tabular-nums; }
+  .sh i { font-style: normal; font-weight: 500; color: var(--ink); }
+  .ub .sh b { color: rgba(0,0,0,.3); }
+
+  .grid { display: grid; grid-template-columns: repeat(9, 1fr); }
+  .grid.six { grid-template-columns: repeat(6, 1fr); }
+  .grid.five { grid-template-columns: repeat(5, 1fr); }
+  .grid.fourteen { grid-template-columns: repeat(14, 1fr); }
+  a.cell { display: block; min-width: 0; padding: 5px 8px 8px 0; border-top: 1px solid var(--hair); cursor: pointer; }
+  .ub a.cell { border-top-color: rgba(0,0,0,.18); }
+  a.cell.w2 { grid-column: span 2; }
+  a.cell.w4 { grid-column: span 4; }
+  a.cell.w5 { grid-column: span 5; }
+  a.cell.w4 p { max-width: 36em; }
+  .cell b { display: inline-block; font-size: 21px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 1.1em; }
+  .cell b.s2 { font-size: 18px; }
+  .cell b.s3 { font-size: 16px; }
+  .cell i { display: block; font-style: normal; color: var(--grey2); margin-top: 4px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .cell p { margin: 5px 0 0; color: var(--grey); line-height: 1.3; }
+  .six .cell b { font-size: 44px; }
+  .six .cell i { color: var(--ink); font-weight: 500; }
+  .five .cell i { color: var(--ink); font-weight: 500; }
+
+  /* the contact sheet */
+  .sheet { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0 10px; }
+  a.shot { display: block; min-width: 0; padding: 6px 0 9px; border-top: 1px solid var(--hair); cursor: pointer; position: relative; }
+  .shot .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #ddd; }
+  .shot .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .shot i { display: block; font-style: normal; font-weight: 500; margin-top: 5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .shot em { display: block; font-style: normal; color: var(--grey2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* state: the one disc */
+  .xr .cell.xr-self b { position: relative; z-index: 0; color: #fff; }
+  .xr .cell.xr-self b::before { content: ""; position: absolute; z-index: -1; left: -8px; right: -8px; top: 50%; height: 1.65em; transform: translateY(-50%); background: var(--acc); border-radius: 999px; }
+  .xr .six .cell.xr-self b::before { left: -10px; right: -10px; height: 1.4em; }
+  .xr .shot.xr-self::after { content: ""; position: absolute; left: 6px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); }
+  .xr .shot.xr-self i { color: var(--acc); }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc'), S = T.studies;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const head = (n, name) => `<div class="sh"><b>${n}</b><i>${name}</i></div>`;
+  const cell = (e, big, label, extra, cls, bcls) => `<a class="cell${cls ? ' ' + cls : ''}" data-key="${e.key}"><b${bcls ? ' class="' + bcls + '"' : ''}>${big}</b><i>${esc(label)}</i>${extra || ''}</a>`;
+  // how wide a numeral is: one cell up to 7 characters, two cells beyond
+  const fit = (n) => { const L = n.length; return L <= 5 ? ['', ''] : L <= 7 ? ['', 's2'] : L <= 13 ? ['w2', ''] : ['w2', 's3']; };
+
+  // a figure splits into its number and its unit
+  const split = (label) => {
+    const w = label.split(' ');
+    if (w.length === 1) return [label, ''];
+    if (/\d/.test(w[0]) || !/\d/.test(w[w.length - 1])) return [w[0], w.slice(1).join(' ')];
+    return [w[w.length - 1], w.slice(0, -1).join(' ')];
+  };
+
+  let h = `<div class="ub"><a class="mark" href="/">Reckon*House</a>` + head(6, 'What I Make') + `<div class="grid six">`;
+  T.lines.forEach((l) => { h += cell(l, l.count, l.label, `<p>${esc(l.sentence)}</p>`); });
+  h += `</div></div><div class="wb">`;
+
+  // work: the contact sheet
+  h += head(31, 'Work') + `<div class="sheet">`;
+  T.work.forEach((w) => { const s = S[w.k]; h += `<a class="shot" data-key="${w.key}"><div class="pic"><img src="${s.pic}" alt=""></div><i>${esc(w.label)}</i><em>${s.year}</em></a>`; });
+  h += `</div>`;
+
+  // years: count over year
+  h += head(14, 'Years') + `<div class="grid fourteen">` + T.years.map((y) => cell(y, y.count, y.label)).join('') + `</div>`;
+
+  // about: count over name, the lede beneath
+  h += head(5, 'About') + `<div class="grid five">` + T.about.map((a) => cell(a, a.count, a.label, `<p>${esc(a.lede)}</p>`)).join('') + `</div>`;
+
+  // figures: number over unit
+  h += head(60, 'Figures') + `<div class="grid">`;
+  T.figures.forEach((f) => { const [n, u] = split(f.label), [w, b] = fit(n); h += cell(f, esc(n), u || ' ', '', w, b); });
+  h += `</div>`;
+
+  // capabilities: the five leads first, the two cards wide with their sentence, then the rest
+  const cl = T.capabilityLeads, cardText = {}; cl.cards.forEach((c) => (cardText[c.key] = c.text));
+  const used = new Set(cl.list.concat(cl.cards.map((c) => c.key)));
+  h += head(63, 'Capabilities') + `<div class="grid">`;
+  cl.cards.forEach((c, i) => { const e = XR.entry(c.key); h += cell(e, e.count, e.label, `<p>${esc(c.text)}</p>`, i ? 'w5' : 'w4'); });
+  cl.list.forEach((k) => { const e = XR.entry(k); h += cell(e, e.count, e.label); });
+  T.capabilities.filter((e) => !used.has(e.key)).forEach((e) => { h += cell(e, e.count, e.label); });
+  h += `</div>`;
+
+  // tools: the claude code card wide, the four bars, then the rest
+  const tl = T.toolLeads, tused = new Set(tl.bars.concat(tl.cards.map((c) => c.key)));
+  h += head(41, 'Tools') + `<div class="grid">`;
+  tl.cards.forEach((c) => { const e = XR.entry(c.key); h += cell(e, e.count, e.label, `<p>${esc(c.text)}</p>`, 'w4'); });
+  tl.bars.forEach((k) => { const e = XR.entry(k); h += cell(e, e.count, e.label); });
+  T.tools.filter((e) => !tused.has(e.key)).forEach((e) => { h += cell(e, e.count, e.label); });
+  h += `</div>`;
+
+  // credits
+  h += head(13, 'Worked With, Spotted by &amp; Featured In') + `<div class="grid">` + T.credits.map((e) => cell(e, e.count, e.label)).join('') + `</div>`;
+  h += `</div>`;
+  toc.innerHTML = h;
+  XR.init({ root: toc, wires: true });
+})();
+</script>
+</body>
+</html>

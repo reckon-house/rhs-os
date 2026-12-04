@@ -1,0 +1,109 @@
+/* TN-TIGHT (31 Oct 2026, the Space lane): the live page set denser: the
+   same type on tighter leading, the paddings and section gaps closed one
+   step, the gutters narrowed, the hairlines a shade lighter so the
+   closer rows don't darken the page; stopped one step before cramped.
+
+   knob                                  live        → tune
+   ─────────────────────────────────────────────────────────────────────
+   column gap --eg                       20px        → 14px
+   section gap (.ecol)                   50px        → 30px
+   second card under a card (.c-feat)    -8px        → -6px (cards 24 apart, was 42)
+   index top / bottom padding            22 / 72px   → 18 / 40px
+   index base leading (#idx)             1.27        → 1.2
+   mark to index (.ixtop)                26px        → 18px
+   section head to entries (h2.eh)       14px        → 9px
+   sentence leading (.e .dk)             1.45        → 1.32
+   line (.e.el) padding-bottom           19px        → 12px
+   line sentence above (.dk)             10px        → 6px
+   card kicker below (.e.ef .kk)         9px         → 6px
+   card picture margin (.th.fth)         2 / 11px    → 0 / 8px
+   card sentence above (.nr + .dk)       8px         → 5px
+   card kind line above (.e.ef .cr)      7px         → 4px
+   lead title size (fitFeat, by column)  22px        → 22.5px (the column is 4.5px wider; the site's own rule)
+   work row padding-bottom (.e.ew)       7px         → 5px
+   work kind line above / leading        1px / 1.3   → 0px / 1.2
+   year row padding-bottom / leading     2px / 1.08  → 1px / 1.02
+   year to pips gap                      9px         → 7px
+   about padding-bottom / sentence above 13 / 3px    → 8 / 2px
+   figure to figure (.efig + .efig)      24px        → 14px
+   big figures to the run (.ebig)        24px        → 14px
+   figure sentence above / source above  7 / 7px     → 5 / 4px
+   capability padding-bottom / leading   5px / 1.18  → 4px / 1.1
+   top capabilities to the run (.ecaps)  16px        → 10px
+   tool padding-bottom / bar above       10 / 4px    → 6 / 3px
+   top tools to the run (.etools)        16px        → 10px
+   run leading (.erun)                   1.5         → 1.36
+   credit padding (.e.ecrd)              .55/.6em    → .35/.4em
+   reel margin (.e.ereel)                16 / 18px   → 10 / 12px
+   reel kicker below / picture below     8 / 10px    → 5 / 7px
+   hairline --hair                       13%         → 10%
+   column rules and cell grid            7.5%        → 6%
+   work leaders (.ld dots)               32%         → 26%
+   box highlight (--bt / --bb) per kind  see below   → a pixel or two in; lit neighbours keep 3 to 4px of paper (live keeps 3 to 8)
+
+   Next: the step past this (gutter 12, sections 26, sentences on 1.25)
+   is cramped: the sentences read as one grey block and the lit boxes
+   touch. If it still wants to be shorter, take the measure from the
+   runs (leading 1.3) and the credits before anything else. */
+
+/* ── the frame ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx { --eg: 14px; --hair: rgba(0, 0, 0, 0.10); padding-top: 18px; padding-bottom: 40px; line-height: 1.2; }
+html[data-mod="tn-tight"][data-ix="e"] .ixtop { margin-bottom: 18px; }
+html[data-mod="tn-tight"][data-ix="e"] .ecol { gap: 30px; }
+html[data-mod="tn-tight"][data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: -6px; }
+html[data-mod="tn-tight"][data-ix="e"] .vr { background: rgba(0, 0, 0, 0.06); }
+html[data-mod="tn-tight"] #idx .egrid i { background: rgba(0, 0, 0, 0.06); }
+html[data-mod="tn-tight"][data-ix="e"] #idx .grp h2.eh { margin-bottom: 9px; }
+
+/* ── the sentences ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e .dk { line-height: 1.32; }
+
+/* ── 01 What I Make ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.el { padding-bottom: 12px; --bt: 3px; --bb: 7px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.el .dk { margin-top: 6px; }
+
+/* ── the six lead cards ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ef .kk { margin-bottom: 6px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ef .th.fth { margin: 0 0 8px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 5px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ef .cr { margin-top: 4px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ef { --bt: 6px; --bb: -6px; }
+
+/* ── 02 Work, the list ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ew { padding-bottom: 5px; --bt: 1px; --bb: 4px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ew .cr { margin-top: 0; line-height: 1.2; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ew .ld { border-bottom-color: rgba(0, 0, 0, 0.26); }
+
+/* ── 03 Years ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ey { padding-bottom: 1px; gap: 7px; --bb: 3px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ey .t { line-height: 1.02; }
+
+/* ── 04 About ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 8px; --bt: 3px; --bb: 6px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+
+/* ── 05 Figures ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .ebig { margin-bottom: 14px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.efig + .e.efig { margin-top: 14px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.efig .dk { margin-top: 5px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.efig .cr { margin-top: 4px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.efig { --bt: 5px; --bb: -5px; }
+
+/* ── 06 Capabilities ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .ecaps { margin-bottom: 10px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ecap:not(.ecrd) { padding-bottom: 4px; line-height: 1.1; --bb: 4px; }
+
+/* ── 07 Tools ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .etools { margin-bottom: 10px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.etool { padding-bottom: 6px; --bt: 2px; --bb: 5px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.etool .bar { margin-top: 3px; }
+
+/* ── the runs and the credits ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .erun { line-height: 1.36; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ecap.ecrd { padding: 0.35em 0 0.4em; }
+
+/* ── the reels ── */
+html[data-mod="tn-tight"][data-ix="e"] #idx .grp.ec .e.ereel { margin: 10px 0 12px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ereel .kk { margin-bottom: 5px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ereel .rl { margin-bottom: 7px; }
+html[data-mod="tn-tight"][data-ix="e"] #idx .e.ereel { --bt: 5px; --bb: -5px; }

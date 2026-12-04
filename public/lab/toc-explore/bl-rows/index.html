@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bl-rows · Roster</title>
+<!--
+bl-rows, "Roster" (8 Nov 2026, BRIEF-10, the Big lists lane).
+
+The idea. The index is set the way the rooms set a study: rows and
+blocks, not columns and thumbnails. Every section is one big list, the
+way reference 8 lists its services: a bracketed label with its count
+"(Work) 31", then the entries one per line at the rooms' display sizes,
+flush to the outer edge. Work is the biggest list (56px, the room title's
+cut), Capabilities and Tools a size down, Figures as numbers: the four
+lead figures huge in Bodoni with their sentences, the other 56 as a run.
+Selected work opens the index as six huge rows (64px) that are open into
+full-bleed pictures from the study's own plates (pic2, 3080px wide, so
+honest at the half's 748px), each row with a black button that closes it
+to a name. Rest on any row and its picture appears beside it, in the row,
+on the gutter side (reference 7's captions on a picture, the other way
+round); it shrinks to the air the row leaves and steps aside when the
+row reaches the gutter, so it never covers a word. The statement opens the index as the rooms' two-tone statement.
+
+References: 8 (the bracketed label, the big list, the black arrow
+button), 7 (very large rows, a picture with the caption sitting on it),
+6 (the Grid / List toggle, Years and the figures as comma runs). Room
+traits copied from study-panel.css: the title cut (72px / 700 / -0.055em
+/ 0.9, here 64 and 56), the stand (600, -0.03em, 1.18), the caps label
+(10.5px / 600 / 0.08em), the body (15px / 500 / 1.62), the figure block
+(sp-fn + sp-fs), pictures edge to edge with no radius, one grey
+(rgba(0,0,0,.42)), and the unveil of a picture down its frame as it
+arrives.
+
+Controls (real buttons, keyboard-reachable): a plus / cross button on
+every Selected work row that closes and opens its picture; a List / Grid
+toggle on Work (Grid sets the 31 as pictures three across). One-word
+labels added: Open, Close (the buttons' accessible names), List, Grid.
+Nothing starts hidden: all 233 entries are on the page at rest and every
+one is a data-key hover target; a closed Selected row keeps its name as
+the target. Motion: rows rise as they enter (scroll-driven, view()),
+pictures unveil down their frame, the section counts count up, the hover
+picture slides in beside its row, the accordion folds on
+grid-template-rows, the Grid / List cut cross-fades. STAGE.redraw() runs
+after any fold or toggle. prefers-reduced-motion stops all of it.
+
+Faces: Avenir Next 500 / 600 / 700 (frame.css) for everything; Bodoni
+Moda 400 (kit/fonts.css, OFL) only as the big highlight: the four lead
+figures and the count on the right. No system cuts.
+
+Every entry is here: 6 disciplines, 31 studies (Work labels, never
+study titles), 14 years, 5 About, 60 figures (4 big, 56 in the run), 63
+capabilities, 41 tools, 13 credits. Marks only: counts, years, the
+parentheses, commas in the runs, plus and arrow icons. Wires through
+kit/stage.js; the focus on the right is set in the same rows grammar.
+Under ?flip=1 every list sets flush right, the Selected rows put their
+button on the left, the hover picture appears on the left (the gutter
+side), the focus mirrors.
+
+Next: let a Selected row's fill colour flood behind its picture while
+the row is open and rested on; try the Work rows at the fitted size of
+the longest label so all 31 read as one block.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="rows.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="rows.js"></script>
+</body>
+</html>

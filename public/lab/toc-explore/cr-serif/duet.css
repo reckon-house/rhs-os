@@ -1,0 +1,145 @@
+/* cr-serif "Duet": Credits' runs in two families, Bodoni Moda walking into
+   Avenir Next as the index descends. The system cuts below would need a web
+   licence to ship. */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+
+:root { --grey: rgba(0, 0, 0, 0.5); --hair: rgba(0, 0, 0, 0.14); --stg-wire: rgba(0, 0, 0, 0.42);
+  --didone: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif; }
+.toc { padding: 24px 28px 140px; font-feature-settings: "tnum", "kern"; }
+.e { cursor: default; }
+.mark { font-size: 13px; font-weight: 600; }
+sup { font-size: 9px; font-weight: 500; font-family: var(--sans); font-style: normal; text-transform: none; letter-spacing: 0; vertical-align: top; position: relative; top: 0.2em; margin-left: 0.14em; color: var(--grey); line-height: 1; }
+/* an inline serif entry (the Work run wraps) would lift the line box with its taller ascent: hold it to the sans line */
+.run .e.wrap { line-height: 1; }
+
+/* the sans treatments (av-mixed's six) */
+.t-r { font-weight: 400; }
+.t-c { font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.78em; }
+.t-h { font-weight: 800; letter-spacing: -0.02em; }
+.t-i { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.t-hi { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 800; letter-spacing: -0.02em; }
+.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 1.1em; letter-spacing: 0; }
+/* the serif treatments: Bodoni's x-height is lower than Avenir's, so the
+   lowercase cuts run a tenth larger and the capitals a touch smaller */
+.t-sr { font-family: var(--didone); font-weight: 400; font-size: 1.1em; letter-spacing: 0; }
+.t-sc { font-family: var(--didone); font-weight: 400; text-transform: uppercase; font-size: 0.88em; letter-spacing: 0.03em; }
+.t-si { font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: 0; }
+.t-sb { font-family: var(--didone); font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
+.t-sbi { font-family: var(--didone); font-style: italic; font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
+.t-sic { font-family: var(--didone); font-style: italic; font-weight: 400; text-transform: uppercase; font-size: 0.88em; letter-spacing: 0.02em; }
+[class*="t-s"] { font-optical-sizing: auto; }
+
+/* a head: the discipline in two lines that pull apart, the lead tucked in */
+.hd { margin: 120px 0 64px; }
+.hd .stack { position: relative; }
+.hd .w { display: block; font-size: 160px; font-weight: 800; line-height: 0.8; letter-spacing: -0.035em; text-transform: uppercase; }
+.hd .l1, .hd .l2 { display: block; }
+.hd .l2 { text-align: right; }
+.hd .w sup { font-size: 11px; vertical-align: baseline; top: -8.6em; margin-left: 0.2em; }
+/* serif heads: Bodoni's capitals are taller in the hairline, so a touch smaller, and never tracked tight */
+.hd.serif .w { font-family: var(--didone); font-weight: 800; letter-spacing: 0; font-size: 150px; line-height: 0.84; font-optical-sizing: auto; }
+.hd.serif.light .w { font-weight: 400; font-style: italic; letter-spacing: 0.01em; }
+.hd.serif .w sup { font-family: var(--sans); top: -8.2em; }
+/* the hinge: CAM in Heavy, paigns in Bodoni italic lowercase, sized so its x-height meets the capitals' waist */
+.hd.hinge .l2 { font-family: var(--didone); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.16em; line-height: 0.74; margin-top: -0.02em; font-optical-sizing: auto; }
+.hd.hinge .l2 sup { font-family: var(--sans); font-style: normal; top: -6.6em; }
+.hd figure { position: absolute; margin: 0; width: 150px; }
+.hd figure img { width: 100%; height: auto; }
+.hd .p1 { right: 0; top: 0; }
+.hd .p2 { left: 0; bottom: 0; }
+.hd.two .cap { margin-top: 26px; columns: 2; column-gap: 28px; width: auto; max-width: 480px; }
+.hd.two .cap .sent { column-span: all; }
+.hd .cap { font-size: 10px; line-height: 1.45; width: 222px; }
+/* the deck: the discipline's sentence in the other family from its head */
+.hd .cap .sent { margin: 0 0 12px; color: var(--ink); font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 16px; line-height: 1.22; letter-spacing: 0; max-width: 20em; }
+.hd.cap-left .cap .sent { padding-top: 7px; }
+.hd.serif .cap .sent, .hd.hinge .cap .sent { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 13px; line-height: 1.35; letter-spacing: -0.005em; }
+.hd .cap .e { font-weight: 600; }
+.hd .cap .kind { display: block; color: var(--grey); }
+.hd .cap p { margin: 2px 0 8px; color: var(--grey); }
+.hd.cap-left { position: relative; }
+.hd.cap-left .cap { position: absolute; left: 0; bottom: -6px; }
+.hd.cap-below .cap { margin-top: 26px; }
+.hd.cap-right .cap { position: absolute; right: 0; top: 0; width: 180px; }
+.hd.cap-left { padding-bottom: 0; }
+.hd.pic-tall .cap { width: 300px; }
+.hd .w.l1-only .l1 { padding-right: 160px; }
+.hd.two .cap .sent { max-width: none; }
+
+/* a block: a small label, then the run */
+.blk { margin: 0 0 110px; }
+.lab { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 26px; }
+.lab sup { top: 0; vertical-align: baseline; margin-left: 0.5em; font-family: var(--didone); font-size: 14px; font-weight: 400; color: var(--ink); }
+.run { text-align: center; font-size: 26px; line-height: 1.22; letter-spacing: -0.012em; margin: 0; }
+.run.j { text-align: justify; text-align-last: center; }
+.run .e { display: inline-block; white-space: nowrap; line-height: 1; vertical-align: baseline; }
+.run .e.wrap { display: inline; white-space: normal; }
+.run-work { font-size: 24px; line-height: 1.32; }
+.run-years { font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; }
+.run-years sup { font-size: 10px; }
+.run-years .t-sr, .run-years .t-si, .run-years .t-sb { font-size: 1.04em; }
+.run-figs { font-size: 23px; text-align: center; text-align-last: center; }
+.run-caps { font-size: 22px; line-height: 1.28; text-align: left; text-align-last: left; max-width: 660px; }
+.run-caps + .fn { margin-left: 0; }
+.run-tools { font-size: 24px; max-width: 520px; margin: 0 auto; }
+/* the close: all Bodoni, the Chamberí block itself */
+.run-cred { font-size: 44px; line-height: 1.14; letter-spacing: 0; font-family: var(--didone); }
+.run-cred .e { font-size: 1em; }
+.run-cred .t-sc, .run-cred .t-sic { font-size: 0.86em; }
+
+/* About: five entries centred, the names in the sans cycle, each lede in Bodoni italic */
+.abouts { text-align: center; }
+.abouts > div { max-width: 400px; margin: 0 auto 30px; }
+.abouts .e { font-size: 26px; line-height: 1.1; }
+.abouts p { margin: 8px 0 0; font-family: var(--didone); font-style: italic; font-size: 15px; line-height: 1.32; color: rgba(0, 0, 0, 0.62); }
+
+/* footnotes under a block: the leads' sentences */
+.fn { display: grid; gap: 22px 32px; margin: 40px auto 0; font-size: 10px; line-height: 1.45; text-align: left; }
+.fn.two { grid-template-columns: 1fr 1fr; max-width: 560px; }
+.fn.one { max-width: 320px; }
+.fn .e { font-weight: 600; font-size: 11px; display: block; margin-bottom: 2px; }
+.fn p { margin: 0; color: var(--grey); }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink */
+.xr [data-key], .c { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr .c { opacity: 0.16; }
+.xr :is(.hd, .abouts > div, .fn > div):has(.xr-hit, .xr-self) .c { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.xr .hd .w.xr-self { text-decoration: none; }
+.xr .hd figure.xr-self { outline: 1px solid #000; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .xr [data-key], .c, .cover .stg { transition: none; } }
+
+/* the right side: the name takes the cut of the entry you rest on (duet.js
+   copies its treatment class), the sentence is Bodoni italic */
+.cover .stg { padding: 26px 28px 28px; display: flex; flex-direction: column; }
+.stg-k { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0; }
+.stg-hd { display: block; margin: 150px 0 0; padding: 0; }
+.stg-t { font-size: clamp(22px, 2vw, 30px); font-weight: 400; max-width: 22em; line-height: 1.2; letter-spacing: -0.01em; }
+.stg-n { display: block; font-size: clamp(44px, 4.4vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.96; margin-bottom: 22px; }
+.stg-n.t-c, .stg-n.t-sc, .stg-n.t-sic { font-size: clamp(38px, 3.8vw, 58px); }
+.stg-n.t-n { font-size: clamp(48px, 4.8vw, 74px); }
+.stg-s { display: block; font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 1.08em; color: rgba(0, 0, 0, 0.6); }
+.stg-c { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0; margin-top: 22px; }
+.stg-c b { font-family: var(--didone); font-weight: 400; font-size: 15px; letter-spacing: 0; margin-left: 6px; }
+.stg-pics { margin-top: auto; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 10px; margin-top: 7px; gap: 6px; }
+
+/* the flip: the index on the right, the gutter at its left, so every head
+   pulls the other way and the pictures and captions change sides */
+html[data-flip] .hd .l1 { text-align: right; }
+html[data-flip] .hd .l2 { text-align: left; }
+html[data-flip] .hd .p1 { right: auto; left: 0; }
+html[data-flip] .hd .p2 { left: auto; right: 0; }
+html[data-flip] .hd .w.l1-only .l1 { padding-right: 0; padding-left: 160px; }
+html[data-flip] .hd.cap-left .cap { left: auto; right: 0; }
+html[data-flip] .hd.cap-below .cap { margin-left: auto; }
+html[data-flip] .hd.two .cap { margin-left: auto; }
+html[data-flip] .run-caps { margin-left: auto; }
+html[data-flip] .run-caps + .fn { margin-left: auto; margin-right: 0; }

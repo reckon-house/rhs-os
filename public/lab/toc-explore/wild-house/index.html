@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House plan: the index drawn as the plan of a house</title>
+<!--
+  HOUSE PLAN (wild-house, 29 Oct 2026)
+
+  The idea: the index is drawn as the floor plan of a house, the way a
+  gallery guide draws its rooms. The six disciplines are rooms with the work
+  hung on their walls: every study hangs once, as a picture with its name,
+  in its home room, and the rooms it also belongs to carry its name in grey
+  (so Digital still holds its 16). Years are the corridor; About, Figures,
+  Capabilities, Tools and the credits are the rooms behind it. Doors open
+  between rooms that share a study (Interiors opens only onto the corridor).
+  Rest on anything and the wires draw your route through the house.
+
+  What got calmer: one grammar for everything (a room: a name, what hangs
+  in it); one picture size per room with one lead set larger; four type
+  sizes (the mark, the room names, the runs, the captions) instead of six;
+  the walls make every section head and every edge line up because they
+  are the same lines; the grey paragraphs are folded into one caption line
+  at the foot that fills for the entry under the pointer.
+
+  How density was kept: all 31 studies hang as pictures, the 6 disciplines
+  carry their full lists (pictures plus grey names), the 14 years, 5 about,
+  60 figures, 63 capabilities, 41 tools and 13 credits are all in their
+  rooms, each a hover target. The cross-reference is now visible at rest as
+  the doors and the grey names.
+
+  Next: hang a study's second picture (pic2) in a second room instead of a
+  grey name; try the plan drawn at half ink with the pictures full; try
+  numbering the rooms 1 to 12 with a small key under the mark.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  .toc { padding: 22px 20px 0; font-size: 11.5px; line-height: 16px; --xr-wire: rgba(0, 0, 0, 0.4); --wall: rgba(0, 0, 0, 0.55); }
+  .mark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: block; margin-bottom: 26px; }
+  .mark i { font-style: normal; }
+  i { font-style: normal; }
+
+  /* the plan: a grid of rooms; the walls are drawn once in SVG behind them */
+  .plan { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .plan svg.walls { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+  .plan svg.walls rect.r { fill: none; stroke: rgba(0, 0, 0, 0.42); stroke-width: 1; }
+  .plan svg.walls rect.x { fill: none; stroke: #000; stroke-width: 2; }
+  .plan svg.walls rect.d { fill: var(--paper); stroke: none; }
+  .plan svg.walls path.d { fill: none; stroke: rgba(0, 0, 0, 0.35); stroke-width: 0.75; }
+  .room { position: relative; z-index: 1; padding: 12px 12px 14px; min-width: 0; }
+  .room.c1 { grid-column: span 4; } .room.c2 { grid-column: span 6; } .room.c3 { grid-column: span 3; }
+  .room.c4 { grid-column: span 12; } .room.c5 { grid-column: span 7; } .room.c6 { grid-column: span 5; }
+
+  /* the room's name on the wall */
+  .rl { display: block; font-size: 15px; line-height: 19px; font-weight: 500; letter-spacing: -0.005em; }
+  .rl i, .rh i { color: var(--grey); font-weight: 400; font-size: 11px; margin-left: 0.35em; }
+  .q { margin: 2px 0 0; color: var(--grey); }
+  .rh { display: block; font-weight: 600; font-size: 11.5px; margin-bottom: 4px; }
+
+  /* what hangs in a room */
+  .hang { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px 6px; margin-top: 10px; }
+  .pic { display: block; min-width: 0; }
+  .pic.lead { grid-column: span 2; }
+  .pic img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #eee; }
+  .pic .cap { display: block; margin-top: 4px; font-size: 9.5px; line-height: 12px; font-weight: 500; letter-spacing: -0.01em; }
+  .pic .cap i { color: var(--grey); font-weight: 400; }
+  .also { margin: 10px 0 0; color: var(--grey); }
+  .also .t { display: inline-block; }
+  .also a { color: inherit; }
+  .run { margin: 0; }
+  .sep { color: var(--faint); }
+  .room .q.l { margin: 0 0 0 0; color: var(--grey); display: inline; }
+
+  /* the cross-reference */
+  .toc [data-key] { transition: opacity 0.18s ease, color 0.18s ease; }
+  .toc.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+  .toc.xr .q, .toc.xr .rh, .toc.xr .sep { color: rgba(0, 0, 0, 0.14); }
+  .toc.xr .also .xr-hit, .toc.xr .also .xr-self { color: var(--ink); }
+  .toc.xr .xr-self.rl, .toc.xr .run .xr-self, .toc.xr .also .xr-self { text-decoration: underline; text-decoration-thickness: 0.75px; text-underline-offset: 3px; }
+  .toc.xr .pic.xr-self img { outline: 1px solid #000; outline-offset: 1px; }
+
+  /* the caption line at the foot: the entry under the pointer, in the site's own words */
+  .foot { position: sticky; bottom: 0; margin: 20px -20px 0; padding: 8px 20px 12px; min-height: 40px;
+    background: var(--paper); box-shadow: 0 -1px 0 var(--hair); font-size: 11.5px; line-height: 16px; color: var(--grey); }
+  .foot b { color: var(--ink); font-weight: 500; }
+  .foot i { margin-right: 0.4em; }
+  .foot:empty { background: transparent; box-shadow: none; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="./xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const SEP = '<span class="sep">&nbsp;·</span> ';
+  const workOf = {}; T.work.forEach((w) => (workOf[w.k] = w));
+
+  // every study hangs once: in its discipline's lead room, else in the room
+  // (among its own disciplines) with the fewest works so far
+  const home = {}, hung = {};
+  T.lines.forEach((l) => { home[l.key] = [l.lead]; hung[l.lead] = l.key; });
+  T.work.forEach((w) => {
+    if (hung[w.k]) return;
+    const rooms = T.lines.filter((l) => l.studies.includes(w.k));
+    const r = rooms.slice().sort((a, b) => home[a.key].length - home[b.key].length)[0];
+    home[r.key].push(w.k); hung[w.k] = r.key;
+  });
+
+  // a study's lead picture, or its second picture when the lead is upright
+  // and the second is wide (the frames on the wall are all 3:2)
+  const picOf = (s) => (s.picW / s.picH < 1.1 && s.pic2 && s.pic2W / s.pic2H > 1.3) ? s.pic2 : s.pic;
+  const pic = (k, lead) => {
+    const s = T.studies[k], w = workOf[k];
+    return `<a class="pic${lead ? ' lead' : ''}" data-key="${w.key}"><img src="${picOf(s)}" alt="${esc(s.title)}"><span class="cap">${esc(w.label)} <i>${s.year}</i></span></a>`;
+  };
+  const roomStudies = (list) => JSON.stringify([...new Set(list.flatMap((e) => e.studies))]);
+  const discipline = (l, span) => {
+    const mine = home[l.key], also = l.studies.filter((k) => hung[k] !== l.key);
+    return `<section class="room ${span}" data-studies='${roomStudies([l])}'>` +
+      `<a class="rl" data-key="${l.key}">${esc(l.label)}<i>${l.count}</i></a><p class="q">${esc(l.sentence)}</p>` +
+      `<div class="hang">${mine.map((k, i) => pic(k, i === 0)).join('')}</div>` +
+      (also.length ? `<p class="also">${also.map((k, i) => `<span class="t"><a data-key="${workOf[k].key}">${esc(workOf[k].label)}</a>${i < also.length - 1 ? '<span class="sep">&nbsp;·</span>' : ''}</span> `).join('')}</p>` : '') +
+      `</section>`;
+  };
+  const indexRoom = (name, list, span, extra) =>
+    `<section class="room ${span}" data-studies='${roomStudies(list)}'><span class="rh">${esc(name)}<i>${list.length}</i></span><p class="run">` +
+    list.map((e) => `<a data-key="${e.key}">${esc(e.label)}</a>` + (extra ? ' <span class="q l">' + esc(extra(e)) + '</span>' : '')).join(SEP) +
+    `</p></section>`;
+  const L = {}; T.lines.forEach((l) => (L[l.key] = l));
+
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a>`;
+  h += '<div class="plan"><svg class="walls"></svg>';
+  h += discipline(L['line/digital'], 'c1') + discipline(L['line/creative'], 'c1') + discipline(L['line/branding'], 'c1');
+  h += discipline(L['line/interiors'], 'c2') + discipline(L['line/systems'], 'c3') + discipline(L['line/app'], 'c3');
+  h += indexRoom('Years', T.years, 'c4');
+  h += indexRoom('About', T.about, 'c5', (e) => e.lede) + indexRoom('Worked With, Spotted by & Featured In', T.credits, 'c6');
+  h += indexRoom('Figures', T.figures, 'c4');
+  h += indexRoom('Capabilities', T.capabilities, 'c4');
+  h += indexRoom('Tools', T.tools, 'c4');
+  h += '</div><div class="foot"></div>';
+  toc.innerHTML = h;
+
+  // the walls: one line per room edge, thick outside, a door where two rooms share a study
+  const plan = toc.querySelector('.plan'), walls = plan.querySelector('svg.walls');
+  function drawWalls() {
+    const pr = plan.getBoundingClientRect();
+    const rooms = [...plan.querySelectorAll('.room')].map((el) => {
+      const b = el.getBoundingClientRect();
+      return { x: b.left - pr.left, y: b.top - pr.top, w: b.width, h: b.height, set: new Set(JSON.parse(el.dataset.studies)) };
+    });
+    walls.setAttribute('width', Math.round(pr.width)); walls.setAttribute('height', Math.round(pr.height));
+    const sn = (v) => Math.round(v) + 0.5;
+    let out = rooms.map((r) => `<rect class="r" x="${sn(r.x)}" y="${sn(r.y)}" width="${Math.round(r.w)}" height="${Math.round(r.h)}"/>`).join('');
+    out += `<rect class="x" x="1" y="1" width="${Math.round(pr.width) - 2}" height="${Math.round(pr.height) - 2}"/>`;
+    const D = 22;
+    for (let i = 0; i < rooms.length; i++) for (let j = 0; j < rooms.length; j++) {
+      if (i === j) continue;
+      const a = rooms[i], b = rooms[j];
+      let shared = false; for (const k of a.set) if (b.set.has(k)) { shared = true; break; }
+      if (!shared) continue;
+      if (Math.abs(a.x + a.w - b.x) < 1.5) { // b is to the right of a
+        const y0 = Math.max(a.y, b.y), y1 = Math.min(a.y + a.h, b.y + b.h);
+        if (y1 - y0 < D + 24) continue;
+        const x = sn(b.x), ym = (y0 + y1) / 2, t = Math.round(ym - D / 2) + 0.5;
+        out += `<rect class="d" x="${x - 1.5}" y="${t}" width="3" height="${D}"/>`;
+        out += `<path class="d" d="M${x},${t} L${x + D},${t} A${D} ${D} 0 0 1 ${x},${t + D}"/>`;
+      }
+      if (Math.abs(a.y + a.h - b.y) < 1.5) { // b is below a
+        const x0 = Math.max(a.x, b.x), x1 = Math.min(a.x + a.w, b.x + b.w);
+        if (x1 - x0 < D + 24) continue;
+        const y = sn(b.y), xm = (x0 + x1) / 2, l = Math.round(xm - D / 2) + 0.5;
+        out += `<rect class="d" x="${l}" y="${y - 1.5}" width="${D}" height="3"/>`;
+        out += `<path class="d" d="M${l},${y} L${l},${y + D} A${D} ${D} 0 0 0 ${l + D},${y}"/>`;
+      }
+    }
+    walls.innerHTML = out;
+  }
+  const redraw = () => requestAnimationFrame(drawWalls);
+  document.fonts.ready.then(redraw);
+  addEventListener('resize', redraw);
+  toc.querySelectorAll('img').forEach((im) => im.addEventListener('load', redraw));
+  redraw();
+
+  // the caption line: the site's own words for whatever is under the pointer
+  const copy = new Map();
+  T.lines.forEach((e) => copy.set(e.key, e.sentence));
+  T.about.forEach((e) => copy.set(e.key, e.lede));
+  T.figureLeads.forEach((e) => copy.set(e.key, e.text));
+  T.capabilityLeads.cards.forEach((e) => copy.set(e.key, e.text));
+  T.toolLeads.cards.forEach((e) => copy.set(e.key, e.text));
+  T.work.forEach((e) => { const s = T.studies[e.k]; copy.set(e.key, `${s.kind}, ${s.year}. ${s.fact}`); });
+  const foot = toc.querySelector('.foot');
+  toc.addEventListener('pointerover', (ev) => {
+    const el = ev.target.closest && ev.target.closest('[data-key]'); if (!el) return;
+    const k = el.dataset.key, e = XR.entry(k) || (k.startsWith('study/') && workOf[k.slice(6)]);
+    if (!e) return;
+    const c = copy.get(k);
+    foot.innerHTML = `<b>${esc(e.label)}</b>${e.count > 1 ? ' <i>' + e.count + '</i>' : ''} ${c ? esc(c) : ''}`;
+  });
+  toc.addEventListener('pointerleave', () => { foot.innerHTML = ''; });
+
+  XR.init({ root: toc, wires: true, dimDefault: false, wireMax: 48 });
+})();
+</script>
+</body>
+</html>

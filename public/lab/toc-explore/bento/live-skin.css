@@ -1,0 +1,115 @@
+/* The right side in the bento's skin (15 Nov 2026, his "let's reskin a bento version of the right side so the images
+   have the same radius, inset similar to the bento, font styling, background matches, etc so it all feels cohesive!").
+   live.html only (html.bskin; ?skin=0, or Skin on the deck, shows the site's own right side). The homepage's files are
+   untouched: this sheet loads after them and only restyles.
+
+   - The right side is one card on the bento's ground: 20px from the top, right and foot of the glass (the bento's
+     left margin too) and 20px from the bento's last column, the cards' corner (18px) and their paper (#F6F6F4; Rams #EFEEE9). The cover film,
+     the previews' field, the statement over the cover, the shelves and the rooms all sit in that card.
+   - Pictures are rounded as the bento's are (12px, the site's own ?round lever turned up) and inset 16px, the cards'
+     padding, with the bento's 10px between them.
+   - The type is the cards': labels in sentence case at 12.5px, no small caps; names and statements bold and tight;
+     Close is the cards' round button. */
+
+html.bskin { --pr: 12px !important; --card: #F6F6F4; --crad: 18px; --cp: 16px;
+  /* the frame (his "add padding between the sides and then make the left side padding and right side padding equal"):
+     one margin round the glass, the bento's left edge and the card's right, top and foot, and a wider gap between them */
+  --pad: 20px; --gap: 20px; --ci: var(--pad);
+  /* the bento's width (as it was), and the card's left edge after it and the gap */
+  --bw: calc(var(--idxw) + 8px); --cl: calc(var(--pad) + var(--bw) + var(--gap)); }
+html.bskin:not(.stack, .tab) #idx { left: 0 !important; width: calc(var(--pad) + var(--bw)) !important; }
+html.bskin:not(.stack, .tab) #idx .bx { padding-left: var(--pad); padding-right: 0; }
+html.bskin:not(.stack, .tab) #idx .top { padding-left: var(--pad); }
+html.bskin[data-tone="rams"] { --card: #EFEEE9; }
+html.bskin body { background: var(--ground); }
+
+/* ── the card ── */
+html.bskin:not(.stack, .tab) #field { top: var(--ci); right: var(--ci); bottom: var(--ci); left: var(--cl);
+  clip-path: inset(100% 0 0 0 round var(--crad)); }
+html.bskin:not(.stack, .tab) #field.on { clip-path: inset(0 0 0 0 round var(--crad)); }
+html.bskin:not(.stack, .tab) #focus { top: calc(var(--ci) + 20px); right: calc(var(--ci) + 20px); bottom: calc(var(--ci) + 20px); left: calc(var(--cl) + 24px); }
+html.bskin:not(.stack, .tab) :is(.layer.home, .layer.bleed) { top: var(--ci); right: var(--ci); bottom: var(--ci); left: var(--cl); border-radius: var(--crad); }
+html.bskin:not(.stack, .tab) .layer.bleed { overflow: hidden; }
+html.bskin:not(.stack, .tab) #stage { top: var(--ci); right: var(--ci); bottom: var(--ci); left: var(--cl); border-radius: var(--crad); overflow: hidden; }
+html.bskin:not(.stack, .tab) #burnTop { top: var(--ci); right: var(--ci); left: var(--cl) !important; width: auto !important; border-radius: var(--crad) var(--crad) 0 0; }
+html.bskin :is(#stage, #focus, #field) { --paper: var(--card); }
+
+/* the cover: the statement and its foot fill the card, not the glass */
+/* the cover is the card's own height, measured (live-bridge.js sets --cardh): 100dvh can come out shorter than the
+   window in some browsers, and then the Next foot showed as a band of paper under the film (his 15 Nov "fix the sizzle
+   so it fills the container? it's leaving about 50px or so at the bottom") */
+html.bskin:not(.stack, .tab) .hm-cover { height: var(--cardh, calc(100vh - 2 * var(--ci))); padding-left: 24px; padding-right: 24px; }
+html.bskin:not(.stack, .tab) .hm-foot { min-height: calc(var(--cardh, calc(100vh - 2 * var(--ci))) - var(--peek, 0px)); }
+/* the real cause of the band (found 15 Nov 2026 at his 1499 x 858 window): the homepage lets the Next foot peek up over
+   the cover's foot with a paper box-shadow --peek tall (crossref2.css .hm-foot), about 20px at some window heights. In
+   the card the film runs to the card's foot instead */
+html.bskin:not(.stack, .tab) .hm-foot { box-shadow: none; }
+html.bskin:not(.stack, .tab) .layer.home .folio { left: 24px; right: 24px; top: 24px; }
+html.bskin .cvr-n { left: 24px !important; top: 22px !important; }
+
+/* ── type: the cards' voice ── */
+html.bskin :is(#stage, #focus, #field) :is(.caps, .sp-caps) { text-transform: none; font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em; }
+html.bskin :is(#stage, #focus) .sp-bar-s { text-transform: none; font-size: 12.5px; letter-spacing: -0.005em; }
+html.bskin :is(#stage, #focus) :is(.xk-no, .xk-l) { letter-spacing: 0; font-size: 12px; }
+html.bskin :is(#stage, #focus) :is(.xk-name, .xg-name, .xs-name, .sh-foot-t) { font-weight: 700; letter-spacing: -0.05em; }
+html.bskin :is(#stage, #focus) :is(.xk-stand, .xg-stand, .xs-stand, .xk-sent.lead, .xg-sent.lead, .xs-sent.lead, .sh-foot-t.stand, .sh-foot-s.lead) { font-weight: 700; letter-spacing: -0.035em; }
+html.bskin #focus .say { font-weight: 700; letter-spacing: -0.035em; }
+html.bskin :is(#stage, #focus) :is(.xk-cap, .xs-cap, .xg .tcap) { font-weight: 600; letter-spacing: -0.012em; }
+
+/* the running head: the cards' head, the label at the cards' inset, Close their round button */
+html.bskin:not(.stack, .tab) .sh-bar { align-items: center; padding: 0 12px 0 var(--cp); }
+html.bskin .sh-bar-k { color: var(--ink); }
+html.bskin .sh-bar-t { color: var(--grey); }
+html.bskin:not(.stack, .tab) .sp-bar-in { padding-left: var(--cp); padding-right: 12px; align-items: center; padding-top: 9px; }
+html.bskin :is(.sh-x, .sp-x) { position: relative; flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; font-size: 0; line-height: 0;
+  background: color-mix(in srgb, currentColor 11%, transparent); transition: background-color .15s, color .15s; }
+html.bskin :is(.sh-x, .sp-x)::before, html.bskin :is(.sh-x, .sp-x)::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px;
+  margin: -0.75px 0 0 -6px; border-radius: 1px; background: currentColor; transform: rotate(45deg); }
+html.bskin :is(.sh-x, .sp-x)::after { transform: rotate(-45deg); }
+html.bskin .sh-x:hover { opacity: 1; background: var(--ink); color: var(--card); }
+html.bskin .sh-sw a.on { text-decoration: none; color: var(--ink); }
+html.bskin .sh-sw a { padding: 4px 9px; border-radius: 999px; }
+html.bskin .sh-sw a.on { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+
+/* ── a shelf: heads and pictures at the cards' inset ── */
+html.bskin:not(.stack, .tab) :is(.xk-head, .xg-head) { padding-left: var(--cp); padding-right: var(--cp); }
+html.bskin:not(.stack, .tab) .sh-foot { padding-left: var(--cp); padding-right: var(--cp); }
+html.bskin:not(.stack, .tab) .sh-foot-k { left: var(--cp); right: var(--cp); }
+/* the stack: each opener inset, 10px apart; its credit under it */
+html.bskin:not(.stack, .tab) #stage .xk-pic, html.bskin:not(.stack, .tab) #focus .xk-pic { margin: 0 var(--cp); }
+html.bskin:not(.stack, .tab) .xk-it.narrow .xk-pic { margin: 0 calc(var(--cp) + 24px); }
+html.bskin:not(.stack, .tab) .xk-cap { padding: 11px var(--cp) 26px; }
+/* the grid: each picture inset in its cell, so the cells keep their sizes and the pictures stand 10px apart */
+html.bskin:not(.stack, .tab) #stage .xg { padding: 0 calc(var(--cp) - 5px); }
+html.bskin:not(.stack, .tab) #stage .xg .xg-head { padding-left: 5px; padding-right: 5px; }
+html.bskin #stage .xg .tpic { inset: 5px; border-radius: var(--pr); }
+html.bskin #stage .xg .tcap { left: 5px; bottom: 7px; }
+/* the spread: its own margin and gutter set to the cards' */
+html.bskin #stage .xs { --xs-m: var(--cp); --xs-g: 10px; }
+
+/* ── a room: the study's pages inset as the cards' contents ── */
+html.bskin:not(.stack, .tab) #stage .roomc .sp { padding-inline: 10px; box-sizing: border-box; }
+html.bskin :is(#stage, #focus) .sp-pic, html.bskin :is(#stage, #focus) :is(.sp-black, .sp-field) { border-radius: var(--pr); }
+
+/* ── the cards' details on the right (15 Nov 2026, his "can we adjust the centering of the images on the right side
+   ... how do we make it feel a little more like the left side now? ... i dont think we need much"). A few of the
+   bento's own pieces, nothing new: ── */
+/* the stack's openers centred: shelf-stack.js sizes each picture to the shelf less a 20px right margin, so the
+   picture takes the card's width less its inset on both sides instead (its height stays; the picture covers) */
+html.bskin:not(.stack, .tab) :is(#stage, #focus) .xk-pic { width: auto !important; }
+/* (the tick ruler under a shelf's head came out on 15 Nov 2026 with the cards' rulers: his "globally let's remove the ruler pattern") */
+/* counts in the cards' round pill (Years 14) */
+html.bskin :is(#stage, #focus) :is(.xk-n, .xg-n, .sh-foot-n) { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; text-transform: none; letter-spacing: -0.005em; }
+html.bskin :is(#stage, #focus) :is(.xk-n, .xg-n, .sh-foot-n) b { display: inline-grid; place-items: center; min-width: 26px; height: 26px; margin: 0; padding: 0 8px;
+  box-sizing: border-box; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-size: 12.5px; font-weight: 600; }
+/* See also as the cards' chips; the dots between them go */
+html.bskin :is(#stage, #focus) .xk-see { align-items: center; gap: 6px; }
+html.bskin :is(#stage, #focus) .xk-see .xk-sd { display: none; }
+html.bskin :is(#stage, #focus) .xk-see .xk-sl { margin-right: 6px; }
+html.bskin :is(#stage, #focus) .xk-see a { padding: 7px 12px 6px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font-size: 13px; font-weight: 600; line-height: 1; transition: background-color .15s, color .15s; }
+html.bskin :is(#stage, #focus) .xk-see a:hover { background: var(--ink); color: var(--card); }
+/* a credit's year in a small pill, as the Work card's year */
+html.bskin :is(#stage, #focus) .xk-cap { align-items: center; }
+html.bskin :is(#stage, #focus) .xk-cap .xk-y { display: inline-grid; place-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-size: 11.5px; font-weight: 600; }

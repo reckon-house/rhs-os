@@ -1,0 +1,177 @@
+/* is-issue: the index as one issue of a magazine (7 Nov 2026). */
+@font-face { font-family: 'ANC'; src: local('Avenir Next Condensed Medium'), local('AvenirNextCondensed-Medium'); font-weight: 500; }
+@font-face { font-family: 'ANC'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; }
+@font-face { font-family: 'ANC'; src: local('Avenir Next Condensed Regular'), local('AvenirNextCondensed-Regular'); font-weight: 400; }
+
+:root {
+  --didone: 'Bodoni Moda', Didot, 'Bodoni 72', serif;
+  --cond: 'ANC', 'Avenir Next Condensed', var(--sans);
+  --bar: 44px;
+  --m: 24px;
+  --ink2: rgba(0, 0, 0, 0.56);
+}
+
+.toc { padding: 0 var(--m) 0; scroll-behavior: auto; }
+.toc a, .toc .e { cursor: default; }
+.toc .e { color: var(--ink); }
+.toc .g { color: var(--grey); }
+.toc img { height: auto; }
+.toc .lead .y { margin-left: 6px; }
+
+/* the running head: the masthead shrinks into it, the hairline grows with the scroll */
+.bar { position: sticky; top: 0; z-index: 10; height: var(--bar); margin: 0 calc(-1 * var(--m)); background: var(--paper); }
+.bar .mark { position: absolute; left: var(--m); top: 12px; font-family: var(--didone); font-weight: 600; font-size: 15px;
+  line-height: 1; letter-spacing: -0.015em; white-space: nowrap; transform-origin: left top;
+  animation: mast linear both; animation-timeline: scroll(nearest block); animation-range: 0 calc(100vh - var(--bar)); }
+@keyframes mast { from { font-size: calc(var(--toc-w) * 0.135); top: calc(var(--bar) + 28px); } to { font-size: 15px; top: 12px; } }
+.bar .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink2); transform-origin: left center; transform: scaleX(0);
+  animation: prog linear both; animation-timeline: scroll(nearest block); }
+@keyframes prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rh { position: sticky; top: 0; z-index: 11; height: calc(var(--bar) - 1px); display: flex; justify-content: flex-end; align-items: center; gap: 10px;
+  width: max-content; margin-left: auto; font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
+.rh b { font-family: var(--didone); font-weight: 500; font-size: 13px; }
+.rh span { color: var(--grey); font-weight: 500; }
+
+.sp { position: relative; }
+
+/* 00 the cover: reference 3, a headline, a small picture, a field of white */
+.sp-cover { min-height: calc(100vh - var(--bar)); display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding-top: calc(var(--toc-w) * 0.135 + 120px); padding-bottom: 36px; }
+.sp-cover .lead { display: block; width: min(300px, 44%); }
+.sp-cover .lead img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #eee; }
+.sp-cover .lead .t { display: block; margin-top: 12px; font-family: var(--didone); font-weight: 500; font-size: 17px; line-height: 1.2; }
+.sp-cover .lead .y { font-family: var(--didone); font-weight: 400; color: var(--grey); margin-left: 6px; }
+.sp-cover .lead .s { display: block; margin: 8px auto 0; font-size: 11.5px; line-height: 1.5; color: var(--grey); max-width: 26em; }
+.sp-cover .strip { margin-top: auto; padding-top: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 10.5px; font-weight: 500; color: var(--grey); }
+.sp-cover .strip b { font-family: var(--didone); font-weight: 500; color: var(--ink); font-size: 12px; margin-left: 3px; }
+
+/* 01 what I make: the contents, numbered, six giant words with the lead pictures tucked beside them */
+.make { list-style: none; margin: 0; padding: 36px 0 60px; }
+.mk { display: grid; grid-template-columns: 44px 1fr 150px; column-gap: 18px; align-items: start; padding: 16px 0 18px; border-top: 1px solid var(--hair); }
+.mk:first-child { border-top: 0; padding-top: 10px; }
+.mk .no { font-family: var(--didone); font-weight: 400; font-size: 15px; line-height: 1; padding-top: 14px; color: var(--ink2); }
+.mk .word { display: block; font-family: var(--cond); font-weight: 500; font-size: clamp(76px, 6.6vw, 104px); line-height: 0.86; letter-spacing: -0.012em; text-transform: uppercase; }
+.mk .word sup { font-family: var(--didone); font-weight: 400; font-size: 0.2em; vertical-align: top; position: relative; top: 0.5em; margin-left: 0.12em; letter-spacing: 0; text-transform: none; }
+.mk .word .s { display: block; font-family: var(--sans); font-weight: 400; font-size: 11.5px; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--grey); margin-top: 10px; max-width: 24em; }
+.mk .leads { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.mk .lead { display: block; }
+.mk .lead img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+.mk .lead .t { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 600; line-height: 1.3; }
+.mk .lead .s { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: var(--grey); }
+
+/* 02 work: the 31 holds while the studies and their years scroll past */
+.work { display: grid; grid-template-columns: 1fr 340px; column-gap: 20px; padding: 10px 0 70px; }
+.work .pin { position: sticky; top: var(--bar); align-self: start; padding-top: 14px; }
+.work .num { font-family: var(--didone); font-weight: 400; font-size: clamp(230px, 22vw, 330px); line-height: 0.78; letter-spacing: -0.06em; margin-left: -0.04em; color: var(--ink); }
+.work .pin .lab { font-size: 11px; font-weight: 600; margin-top: 18px; }
+.work .pin .lab span { color: var(--grey); font-weight: 500; margin-left: 8px; }
+.list { list-style: none; margin: 0; padding: 20px 0 0; }
+.list .yr { display: flex; align-items: baseline; gap: 10px; padding: 20px 0 4px; }
+.list .yr:first-child { padding-top: 0; }
+.list .yr .year { font-family: var(--didone); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: -0.01em; }
+.list .yr i { flex: 1; height: 1px; background: var(--hair); transform: translateY(-4px); }
+.list .yr span { font-family: var(--didone); font-size: 12px; color: var(--grey); }
+.list .st { padding: 3px 0 4px; }
+.list .st .e { font-size: 13.5px; font-weight: 500; line-height: 1.3; }
+.list .st .k { display: block; font-size: 10.5px; line-height: 1.35; color: var(--grey); margin-top: 1px; }
+
+/* 03 about: one picture holds while the five ledes scroll by */
+.about { display: grid; grid-template-columns: 1fr 232px; column-gap: 40px; padding: 30px 0 80px; }
+.about .ledes { padding: 20px 0 0; }
+.about .ab { display: block; margin: 0 0 96px; }
+.about .ab:last-child { margin-bottom: 0; }
+.about .ab .k { display: block; font-size: 11px; font-weight: 600; margin-bottom: 14px; }
+.about .ab .k span { color: var(--grey); font-weight: 500; margin-left: 6px; font-family: var(--didone); }
+.about .ab .l { display: block; font-family: var(--didone); font-weight: 600; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.12; letter-spacing: -0.01em; max-width: 13.5em; }
+.about .hold { position: sticky; top: calc(var(--bar) + 20px); align-self: start; display: block; margin: 20px 0 0; }
+.about .hold img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #eee; }
+.about .hold .t { display: block; margin-top: 8px; font-size: 11.5px; font-weight: 600; }
+.about .hold .y { font-family: var(--didone); font-weight: 400; color: var(--grey); margin-left: 6px; }
+
+/* 04 figures: four lead numerals stack as the 56 pass */
+.figs { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 28px; padding: 20px 0 80px; }
+.figs .stack { display: flex; flex-direction: column; align-self: stretch; }
+.figs .stack i { flex: 1; min-height: 60px; }
+.figs .fl { position: sticky; display: block; background: var(--paper); height: 118px; padding-top: 10px; }
+.figs .fl:nth-of-type(1) { top: var(--bar); }
+.figs .fl:nth-of-type(2) { top: calc(var(--bar) + 118px); }
+.figs .fl:nth-of-type(3) { top: calc(var(--bar) + 236px); }
+.figs .fl:nth-of-type(4) { top: calc(var(--bar) + 354px); }
+.figs .fl .n { display: block; font-family: var(--didone); font-weight: 400; font-size: 62px; line-height: 0.92; letter-spacing: -0.03em; }
+.figs .fl .n em { font-style: italic; font-weight: 400; }
+.figs .fl .n small { font-family: var(--sans); font-weight: 500; font-size: 13px; letter-spacing: 0; margin-left: 8px; vertical-align: 0.2em; }
+.figs .sent { padding-top: 14px; }
+.figs .sent .fs { display: block; font-size: 12.5px; line-height: 1.5; color: var(--grey); margin-bottom: 18px; }
+.figs .sent .fs b { color: var(--ink); font-weight: 600; }
+.figs .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px 20px; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.figs .grid .f { display: block; font-family: var(--didone); font-weight: 400; font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; }
+.figs .grid .f.w { font-style: italic; }
+.figs .grid .f span { font-family: var(--sans); font-size: 10px; color: var(--grey); margin-left: 6px; letter-spacing: 0; vertical-align: 0.15em; }
+
+/* 05 capabilities: five giant condensed words, the narrow column of tiny type set hard against them */
+.caps { display: grid; grid-template-columns: 1fr 168px; column-gap: 24px; padding: 20px 0 20px; }
+.caps .bigs { padding-top: 10px; }
+.caps .bigw { display: block; margin-bottom: 0.04em; animation: ink linear both; animation-timeline: view(block); animation-range: entry 0% entry 90%; }
+@keyframes ink { from { opacity: 0.14; } to { opacity: 1; } }
+.caps .big { display: block; font-family: var(--cond); font-weight: 500; font-size: clamp(74px, 6.4vw, 98px); line-height: 0.86; letter-spacing: -0.012em; text-transform: uppercase; }
+.caps .big sup { font-family: var(--didone); font-weight: 400; font-size: 0.2em; vertical-align: top; position: relative; top: 0.5em; margin-left: 0.12em; letter-spacing: 0; }
+.caps .col { padding-top: 16px; }
+.caps .col .c { display: block; font-size: 10.5px; line-height: 1.38; font-weight: 500; white-space: nowrap; }
+.caps .col .c span { font-family: var(--didone); color: var(--grey); font-weight: 400; margin-left: 5px; font-size: 10px; }
+.callouts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; padding: 20px 0 90px; }
+.callouts .co { display: block; border-top: 1px solid var(--ink); padding-top: 10px; }
+.callouts .co .t { display: block; font-family: var(--cond); font-weight: 500; font-size: 24px; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; margin-bottom: 10px; }
+.callouts .co .s { display: block; font-size: 11.5px; line-height: 1.5; color: var(--grey); }
+
+/* 06 tools: a pull quote with an oversized mark, then the credits run that changes style mid-line */
+.tools { padding: 10px 0 90px; }
+.pq { position: relative; padding: 70px 0 0 0; }
+.pq .qm { position: absolute; left: -0.06em; top: 0.08em; font-family: var(--didone); font-weight: 700; font-size: 220px; line-height: 0.6; color: var(--faint); pointer-events: none; }
+.pq .quote { display: block; font-family: var(--didone); font-weight: 400; font-size: clamp(24px, 2.3vw, 31px); line-height: 1.22; letter-spacing: -0.005em; max-width: 21em; padding-left: 0.38em; position: relative; }
+.pq .quote .t { display: block; font-family: var(--cond); font-weight: 500; font-size: 22px; letter-spacing: 0.01em; text-transform: uppercase; margin-top: 22px; }
+.pq .quote .t span { font-family: var(--didone); font-size: 12px; color: var(--grey); text-transform: none; letter-spacing: 0; margin-left: 8px; }
+.run { margin-top: 90px; text-align: center; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.25; letter-spacing: -0.005em; padding: 0 10px; }
+.run .r { display: inline; white-space: nowrap; }
+.run .r0 { font-family: var(--didone); font-weight: 400; }
+.run .r1 { font-family: var(--sans); font-weight: 600; text-transform: uppercase; font-size: 0.82em; letter-spacing: 0.02em; }
+.run .r2 { font-family: var(--didone); font-weight: 700; font-style: italic; }
+.run .r3 { font-family: var(--cond); font-weight: 500; font-size: 1.05em; }
+.run .r sub { font-family: var(--didone); font-weight: 400; font-style: normal; font-size: 0.42em; vertical-align: baseline; color: var(--grey); margin-left: 2px; letter-spacing: 0; text-transform: none; }
+
+/* 07 worked with: the colophon at the back of the book */
+.colo { text-align: center; padding: 60px 0 120px; }
+.colo .lab { font-size: 11px; font-weight: 600; margin-bottom: 26px; }
+.colo .lab span { color: var(--grey); font-weight: 500; margin-left: 8px; font-family: var(--didone); }
+.colo .names { max-width: 30em; margin: 0 auto; font-family: var(--didone); font-weight: 400; font-size: 20px; line-height: 1.5; }
+.colo .names .cr { display: inline; white-space: nowrap; }
+.colo .names .cr span { font-family: var(--sans); font-size: 10px; color: var(--grey); margin-left: 4px; vertical-align: 0.2em; }
+.colo .names .dot { color: var(--faint); margin: 0 6px; }
+.colo .end { margin-top: 140px; font-family: var(--didone); font-weight: 600; font-size: 13px; }
+
+/* the hover: lit stays ink, the rest steps back; the rested entry carries a hairline */
+.toc .e, .toc .e * { transition: color 0.18s ease; }
+.toc.xr .e:not(.xr-hit):not(.xr-self), .toc.xr .e:not(.xr-hit):not(.xr-self) * { color: var(--faint); }
+.toc.xr .e:not(.xr-hit):not(.xr-self) img { opacity: 0.12; }
+.toc.xr .q { color: var(--faint) !important; }
+.toc.xr .q i { background: var(--faint); }
+.toc .e img { transition: opacity 0.18s ease; }
+.toc .e.xr-self.year, .toc .e.xr-self.c, .toc .e.xr-self.f, .toc .e.xr-self.r, .toc .e.xr-self.cr { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.toc .lead.xr-self .t, .toc .st .e.xr-self, .toc .ab.xr-self .k, .toc .fs.xr-self b, .toc .co.xr-self .t, .toc .quote.xr-self .t { font-weight: 700; }
+.toc .word.xr-self, .toc .big.xr-self { font-weight: 600; }
+.toc .fl.xr-self .n, .toc .ab.xr-self .l { font-weight: 700; }
+
+/* the right side in this concept's type */
+.cover .stg { padding: 26px 24px 0 24px; }
+.stg-k { font-size: 11px; font-weight: 600; letter-spacing: 0.01em; padding-bottom: 10px; border-bottom: 1px solid #000; margin-bottom: 28px; }
+.stg-t { font-family: var(--didone); font-weight: 500; font-size: clamp(30px, 3vw, 48px); letter-spacing: -0.012em; line-height: 1.04; max-width: 14em; }
+.stg-s { display: block; font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--grey); margin-top: 12px; max-width: 34em; }
+.stg-c { font-family: var(--sans); font-size: 11px; padding-top: 1em; }
+.stg-c b { font-family: var(--didone); font-size: 15px; font-weight: 500; }
+.stg-cap { font-size: 11.5px; }
+.stg-pic .im { background: #eee; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar .mark, .bar .prog, .caps .bigw { animation: none; }
+  .bar .prog { transform: scaleX(1); opacity: 0.3; }
+  .sp-cover { padding-top: 120px; }
+}

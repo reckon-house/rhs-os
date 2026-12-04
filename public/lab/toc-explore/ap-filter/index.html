@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ap-filter · Filter</title>
+<!--
+ap-filter, "Filter" (8 Nov 2026, BRIEF-10, the App meets editorial lane).
+
+The idea. The index is an app you use: the six disciplines and the
+fourteen years are text chips in a bar that stays at the top (reference 6:
+"Filter", the names as plain words, grey when off, ink when on, a Reset
+pill, "Grid, List"). Press a chip and Selected work and Work narrow in
+place with the rest reflowing, the counts re-count, and the Work count,
+set as a giant Bodoni numeral in light grey, ticks from 31 to what is
+left. Everything below the bar is set in the rooms' grammar: full-bleed
+pictures across the half, the study's name huge, its sentence under it,
+small caps labels with a square bullet (reference 9), result rows with
+thumbnails and an arrow (references 4, 9), boxed tags (reference 9) and a
+black button with an arrow (reference 8). The cross-reference is
+untouched: rest on any chip, feature, row or tag and the rest of the index
+lights, wired to the right side.
+
+Room traits used: the 34px margin, the two-tone statement at 26px, 13px
+body, 10.5px grey caps, hairlines, pictures edge to edge, the study's
+own fill as the ground of its feature while it is rested on.
+
+Controls (all real buttons, keyboard-reachable): discipline chips and year
+chips (multi-select; disciplines OR together, years OR together, the two
+groups AND), Reset, Grid / List for Work, More / Close on the Figures,
+Capabilities and Tools tag sets. One-word labels added: Filter, Reset,
+Grid, List, More, Close.
+
+Motion: a FLIP reflow when a filter or the Grid / List toggle changes;
+counts that count; feature pictures that settle from a little closer as
+they enter and drift slower than the scroll; tag sets that open on a
+height; the row's arrow and thumbnail answer the hover; chips press.
+prefers-reduced-motion stops all of it.
+
+Every entry is still here. All 233 carry data-key: 6 disciplines and 14
+years as chips in the bar, 31 studies as features and rows (Work labels,
+never titles), 5 About, 60 figures (four as big figures, the rest as
+tags), 63 capabilities (five lead tags, two cards, the rest as tags), 41
+tools (one card, four bars, the rest as tags), 13 credits as tags. What
+starts hidden: the tag sets of Figures, Capabilities and Tools are
+clamped to about three lines; More opens them. A filtered-out study is
+tucked away until Reset or its chip is pressed again. A tag that touches
+nothing in the current filter dims but stays.
+
+Faces: Avenir Next 400 to 700 (frame.css); Bodoni Moda (kit/fonts.css,
+OFL) for the one giant count. No system faces.
+
+Flip (?flip=1): the bar's rows reverse, the labels, counts and readout
+move to the right, rows put their thumbnail and arrow on the gutter side,
+and the wires leave from there.
+
+Next: let a year chip also scrub (press and drag across the years), and
+try the filter narrowing the right side's pictures to the filtered set.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="filter.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="filter.js"></script>
+</body>
+</html>

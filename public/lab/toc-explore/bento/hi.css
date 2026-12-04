@@ -1,0 +1,21 @@
+/* Say hi in the Years card's place (hi.js) */
+html[data-yrs="hi"] #bx .tile.hi-tile { cursor: pointer; }
+html[data-yrs="hi"] #bx .tile.hi-tile .hd .num, html[data-yrs="hi"] #bx .tile.hi-tile .hd .tg { display: none; }
+.hi-face { position: absolute; inset: 0; padding: 50px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.hi-mail { display: block; color: inherit; text-decoration: none; font-size: 21px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+.hi-u { display: block; color: var(--tone); }
+.hi-d { display: inline; color: var(--fg); }
+.hi-caret { display: inline-block; width: 2px; height: .85em; margin-left: 2px; vertical-align: -0.08em; background: var(--fg); animation: hi-blink 1.1s steps(1) infinite; }
+@keyframes hi-blink { 50% { opacity: 0; } }
+.hi-foot { display: flex; align-items: center; gap: 6px; }
+.hi-knob { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--fg); color: var(--bg); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.hi-knob svg { width: 13px; height: 13px; }
+.hi-li { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--fg) 18%, transparent); color: var(--fg);
+  text-decoration: none; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; transition: background-color .2s; }
+.tile.hi-tile:hover .hi-knob { transform: translate(2px, -2px) scale(1.06); }
+.hi-li:hover { background: color-mix(in srgb, var(--fg) 30%, transparent); }
+.hi-mail:hover .hi-d { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* no card in the Years place: Work takes the whole row */
+html[data-yrs="none"] #bx .tile[data-g="years"] { display: none; }
+html[data-yrs="none"] #bx .tile[data-g="work"] { --c: 4; }

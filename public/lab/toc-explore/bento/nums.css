@@ -1,0 +1,22 @@
+/* Numbers off (28 Nov 2026), his "we have a lot of numbers in each bento card - i think it starts to look like an AI
+   design tell ... can we take a look at turning them all off and see how it feels?". nums.js sets html[data-nums]:
+   off (the default for now) hides every count and index; on shows them as before. Bullets that carried a count keep
+   their colour as plain dots; the figures themselves (2,000+, $3M ...) stay, since they are the content. */
+html[data-nums="off"] #bx .num,
+html[data-nums="off"] #bx sup,
+html[data-nums="off"] #bx :is(.td-n, .td-ct, .ct, .td-wkn, .dt-ix),
+html[data-nums="off"] #bx .td-bs .bu:first-child,
+html[data-nums="off"] :is(#stage, #focus) :is(.xk-n, .xg-n, .sh-foot-n) { display: none !important; }
+html[data-nums="off"] #bx :is(.td-cr .bu, .yc .bu) { color: transparent !important; }
+html[data-nums="off"] #bx .td-cr .bu { width: 14px !important; height: 14px !important; margin: 0 5px; }
+html[data-nums="off"] #bx .td-wn { font-size: 0; }
+html[data-nums="off"] #bx .td-wn::before { font-size: 11px; }
+/* the opened cards too: Tools' counts, About's row numbers, the count bullets; and the years (his earlier "it makes me,
+   and some of the projects, seem old"), on the cards, the open Work items and the pictures on the right */
+html[data-nums="off"] #bx :is(.kn, .td-an, .bu.yr, .td-wy),
+html[data-nums="off"] :is(#stage, #focus) .xk-y { display: none !important; }
+html[data-nums="off"] #bx .tile:not([data-g="lines"]) .body .bu:not(:has(svg)) { color: transparent !important; }
+/* About's rows lose their number column, so the word and its line stack in one column (29 Nov 2026: with the number
+   hidden, the word took the number's 34px cell and the line ran under it) */
+html[data-nums="off"] #bx .td-a { grid-template-columns: minmax(0, 1fr); }
+html[data-nums="off"] #bx .td-a .sen { grid-column: 1; }

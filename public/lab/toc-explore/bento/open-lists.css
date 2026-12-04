@@ -1,0 +1,69 @@
+/* open-lists.js: the opened Tools card in six groups, the opened Figures card a row per client or project */
+
+/* Tools: a column a group, under its knob */
+.ol-tools { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 16px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+@container (max-width: 640px) { .ol-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ol-tg { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
+.ol-th { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+html[data-look="td"] .ol-th .bu { width: 22px; height: 22px; font-size: 10px; }
+.ol-th b { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+#bx .ol-ti { display: block; max-width: 100%; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+html[data-look] #bx .ol-ti.once { color: var(--tone) !important; }
+
+/* Figures: a row per client or project, its picture, its name, then its figures in a line */
+.ol-figs { margin-top: 30px; border-top: 1px solid var(--line); }
+.ol-fr { display: grid; grid-template-columns: 44px 170px minmax(0, 1fr); align-items: start; column-gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@container (max-width: 640px) { .ol-fr { grid-template-columns: 44px minmax(0, 1fr); } .ol-fl { grid-column: 2; margin-top: 6px; } }
+.ol-fp { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.ol-fp0 { background: var(--chip); }
+.ol-fn { padding-top: 2px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.ol-fl { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 2px; }
+#bx .ol-fi { display: inline-block; font-size: 15px; letter-spacing: -0.015em; white-space: nowrap; }
+#bx .ol-fi b { font-weight: 700; }
+#bx .ol-fi em { font-style: normal; font-weight: 600; color: var(--tone); }
+
+/* Range: a bento of pictures with their labels underneath, then the rest in groups, each a small bar chart */
+.oc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 168px; grid-auto-flow: dense; gap: 18px 12px; }
+@container (max-width: 560px) { .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#bx .oc-t { display: flex; flex-direction: column; min-height: 0; cursor: pointer; }
+.oc-big { grid-column: span 2; grid-row: span 2; } .oc-wide { grid-column: span 2; } .oc-tall { grid-row: span 2; }
+.oc-pic { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--chip); }
+.oc-im { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+#bx .oc-t:is(:hover, .xr-self) .oc-im { transform: scale(1.04); }
+.oc-l { flex: none; display: flex; flex-direction: column; gap: 1px; padding-top: 8px; }
+.oc-l b { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.oc-big .oc-l b { font-size: 17px; }
+.oc-l em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bx .oc-t:is(:hover, .xr-self) .oc-l b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+
+.oc-groups { columns: 3; column-gap: 26px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+@container (max-width: 560px) { .oc-groups { columns: 2; } }
+.oc-g { break-inside: avoid; margin-bottom: 24px; }
+.oc-g .ol-th { margin-bottom: 8px; }
+.oc-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 3.5px 0; }
+#bx .oc-w { display: block; min-width: 0; font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+/* the bar: a track of faint dots as long as the most-used capability, lit as far as this one goes */
+.oc-bar { position: relative; display: block; width: calc(var(--m) * 3.6px); height: 4px;
+  background: radial-gradient(circle, var(--line) 0 1.1px, transparent 1.5px) 0 0 / 3.6px 4px repeat-x; }
+.oc-bar b { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--k) * 3.6px);
+  background: radial-gradient(circle, var(--fg) 0 1.2px, transparent 1.6px) 0 0 / 3.6px 4px repeat-x; }
+
+/* the Figures lead-in: ink for what the numbers are, grey for where they come from */
+.ol-lead { max-width: 40em; margin: 0 0 22px; font-size: 17px; line-height: 1.35; letter-spacing: -0.015em; }
+.ol-lead b { font-weight: 700; color: var(--fg); }
+.ol-lead span { font-weight: 600; color: var(--tone); }
+/* in the cards whose body is a grid or a row of columns (What I Make, Worked With), the lead-in takes the whole row */
+.td-b > .ol-lead { grid-column: 1 / -1; justify-self: start; flex: 0 0 100%; column-span: all; }
+
+/* Range's eight as one even grid, like the opened Work card's picture grid, instead of a bento inside the bento
+   (3 Dec 2026, his "i dont know that i love the bento box inside the bento box layout here - i think i overdid it. can
+   we look at something a little more similar to the other sections once they're opened?"): four across, every picture
+   4:3, label underneath */
+.ol-caps .oc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; grid-auto-flow: row; gap: 34px 14px; }
+@container (max-width: 560px) { .ol-caps .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ol-caps .oc-grid :is(.oc-big, .oc-wide, .oc-tall) { grid-column: auto; grid-row: auto; }
+.ol-caps .oc-pic { flex: none; aspect-ratio: 4 / 3; border-radius: 10px; }
+.ol-caps .oc-big .oc-l b { font-size: 14px; }
+
+/* open-life.js: the caret behind a word being typed in the open About card */
+#bx .ol-typing::after { content: ''; display: inline-block; width: .09em; height: .8em; margin-left: .04em; vertical-align: -0.04em; background: #C8662F; animation: hi-blink 1s steps(1) infinite; }

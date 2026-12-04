@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter · TOC concept</title>
+<!-- The bare wiring for a concept (7 Nov 2026): the desk frame, the data,
+     the index's hover (xref.js) and the wired right side (stage.js). Copy
+     this folder to start. Every entry is an element with data-key. -->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<style>
+  .toc { padding: 24px 20px 120px; }
+  .mark { font-size: 17px; font-weight: 600; margin-bottom: 40px; }
+  h2 { font-size: 11px; font-weight: 600; margin: 48px 0 10px; }
+  .row { display: block; font-size: 13px; line-height: 1.6; cursor: default; }
+  .row.big { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .xr .xr-self { font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script>
+  const T = window.TOC, toc = document.getElementById('toc');
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  let h = `<div class="mark">${T.mark}</div>`;
+  [['What I Make', 'lines', 'big'], ['Work', 'work'], ['Years', 'years'], ['About', 'about'], ['Figures', 'figures'],
+   ['Capabilities', 'capabilities'], ['Tools', 'tools'], ['Worked With', 'credits']].forEach(([name, g, cls]) => {
+    h += `<h2>${name} ${T[g].length}</h2>` + T[g].map((e) => `<a class="row ${cls || ''}" data-key="${e.key}">${esc(e.label)}</a>`).join('');
+  });
+  toc.innerHTML = h;
+  XR.init({ root: toc, wires: false });
+  STAGE.init({ toc, cover: document.querySelector('.cover') });
+</script>
+</body>
+</html>

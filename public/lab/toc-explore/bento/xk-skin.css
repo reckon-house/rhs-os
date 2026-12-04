@@ -1,0 +1,69 @@
+/* The right side's entry pages in the bento's language (28 Nov 2026), his "when a user selects an attribute on the left
+   the right side doesnt quite match the overall look anymore ... is there a trick or two we can apply to the right side
+   one design for all options maybe to keep it simple - or it could pickup the styling of the bento card on the left".
+   One design for every entry page, three tricks:
+   1. the head is a card: the bento's 18px corners, and the colours of the card the entry came from (xk-skin.js sets
+      html[data-xk]: dark for Figures, Tools and About, paper for What I Make, Range and Worked With)
+   2. the bento's type: the name big and tight, the lead in two tones (first sentence ink, the rest grey), set close
+      instead of double-spaced
+   3. the pictures take the cards' 12px corners
+   ?xk=0 turns it off. */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-head, .xg-head) {
+  --hb: #EBEBE8; --hf: #0A0A0A; --ht: #8E8E8A; --hc: rgba(0, 0, 0, .07);
+  margin: 0 var(--cp, 16px) 18px; padding: 22px 22px 20px !important; border-radius: 18px; background: var(--hb); color: var(--hf); }
+html.bskin[data-xk="dark"] :is(#stage, #focus) :is(.xk-head, .xg-head) { --hb: #1C1B1A; --hf: #F2F0EB; --ht: #8C8984; --hc: rgba(255, 255, 255, .1); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-name, .xg-name) { font-size: clamp(40px, 4.4vw, 64px); line-height: .95; letter-spacing: -0.055em; color: var(--hf); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-n, .xg-n) { color: var(--ht); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-n, .xg-n) b { background: var(--hc); color: var(--hf); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-sent, .xg-sent) { max-width: 34em; margin-top: 18px; font-size: 15px; line-height: 1.38; color: var(--hf); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-sent, .xg-sent) .g { color: var(--ht); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-see, .xg-see) { margin-top: 18px; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-see, .xg-see) .caps { color: var(--ht); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-see, .xg-see) a { background: var(--hc); color: var(--hf); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) .xk-pic { border-radius: 12px; overflow: hidden; }
+
+/* a study's cover picture or film runs edge to edge of the right card (3 Dec 2026, his "for the hero images and videos
+   in the case studies can we have just those fill the space edge to edge? see how right now there's space on the left
+   and right?"): the study's 10px side padding is undone for the cover alone, and the card's own rounded corners clip it */
+html.bskin :is(#stage, #focus) .sp > .sp-cover { margin-left: -10px !important; margin-right: -10px !important; width: auto !important; max-width: none !important; }
+html.bskin :is(#stage, #focus) .sp > .sp-cover .sp-pic { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; border-radius: 0 !important; }
+
+/* the "Next" preview at a page's foot wears the same grey card as the head it turns into (3 Dec 2026, his "see how the
+   styling changes when the figures scroll into the main placement? let's just have them all have the new styling"):
+   the title and its count are the card's top, the lede its bottom, so it reads as one panel from the start */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-hl {
+  margin-top: 14px; padding: 22px 22px 0; background: #EBEBE8; border-radius: 18px 18px 0 0; align-items: flex-start; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-t:not(.stand) {
+  font-size: clamp(40px, 4.4vw, 64px); line-height: .95; font-weight: 700; letter-spacing: -0.055em; color: #0A0A0A; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-n { color: #8E8E8A; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-n b { background: rgba(0, 0, 0, .07); color: #0A0A0A; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-s {
+  margin: 0 0 18px; padding: 18px 22px 22px; background: #EBEBE8; border-radius: 0 0 18px 18px;
+  max-width: none; font-size: 15px; line-height: 1.38; color: #0A0A0A; } /* weight as the head's own: bold only for a lead (live-skin.css sets both alike) */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-s .g { color: #8E8E8A; }
+/* its See Also, the same chips as the head's, and the lede the same measure and padding as the head's, so the hand-off
+   lines up */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-see { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; font-weight: 600; letter-spacing: -0.01em; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-see .caps { margin-right: 4px; font-size: 12.5px; color: #8E8E8A; text-transform: none; letter-spacing: 0; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-see i { font-style: normal; display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: rgba(0, 0, 0, .07); color: #0A0A0A; font-size: 13px; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-s { padding-bottom: 20px; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-sent, .xg-sent) { max-width: none; }
+
+/* a Next whose head is one run of words (What I Make's lines: "Digital. Sites, stores and platforms ...") has no lede
+   under it, so its title line is the whole card (3 Dec 2026, his "the homepage has the same thing on it"): rounded all
+   round, padded like the head, the run at the head's size and tones */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot):not(:has(.sh-foot-s)) .sh-foot-hl { padding: 22px 22px 20px; border-radius: 18px; margin-bottom: 18px; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-t.stand { color: #0A0A0A; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) .sh-foot-t.stand .g { color: #8E8E8A; }
+/* the Next line sits at the very top of the foot, so the panel under it can land on the head's place (xk-skin.js) */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot.peeks, a.hm-foot.peeks) { padding-top: 0; }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot.peeks, a.hm-foot.peeks) .sh-foot-hl { margin-top: 0; }
+/* room for the Next line above the panel at every window size (3 Dec 2026, his "now the NEXT is sitting on top of the
+   card"): the foot runs 40px longer, so the spot where the head will land sits 40px lower in it, below the line; at the
+   end of the scroll the line is under the bar */
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) .shelf > .sh-foot.peeks { min-height: calc(100% - 4px); }
+html.bskin:not([data-xk="off"]) :is(#stage, #focus) a.hm-foot.peeks { min-height: calc(100vh - var(--peek) + 40px); min-height: calc(100dvh - var(--peek) + 40px); }
+
+/* the page curtain in the right card's box and corners (xk-skin.js sets the variables) */
+html.bskin.st-one .pt.ptc, html.bskin .pt.ptc { top: var(--sg-t, 20px); left: var(--sg-l, 50%); width: var(--sg-w, auto); height: var(--sg-h, auto);
+  right: auto; bottom: auto; border-radius: var(--sg-r, 18px); overflow: hidden; clip-path: inset(0 round var(--sg-r, 18px)); }

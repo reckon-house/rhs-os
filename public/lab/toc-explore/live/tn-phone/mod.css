@@ -1,0 +1,50 @@
+/* TN-PHONE (1 Nov 2026, his "can we look at making the same styling changes
+   to mobile?"): his desk tune (index-tune.css, live since 31 Oct) carried to
+   the phone's strip (html.tab), rule for rule, with two phone-sized changes:
+   the gutter between the two columns 16 → 24 (the desk went 20 → 48) and
+   the section gap 40 → 48 (the desk went 50 → 60). The two columns re-pack:
+   left What I Make, Work, Years, About, Tools; right Figures, Capabilities,
+   Worked With. Index 4826 → 5309px at 390.
+   Guarded html.tab exactly as it would go live; on a desk it does nothing. */
+
+html.tab[data-ix="e"] #idx .e.el :is(.t, .nr) { font-size: 20px; }
+html.tab[data-count="name"][data-ix="e"] #idx .e.el .nr .cnt { top: -7.7px; }
+html.tab[data-ix="e"] #idx .e.ef .t { font-size: 20px !important; }
+html.tab[data-ix="e"] #idx .e.ey .t { font-size: 20px; }
+html.tab[data-ix="e"] #idx .e.efig .fn { font-size: 20px; }
+html.tab[data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 13px; }
+html.tab[data-ix="e"] #idx .e .dk { font-size: 11px; }
+html.tab[data-ix="e"] #idx :is(.grp h2.eh, .e .kk.caps, .e .cr.caps) { font-size: 8px; }
+html.tab[data-ix="e"] #idx :is(.e.el .t, .e.ef .t, .e.ey .t, .e.efig .fn) { font-weight: 500; }
+html.tab[data-ix="e"] #idx .e .dk { line-height: 1.5; }
+html.tab[data-ix="e"] .ixtop { margin-bottom: 13px; }
+html.tab[data-ix="e"] #idx { --eg: 24px; }
+html.tab[data-ix="e"] #idx .ecol { gap: 48px; }
+html.tab[data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: -15px; }
+html.tab[data-ix="e"] #idx .grp h2.eh { margin-bottom: 7px; }
+html.tab[data-ix="e"] #idx :is(.ecaps, .etools) { margin-bottom: 40px; }
+html.tab[data-ix="e"] #idx .ebig { margin-bottom: 40px; }
+html.tab[data-ix="e"] #idx .e.el { padding-bottom: 20px; --bb: 15px; }
+html.tab[data-ix="e"] #idx .e.el .dk { margin-top: 5px; }
+html.tab[data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 4px; }
+html.tab[data-ix="e"] #idx .e.ef .cr { margin-top: 13px; }
+html.tab[data-ix="e"] #idx .e.ew { padding-bottom: 20px; --bb: 18px; }
+html.tab[data-ix="e"] #idx .e.ey { padding-bottom: 13px; --bb: 14px; }
+html.tab[data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 32px; --bb: 29px; }
+html.tab[data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+html.tab[data-ix="e"] #idx .e.efig + .e.efig { margin-top: 32px; }
+html.tab[data-ix="e"] #idx .e.efig .dk { margin-top: 2px; }
+html.tab[data-ix="e"] #idx .e.ecap:not(.ecrd) { padding-bottom: 17px; --bb: 16px; }
+html.tab[data-ix="e"] #idx .e.etool { padding-bottom: 19px; --bb: 16px; }
+html.tab[data-ix="e"] #idx .e.etool .bar { margin-top: 8px; }
+html.tab[data-ix="e"] #idx .e.ecap.ecrd { padding: 7px 0 7.55px; }
+html.tab[data-ix="e"] #idx .erun { line-height: 2.09; }
+html.tab[data-ix="e"] #idx .grp.ec .e.ereel { margin-top: 24px; margin-bottom: 26px; }
+html.tab[data-ix="e"] #idx .grp.ec h2.eh + .e.ereel { margin-top: 2px; }
+html.tab[data-ix="e"] #idx .e.ereel .rl { margin-bottom: 13px; }
+
+/* 31 Oct, later: the reels' titles (Claude Code under Tools, Ecommerce
+   Design and Engineering under Capabilities, Nordstrom under Worked With)
+   set like the lead titles, 20px Medium, and their sentence at the card gap */
+html.tab[data-ix="e"] #idx .e.ereel .t { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
+html.tab[data-ix="e"] #idx .e.ereel .dk { margin-top: 4px; }

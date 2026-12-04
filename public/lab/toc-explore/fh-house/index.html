@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookbook: the index as a house's runway, 01 to 31</title>
+<!--
+  LOOKBOOK (fh-house, 29 Oct 2026): the fashion house's answer
+
+  The idea: the index is a lookbook. The 31 studies are the looks, numbered
+  01 to 31 and walked in runway order, newest season first; each year is a
+  season and its numeral stands over the look that opens it. Under every
+  look only its number and its name, in one small tracked size, because a
+  house never counts and never explains: the pictures are the index. The six
+  disciplines are the house's lines, one row under the mark; everything else
+  (about, figures, capabilities, tools, who he worked with) is the credits
+  page at the foot, tiny caps in runs. Rest on anything and the book edits
+  itself to it: what is related stays, the rest fades to a whisper (12%) in
+  600ms; rest on a look and it turns to its second picture. No wires, no
+  boxes, no rules, black and white. Four looks to a row at 4:5 in a measure
+  narrower than the half (56px of white each side, 30px between), the
+  opening look held wide across two.
+
+  The runway order (defended): the show opens on this season, 2026, with the
+  Sally design system held as the first look, wide, then Faux Reel; 2025
+  walks A.R.C., Sally Marketing OS, Dallas Sport Collective; 2024 Robert
+  Rodriguez alone. 2023 is the long passage of the houses: the Hill Country
+  home walks as one family (kitchen, living room, primary bath), then the
+  Fairview (foyer, sitting room), Mountain View, Floor & Decor, and Black &
+  white type closes the season. The seasons then run back, each opened by
+  its lead where the site has one (Ivy Park for 2016, Nordstrom
+  personalization for 2015), and the show closes, as a house closes, on where
+  it began: look 31, Various design, 2008.
+
+  What got calmer: one size for every word (10px tracked caps), one grid of
+  four looks to a row that never breaks, one picture proportion (4:5), no
+  sentences, no counts, no superscripts, no leaders, no bars, no pips, no
+  boxes, no hairlines. The hover draws nothing; it edits.
+
+  How density was kept: all 31 studies are on the first two screens as
+  pictures, every one of the 233 entries is here and a hover target (6
+  lines, 31 looks, 14 seasons, 5 about, 60 figures, 63 capabilities, 41
+  tools, 13 credits), and the cross-reference is the only hover.
+
+  What I broke, and why the house would: a second face, Bodoni Moda, for the
+  mark and the fourteen season numerals only (a house has a Didone; every
+  other word is Avenir Next). No wires at all (a house does not draw lines
+  across its pages; the edit is the cross-reference). The counts and the
+  sentences are not shown (a house never counts and never explains; the
+  entries all remain). The grey box highlight is gone; the hover is a fade.
+  Four looks to a row, not two or three: at three the 31 looks alone run
+  past three screens at any lookbook size, and a house would rather show four
+  small looks with white between them than shrink the book or cut it.
+
+  Next: let the opening look of each season go wide when the season has
+  room; try the credits as a true two-column credits page (role left, names
+  right) if the height allows; try the season numerals hanging in a left
+  margin instead of over the look; a light grey paper behind the looks.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<style>
+  :root { --didone: 'Bodoni Moda', 'Bodoni 72', Didot, serif; --fade: 600ms; }
+  .toc { --edge: 56px; --gut: 30px; padding: 32px var(--edge) 32px; font-family: var(--sans); font-weight: 500; font-size: 10px; line-height: 15px;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+  .toc [data-key] { cursor: pointer; }
+
+  /* the head: the mark in the house's Didone, the six lines in one row */
+  .mark { display: block; font-family: var(--didone); font-weight: 500; font-size: 19px; line-height: 24px; letter-spacing: 0.16em; }
+  .mark i { font-style: normal; }
+  .lines { display: flex; margin-top: 24px; }
+  .lines a + a::before { content: '·'; margin: 0 11px; opacity: 0.35; }
+
+  /* the book: four looks to a row, 4:5, number and name beneath */
+  .book { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gut); row-gap: 16px; margin-top: 52px; }
+  .cell { display: flex; flex-direction: column; min-width: 0; }
+  .cell.wide { grid-column: span 2; }
+  .season { display: block; height: 20px; font-family: var(--didone); font-weight: 500; font-size: 16px; line-height: 16px;
+    letter-spacing: 0.06em; text-transform: none; font-variant-numeric: lining-nums; }
+  .look { margin: 0; display: block; }
+  .pic { position: relative; overflow: hidden; height: calc(var(--s, 153px) * 1.25); background: #f1f1f1; }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%);
+    transform: scale(var(--zoom, 1)); }
+  .pic img.alt { opacity: 0; transition: opacity var(--fade) ease; }
+  .look.xr-self .pic img.alt { opacity: 1; }
+  figcaption { display: flex; gap: 9px; margin-top: 9px; }
+  figcaption b { font-weight: 500; flex: 0 0 15px; font-variant-numeric: tabular-nums; }
+  figcaption span { flex: 1 1 auto; min-width: 0; }
+
+  /* the credits page: about as the first line, then the runs under their labels */
+  .credits { margin-top: 56px; line-height: 14px; letter-spacing: 0.1em; }
+  .credits .about { margin-bottom: 26px; }
+  .credits h2 { font: inherit; letter-spacing: inherit; margin: 14px 0 4px; color: rgba(0, 0, 0, 0.42); }
+  .run { display: flex; flex-wrap: wrap; }
+  .run a { white-space: nowrap; }
+  .run a:not(:last-child)::after { content: '·'; margin: 0 7px; opacity: 0.35; }
+
+  /* the hover: an edit, not a drawing. Related stays; the rest fades to a whisper. */
+  .toc [data-key] { transition: opacity var(--fade) cubic-bezier(0.2, 0.6, 0.2, 1); }
+  .toc.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.12; }
+  @media (prefers-reduced-motion: reduce) { .toc [data-key], .pic img.alt { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  // the runway: 31 looks in the order the show walks, with the crop each one takes
+  const RUNWAY = [
+    ['sally-design-system', { wide: true, noAlt: true }], ['sizzle', { zoom: 1.8 }],
+    ['arc'], ['sally-os'], ['dsc', { pos: '25% 50%' }],
+    ['robert-rodriguez'],
+    ['hill-country-kitchen'], ['hill-country-living'], ['hill-country-bath'], ['fairview-entry'], ['fairview-sitting', { src: 'pic2' }],
+    ['chalet'], ['floor-and-decor'], ['black-white-type'],
+    ['big-bend'], ['fairview-bedroom'],
+    ['you-by-sally', { pos: '25% 50%' }], ['cosmo-prof', { pos: '100% 50%' }],
+    ['capitan-boot-co'],
+    ['j-christianson', { pos: '100% 50%' }], ['hill-country-oak', { src: 'pic2' }],
+    ['nordstrom-beauty'],
+    ['jeffrey-spring'], ['loved-by-nordstrom'], ['amber-shockey-co'],
+    ['ivy-park'], ['nordstrom-framework'],
+    ['nordstrom-personalization'], ['jeffrey-ecommerce'],
+    ['neiman-marcus', { src: 'pic2' }],
+    ['branding-graphics', { src: 'pic2' }],
+  ];
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const title = {}; T.work.forEach((w) => { title[w.key.slice(6)] = w.label; });
+  const lineOf = (k) => T.lines.find((l) => l.key === 'line/' + k);
+
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a>`;
+  h += `<div class="lines">` + T.lines.map((l) => `<a data-key="${l.key}">${esc(l.label)}</a>`).join('') + `</div>`;
+
+  h += `<div class="book">`;
+  let seen = new Set();
+  RUNWAY.forEach(([k, o], i) => {
+    o = o || {}; const s = T.studies[k];
+    const main = o.src === 'pic2' ? s.pic2 : s.pic, alt = o.src === 'pic2' ? s.pic : s.pic2;
+    const style = (o.pos ? `--pos:${o.pos};` : '') + (o.zoom ? `--zoom:${o.zoom};` : '');
+    const season = !seen.has(s.year) ? `<a class="season" data-key="year/${s.year}">${s.year}</a>` : `<span class="season"></span>`;
+    seen.add(s.year);
+    h += `<div class="cell${o.wide ? ' wide' : ''}">${season}<figure class="look" data-key="study/${k}">` +
+      `<div class="pic"${style ? ` style="${style}"` : ''}><img src="${main}" alt="">` +
+      (alt && !o.noAlt ? `<img class="alt" src="${alt}" alt="" loading="lazy">` : '') + `</div>` +
+      `<figcaption><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(title[k] || s.title)}</span></figcaption></figure></div>`;
+  });
+  h += `</div>`;
+
+  const run = (list) => `<div class="run">` + list.map((e) => `<a data-key="${e.key}">${esc(e.label)}</a>`).join('') + `</div>`;
+  h += `<footer class="credits">`;
+  h += `<div class="about">${run(T.about)}</div>`;
+  h += `<h2>${esc(T.groups.find((g) => g.id === 'credits').name)}</h2>${run(T.credits)}`;
+  h += `<h2>Capabilities</h2>${run(T.capabilities)}`;
+  h += `<h2>Tools</h2>${run(T.tools)}`;
+  h += `<h2>Figures</h2>${run(T.figures)}`;
+  h += `</footer>`;
+  toc.innerHTML = h;
+
+  // one measure: the width of a single look, so the wide opener shares the row's height
+  const book = toc.querySelector('.book');
+  const size = () => { const w = book.clientWidth, g = parseFloat(getComputedStyle(book).columnGap) || 0; toc.style.setProperty('--s', ((w - 3 * g) / 4) + 'px'); };
+  size(); addEventListener('resize', size);
+
+  XR.init({ root: toc, wires: false, dimDefault: false });
+})();
+</script>
+</body>
+</html>

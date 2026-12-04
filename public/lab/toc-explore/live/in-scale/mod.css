@@ -1,0 +1,43 @@
+/* IN-SCALE: every count in the index drawn as a scale. Ink and the site's
+   own greys only; no accent. See mod.js for the idea. */
+
+/* ── the years: the pips as ticks standing on a baseline, one per study.
+   The site lights all of a year's pips when the year is on; here only the
+   ticks of the studies the rested entry shares go ink (mod.js sets .hit),
+   so the ruler reads the cross-reference ── */
+html[data-mod="in-scale"] #idx .e.ey .pips { display: inline-flex; align-items: flex-end; gap: 2px; flex: none; width: 24px; height: 11px;
+  border-bottom: 1px solid var(--hair); }
+html[data-mod="in-scale"] #idx .e.ey .pips i { width: 1px; height: 6px; border-radius: 0; background: rgba(0, 0, 0, 0.3);
+  transition: background-color 0.18s ease calc(var(--d, 0) * 32ms), height 0.24s var(--ease) calc(var(--d, 0) * 32ms); }
+html[data-mod="in-scale"] body.x #idx .e.ey.on .pips i { background: rgba(0, 0, 0, 0.3); }
+html[data-mod="in-scale"] #idx .e.ey .pips i.hit,
+html[data-mod="in-scale"] body.x #idx .e.ey.on .pips i.hit { background: var(--ink); height: 11px; }
+
+/* ── What I Make: a band of ticks under each name, one tick per study on
+   a baseline the width of the largest count, so the six read against one
+   scale. The sentence gives back some of its air ── */
+html[data-mod="in-scale"] #idx .e.el .in-band { display: flex; align-items: flex-end; gap: 2px; width: 46px; height: 8px; margin: 9px 0 0;
+  border-bottom: 1px solid var(--hair); }
+html[data-mod="in-scale"] #idx .e.el .in-band i { width: 1px; height: 6px; background: rgba(0, 0, 0, 0.3);
+  transition: background-color 0.18s ease calc(var(--d, 0) * 22ms), height 0.24s var(--ease) calc(var(--d, 0) * 22ms); }
+html[data-mod="in-scale"] #idx .e.el .in-band i.hit { background: var(--ink); height: 8px; }
+html[data-mod="in-scale"] #idx .e.el .dk { margin-top: 6px; }
+
+/* ── the tools: the four bars as meters. A graduated scale (a tick every
+   eighth, taller at 0, half and full) under a hairline, a needle of ink
+   at the tool's value, and on hover the baseline fills from zero to the
+   share of the tool's studies the rested entry touches (mod.js sets
+   --share, already scaled to the needle's position) ── */
+html[data-mod="in-scale"] #idx .e.etool .bar { height: 7px; margin: 6px 0 0; background:
+  linear-gradient(var(--hair), var(--hair)) 0 100% / 100% 1px no-repeat,
+  repeating-linear-gradient(to right, rgba(0, 0, 0, 0.24) 0 1px, transparent 1px 12.5%) 0 100% / 100% 4px no-repeat,
+  linear-gradient(rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.24)) 0 100% / 1px 7px no-repeat,
+  linear-gradient(rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.24)) 50% 100% / 1px 7px no-repeat,
+  linear-gradient(rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.24)) 100% 100% / 1px 7px no-repeat; }
+html[data-mod="in-scale"] #idx .e.etool .bar i { top: -4px; height: 11px; box-sizing: border-box; background: none; border-right: 1px solid var(--ink); }
+html[data-mod="in-scale"] #idx .e.etool .bar::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--ink);
+  transform: scaleX(var(--share, 0)); transform-origin: 0 50%; transition: transform 0.45s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="in-scale"] #idx :is(.e.ey .pips i, .e.el .in-band i, .e.etool .bar::before) { transition: none; }
+}

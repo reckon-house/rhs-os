@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mo-parallax · Handover</title>
+<!--
+mo-parallax, "Handover" (8 Nov 2026, BRIEF-10, the Motion and bleed lane).
+
+The idea. The index is choreographed by the scroll. The six lead studies
+start as small pictures set inline in the statement, the way the rooms set
+pictures in a line of text, and as you scroll each one lifts out of the
+sentence and grows into a plate across the half (a fixed layer whose box is
+interpolated between the thumbnail's rect and the plate's rect, so it moves
+at a speed between the two, a parallax that lands exactly). Every section
+has a running head in the rooms' bar (number, name, count, the section
+numbers 01 to 09 with the current one in ink) that sticks to the top and is
+pushed off by the next one arriving: the heads hand over. A section's count
+is a Bodoni numeral, light grey, that counts up from nothing when the
+section lands; its top rule draws across and the row hairlines draw in
+after it. Work has controls from references 4, 6 and 9: a row of filter
+tags joined by connector lines (the six disciplines, All, Reset), a
+Grid / List toggle, and an arrow on every row that slides on hover. About
+opens as accordions with a plus that turns. All of it is tied to the scroll
+position or to a short landing (under a second), so it still reads when
+you scroll fast.
+
+Room traits used: the inline pictures in the statement line, the sticky
+running head with section numbers, the huge name over a plate, label then
+statement then 13px body, the rows and rules, a study's count as the big
+numeral.
+
+Controls (real buttons, keyboard-reachable): the Work filter row (All,
+Digital, Apps, Systems, Campaigns, Branding, Interiors, Reset), the
+Grid / List toggle, and the five About accordions. A filter tucks away the
+Work rows that do not belong to that discipline (height 0, still in the
+DOM) and All or Reset brings them back; nothing starts hidden. The About
+ledes start closed except the first; the About labels themselves are always
+shown. One-word labels added: All, Reset, Grid, List. Icons are inline
+stroke SVG at one weight: a plus, an arrow.
+
+Motion: the thumbnail to plate flight (scroll-driven, JS on the index's
+scroll), the sticky handover (css), the counts (JS, 900ms ease-out), the
+rules and row lines (css transitions on IntersectionObserver), the filter
+tuck (css grid rows), the accordion (css grid rows), the arrow slide and
+the plus turn (css). STAGE.redraw() runs after any of these moves a lit
+entry. prefers-reduced-motion: the pictures sit in both places from the
+start, no flight; counts, rules and lines appear at once; the tuck and the
+accordion snap.
+
+Faces. Avenir Next 400 to 800 (frame.css). Bodoni Moda roman (kit/fonts.css,
+OFL) only for the counting numerals and the count on the right. No system
+faces.
+
+Every entry is still here: 233 unique keys, 6 disciplines (as What I Make
+rows; the filter tags repeat them as hover targets), 31 Work rows with Work
+labels (never study titles; the six leads also appear as thumbnails and as
+plates), 14 years, 5 About, 60 figures, 63 capabilities, 41 tools, 13
+credits. No words added beyond the four labels and the numerals.
+
+Flip (?flip=1): heads, rows, tags and the toggle set right, the rule and
+line draws run from the right, the plates and thumbnails mirror on their
+own.
+
+Next. Let the filter also act on Figures and Capabilities, and let a plate
+keep growing to a full bleed past the margins at the end of its flight.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="handover.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="handover.js"></script>
+</body>
+</html>

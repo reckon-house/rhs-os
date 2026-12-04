@@ -1,0 +1,165 @@
+/* cr-numeral "Count": Credits' heads and runs, each block's count a Bodoni
+   numeral taller than the screen with the run set into it. The system cuts
+   below would need a web licence to ship. */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+
+:root { --grey: rgba(0, 0, 0, 0.5); --hair: rgba(0, 0, 0, 0.14); --stg-wire: rgba(0, 0, 0, 0.42);
+  --didone: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif; --num: 172vh; --pad: 28px; }
+.toc { padding: 24px 0 140px; font-feature-settings: "tnum", "kern"; container-type: inline-size; background: #fff; }
+.e { cursor: default; }
+.mark { font-size: 13px; font-weight: 600; padding: 0 var(--pad); }
+sup { font-size: 9px; font-weight: 500; font-family: var(--sans); font-style: normal; text-transform: none; letter-spacing: 0; vertical-align: top; position: relative; top: 0.2em; margin-left: 0.14em; color: var(--grey); line-height: 1; }
+
+/* the six treatments a run cycles through (Credits') */
+.t-r { font-weight: 400; }
+.t-c { font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.78em; }
+.t-h { font-weight: 800; letter-spacing: -0.02em; }
+.t-i { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.t-hi { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 800; letter-spacing: -0.02em; }
+.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 1.1em; letter-spacing: 0; }
+
+/* a head: the discipline in two lines that pull apart, the lead tucked in, the deck in Bodoni italic */
+.hd { margin: 120px var(--pad) 64px; }
+.hd .stack { position: relative; }
+.hd .w { display: block; font-size: 160px; font-weight: 800; line-height: 0.8; letter-spacing: -0.035em; text-transform: uppercase; }
+.hd .l1, .hd .l2 { display: block; }
+.hd .l2 { text-align: right; }
+.hd .w sup { font-size: 11px; vertical-align: baseline; top: -8.6em; margin-left: 0.2em; }
+.hd figure { position: absolute; margin: 0; width: 150px; }
+.hd figure img { width: 100%; height: auto; }
+.hd .p1 { right: 0; top: 0; }
+.hd .p2 { left: 0; bottom: 0; }
+.hd.two .cap { margin-top: 26px; columns: 2; column-gap: 28px; width: auto; max-width: 480px; }
+.hd.two .cap .sent { column-span: all; max-width: none; }
+.hd .cap { font-size: 10px; line-height: 1.45; width: 222px; }
+.hd .cap .sent { margin: 0 0 12px; color: var(--ink); font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 16px; line-height: 1.22; max-width: 20em; }
+.hd.cap-left .cap .sent { padding-top: 7px; }
+.hd .cap .e { font-weight: 600; }
+.hd .cap .kind { display: block; color: var(--grey); }
+.hd .cap p { margin: 2px 0 8px; color: var(--grey); }
+.hd.cap-left { position: relative; }
+.hd.cap-left .cap { position: absolute; left: 0; bottom: -6px; }
+.hd.cap-below .cap { margin-top: 26px; }
+.hd .w.l1-only .l1 { padding-right: 160px; }
+
+/* a block is a spread: a pinned stage with the numeral and a small label,
+   then the list scrolling over it; every piece of text in it blends, so it
+   is white where it crosses the black */
+.sp { position: relative; isolation: isolate; background: #fff; view-timeline-name: --sp; padding-bottom: 16vh; margin-bottom: 40px; }
+.stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
+.num { position: absolute; left: -1cqw; top: calc(-6vh - 0.1125em); margin: 0; font-family: var(--didone); font-weight: 400; font-optical-sizing: auto;
+  font-size: var(--num); line-height: 1; white-space: nowrap; letter-spacing: -0.03em; color: #000; font-variant-numeric: lining-nums; will-change: transform;
+  transition: opacity 0.16s ease, color 0.3s ease; }
+.num.swap { opacity: 0; transition: none; }
+/* a two-digit count is wider than the half: it travels with the scroll, first digit whole at the top, second whole by the end */
+.sp.two .num { animation: slide linear both; animation-timeline: --sp; animation-range: contain 0% contain 100%; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(calc(102cqw - 100%)); } }
+@keyframes slide-back { from { transform: translateX(0); } to { transform: translateX(calc(100% - 102cqw)); } }
+.sp.far .num { left: auto; right: -1cqw; }
+.sp.two.far .num { animation-name: slide-back; }
+/* the long lists sit over a drawn figure; rest on an entry and it inks in */
+.sp.line .num { color: transparent; -webkit-text-stroke: 1.5px #000; }
+.sp.line.ink .num { color: #000; }
+/* a readout that would not fit the half cuts to a size that does */
+.num.fit { animation: none !important; transform: none !important; left: var(--pad) !important; right: auto !important; top: calc(5vh - 0.1125em) !important; }
+.sp.it .num { font-style: italic; }
+.lab { position: absolute; z-index: 2; left: var(--pad); top: 22px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.lab i { font-style: normal; font-weight: 400; margin-right: 8px; }
+.lab b { font-family: var(--didone); font-weight: 400; font-size: 14px; letter-spacing: 0; margin-left: 8px; text-transform: none; }
+.sp.far .lab { left: auto; right: var(--pad); text-align: right; }
+.lab, .list [data-key], .list .fn p, .list .c { mix-blend-mode: difference; color: #fff; }
+.list sup { color: rgba(255, 255, 255, 0.55); }
+
+/* the list: Credits' run, set over the figure */
+.list { position: relative; padding: 0 var(--pad); margin-top: -62vh; }
+.run { text-align: center; font-size: 26px; line-height: 1.22; letter-spacing: -0.012em; margin: 0; }
+.run .e { display: inline-block; white-space: nowrap; line-height: 1; }
+.run .e.wrap { display: inline; white-space: normal; line-height: 1; }
+.run-work { font-size: 23px; line-height: 1.34; }
+.sp-years .list { margin-top: -54vh; }
+.run-years { font-size: 54px; line-height: 1.08; letter-spacing: -0.02em; text-align: right; }
+.run-years sup { font-size: 10px; }
+.run-figs { font-size: 22px; line-height: 1.3; }
+.sp-figs .list { margin-top: -66vh; }
+.run-caps { font-size: 21px; line-height: 1.3; text-align: left; max-width: 640px; }
+.sp-caps .list { margin-top: -70vh; }
+.run-tools { font-size: 23px; max-width: 520px; margin: 0 auto; }
+.sp-tools .list { margin-top: -60vh; }
+.run-cred { font-size: 40px; line-height: 1.14; letter-spacing: -0.018em; }
+.sp-cred .list { margin-top: -50vh; }
+.sp-cred { padding-bottom: 10vh; }
+
+/* About: the still spread. A solid 5 floats, its shape cut from the glyph
+   (count.js draws it), and the five entries with their ledes wrap around it */
+.sp-about { padding: 0 var(--pad) 6vh; margin-bottom: 0; }
+.sp-about .lab { position: static; display: block; margin-bottom: 26px; }
+.sp-about .five { float: left; background-repeat: no-repeat; background-size: 100% 100%; shape-margin: 30px; }
+.abouts { text-align: left; padding-top: 4vh; }
+.abouts > div { margin: 0 0 30px; }
+.abouts .e { font-size: 26px; line-height: 1.1; }
+.abouts p { margin: 8px 0 0; font-family: var(--didone); font-style: italic; font-size: 15px; line-height: 1.32; color: rgba(0, 0, 0, 0.62); }
+.sp-about .abouts [data-key], .sp-about .abouts p, .sp-about .lab { mix-blend-mode: normal; color: var(--ink); }
+.sp-about .abouts p { color: rgba(0, 0, 0, 0.62); }
+.sp-about::after { content: ""; display: block; clear: both; }
+
+/* footnotes under a block: the leads' sentences */
+.fn { display: grid; gap: 22px 32px; margin: 40px auto 0; font-size: 10px; line-height: 1.45; text-align: left; }
+.fn.two { grid-template-columns: 1fr 1fr; max-width: 560px; }
+.fn.one { max-width: 320px; }
+.fn .e { font-weight: 600; font-size: 11px; display: block; margin-bottom: 2px; }
+.fn p { margin: 0; color: rgba(255, 255, 255, 0.55); }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink */
+.xr [data-key], .c { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr .c { opacity: 0.16; }
+.xr :is(.hd, .abouts > div, .fn > div):has(.xr-hit, .xr-self) .c { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.xr .hd .w.xr-self { text-decoration: none; }
+.xr .hd figure.xr-self { outline: 1px solid #000; outline-offset: 4px; }
+.xr .list .lab { opacity: 1; }
+
+/* the right side: Heavy name, Bodoni italic sentence, the count as a Bodoni figure */
+.cover .stg { padding: 26px 28px 28px; display: flex; flex-direction: column; }
+.stg-k { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0; }
+.stg-hd { display: block; margin: 150px 0 0; padding: 0; }
+.stg-t { font-size: clamp(22px, 2vw, 30px); font-weight: 400; max-width: 22em; line-height: 1.2; letter-spacing: -0.01em; }
+.stg-n { display: block; font-size: clamp(44px, 4.4vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.96; margin-bottom: 22px; }
+.stg-s { display: block; font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 1.08em; color: rgba(0, 0, 0, 0.6); }
+.stg-c { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0; margin-top: 26px; display: flex; align-items: baseline; gap: 12px; }
+.stg-c b { font-family: var(--didone); font-weight: 400; font-size: clamp(60px, 6vw, 96px); line-height: 0.8; letter-spacing: -0.02em; }
+.stg-pics { margin-top: auto; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 10px; margin-top: 7px; gap: 6px; }
+
+/* the flip: the index on the right, the gutter at its left. Heads pull the
+   other way, the 5 floats right and bleeds off the right edge, the labels,
+   lists and captions change sides */
+html[data-flip] .hd .l1 { text-align: right; }
+html[data-flip] .hd .l2 { text-align: left; }
+html[data-flip] .hd .p1 { right: auto; left: 0; }
+html[data-flip] .hd .p2 { left: auto; right: 0; }
+html[data-flip] .hd .w.l1-only .l1 { padding-right: 0; padding-left: 160px; }
+html[data-flip] .hd.cap-left .cap { left: auto; right: 0; }
+html[data-flip] .hd.cap-below .cap, html[data-flip] .hd.two .cap { margin-left: auto; }
+/* the numerals keep their travel under the flip: a first screen should open
+   on a whole first digit (the 3 of 31), not on the bar of a 1 */
+html[data-flip] .lab { left: auto; right: var(--pad); text-align: right; }
+html[data-flip] .sp.far .lab { right: auto; left: var(--pad); text-align: left; }
+html[data-flip] .run-years { text-align: left; }
+html[data-flip] .run-caps { margin-left: auto; }
+html[data-flip] .run-caps + .fn { margin-left: auto; margin-right: 0; }
+html[data-flip] .sp-about .five { float: right; }
+html[data-flip] .abouts { text-align: right; }
+html[data-flip] .abouts > div { margin-left: auto; }
+html[data-flip] .sp-about .lab { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp.two .num, html[data-flip] .sp.two .num { animation: none; }
+  .num, .xr [data-key], .c, .cover .stg { transition: none; }
+}

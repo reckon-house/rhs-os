@@ -1,0 +1,342 @@
+--- crossref2.js
++++ h-xref.js
+@@ -1,3 +1,35 @@
++/* ── H · TAB: THE DESK ON A STRIP (19 Oct 2026, the phone lab) ──────────
++   A copy of crossref2.js as it stood on 19 Oct (its cover reel's
++   uncommitted changes included), for public/lab/phone/h-tab.html only;
++   the homepage still runs crossref2.js. His ask that day, with Norgram's
++   phone beside its desk: "norgram has a split desktop like mine and they
++   do a toggle/tab in mobile at the bottom - would something like that be
++   simple and work?", with the wires kept ("is there a world we can keep
++   those somehow?"), the index in columns, C's "wires connecting from
++   left side to right side", and the opening sizzle thought about.
++
++   So on a phone (html.tab, set by h-tab.html at 760px and under, in
++   place of html.stack) the page runs as it does on a desk: the index on
++   the left, the glass on the right, the wires between them. Its two
++   halves sit side by side on one strip (#strip), one glass and a sliver
++   wide, and the tab at the foot (h-tab.js) slides the strip between
++   them. Everything that differs here is marked TAB:
++   - the index sets E's columns two abreast, the desk's four halved;
++   - the wires are drawn in the strip's frame, so they ride it;
++   - the room's fan meets a point just inside its edge, so it shows on
++     either half;
++   - a shelf on a phone is wired to its entry once its pictures are down,
++     since no pointer will hover it;
++   - at rest the cover's reel wires each run to the index: every study
++     in it sends a hairline from its name to the black card's edge, the
++     one on the glass in ink (tabReel);
++   - every step tells the strip (xref:view, xref:tap), so it can slide
++     to what changed;
++   - a shelf takes a phone's measure (no 20px right margin, its type a
++     phone's) and the statement fits to 28px, as the stacked page's did;
++   - the reel asks the image service for 1920 across at most.
++   When H is chosen these few marked edits go into crossref2.js and this
++   file goes; h-xref.diff beside it is the whole of the difference. ── */
+ /* ── CROSS-REFERENCE TWO: the page's own code (27 Sept 2026) ──────────
+    Starts from crossref.js (left as it was, so the two can be compared)
+    and keeps its index, its cross-reference and its wires. What it adds:
+@@ -133,6 +165,9 @@
+   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+   const HTML = document.documentElement;
+   const phone = () => HTML.classList.contains("stack");
++  /* TAB: a phone's strip (see the top of this file) */
++  const TAB = () => HTML.classList.contains("tab");
++  const STRIP = $("#strip");
+   const IDX = $("#idx"), MARK = $("#mark"), FOCUS = $("#focus"), FIELD = $("#field"), WIRES = $("#wires"), STAGE = $("#stage");
+   /* the wires are drawn twice: behind the index, where the words wear a
+      halo of paper so a wire passes under them instead of striking them
+@@ -957,9 +992,10 @@
+      column in this order. */
+   const buildE = () => {
+     const wrap = el("div", "eg");
+-    ["vr1", "vr2", "vr3"].forEach((v) => wrap.appendChild(el("i", "vr " + v)));
++    /* TAB: two columns on a phone's strip, the desk's four halved */
++    (TAB() ? ["vr1"] : ["vr1", "vr2", "vr3"]).forEach((v) => wrap.appendChild(el("i", "vr " + v)));
+     const mas = el("div", "emas"); wrap.appendChild(mas);
+-    const cols = [0, 1, 2, 3].map(() => { const c = el("div", "ecol"); mas.appendChild(c); return c; });
++    const cols = (TAB() ? [0, 1] : [0, 1, 2, 3]).map(() => { const c = el("div", "ecol"); mas.appendChild(c); return c; });
+     let order = 0;
+     const put = (node, ci) => { node.style.order = order++; if (ci != null) cols[ci].appendChild(node); else { node.classList.add("pk"); cols[0].appendChild(node); } return node; };
+ 
+@@ -967,7 +1003,7 @@
+     const lines = el("div", "elines"); G.lines.items.forEach((o) => lines.appendChild(entryEl(o, "Eline")));
+     put(cellE("lines", 1, [headE("01", "lines"), lines], "c-lines"), 0);
+     G.work.items.filter((o) => LEAD_OF[o.k]).sort((x, y) => LEAD_OF[x.k].i - LEAD_OF[y.k].i)
+-      .forEach((o, i) => { const c = cellE("work", 1, [entryEl(o, "Efeat")], "c-feat"); c.dataset.tx = "lead-" + LEAD_OF[o.k].l.tag; put(c, 1 + (i % 3)); });
++      .forEach((o, i) => { const c = cellE("work", 1, [entryEl(o, "Efeat")], "c-feat"); c.dataset.tx = "lead-" + LEAD_OF[o.k].l.tag; put(c, TAB() ? (i % 2 ? 0 : 1) : 1 + (i % 3)); });
+ 
+     /* the rest, packed where there is room */
+     /* the list counts down by the studies' numbers, so the column reads
+@@ -1184,7 +1220,7 @@
+      fills its column beside nothing, as the contents page's largest words */
+   const fitE = () => {
+     const root = HTML.style;
+-    root.setProperty("--fs", phone() ? "12px" : "11px");
++    root.setProperty("--fs", phone() ? "12px" : TAB() ? "11.5px" : "11px");
+     const ls = [...IDX.querySelectorAll(".e.el")]; if (!ls.length) return;
+     root.setProperty("--fl", "100px");
+     const room = ls[0].clientWidth * 0.97;
+@@ -1243,7 +1279,8 @@
+   };
+   const fit = (fresh) => {
+     const was = HTML.classList.contains("stack");
+-    let stack = innerWidth <= 760 || Math.min(innerWidth * 0.46, 760) < 430;
++    /* TAB: a phone's strip runs as a desk, never stacked */
++    let stack = !TAB() && (innerWidth <= 760 || Math.min(innerWidth * 0.46, 760) < 430);
+     HTML.classList.remove("scrolly");
+     HTML.classList.toggle("stack", stack);
+     /* on a desk the mark heads the index on one line with the switch, as
+@@ -2017,7 +2054,7 @@
+         const fw = phone() ? W : Math.min(W, Math.round(mx * 18));
+         say.style.maxWidth = fw + "px"; setSize(say, mx, -0.045);
+         if (say.scrollWidth > fw + 1 || say.offsetHeight > fh) fitType(say, fw, fh, mx, 19, -0.045);
+-      } else fitType(say, Math.min(W, phone() ? W : 600), fh, phone() ? 28 : 36, 19);
++      } else fitType(say, Math.min(W, phone() ? W : 600), fh, phone() || TAB() ? 28 : 36, 19);
+     },
+     pic(main, W, H, it) { main.appendChild(picture(it.f, Math.min(W, H * ratio(it.f)))); main.firstChild.classList.add("rise"); },
+     cluster(main, W, H, it) { main.appendChild(cluster(it.pics, W, H, { caps: it.multi, flip: !!cur && (cur.o.i + cur.n) % 2 === 1 })); },
+@@ -2247,7 +2284,10 @@
+     const srcOf = (p) => {
+       if (LOCAL) return encodeURI(p.src);
+       const fw = FIELD.clientWidth || 800, fh = FIELD.clientHeight || 900, need = Math.max(fw, fh * (p.w / p.h)) * Math.min(2, devicePixelRatio || 1);
+-      const w = SIZES.find((x) => x >= need && x <= p.w) || SIZES.filter((x) => x <= p.w).pop() || 1600;
++      /* TAB: a phone asks for 1920 across at most: the cover draws a
++         hero far wider than the phone, six of them a run, on a phone's data */
++      const top = TAB() ? 1920 : Infinity;
++      const w = SIZES.find((x) => x >= need && x <= p.w && x <= top) || SIZES.filter((x) => x <= p.w && x <= top).pop() || 1600;
+       return "/_next/image?url=" + encodeURIComponent(p.src) + "&w=" + w + "&q=75";
+     };
+     const load = (src) => new Promise((res) => {
+@@ -2257,7 +2297,7 @@
+       setTimeout(() => fin(im.complete && im.naturalWidth ? im : null), 3000);
+       im.src = src;
+     });
+-    const clear = () => { if (XR) XR.halt(); box.classList.remove("on"); frames.replaceChildren(); name.textContent = ""; box.querySelectorAll(".cvr-k, .cvr-p, .cvr-w").forEach((x) => x.remove()); };
++    const clear = () => { if (TAB()) tabReel.run(null); if (XR) XR.halt(); box.classList.remove("on"); frames.replaceChildren(); name.textContent = ""; box.querySelectorAll(".cvr-k, .cvr-p, .cvr-w").forEach((x) => x.remove()); };
+     const stop = () => { live = false; gen++; clearTimeout(t); t = null; clear(); };
+     const sizzle = () => (XR ? XR.get(mode) : null);
+     /* a sizzle's next run is planned the same way twice, so its pictures
+@@ -2273,6 +2313,7 @@
+       const R = runs(); if (!R.length) return;
+       const X = sizzle();
+       if (X) {
++        const rr = R[li % R.length];
+         const P = planOf(X, R); li++; if (li % R.length === 0) lap++;
+         const pics = P.pics || [];
+         const got = await Promise.all(pics.map((x) => load(srcOf(x.p))));
+@@ -2283,6 +2324,7 @@
+         if (P.groups) P.groups.forEach((g) => { g.pics = g.pics.filter((x) => x.im); });
+         if (pics.length && P.pics.length < 3) { later(); return; }
+         box.classList.add("on");
++        if (TAB()) tabReel.run(rr, P.pics.map((x) => x.k));
+         try { await X.play(box, P); } catch (e) { if (window.console) console.warn("cover sizzle", e); }
+         if (my !== gen) return;
+         clear(); if (ok()) later(); else stop();
+@@ -2295,7 +2337,8 @@
+       order.forEach((x) => { if (pick.length < PER && !recent.includes(x.k)) pick.push(x); });
+       order.forEach((x) => { if (pick.length < Math.min(PER, 3) && !pick.includes(x)) pick.push(x); });
+       pick.forEach((x) => recent.push(x.k)); recent.splice(0, Math.max(0, recent.length - PER * 2));
+-      const ims = (await Promise.all(pick.map((x) => load(srcOf(x.p))))).filter(Boolean);
++      const got = await Promise.all(pick.map((x) => load(srcOf(x.p))));
++      const ims = got.filter(Boolean), iks = pick.filter((x, i) => got[i]).map((x) => x.k);
+       if (my !== gen) return;
+       if (!ok()) { stop(); return; }
+       if (ims.length < 3) { later(); return; }
+@@ -2304,6 +2347,7 @@
+       name.style.left = Math.max(20, say ? Math.round(say.getBoundingClientRect().left - fr.left) : 32) + "px";
+       name.textContent = r.name;
+       box.classList.add("on");
++      if (TAB()) tabReel.run(r, iks);
+       const plan = mode === "mix" ? MIX[(li - 1) % MIX.length] : { ins: ims.map(() => mode), out: mode };
+       let at = 0;
+       ims.forEach((im, i) => {
+@@ -2312,6 +2356,7 @@
+           if (my !== gen) return;
+           im.style.zIndex = String(i + 1); im.classList.add("on");
+           enter(kind, im, ims[i - 1]);
++          if (TAB()) tabReel.cut(iks[i]);
+           /* the ones under it go once this one covers them */
+           const under = ims.slice(0, i);
+           setTimeout(() => { if (my === gen) under.forEach((x) => x.classList.remove("on")); }, coverAt(kind));
+@@ -2436,10 +2481,13 @@
+   const draw = (pairs, o) => {
+     const going = clearWires(!(o && o.live));
+     if (phone() || !pairs.length) return null;
++    /* TAB: the wires ride the strip, so they are drawn in its frame */
++    const ox = TAB() && STRIP ? STRIP.getBoundingClientRect().left : 0;
+     const g = document.createElementNS(NS, "g");
+     const dots = new Map();
+     pairs.forEach(({ x, q, me }) => {
+-      const p = endOf(x); if (!p || !q) return;
++      let p = endOf(x); if (!p || !q) return;
++      p = [p[0] - ox, p[1]]; q = [q[0] - ox, q[1]];
+       const path = document.createElementNS(NS, "path"); path.setAttribute("d", pathD(p, q));
+       if (me) path.setAttribute("class", "me");
+       g.appendChild(path);
+@@ -2477,7 +2525,7 @@
+   };
+   const wire = (live) => {
+     if (staged()) return;
+-    if (phone() || !cur) { clearWires(true); return; }
++    if (phone() || !cur) { if (!phone() && !cur && TAB() && tabReel.wired(live === true)) return; clearWires(true); return; }
+     const layer = layerOf(); if (!layer) return;
+     const m = layer.querySelector(".main"); if (!m) return;
+     const r = m.getBoundingClientRect();
+@@ -2492,6 +2540,34 @@
+     pairs.push({ x: cur.o, q, me: true });
+     draw(pairs, live === true ? { live: true } : null);
+   };
++  /* TAB: the cover's reel wired to the index (19 Oct 2026, his "the
++     wirelines are gone...is there a world we can keep those somehow?").
++     A phone has no hover, so at rest the reel does what a hover does on a
++     desk: while a run plays, each study in it sends a hairline from its
++     name in the index to the black card's edge, the line's own name with
++     them, and the study on the glass is drawn in ink. Back to black, they
++     draw back to their names. Only while the index is in view */
++  const tabReel = (() => {
++    let R = null; /* { o: the line's entry, ks: its studies, me: the one on the glass } */
++    const node = () => { const f = FIELD.getBoundingClientRect(); return [f.left - 3, f.top + f.height * 0.5]; };
++    const pairs = () => {
++      const q = node(), out = [];
++      R.ks.forEach((k) => { const x = WORK[k]; if (x && x.a) out.push({ x, q, me: k === R.me }); });
++      if (R.o && R.o.a) out.push({ x: R.o, q, me: true });
++      return out;
++    };
++    const ok = () => TAB() && !staged() && !cur && HTML.classList.contains("at-index");
++    return {
++      run(r, ks) {
++        if (!r) { const had = !!R; R = null; if (had && ok()) clearWires(true); return; }
++        R = { o: (G.lines && G.lines.items.find((x) => x.line === r.line)) || null, ks: [...new Set(ks || [])], me: null };
++        if (ok()) draw(pairs());
++      },
++      cut(k) { if (!R) return; R.me = k; if (ok()) draw(pairs(), { live: true }); },
++      /* drawn again where the index has scrolled, or once it comes into view */
++      wired(live) { if (!R || !ok()) return false; draw(pairs(), live ? { live: true } : null); return true; },
++    };
++  })();
+ 
+   /* ── hover, stepping ── */
+   const show = (o, n) => {
+@@ -2770,11 +2846,11 @@
+     lead: (k) => leadOf(k),
+     /* less the site's 20px margin on a desk, so a shelf's pictures stop
+        where its type does instead of running off the right edge */
+-    get width() { return (S.layer.clientWidth || STAGE.clientWidth) - (phone() ? 0 : 20); },
++    get width() { return (S.layer.clientWidth || STAGE.clientWidth) - (phone() || TAB() ? 0 : 20); },
+     get height() { return Math.max(0, (S.layer.clientHeight || innerHeight) - HEAD); },
+     scroller: S.layer,
+     head: HEAD,
+-    get phone() { return phone(); },
++    get phone() { return phone() || TAB(); },
+     /* a preview until a click makes it the shelf; a layout may load less
+        while it is only a preview */
+     get preview() { return !!S.pv; },
+@@ -2795,11 +2871,11 @@
+     studies: shelfOrder(o).slice(),
+     pics: (k) => picsOf(k),
+     lead: (k) => leadOf(k),
+-    get width() { return (layer.clientWidth || STAGE.clientWidth) - (phone() ? 0 : 20); },
++    get width() { return (layer.clientWidth || STAGE.clientWidth) - (phone() || TAB() ? 0 : 20); },
+     get height() { return Math.max(0, (layer.clientHeight || innerHeight) - HEAD); },
+     scroller: layer,
+     head: HEAD,
+-    get phone() { return phone(); },
++    get phone() { return phone() || TAB(); },
+     preview: false,
+     gone: false,
+     num: (k) => D.num(k),
+@@ -3083,7 +3159,7 @@
+            room has opened; its wires belong to the shelf, so they are drawn
+            only while the shelf is the page (27 Sept review) */
+         if (VIEW.v !== "shelf" || SH !== S) return;
+-        if (S.hovK) wireTile(S); else if (hov) wireShelf(S, hov);
++        if (S.hovK) wireTile(S); else if (hov) wireShelf(S, hov); else if (TAB()) wireShelf(S, S.o);
+       });
+     }, { passive: true });
+     return S;
+@@ -3197,11 +3273,11 @@
+     paint(new Set([k]), WORK[k]);
+     wireTile(S);
+   };
+-  const wireShelf = (S, o) => {
++  const wireShelf = (S, o, anim) => {
+     const lb = S.layer.getBoundingClientRect(), view = { top: lb.top + HEAD, bottom: lb.bottom };
+     const pairs = S.ks.filter((k) => o.rel.has(k)).map((k) => tileOf(S, k))
+       .filter((n) => n && rectIn(n.getBoundingClientRect(), view)).map((n) => ({ x: o, q: anchorOf(n, S.layer), me: true }));
+-    draw(pairs, { live: true });
++    draw(pairs, anim ? null : { live: true });
+   };
+ 
+   /* ── the preview: the shelf a hover shows. A picture under the pointer
+@@ -3569,7 +3645,8 @@
+     let cv = RM.room.cover && RM.room.cover.getBoundingClientRect();
+     if (!cv || !cv.height || cv.top > s.bottom - 60 || cv.bottom < s.top + 60) { const t = RM.room.el.querySelector(".sp-ct"); if (t) cv = t.getBoundingClientRect(); }
+     const mid = cv && cv.height ? cv.top + Math.min(cv.height / 2, 220) : s.top + 60;
+-    return [s.left - 1, Math.max(s.top + 60, Math.min(s.bottom - 60, mid))];
++    /* TAB: just inside the room's edge, so the fan shows on either half */
++    return [s.left + (TAB() ? 7 : -1), Math.max(s.top + 60, Math.min(s.bottom - 60, mid))];
+   };
+   const fanPairs = (except, inkOwn) => {
+     const q = roomNode(), own = WORK[RM.k];
+@@ -3638,7 +3715,7 @@
+     const o = KEYMAP.get(s);
+     return o.room ? { v: "study", k: o.room, from: null } : { v: "shelf", key: o.key };
+   };
+-  const apply = (st, how) => {
++  const apply0 = (st, how) => {
+     how = how || {};
+     cutFlights();
+     VIEW = st; hov = null;
+@@ -3656,6 +3733,18 @@
+     else if (SH && !RM) { /* a room opened from a shelf it does not belong to keeps no shelf behind it */ }
+     openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
+   };
++  /* TAB: every step tells the strip, so it can slide to what changed
++     (h-tab.js); a shelf on a phone is wired to its entry once its
++     pictures are down, since no pointer will hover it */
++  const apply = (st, how) => {
++    const was = VIEW;
++    apply0(st, how);
++    if (!TAB()) return;
++    const v = VIEW;
++    document.dispatchEvent(new CustomEvent("xref:view", { detail: { v: v.v, key: v.key || null, k: v.k || null, was: was.v, label: tabLabel(v) } }));
++    if (v.v === "shelf") setTimeout(() => { if (VIEW === v && SH && SH.visible && !hov && !SH.hovK) wireShelf(SH, SH.o, true); }, 820);
++  };
++  const tabLabel = (st) => (st.v === "study" ? D.title(st.k) : st.v === "shelf" && KEYMAP.get(st.key) ? nameOf(KEYMAP.get(st.key)) : "");
+   const go = (st, how) => {
+     how = how || {};
+     if (how.push) {
+@@ -3762,6 +3851,8 @@
+     clearTimeout(intentT);
+     /* on glass a tap is the hover; a second tap opens */
+     if (phone() && !staged() && !(cur && cur.o === o)) { show(o, 0); return; }
++    /* TAB: a tap in the index brings the glass to what it opens */
++    if (TAB()) document.dispatchEvent(new CustomEvent("xref:tap", { detail: { key: o.key } }));
+     /* a study opens under the curtain in the content column; its picture
+        no longer flies over from the index (27 Sept, see openRoom) */
+     open(o, o.g.id === "work" ? { curtain: true } : null);
+@@ -3834,7 +3925,7 @@
+   let sc = 0;
+   const rewire = () => {
+     if (!staged()) { wire(true); return; }
+-    if (VIEW.v === "shelf" && SH) { if (SH.hovK) wireTile(SH); else if (hov) wireShelf(SH, hov); }
++    if (VIEW.v === "shelf" && SH) { if (SH.hovK) wireTile(SH); else if (hov) wireShelf(SH, hov); else if (TAB()) wireShelf(SH, SH.o); }
+     else if (VIEW.v === "study" && RM) { if (LW) drawLive(); else wireRoom(true); }
+   };
+   IDX.addEventListener("scroll", () => { cancelAnimationFrame(sc); sc = requestAnimationFrame(rewire); }, { passive: true });
+@@ -3857,6 +3948,7 @@
+       clearWires();
+       /* a room keeps its fan */
+       if (VIEW.v === "study" && RM) { if (LW) drawLive(); else wireRoom(true); }
++      else if (TAB() && VIEW.v === "shelf" && SH) wireShelf(SH, SH.o);
+     });
+   });
+ 
+@@ -3872,5 +3964,5 @@
+     if (st.v !== "rest") apply(st, { curtain: false });
+   };
+   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+-  window.XREF = { ENTRIES, GROUPS, FIGS, KEYMAP, show, fit, go, setIndex, setMark, setTexture, setMotion, setGrid, get ix() { return IX; }, get view() { return VIEW; }, get shelf() { return SH; }, get room() { return RM; }, shelves: SHELVES, get layout() { return SH ? SH.lid : layoutId(); }, setShelf: setShelfLayout };
++  window.XREF = { ENTRIES, GROUPS, FIGS, KEYMAP, show, fit, go, setIndex, setMark, setTexture, setMotion, setGrid, get ix() { return IX; }, get view() { return VIEW; }, get shelf() { return SH; }, get room() { return RM; }, shelves: SHELVES, get layout() { return SH ? SH.lid : layoutId(); }, setShelf: setShelfLayout, rewire };
+ })();

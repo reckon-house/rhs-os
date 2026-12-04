@@ -1,0 +1,60 @@
+/* TN-JEREMY (31 Oct 2026, evening): Jeremy's own tune of the live index,
+   set on the mixer (46, tn-mixer) and pasted back as its Copy CSS, saved
+   here as a module so it outlives the browser's storage. Also the "Yours"
+   preset on the mixer. The link that carries it:
+   live/index.html?mod=tn-mixer&tune={"words":20,"lead":20,"years":20,"figs":20,"caps":13,"list":11,"dk":11,"labels":8,"weight":500,"lh":1.5,"eg":48,"gap":60,"top":13,"cc":-15,"hb":7,"run":40,"figrun":40,"el":20,"elg":5,"pic":11,"efg":4,"efk":13,"ew":20,"ey":13,"ea":32,"eag":2,"fig":32,"figg":2,"cap":17,"tool":19,"bar":8,"crd":7,"rl":2.09,"reel":24,"reelg":13}
+
+   knob: live → tune (his table, as the mixer wrote it)
+   Words 26 → 20 · Lead titles 22 → 20 · Years 21 → 20 · Figures 34 → 20 · Lead caps 15 → 13
+   Lists 11 · Sentences 12 → 11 · Labels 11 → 8 · Big weight 600 → 500 · Leading 1.45 → 1.5
+   Mark to index 26 → 13 · Column gap 20 → 48 · Section gap 50 → 60 · Card to card -8 → -15
+   Label below 14 → 7 · Lead to run 16 → 40 · Figs to run 24 → 40
+   Line below 19 → 20 · Line gap 10 → 5 · Card gap 8 → 4 · Card kind 7 → 13 · Work below 7 → 20
+   Year below 2 → 13 · About below 13 → 32 · About gap 3 → 2 · Figure between 24 → 32 · Figure gap 7 → 2
+   Cap below 5 → 17 · Tool below 10 → 19 · Tool bar 4 → 8 · Credit rows 6 → 7 · Run leading 1.5 → 2.09
+   Reel around 16 → 24 · Reel gap 10 → 13
+
+   Every rule is his Copy CSS output with the module's guard added, so it
+   only applies under ?mod=tn-jeremy; to port, drop the guard. */
+
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.el :is(.t, .nr) { font-size: 20px; }
+html[data-mod="tn-jeremy"][data-count="name"][data-ix="e"] #idx .e.el .nr .cnt { top: -7.7px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ef .t { font-size: 20px !important; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ey .t { font-size: 20px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.efig .fn { font-size: 20px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 13px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e .dk { font-size: 11px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx :is(.grp h2.eh, .e .kk.caps, .e .cr.caps) { font-size: 8px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx :is(.e.el .t, .e.ef .t, .e.ey .t, .e.efig .fn) { font-weight: 500; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e .dk { line-height: 1.5; }
+html[data-mod="tn-jeremy"][data-ix="e"] .ixtop { margin-bottom: 13px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx { --eg: 48px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .ecol { gap: 60px; }
+html[data-mod="tn-jeremy"][data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: -15px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .grp h2.eh { margin-bottom: 7px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx :is(.ecaps, .etools) { margin-bottom: 40px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .ebig { margin-bottom: 40px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.el { padding-bottom: 20px; --bb: 15px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.el .dk { margin-top: 5px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 4px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ef .cr { margin-top: 13px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ew { padding-bottom: 20px; --bb: 18px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ey { padding-bottom: 13px; --bb: 14px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 32px; --bb: 29px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.efig + .e.efig { margin-top: 32px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.efig .dk { margin-top: 2px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ecap:not(.ecrd) { padding-bottom: 17px; --bb: 16px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.etool { padding-bottom: 19px; --bb: 16px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.etool .bar { margin-top: 8px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ecap.ecrd { padding: 7px 0 7.55px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .erun { line-height: 2.09; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .grp.ec .e.ereel { margin-top: 24px; margin-bottom: 26px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .grp.ec h2.eh + .e.ereel { margin-top: 2px; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ereel .rl { margin-bottom: 13px; }
+
+/* 31 Oct, later: the reels' titles (Claude Code under Tools, Ecommerce
+   Design and Engineering under Capabilities, Nordstrom under Worked With)
+   set like the lead titles, 20px Medium, and their sentence at the card gap */
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ereel .t { font-size: 20px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
+html[data-mod="tn-jeremy"][data-ix="e"] #idx .e.ereel .dk { margin-top: 4px; }

@@ -1,0 +1,153 @@
+/* ── THE FRONT DESK (19 Oct 2026) ─────────────────────────────────────
+   front-desk.js. Over the stage, on paper, set as a shelf is: the
+   running head's values are .sh-bar's (crossref2.css), copied so the
+   desk never answers to a rule meant for a shelf; a question is set at
+   the size a shelf's name opens at; the pictures butt edge to edge with
+   their captions under them, as the grid's do. The week is Week's
+   drawing (glass.module.css, variant F) at the desk's measure. ── */
+#desk {
+  --fdq: clamp(28px, 2.45vw, 40px);
+  --fdm: 20px;
+  position: fixed; top: 0; right: 0; bottom: 0; left: var(--stl); z-index: 7;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); color: var(--ink); font-family: var(--sans);
+  visibility: hidden; opacity: 0; transform: translateY(14px);
+  transition: opacity 0.3s ease, transform 0.5s var(--ease), visibility 0s linear 0.5s;
+}
+#desk.on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.5s var(--ease), visibility 0s; }
+#desk *, #desk *::before, #desk *::after { box-sizing: border-box; }
+#desk a { color: inherit; }
+
+/* the running head */
+.fd-bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: baseline; gap: 18px; height: 44px; padding: 27px var(--fdm) 0;
+  background: var(--paper); font-size: 12px; font-weight: 600; letter-spacing: -0.004em; line-height: 1; white-space: nowrap;
+  border-bottom: 1px solid transparent; transition: border-color 0.2s ease; }
+#desk.moved .fd-bar { border-bottom-color: var(--hair); }
+.fd-bar-k { flex: none; color: var(--grey); }
+.fd-bar-t { flex: 1 1 auto; }
+.fd-x { flex: none; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.fd-x:hover { opacity: 0.6; }
+.fd-x:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+.fd-body { padding: 30px 0 0; }
+
+/* a turn: the question as a shelf's name, the answer under it */
+.fd-turn { padding: 0 0 46px; }
+.fd-turn + .fd-turn { border-top: 1px solid var(--hair); padding-top: 30px; }
+.fd-q { margin: 0 var(--fdm); max-width: 660px; font-size: var(--fdq); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; text-wrap: balance; }
+.fd-a { margin: 18px var(--fdm) 0; max-width: 34em; font-size: 17px; font-weight: 500; line-height: 1.45; letter-spacing: -0.01em; text-wrap: pretty; }
+.fd-a.in { animation: fd-in 0.5s var(--ease) both; }
+.fd-a.off { color: var(--grey); }
+.fd-a a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--faint); transition: text-decoration-color 0.2s ease; }
+.fd-a a:hover { text-decoration-color: currentColor; }
+.fd-a.wait { color: var(--grey); }
+.fd-a.wait::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: fd-dots 1.2s steps(4, end) infinite; }
+@keyframes fd-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+@keyframes fd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* the studies an answer names, edge to edge */
+.fd-pics { margin-top: 28px; animation: fd-in 0.6s var(--ease) 0.12s both; }
+.fd-row { display: flex; align-items: flex-start; }
+.fd-it { margin: 0; min-width: 0; }
+.fd-pic { display: block; overflow: hidden; background: var(--hl, #ECECEC); }
+.fd-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+@media (hover: hover) { .fd-pic:hover img { transform: scale(1.02); } }
+.fd-cap { padding: 9px var(--fdm) 0 var(--fdm); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.fd-it + .fd-it .fd-cap { padding-left: 12px; }
+.fd-cap .y { margin-left: 0.5em; font-weight: 400; color: var(--grey); }
+
+/* the field: the next question, in the question's own size */
+.fd-ask { margin: 0 var(--fdm); padding: 2px 0 34px; }
+.fd-in { display: block; width: 100%; max-width: 660px; margin: 0; padding: 0 0 10px; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0;
+  background: none; resize: none; overflow: hidden; font: inherit; font-size: var(--fdq); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08;
+  color: var(--ink); caret-color: var(--ink); outline: none; transition: border-color 0.2s ease; }
+.fd-in::placeholder { color: var(--grey); opacity: 1; }
+.fd-in:focus { border-bottom-color: var(--ink); }
+.fd-try { margin: 14px 0 0; max-width: 660px; font-size: 12px; font-weight: 500; line-height: 1.6; color: var(--grey); }
+.fd-try a { text-decoration: none; }
+.fd-try a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.fd-try[hidden] { display: none; }
+
+/* the week: Week's drawing, variant F */
+.fd-wk { display: none; border-top: 1px solid var(--hair); padding: 30px 0 80px; }
+.fd-wk.on { display: block; animation: fd-in 0.5s var(--ease) both; }
+.fd-wk-s { margin: 0 var(--fdm); max-width: 660px; font-size: var(--fdq); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; text-wrap: pretty; }
+.fd-wk-s .g { color: var(--grey); }
+.fd-say { margin: 24px var(--fdm) 0; font-size: 13px; color: var(--grey); }
+.fd-mo { margin: 34px var(--fdm) 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.085em; color: var(--grey); }
+.fd-days { border-bottom: 1px solid var(--hair); }
+.fd-day { display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; align-items: center; column-gap: 22px;
+  padding: 8px var(--fdm); border-top: 1px solid var(--hair);
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease), padding 0.56s var(--ease); }
+.fd-day.on { background: var(--ink); color: var(--paper); padding-top: 22px; padding-bottom: 22px; border-top-color: var(--ink); }
+.fd-dbtn { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 14px; border: 0; background: none; padding: 0;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.fd-dbtn:disabled { cursor: default; }
+.fd-dbtn:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.fd-num { font-size: clamp(36px, 3.4vw, 56px); font-weight: 700; letter-spacing: -0.04em; line-height: 0.92; font-variant-numeric: tabular-nums; }
+.fd-wd { font-size: 15px; font-weight: 700; }
+.fd-mox { display: block; font-size: 10px; letter-spacing: 0.04em; font-weight: 500; text-transform: uppercase; opacity: 0.5; }
+.fd-day.shut .fd-num, .fd-day.shut .fd-wd { color: color-mix(in srgb, currentColor 25%, transparent); }
+.fd-times { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; font-variant-numeric: tabular-nums;
+  visibility: hidden; opacity: 0; transform: translateY(10px); transition: none; }
+.fd-day.on .fd-times { visibility: visible; opacity: 1; transform: none; transition: opacity 0.5s ease 90ms, transform 0.56s var(--ease) 90ms; }
+.fd-free { font-size: 10px; letter-spacing: 0.04em; font-weight: 500; text-transform: uppercase; opacity: 0.45; transition: opacity 0.3s ease; }
+.fd-day.on .fd-free { opacity: 0; }
+.fd-slot, .fd-closed { display: inline-block; border: 0; background: none; font: inherit; font-size: 14px; line-height: 1.4; padding: 0 2px;
+  font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.fd-slot { color: inherit; cursor: pointer;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent));
+  background-repeat: no-repeat; background-size: 0 1px, 100% 1px; background-position: 0 calc(100% - 0.07em), 0 calc(100% - 0.07em);
+  transition: background-size 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) { .fd-slot:hover { background-size: 100% 1px, 100% 1px; } }
+.fd-slot:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+.fd-slot.on, .fd-slot.on:hover { background-color: var(--paper); color: var(--ink); background-image: none; padding: 2px 7px; }
+.fd-closed { color: color-mix(in srgb, currentColor 30%, transparent); cursor: default; }
+.fd-tz { margin: 10px var(--fdm) 0; font-size: 12px; color: var(--grey); }
+
+/* the claim */
+.fd-claim { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; margin: 30px var(--fdm) 0; max-width: 660px; }
+.fd-frow.wide, .fd-rides, .fd-foot { grid-column: 1 / -1; }
+.fd-lbl { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 600; color: var(--ink); }
+.fd-field { display: block; width: 100%; margin: 0; padding: 4px 0 8px; border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: none;
+  font: inherit; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); outline: none; transition: border-color 0.2s ease; }
+.fd-field:focus { border-bottom-color: var(--ink); }
+.fd-field.area { resize: vertical; min-height: 4.2em; line-height: 1.4; }
+.fd-rq { margin: 0; font-size: 13px; line-height: 1.5; color: var(--grey); }
+.fd-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.fd-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; }
+.fd-go { border: 0; border-radius: 0; background: var(--ink); color: var(--paper); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.005em;
+  padding: 13px 18px; cursor: pointer; transition: opacity 0.2s ease; }
+.fd-go:disabled { opacity: 0.28; cursor: default; }
+.fd-go:not(:disabled):hover { opacity: 0.82; }
+.fd-go:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.fd-why { font-size: 13px; color: var(--grey); }
+.fd-done { margin: 30px var(--fdm) 0; max-width: 660px; }
+.fd-done-h { margin: 0 0 12px; font-size: var(--fdq); font-weight: 500; letter-spacing: -0.045em; line-height: 1.08; }
+.fd-done-s { margin: 0 0 8px; font-size: 15px; line-height: 1.5; }
+.fd-done-s a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+
+/* ── the doors ── */
+/* the cover: under the statement, set as its grey half */
+.fd-door { margin: 0.32em 0 0; max-width: 660px; }
+.fd-door textarea { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; resize: none; overflow: hidden;
+  font: inherit; font-weight: 500; letter-spacing: -0.045em; line-height: 1.1; color: inherit; caret-color: currentColor; }
+.fd-door textarea::placeholder { color: color-mix(in srgb, currentColor 42%, transparent); opacity: 1; transition: color 0.2s ease; }
+.fd-door textarea:focus::placeholder { color: color-mix(in srgb, currentColor 22%, transparent); }
+/* the index entry: Signal's, so only its rule is the desk's */
+#idx a.fd-e { cursor: pointer; }
+
+/* ── on a phone the desk rises as the stage does, a sheet over the page ── */
+html.stack #desk { left: 0; z-index: 41; --fdm: 16px; transform: translateY(102%); opacity: 1;
+  transition: transform 0.5s var(--ease), visibility 0s linear 0.5s; }
+html.stack #desk.on { transform: none; transition: transform 0.5s var(--ease), visibility 0s; }
+html.stack .fd-bar { gap: 14px; }
+html.stack .fd-claim { grid-template-columns: 1fr; }
+html.stack .fd-day { column-gap: 14px; }
+html.stack .fd-day.on { grid-template-columns: auto minmax(0, 1fr); }
+html.stack .fd-day.on .fd-free { display: none; }
+html.stack .fd-cap { font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  #desk, #desk.on, .fd-day, .fd-times, .fd-day.on .fd-times { transition: none; }
+  .fd-a.in, .fd-pics, .fd-wk.on { animation: none; }
+}

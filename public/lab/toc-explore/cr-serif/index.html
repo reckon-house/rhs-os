@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-serif · Duet</title>
+<!--
+cr-serif, "Duet" (8 Nov 2026, BRIEF-9, the Serif into Credits lane).
+A copy of av-mixed ("Credits") with Bodoni Moda brought into its world.
+
+The idea. Credits' runs become two-family runs: Bodoni Moda roman,
+CAPITALS, italic, bold and bold italic join the Avenir treatments in the
+cycle, so a list changes family as well as weight from entry to entry,
+the way the Vogue "Chamberí" block changes style mid-line. The serif
+arrives gradually: Work is one entry in six, Years one in four, Figures
+one in three, Capabilities half, Tools two in three, and the closing
+credits are all Bodoni, so the index walks from the site's sans into the
+Didone as it descends. The six discipline heads choose a face by what
+the work is: the screen disciplines (Digital, Apps, Systems) stay in
+Avenir Heavy with their sentence set as a Bodoni italic deck; Campaigns
+is the hinge where the serif walks in (CAM in Heavy, paigns in Bodoni
+italic); Branding is fat Bodoni capitals and Interiors light Bodoni
+italic capitals, each with a sans deck. About's five ledes are Bodoni
+italic. Rest on an entry and the focus on the right sets the name in the
+same cut you rested on, so the pair carries across the gutter.
+
+Faces. Avenir Next 400 to 800 (frame.css) with its BoldItalic and
+HeavyItalic woff2 from /fonts; Bodoni Moda roman and italic 400 to 900
+(kit/fonts.css, OFL). macOS system cuts that would need a web licence to
+ship: Avenir Next Italic and Medium Italic (as "AN Italic") and Avenir
+Next Condensed Demi Bold (as "AN Cond"), both carried over from av-mixed.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+6 disciplines as heads, 31 studies in the Work run (Work labels, never
+study titles; the six leads also under their heads), 14 years, 5 About,
+60 figures, 63 capabilities, 41 tools, 13 credits. No words added: every
+sentence is from toc-data.js, the only marks are counts and years.
+Wires run through kit/stage.js. Mirrors under ?flip=1: heads pull the
+other way, pictures and captions swap sides, the nowrap runs stay
+centred.
+
+Next. Let the serif share follow meaning instead of position: Bodoni for
+every entry that touches a campaign or a room, Avenir for the ones that
+touch a screen.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="duet.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="duet.js"></script>
+</body>
+</html>

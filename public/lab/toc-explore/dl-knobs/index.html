@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dl-knobs: every section is a knob</title>
+<!--
+  dl-knobs, "Knobs" (Dial lane, from board 4's four black knobs on warm grey tiles, with
+  board 6's orange disc as the state colour).
+
+  The idea. The index is a bank of knobs on warm grey tiles, one tile per section. Every
+  knob's scale is its own entries: the Work knob has 31 ticks, Capabilities 63, the credits
+  13, and the six discipline knobs wear their lead picture as the face with one tick per
+  study on the ring. Rest on anything and the knobs turn: the knob of the tile you are in
+  goes orange and its pointer swings to that entry's tick, and every other knob swings to
+  the first entry it holds that shares a study. Hardware on a screen; the pointer is the
+  cross-reference.
+
+  What got calmer. One tile grammar for all eight sections (a knob, a count, a name, then the
+  entries); three text sizes (12, 11, 10) and one 18px count; no cards, pips, bars, leaders or
+  superscripts; the masonry is replaced by a six-column tile grid so every edge lines up; the
+  grey paragraphs are kept only as glosses (six discipline sentences, five About lines, the
+  four figure leads and the three cards).
+
+  How density was kept. All 233 entries are on the page and wired: the 31 studies run as one
+  numbered list in three columns, the long sets as runs with their counts, and every entry is
+  a hover target. Nine pictures sit in the knobs (the six leads, and the three cards' first
+  studies) so the picture is the control, not a card.
+
+  The accent: thermostat orange (#E8702A) on one knob at a time, only the one whose tile you
+  rest in. Everything else stays black, white and warm grey.
+
+  Next: let the knobs actually turn under the pointer (drag to step through a section), and
+  try the discipline knobs at twice the size with the count set as the timer numeral.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --bg: #ECEAE6; --tile: #DDDBD6; --knob: #151515; --tick: rgba(255,255,255,.5); --live: #E8702A; --xr-wire: rgba(0,0,0,.4); }
+  .toc { padding: 22px 20px 70px; font-size: 12px; line-height: 1.4; background: var(--bg); font-feature-settings: "tnum"; }
+  .mark { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; display: block; margin-bottom: 20px; }
+  .mark i { font-style: normal; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .tile { background: var(--tile); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; gap: 0 18px; align-items: start; }
+  .tile.s2 { grid-column: span 2; } .tile.s3 { grid-column: span 3; } .tile.s4 { grid-column: span 4; } .tile.s6 { grid-column: span 6; }
+  .tile.v { grid-template-columns: 1fr; gap: 0; }
+  .ctl { display: grid; gap: 8px; justify-items: start; }
+  .cnt { font-size: 18px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+  .cnt small { display: block; max-width: 110px; font-size: 10.5px; font-weight: 500; color: var(--grey); margin-top: 3px; letter-spacing: 0; }
+
+  /* the knob */
+  .knob { position: relative; width: var(--k, 64px); height: var(--k, 64px); border-radius: 50%; background: var(--knob); transition: background .25s; }
+  .knob svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .knob .tk { stroke: var(--tick); stroke-width: 1; }
+  .knob .ptr { position: absolute; left: 50%; top: 50%; width: 1.5px; margin-left: -.75px; background: rgba(255,255,255,.9); transform-origin: 0 0;
+    transition: transform .4s cubic-bezier(.3,.7,.2,1), background .25s; }
+  .knob .face { position: absolute; left: 50%; top: 50%; border-radius: 50%; overflow: hidden; transform: translate(-50%, -50%); display: block; }
+  .knob .face img { width: 100%; height: 100%; object-fit: cover; }
+  .knob .ptr.notch { width: 2px; margin-left: -1px; background: linear-gradient(to bottom, transparent calc(100% - 9px), #fff 0); }
+  .knob.live { background: var(--live); }
+  .knob.live .tk { stroke: rgba(0,0,0,.45); }
+  .knob.live .ptr { background: #111; }
+  .knob.live .ptr.notch { background: linear-gradient(to bottom, transparent calc(100% - 9px), #111 0); }
+
+  /* entries */
+  .word { font-size: 15px; font-weight: 500; line-height: 1.15; margin-top: 10px; display: block; }
+  .word b { font-weight: 400; color: var(--grey); font-size: 11px; margin-left: 5px; }
+  .sent { font-size: 11px; color: var(--grey); line-height: 1.3; margin-top: 3px; }
+  .list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 22px; }
+  .list li { break-inside: avoid; display: grid; grid-template-columns: 18px 1fr auto; gap: 0 6px; padding: 3px 0; border-bottom: 1px solid rgba(0,0,0,.1); font-size: 11px; }
+  .list li span:first-child, .list .y { color: var(--grey); font-size: 10px; padding-top: 1px; }
+  .list .t { font-weight: 500; }
+  .years { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; }
+  .years a { display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; border-bottom: 1px solid rgba(0,0,0,.1); padding: 3px 0; }
+  .years a b { font-weight: 400; color: var(--grey); font-size: 10px; }
+  .cols { display: grid; gap: 10px 18px; }
+  .c2 { grid-template-columns: repeat(2, 1fr); } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .note b { display: block; font-weight: 600; font-size: 11px; margin-bottom: 2px; }
+  .note p { margin: 0; color: var(--grey); font-size: 11px; line-height: 1.35; }
+  .card { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+  .run { font-size: 11px; line-height: 1.55; margin-top: 10px; }
+  .run i { font-style: normal; color: rgba(0,0,0,.22); margin: 0 5px; }
+  .run a b { font-weight: 400; color: var(--grey); font-size: 9.5px; margin-left: 2px; }
+  .line { display: flex; gap: 6px 14px; font-size: 12px; font-weight: 500; margin-bottom: 10px; flex-wrap: wrap; align-content: start; }
+  .line a b { font-weight: 400; color: var(--grey); font-size: 10px; margin-left: 3px; }
+
+  [data-key] { cursor: pointer; }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: .25; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, S = T.studies, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const pad = (n) => String(n).padStart(2, '0');
+  const work = T.work.slice().sort((a, b) => S[b.k].year - S[a.k].year || T.work.indexOf(a) - T.work.indexOf(b));
+  const caps = Object.fromEntries(T.capabilities.map((e) => [e.key, e])), tools = Object.fromEntries(T.tools.map((e) => [e.key, e]));
+  const st = (ks) => ks.filter((k) => S[k]);
+
+  /* a knob: its positions are sets of studies; the ticks run 300 degrees from seven o'clock to five */
+  const KN = []; // {id, positions:[[studies]], el}
+  const ang = (n, k) => n <= 1 ? -90 : -240 + (k * 300) / (n - 1);
+  const knob = (id, positions, size, face) => {
+    KN.push({ id, positions });
+    const R = size / 2, o = R - 2, i = R - (face ? 6 : 8);
+    const tk = positions.map((_, k) => { const a = ang(positions.length, k) * Math.PI / 180;
+      return `<line class="tk" x1="${(R + o * Math.cos(a)).toFixed(1)}" y1="${(R + o * Math.sin(a)).toFixed(1)}" x2="${(R + i * Math.cos(a)).toFixed(1)}" y2="${(R + i * Math.sin(a)).toFixed(1)}"/>`; }).join('');
+    const fsz = size - 20;
+    return `<div class="knob" data-knob="${id}" style="--k:${size}px"><svg viewBox="0 0 ${size} ${size}">${tk}</svg>
+      ${face ? `<a class="face" data-key="${face.key}" title="${esc(face.title)}" style="width:${fsz}px;height:${fsz}px"><img src="${face.pic}" alt="${esc(face.title)}"></a>` : ''}
+      <i class="ptr${face ? ' notch' : ''}" style="height:${face ? R - 1 : R - 12}px;transform:rotate(${ang(positions.length, 0) - 90}deg)"></i></div>`;
+  };
+  const ctl = (id, positions, count, name, size, face) => `<div class="ctl">${knob(id, positions, size, face)}<div class="cnt">${count}<small>${esc(name)}</small></div></div>`;
+  const run = (list, k) => `<div class="run">${list.map((e) => `<a data-key="${e.key}">${esc(e.label)}${k && e.count > 1 ? `<b>${e.count}</b>` : ''}</a>`).join('<i>·</i>')}</div>`;
+  const note = (key, label, text) => `<div class="note" data-key="${key}"><b>${esc(label)}</b><p>${esc(text)}</p></div>`;
+  const card = (key, label, text, k) => { const s = S[k]; return `<div class="card">${knob(key, st(XR.studiesOf(key)).map((x) => [x]), 56, { key: 'study/' + k, title: s.title, pic: s.pic2 || s.pic })}${note(key, label, text)}</div>`; };
+
+  /* tiles */
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a><div class="grid">`;
+  T.lines.forEach((l) => { const s = S[l.lead];
+    h += `<div class="tile s2 v">${knob(l.key, l.studies.map((k) => [k]), 96, { key: 'study/' + l.lead, title: s.title, pic: s.pic })}
+      <a class="word" data-key="${l.key}">${esc(l.label)}<b>${l.count}</b></a><div class="sent">${esc(l.sentence)}</div></div>`; });
+  h += `<div class="tile s6">${ctl('work', work.map((e) => [e.k]), 31, 'Work', 64)}<ol class="list">${work.map((e, i) => `<li data-key="${e.key}"><span>${pad(i + 1)}</span><span class="t">${esc(e.label)}</span><span class="y">${S[e.k].year}</span></li>`).join('')}</ol></div>`;
+  h += `<div class="tile s2">${ctl('years', T.years.map((y) => y.studies), 14, 'Years', 64)}<div class="years">${T.years.map((y) => `<a data-key="${y.key}">${y.label}<b>${y.count}</b></a>`).join('')}</div></div>`;
+  h += `<div class="tile s4">${ctl('about', T.about.map((a) => st(a.studies)), 5, 'About', 64)}<div class="cols c2">${T.about.map((a) => note(a.key, a.label, a.lede)).join('')}</div></div>`;
+  const figLead = T.figureLeads.map((f) => f.key);
+  h += `<div class="tile s6">${ctl('figures', T.figures.map((f) => st(f.studies)), 60, 'Figures', 64)}<div><div class="cols c2">${T.figureLeads.map((f) => note(f.key, f.label, f.text)).join('')}</div>${run(T.figures.filter((f) => !figLead.includes(f.key)), false)}</div></div>`;
+  const capCards = T.capabilityLeads.cards, capLead = T.capabilityLeads.list, capCardKeys = capCards.map((c) => c.key);
+  h += `<div class="tile s6">${ctl('caps', T.capabilities.map((c) => c.studies), 63, 'Capabilities', 64)}<div>
+    <div class="line">${capLead.map((k) => `<a data-key="${k}">${esc(caps[k].label)}<b>${caps[k].count}</b></a>`).join('')}</div>
+    <div class="cols c2">${card('cap/engineering-ai-assisted', capCards[0].label, capCards[0].text, 'arc')}${card('cap/ecommerce-design', capCards[1].label, capCards[1].text, 'jeffrey-ecommerce')}</div>
+    ${run(T.capabilities.filter((c) => !capLead.includes(c.key) && !capCardKeys.includes(c.key)), true)}</div></div>`;
+  const bars = T.toolLeads.bars;
+  h += `<div class="tile s6">${ctl('tools', T.tools.map((t) => t.studies), 41, 'Tools', 64)}<div>
+    <div class="cols c2">${card('tool/claude-code', 'Claude Code', T.toolLeads.cards[0].text, 'sally-os')}<div class="line">${bars.map((k) => `<a data-key="${k}">${esc(tools[k].label)}<b>${tools[k].count}</b></a>`).join('')}</div></div>
+    ${run(T.tools.filter((t) => t.key !== 'tool/claude-code' && !bars.includes(t.key)), true)}</div></div>`;
+  h += `<div class="tile s6">${ctl('credits', T.credits.map((c) => c.studies), 13, 'Worked With, Spotted by & Featured In', 64)}${run(T.credits, false)}</div>`;
+  h += `</div>`;
+  toc.innerHTML = h;
+
+  /* the knobs turn: the tile you are in goes live, every knob swings to the first position it holds that shares a study */
+  KN.forEach((k) => { k.el = toc.querySelector(`[data-knob="${k.id}"]`); k.ptr = k.el.querySelector('.ptr'); });
+  const turn = (k, idx) => { k.ptr.style.transform = `rotate(${ang(k.positions.length, Math.max(0, idx)) - 90}deg)`; };
+  const rest = () => KN.forEach((k) => { k.el.classList.remove('live'); turn(k, 0); });
+  const keyIndex = { work: (key) => work.findIndex((e) => e.key === key), years: (key) => T.years.findIndex((e) => e.key === key), about: (key) => T.about.findIndex((e) => e.key === key),
+    figures: (key) => T.figures.findIndex((e) => e.key === key), caps: (key) => T.capabilities.findIndex((e) => e.key === key), tools: (key) => T.tools.findIndex((e) => e.key === key),
+    credits: (key) => T.credits.findIndex((e) => e.key === key) };
+  toc.addEventListener('pointerover', (ev) => { const el = ev.target.closest('[data-key]'); if (!el) return;
+    const key = el.dataset.key, mine = new Set(st(XR.studiesOf(key)));
+    const tile = el.closest('.tile'), liveKnob = el.closest('.knob') || (tile && tile.querySelector('.knob'));
+    KN.forEach((k) => {
+      let idx = k.positions.findIndex((p) => p.some((s) => mine.has(s)));
+      const live = k.el === liveKnob;
+      if (live && keyIndex[k.id]) { const i = keyIndex[k.id](key); if (i >= 0) idx = i; }
+      k.el.classList.toggle('live', live);
+      turn(k, idx);
+    });
+  });
+  toc.addEventListener('pointerleave', rest);
+  XR.init({ root: toc, wires: true, dimDefault: false });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-scale · Moment</title>
+<!--
+cr-scale, "Moment" (8 Nov 2026, BRIEF-9, from av-mixed "Credits").
+
+The idea. Credits' runs stay the lists, but set small and exact, and each
+spread is a page whose real event is one enormous thing and a lot of white:
+a word, a numeral or a single entry at display size, with the run for that
+section placed against it with real air. Thirteen spreads, one screen each,
+composed differently: Digital as a Bodoni word that starts at the outer
+margin and runs into the spine, cut by the cover the way the Vogue 30 is;
+31 cut by the top of the page and the spine, the Work run in a narrow
+column at the foot; the Apps count as one centred numeral over a small picture (the book
+page, reference 3); 2023 enormous with the other thirteen years tiny; About
+as a Didone pull quote; $3M from the outer margin into the spine with 59 figures
+in a thin column at the gutter; Campaigns in Bodoni italic running into
+the spine; Creative
+Direction set as the capability; Claude Code set as the tool; an ampersand
+from the credits section's own name to close. On the Years, Figures,
+Capabilities and Tools spreads the giant is the entry you rest on: hover
+any figure and $3M becomes that figure, fitted to the page; leave and it
+goes back. The giants drift a little against the runs as you scroll
+(scroll-driven css, off under prefers-reduced-motion).
+
+What it took from which concept: the runs and their changing treatments
+from Credits (av-mixed), now with Bodoni roman, italic and capitals inside
+them (Chamberí, vg-credits); the one-enormous-thing-per-spread and the
+shaped white from Display (av-scale); the Didone numerals from Numeral
+(vg-numeral); the folios in the corners from Folio and the book reference.
+
+Faces. Avenir Next (400 to 800 uprights from frame.css, BoldItalic and
+HeavyItalic from /fonts) and Bodoni Moda (kit/fonts.css, roman and italic,
+400 to 900). Mac system cuts declared under my own family names, which
+would need a web licence to ship: Avenir Next Italic and Medium Italic
+("AN Italic"), Avenir Next Condensed Demi Bold ("AN Cond"). Runs at 13 to
+15px, captions 10 to 11px, giants 136 to 640px.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+the 6 disciplines are the giants of their spreads, the 31 studies are the
+Work run (the six leads also sit as captions under their disciplines), 14
+years (2023 as the giant), 5 About (About's lede as the quote), 60 figures
+($3M as the giant, three leads as footnotes), 63 capabilities (Creative
+Direction as the giant, two cards as footnotes), 41 tools (Claude Code as
+the giant), 13 credits. Only the site's own words: the giants are the
+entries' and sections' own names and counts, the ampersand is from the
+credits section's name. Work labels, never study titles. Under ?flip=1
+every giant, folio and caption mirrors: a giant that runs into the spine
+starts at the outer margin on either side, so the cut is always the
+cover's edge and the hover target is always on screen.
+
+Next. Let a study's picture sit inside the counter of the 31; try the
+Work run as a second giant moment on a wide desk.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="moment.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="moment.js"></script>
+</body>
+</html>

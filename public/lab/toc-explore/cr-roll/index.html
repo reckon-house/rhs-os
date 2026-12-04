@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-roll · Roll</title>
+<!--
+cr-roll, "Roll" (8 Nov 2026, BRIEF-9, from av-mixed "Credits").
+
+The idea. Credits' runs and stacked heads, choreographed by the scroll
+the way end credits roll past a held title card. On three of the six
+spreads (Work, Capabilities, the credits) the list's count stands as one
+Bodoni Moda numeral most of a screen tall, bled off the outer edge and
+held (sticky) while its run rolls through it, panning slowly sideways so
+both digits get seen; the run crosses the numeral in white where it
+overlaps (difference blend), so the list is set into the number, not
+beside it. The other spreads keep their white: the years are two long
+lines that travel sideways in opposite directions as you scroll down
+them, Figures and Tools are plain blocks. Every stacked head opens as
+it enters (its two lines drift apart on their own planes and the tucked
+picture rides a third, slower one), and each entry of a run inks in and
+settles as its line enters the page. A running head keeps the place and
+answers the hover: rest on anything and it shows that entry's name and
+count. The About block has no label; its first entry is the word.
+
+What it took: the lists and the changing treatments from Credits
+(av-mixed), now with Bodoni Moda roman, italic, capitals and black
+dealt into the cycle (Chamberí); the screen-tall numeral from Numeral
+(vg-numeral); the held plane, the running head and the view() ink-in
+from The issue and Held (is-issue, is-pinned); the negative space
+around one enormous thing per spread from Display (av-scale).
+
+Faces. Avenir Next 400 to 800 (frame.css) and its BoldItalic and
+HeavyItalic from /fonts; Bodoni Moda (kit/fonts.css, OFL) for the
+numerals, the serif treatments and the running head; and two macOS
+system cuts declared under my own family names, which would need a web
+licence to ship: Avenir Next Italic and Medium Italic ("AN Italic") and
+Avenir Next Condensed Demi Bold ("AN Cond").
+
+Every entry is still here. All 233 keys carry data-key and are hover
+targets: the 6 disciplines are the heads (and their numerals), the 31
+studies are the Work run (the six leads also sit under their heads), 14
+years, 5 About, 60 figures, 63 capabilities, 41 tools, 13 credits. Only
+the site's words: the heads are the disciplines' names, the labels are
+the groups' names, every sentence is from toc-data.js. Wires run through
+kit/stage.js; the focus on the right mixes the same pair (Heavy name,
+Bodoni italic sentence). The flip (?flip=1) mirrors the whole
+composition: numerals bleed off the right edge and pan the other way,
+the heads pull apart the other way, the years travel the other way.
+Scroll anchoring is off on the index so nothing moves the page but you.
+
+Motion. Scroll-driven only (animation-timeline: view() and a named view
+timeline on each spread), no scripted motion; prefers-reduced-motion
+turns every animation off and leaves the numerals standing still.
+
+Next. Let the numeral be the readout: on hover it becomes the rested
+entry's count. Try the Work run as true rolling credits, centred, one
+study a line, at a slower plane than the page. The 31's tail shows for
+a moment at the top of the Apps spread as it leaves; a shorter hold
+would stop that.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="roll.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="roll.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* cl-sort · Keys: the section heads are the index's sort keys. See mod.js. */
+
+/* a head that is a key invites the pointer; the active one carries a dot
+   on its rule, under the middle of its label (board 3's tab dot) */
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key] { cursor: pointer; user-select: none; }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key] > span:first-child { position: relative; }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key] > span:first-child::after {
+  content: ""; position: absolute; left: 50%; bottom: -10px; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--ink); opacity: 0; transform: scale(0.4);
+  transition: opacity 220ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key]:hover > span:first-child::after { opacity: 0.28; transform: scale(1); }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh.cl-on > span:first-child::after { opacity: 1; transform: scale(1); }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key]:focus-visible { outline: none; }
+html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key]:focus-visible > span:first-child::after { opacity: 0.28; transform: scale(1); }
+
+/* a run's items are blocks in the line so each can slide (an inline box
+   takes no transform); they still wrap as words */
+html[data-mod="cl-sort"] #idx .erun .it { display: inline-block; }
+html[data-mod="cl-sort"] #idx .erun .it.cl-last .sep { display: none; }
+
+/* the key's value at the end of a Work row, only while a counting key is
+   on; a discipline's name over its group while What I Make is the key */
+html[data-mod="cl-sort"] #idx .e.ew { position: relative; }
+html[data-mod="cl-sort"] #idx .e.ew .cl-k { display: none; position: absolute; right: 0; bottom: 7px; line-height: 1.3;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+html[data-mod="cl-sort"].cl-count #idx .e.ew .cl-k { display: block; }
+html[data-mod="cl-sort"] #idx .e.ew .cl-k.cl-zero { color: var(--faint); }
+/* a row with no kind line gets a foot line for its value; a long kind
+   line keeps clear of it */
+html[data-mod="cl-sort"].cl-count #idx .e.ew:not(:has(.cr)) { padding-bottom: 19px; }
+html[data-mod="cl-sort"].cl-count #idx .e.ew .cr { padding-right: 2.4em; }
+html[data-mod="cl-sort"] #idx .elist .cl-sub { display: block; margin: 10px 0 7px; padding: 0 0 4px;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey);
+  background: linear-gradient(var(--hair), var(--hair)) no-repeat 0 100% / 100% 1px; }
+html[data-mod="cl-sort"] #idx .elist .cl-sub:first-child { margin-top: 0; }
+
+/* a credit row shows how many studies name it, only while Credits is the key */
+html[data-mod="cl-sort"] #idx .e.ecrd .cl-k { display: none; float: right; margin-left: 8px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+html[data-mod="cl-sort"].cl-credits #idx .e.ecrd .cl-k { display: inline; }
+
+/* while things slide, the cell grid steps back; it is drawn again where
+   they land */
+html[data-mod="cl-sort"] #idx .egrid { transition: opacity 180ms ease; }
+html[data-mod="cl-sort"].cl-moving #idx .egrid { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="cl-sort"] #idx .grp.ec h2.eh[data-cl-key] > span:first-child::after { transition: none; }
+}

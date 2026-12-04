@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-deal · Deal</title>
+<!--
+cr-deal, "Deal" (8 Nov 2026, BRIEF-9, from av-mixed "Credits").
+
+The idea. Credits as a hand of cards that re-deals when you touch it.
+At rest every run mixes the two faces (Avenir regular, capitals, heavy,
+italic, condensed; Bodoni roman, italic, capitals, black), and the page
+scrolls calmly, with no scroll-driven motion at all. The event is the
+hover. Rest on any entry and the cross-reference is answered in type,
+not just in grey: every entry that shares work with it is dealt the
+serif cut nearest its resting hand in width, every other entry the
+sans cut nearest, so the answer reads serif against sans; the rested
+entry is underlined, and a stacked head whose discipline is part of
+the answer turns from Avenir Heavy to Bodoni black at 160px. The
+entry's count (a study's year) stands up as a Bodoni numeral a third
+of a screen tall in the outer corner, printed in difference so the run
+reads through it. Nothing reflows: each entry's box is measured at
+build for all three of its hands, every row is a fixed height, and
+scroll anchoring is off, so the re-deal never moves a word under the
+pointer. Click an entry to hold the deal (the wires and the focus stay
+while you scroll or move to the cover); click again, click elsewhere,
+or press Escape to release.
+
+What it took: the lists and the changing treatments from Credits
+(av-mixed); the serif inside the runs from Chamberí (vg-credits); the
+big serif number as a readout from Numeral (vg-numeral); the hover
+that does something from The issue and Held (is-issue, is-pinned).
+
+Faces. Avenir Next 400 to 800 (frame.css) and its BoldItalic and
+HeavyItalic from /fonts; Bodoni Moda (kit/fonts.css, OFL) for the dealt
+serif hand and the numeral; and two macOS system cuts declared under my
+own family names, which would need a web licence to ship: Avenir Next
+Italic and Medium Italic ("AN Italic") and Avenir Next Condensed Demi
+Bold ("AN Cond").
+
+Every entry is still here. All 233 keys carry data-key and are hover
+targets: the 6 disciplines are the heads, the 31 studies are the Work
+run (the six leads also sit under their heads), 14 years, 5 About, 60
+figures, 63 capabilities, 41 tools, 13 credits. Only the site's words.
+Wires run through kit/stage.js; the focus on the right keeps the pair
+(Heavy name, Bodoni italic sentence). The flip (?flip=1) mirrors the
+heads, the captions and the corner the numeral stands in.
+
+Motion. Colour fades of 220ms and the numeral's 260ms rise; under
+prefers-reduced-motion both are cut to none and the deal still happens.
+
+Next. Let the dealt serif hand carry meaning: black for the entries
+that share the most work with the rested one, roman for one shared
+study. Try the held deal as a way to compare two entries. The caption
+run under a head (the lead's name) does not deal; it could.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="deal.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="deal.js"></script>
+</body>
+</html>

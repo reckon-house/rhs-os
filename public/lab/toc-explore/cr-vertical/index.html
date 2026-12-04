@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-vertical · Spine</title>
+<!--
+cr-vertical, "Spine" (8 Nov 2026, BRIEF-9, from av-mixed "Credits").
+
+The idea. Every section's name stands up the outer edge of its spread as
+one giant vertical word, fitted by script to the full height of the screen
+(Work at 355px, Capabilities at 166px, so short words shout and long ones
+run) and given a band exactly as wide as its ink, measured on a canvas,
+so a Didone's ascenders and a heavy sans both sit on the same margin, and Credits' runs fill the rest of the half in small changing type.
+The word pins while a long run scrolls past it (Figures, Capabilities).
+Two of the words are set larger than the page and cut by its edge
+(Figures, Worked With); About reads downward instead of up; Years hangs
+from the top at three quarters of the height while the fourteen years
+stand as a picket of small vertical numerals at the foot. The opening
+spread turns the six disciplines themselves into a row of spines, each in
+a different Credits treatment, with the lead picture as the plinth under
+each and the leads' words in six tiny captions. Under ?flip=1 the band
+swaps sides so the word always sits on the outer edge and the run always
+faces the gutter, where the wires leave.
+
+What it took from which concept: the runs and their changing treatments
+from Credits (av-mixed), with Bodoni roman, italic and capitals inside
+them (Chamberí, vg-credits); the vertical headline from Ledger
+(np-ledger), pushed to full height, cropped and pinned; the pin and the
+scroll from Held (is-pinned); the focus on the right stands its name up
+the cover's outer edge the same way.
+
+Faces. Avenir Next (400 to 800 uprights from frame.css, BoldItalic and
+HeavyItalic from /fonts) and Bodoni Moda (kit/fonts.css, roman and italic,
+400 to 900). Mac system cuts declared under my own family names, which
+would need a web licence to ship: Avenir Next Italic and Medium Italic
+("AN Italic"), Avenir Next Condensed Demi Bold ("AN Cond"). Runs at 14 to
+26px, captions 10 to 11px, the vertical words 148 to 422px.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+the 6 disciplines are the spines of the opening spread (their six leads
+sit in the captions and again in Work), 31 studies in the Work run, 14
+years as the picket, 5 About with their ledes, 60 figures (four leads as
+footnotes too), 63 capabilities (two cards as footnotes), 41 tools (Claude
+Code as the card), 13 credits. Only the site's own words: the vertical
+words are the sections' own names; Work labels, never study titles.
+
+Next. Let the pinned word's weight change as the run scrolls past it;
+stand the Work run itself as 31 spines on a wide desk.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="spine.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="spine.js"></script>
+</body>
+</html>

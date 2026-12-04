@@ -1,0 +1,259 @@
+/* ── COVER CONCEPTS, FABLE'S SET (16 Oct 2026): the look ─────────────
+   density.css brings the fonts and the tokens. The field's geometry is
+   crossref2.css's, copied: the site's margin, the index's width, the
+   gutter, the 4px corner. */
+:root { --m: 20px; --idxw: min(46vw, 760px); --gut: 64px; --top: 22px; --pr: 4px;
+  --stl: calc(var(--m) + var(--idxw) + var(--gut) / 2); }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+#mark { position: fixed; left: var(--m); top: var(--top); z-index: 3; font-size: 17px; font-weight: 600; }
+#mark i { font-style: normal; font-weight: 400; }
+
+/* ── the list, in the index's measure: small type, the names a size up ── */
+#idx { position: fixed; left: var(--m); top: 72px; bottom: var(--m); width: var(--idxw); overflow: auto; scrollbar-width: none;
+  font-size: 12px; line-height: 1.45; }
+#idx::-webkit-scrollbar { display: none; }
+#idx .grp { margin: 0 0 30px; }
+#idx .eh { margin: 0 0 14px; font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+#idx .eh b { margin-left: 0.45em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--grey); }
+.cs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; max-width: 660px; }
+.c { display: block; cursor: pointer; padding: 0 0 12px; border-bottom: 1px solid var(--hair); -webkit-user-select: none; user-select: none; }
+.c .t { display: flex; align-items: baseline; gap: 10px; margin: 0 0 7px -0.03em; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; }
+.c .t .n { font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--grey); font-variant-numeric: tabular-nums; }
+.c .dk { color: var(--grey); }
+.c:hover .t { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 0.14em; }
+.c.on { border-bottom-color: var(--ink); }
+.c.on .t { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.c.on .t .n { color: var(--ink); }
+
+/* the switches: a label in the small caps, then words, the current one underlined */
+.ctl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; max-width: 660px; }
+.ctl .k { font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; margin-right: 2px; }
+.ctl button { all: unset; cursor: pointer; font: inherit; color: var(--grey); }
+.ctl button:hover { color: var(--ink); }
+.ctl button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.ctl .sep { width: 100%; height: 0; }
+.ctl a { color: var(--grey); border-bottom: 1px solid var(--hair); }
+.ctl a:hover { color: var(--ink); }
+.now { color: var(--grey); font-variant-numeric: tabular-nums; }
+.now b { font-weight: 600; color: var(--ink); }
+
+/* ── the field: the black card the homepage holds at rest ── */
+#field { position: fixed; top: var(--m); right: var(--m); bottom: var(--m); left: var(--stl); z-index: 1; background: #000;
+  border-radius: var(--pr); overflow: hidden; clip-path: inset(0 round var(--pr)); }
+.cvr { position: absolute; inset: 0; overflow: hidden; }
+.fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cvr-n { position: absolute; top: 26px; left: calc(var(--gut) / 2); z-index: 10; font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.78); pointer-events: none;
+  opacity: 0; transition: opacity 0.2s ease; }
+.cvr-n.on { opacity: 1; }
+
+/* his line and the statement over the field, as crossref2 sets them on
+   the cover (the .rest layer: medium at 1.1, tracked -0.045em, sized by
+   the half's width, 18em wide; the first sentence in paper, the rest at
+   46%) */
+#say { position: fixed; top: 0; right: 0; bottom: 0; left: var(--stl); z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  padding: var(--m) calc(var(--m) * 2) calc(var(--m) * 2) calc(var(--gut) / 2); pointer-events: none; color: var(--paper); }
+#say .by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin: 0 0 1.4em;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.085em; line-height: 1.3; text-transform: uppercase; color: rgba(255, 255, 255, 0.46); }
+#say .by a { color: var(--paper); border-bottom: 1px solid rgba(255, 255, 255, 0.28); pointer-events: auto; }
+#say .by a.em { text-transform: none; letter-spacing: 0; }
+#say .say { font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; text-wrap: pretty; max-width: 18em; }
+#say .say .g { color: rgba(255, 255, 255, 0.46); }
+#say .nw { white-space: nowrap; }
+html[data-text="off"] #say { display: none; }
+
+/* ── the concepts ── */
+/* tunnel: a frame is the whole field, scaled; a thin black line keeps the
+   frames apart as they nest */
+.tn { position: absolute; inset: 0; border-radius: var(--pr); overflow: hidden; background: #000; box-shadow: 0 0 0 2px #000; will-change: transform; }
+/* contact sheet: tiles on a 2px black gutter; the bloom is a box that
+   grows from one tile's rect to the field's */
+.tl { position: absolute; overflow: hidden; background: #000; }
+.tl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.bl { position: absolute; overflow: hidden; z-index: 5; background: #000; }
+/* columns */
+.col { position: absolute; top: 0; bottom: 0; overflow: hidden; background: #000; will-change: transform; }
+.col img { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
+/* the word */
+.wd { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wd text { font-family: var(--sans); font-weight: 700; letter-spacing: -0.04em; }
+/* press: three plates of one picture, each one channel, screened on black */
+.pl { position: absolute; inset: 0; isolation: isolate; background: #000; overflow: hidden; }
+.pl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: screen; will-change: transform; }
+.pl img.r { filter: url(#fR); }
+.pl img.g { filter: url(#fG); }
+.pl img.b { filter: url(#fB); }
+.wash { position: absolute; inset: 0; z-index: 8; background: #F3F0ED; opacity: 0; pointer-events: none; }
+/* inset: a small picture in the black with the study's name beneath it
+   in the by-line's caps, and a word alone on black between pictures */
+.ins { position: absolute; }
+.ins .p { position: relative; width: 100%; overflow: hidden; background: #000; }
+.ins .cap { margin-top: 16px; text-align: center; white-space: nowrap; font-size: 10px; font-weight: 600; letter-spacing: 0.085em; text-transform: uppercase; color: rgba(255, 255, 255, 0.46); }
+.wrd { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 8% 4%; text-align: center;
+  color: #fff; font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+/* drum: a strip of frames in a window; the blur sits on the window */
+.dm-view { position: absolute; inset: 0; overflow: hidden; }
+.dm { position: absolute; left: 0; top: 0; width: 100%; will-change: transform; }
+.dm .f { position: relative; width: 100%; overflow: hidden; background: #000; }
+.dm .f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* uber reel: floods, the cards, the clip, a logo, a pattern; and the
+   faces the studies declare, served from the site's fonts folder */
+@font-face { font-family: 'Ogg'; src: url('/fonts/Ogg-Regular.otf') format('opentype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Northwest'; src: url('/fonts/NorthwestRegular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Greatdome'; src: url('/fonts/Greatdome.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('/fonts/Jost-Thin.woff2') format('woff2'); font-weight: 100 300; font-display: swap; }
+.fl { position: absolute; inset: 0; }
+.ub-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 6% 7%; text-align: center; color: #fff; }
+.ub-card b { display: block; font-weight: 700; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.ub-card.wd1 b { font-weight: 500; }
+.ub-card.tr b { font-weight: 800; text-transform: uppercase; }
+.ub-card .cap, .ub-cap { font-size: 10px; font-weight: 600; letter-spacing: 0.085em; text-transform: uppercase; color: rgba(255, 255, 255, 0.56); }
+.ub-cap { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+.ub-clip { position: absolute; overflow: hidden; border-radius: 3%; background: #000; }
+.ub-clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ub-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -56%); object-fit: contain; display: block; }
+/* the uber's clip cropped all the way in, and the pattern as a grid of tiles that fill in */
+.ub-crop { position: absolute; inset: 0; overflow: hidden; }
+.ub-crop video { position: absolute; display: block; object-fit: cover; }
+.ub-grid { position: absolute; inset: 0; display: grid; }
+.ub-grid i { display: block; background-size: cover; background-position: center; opacity: 0; }
+.ub-pat { position: absolute; inset: 0; background-repeat: repeat; background-size: 16% auto; background-position: center; opacity: 0.92; }
+/* cut four's scenes, each in a layer over the last (its own stacking, so a
+   frame's z-index never lifts it through the next scene); .k is opaque from
+   the first frame, the others open over the layer under them */
+.ub-lay { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.ub-lay.k { background: #000; }
+
+/* cut eight: a picture's endless artboard, the marks that fill the field
+   (a logo's grid, a name row on row), the apps' screens whole, and the
+   large print */
+.ub-board { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.ub-lr { position: absolute; left: 0; display: flex; will-change: transform; }
+.ub-lr i { flex: none; height: 100%; display: flex; align-items: center; justify-content: center; }
+.ub-lr img { display: block; object-fit: contain; }
+.ub-mt { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ub-mt b { display: block; white-space: nowrap; letter-spacing: 0; }
+.ub-row { position: absolute; left: 0; top: 0; height: 100%; will-change: transform; }
+.ub-ph, .ub-dk { position: absolute; overflow: hidden; background: #fff; }
+.ub-scrim { position: absolute; inset: 0; background: #000; opacity: 0; }
+.ub-print { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #F3F0ED; }
+
+/* the window: the field at 46%, a hairline so it reads as a device even
+   when it holds a word; its contents fill it */
+.win { position: absolute; overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); z-index: 6; }
+.win.txt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; color: #fff; }
+.win.txt b { display: block; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.win.txt .cap { font-size: 10px; font-weight: 600; letter-spacing: 0.085em; text-transform: uppercase; color: rgba(255, 255, 255, 0.56); }
+.win .ub-logo { transform: translate(-50%, -50%); }
+
+/* ── cut thirteen, the issue (11 Nov 2026): the film set as pages. A
+   running head in the by-line's caps over a hairline; the site's Avenir
+   Next in medium for names, a Didone (Bodoni Moda, OFL, the lab's copy)
+   for numerals and for every other name in a run; plates on the page's
+   margin with their captions; a sheet with no seams; the index's wire as
+   a caption's leader. Type rises through a mask, as the rooms' does ── */
+@font-face { font-family: 'Bodoni Moda'; src: url('/lab/toc-explore/kit/fonts/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: block; }
+.ed-hd { position: absolute; top: 24px; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-bottom: 9px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.085em; line-height: 1.3; text-transform: uppercase; color: #fff; pointer-events: none; mix-blend-mode: difference; }
+.ed-hd::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255, 255, 255, 0.34); }
+.ed-hd span { white-space: nowrap; min-height: 1.3em; }
+.ed-hd .b { opacity: 0.6; overflow: hidden; text-overflow: ellipsis; }
+.ed { color: #fff; }
+.rz { display: inline-block; clip-path: inset(-0.3em -0.15em -0.14em -0.15em); }
+.rz .ri { display: inline-block; will-change: transform; }
+.ed-num { position: absolute; top: 0; white-space: nowrap; line-height: 1; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-optical-sizing: auto;
+  letter-spacing: -0.045em; font-variant-numeric: lining-nums proportional-nums; font-feature-settings: "lnum" 1, "pnum" 1; }
+.ed-bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.ed-w { position: absolute; white-space: nowrap; font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; }
+.ed-dk { position: absolute; font-size: 13px; font-weight: 400; line-height: 1.5; color: rgba(255, 255, 255, 0.62); text-wrap: pretty; }
+.ed-dk .rz, .ed-dk .ri { display: block; }
+/* the opening picture at the field's size behind a window that closes to the plate; a plate; a sheet's cell */
+.ed-win { position: absolute; inset: 0; overflow: hidden; }
+.ed-pl, .ed-cell { position: absolute; overflow: hidden; background: #0d0d0d; }
+.ed-cell img { will-change: transform; }
+/* a caption: under a wide plate, the name left and the kind right on one line; beside a tall one, the name large at the head of the column, the kind under it, the study's own sentence at the foot */
+.ed-cap { position: absolute; display: flex; }
+.ed-cap .n { font-weight: 500; letter-spacing: -0.04em; line-height: 1.06; }
+.ed-cap .k, .ed-mk .k, .ed-rows .k { font-size: 10px; font-weight: 600; letter-spacing: 0.085em; line-height: 1.3; text-transform: uppercase; color: rgba(255, 255, 255, 0.56); white-space: nowrap; }
+.ed-cap.land { justify-content: space-between; align-items: baseline; gap: 24px; }
+.ed-cap.land .n { font-size: 24px; white-space: nowrap; }
+.ed-cap.port { flex-direction: column; align-items: flex-start; }
+.ed-cap.port .n { text-wrap: balance; margin-top: -0.14em; }
+.ed-cap.port .k { margin-top: 14px; }
+.ed-cap.port .f { margin-top: auto; font-size: 13px; line-height: 1.5; color: rgba(255, 255, 255, 0.62); max-width: 23em; text-wrap: pretty; }
+.ed-cap.port .rz, .ed-cap.port .ri { display: block; }
+/* the contents: the film's chapters and what the index counts in each, on hairlines */
+.ed-rows { position: absolute; }
+.ed-rows .r { position: relative; display: flex; justify-content: space-between; align-items: center; }
+.ed-rows .ru, .ed-mk .ru { position: absolute; left: 0; top: 0; background: rgba(255, 255, 255, 0.3); }
+.ed-rows .ru { right: 0; height: 1px; transform-origin: 0 50%; }
+.ed-rows .n { font-size: 30px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
+.ed-rows .c { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 500; font-size: 32px; line-height: 1.1; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+/* a run of names: the site's medium and the Didone by turns, a small picture in the line beside some */
+.ed-run { position: absolute; font-weight: 500; line-height: 1.12; letter-spacing: -0.045em; }
+.ed-run .e { white-space: nowrap; }
+.ed-run .e.sf { font-family: 'Bodoni Moda', 'Bodoni 72', Didot, serif; font-weight: 400; font-optical-sizing: auto; letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.5); }
+.ed-run .ip { position: relative; display: inline-block; height: 0.74em; margin: 0 0.16em 0 0.14em; vertical-align: -0.04em; overflow: hidden; background: #0d0d0d; }
+/* a chapter's marks in a row, white on the black, a hairline between */
+.ed-mk { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+.ed-mk img { display: block; object-fit: contain; }
+.ed-mk .mm { display: block; overflow: hidden; }
+.ed-mk .ru { bottom: 0; width: 1px; transform-origin: 50% 0; }
+/* the wire: a hairline with a dark edge, a pin on each picture with its project's name, and what they share on a pill */
+.ed-wire { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; overflow: visible; pointer-events: none; }
+.ed-wire path { fill: none; stroke-linecap: round; }
+.ed-wire .sh { stroke: rgba(0, 0, 0, 0.32); stroke-width: 3.2; }
+.ed-wire .ln { stroke: #fff; stroke-width: 1.3; }
+.ed-wire text { font-family: var(--sans); font-weight: 600; fill: #fff; }
+.ed-wire .nm { font-size: 10.5px; paint-order: stroke; stroke: rgba(0, 0, 0, 0.4); stroke-width: 3px; }
+.ed-wire .pv { font-size: 10px; letter-spacing: 0.85px; }
+/* a page of paper, the field's head down to the statement's top, and its type in ink */
+.ed-paper { position: absolute; left: 0; right: 0; top: 0; background: #F3F0ED; }
+.ed.pp { color: #111; }
+.ed.pp .ed-run .e.sf { color: rgba(0, 0, 0, 0.42); }
+.ed.pp .ed-mk .k { color: rgba(0, 0, 0, 0.52); }
+.ed.pp .ed-mk .ru { background: rgba(0, 0, 0, 0.2); }
+.ed.pp .ed-run .ip { background: #ddd8d2; }
+/* a press proof's corner marks */
+.ed-reg { position: absolute; width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; z-index: 2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17' fill='none' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='8.5' cy='8.5' r='3.5'/%3E%3Cpath d='M8.5 0v17M0 8.5h17'/%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* the lab is for looking at motion, so it plays; the site itself
+     stops on black (crossref2.js CVR) */
+}
+
+/* ── cut fourteen, bento (15 Nov 2026): cut twelve in the bento's
+   materials, while its concept is up (html[data-bt], fable.js look()).
+   The dark cards' warm charcoal where the field and its layers were
+   black (the press's plates stay on black, which their screen needs);
+   the card's 18px corner on the drum's frames and the big print, the
+   pictures' 12px on the desk recordings; the dot screen the press comes
+   in through; Worked With's rings behind a mark ── */
+@property --bt-dr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+html[data-bt] #field, html[data-bt] .ub-lay.k, html[data-bt] .ub-scrim { background: #2D2A26; }
+html[data-bt] .dm .f { background: #2D2A26; border-radius: 18px; }
+html[data-bt] .ub-print { border-radius: 18px; }
+html[data-bt] .ub-dk { border-radius: 12px !important; }
+html[data-bt] .pl { border-radius: 18px; }
+html[data-bt] .bt-dots { -webkit-mask: radial-gradient(circle, #000 var(--bt-dr), transparent calc(var(--bt-dr) + 0.75px)) 50% 50% / 8px 8px repeat;
+  mask: radial-gradient(circle, #000 var(--bt-dr), transparent calc(var(--bt-dr) + 0.75px)) 50% 50% / 8px 8px repeat; }
+.bt-rp { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.bt-rp i { position: absolute; left: 0; top: 0; display: block; will-change: transform, opacity; }
+.bt-rp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ── cut fifteen (16 Nov 2026): the band over a chapter break, one of the
+   bento's solid colours with its dots (fable.js band15), on top of the map ── */
+.bt-band { position: absolute; inset: 0; z-index: 8; overflow: hidden; pointer-events: none; clip-path: inset(0% 100% 0% 0%); }
+.bt-band i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+
+/* ── cut fifteen b (16 Nov 2026): the band opened by its dot zooming (fable.js
+   band15, zoom15), and the bigger dot screen ── */
+@property --bt-hr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.bt-band.bt-iris { -webkit-mask: radial-gradient(circle at var(--bt-hx) var(--bt-hy), transparent var(--bt-hr), #000 calc(var(--bt-hr) + 0.5px));
+  mask: radial-gradient(circle at var(--bt-hx) var(--bt-hy), transparent var(--bt-hr), #000 calc(var(--bt-hr) + 0.5px)); }
+.bt-zd { position: absolute; z-index: 9; display: block; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+html[data-bt="2"] .bt-dots { -webkit-mask-size: 14px 14px; mask-size: 14px 14px; }

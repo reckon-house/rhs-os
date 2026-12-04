@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper · the index as a document</title>
+<!-- an-paper · "Paper" · how a designer at Anthropic would set the index (29 Oct 2026).
+
+     The idea. The index as a document, not a dashboard: warm paper, Newsreader for the
+     few large words (the mark, seven questions, the six discipline words), Avenir Next at
+     12 to 13px on 1.5 leading for everything else. The left side is organised around the
+     questions a visitor arrives with, and each section is a plain answer in his own words.
+     The cross-reference lives in the margin, the way notes live in the margin of a book.
+
+     What got calmer. One measure instead of four masonry columns, so everything lines up.
+     Two faces, three sizes for data, no cards, boxes, pips, superscripts, bars or rules.
+     The sentences are set in ink as prose rather than in grey under a headline. The
+     pictures are twelve numbered figures in the margin (the six leads and six more), in
+     one frame, each with a caption (title, year), not tiles. The hover is a reading aid,
+     not a show: nothing moves, the rest steps back to 38%, and with prefers-reduced-motion
+     nothing even fades.
+
+     How density was kept. All 233 entries are on the page as hover and focus targets: the
+     six lines as prose with honest counts in words, the 31 studies as a chronology with
+     year and kind (the 14 years are the chronology's scale, so "Since when?" is answered
+     inside "What have you made?"), the 60 figures each beside the project it measures,
+     63 capabilities, 41 tools, 13 credits and the five About sentences. About three
+     screens at 1512x945.
+
+     The hover. Rest on (or tab to) any entry: it goes terracotta, a note appears in the
+     margin beside it listing the projects it touches (for a study: its picture, kind, year
+     and sentence), and every related line takes a terracotta bar in the margin. Keyboard
+     first: every entry is a link in reading order with a terracotta focus ring, focus
+     shows the same note, and the note is aria-live so it is read out.
+
+     Rules broken for the house, on purpose. A serif (Newsreader) beside Avenir Next; paper
+     #F4F2EC instead of white; one terracotta accent (#D97757) used only on state and in
+     the asterisk; the grey hover box replaced by margin marks; no wires at all (faint
+     curved arcs in the margin were tried in round two and tangled, so the marks do the
+     wires' job); new copy limited to the seven questions, "Fig." and the word "projects"
+     after a count.
+
+     Next. Let a click pin the note; set the four lead figures as pull quotes; try the
+     chronology at one study per line; wire "Ask" to his front desk. -->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<nav class="toc" aria-label="Index"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="paper.js"></script>
+</body>
+</html>

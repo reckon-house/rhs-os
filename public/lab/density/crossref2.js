@@ -2187,7 +2187,7 @@
      rotating/behind the text here? might be kinda cool if it lands on the
      black, sits for a few seconds then a fast motion/reel through 5 or 6
      images then pause back on the black...then maybe another 5 or 6
-     images then back to black"). ?cover=reel. At rest the field holds
+     images then back to black"). On by default; ?cover=off. At rest the field holds
      black, then cuts through six of one line's openers behind the
      statement, the line named small at the field's head, and cuts back to
      black; the next run is the next line's. Straight cuts, as the reels
@@ -2195,19 +2195,21 @@
      so no frame lands half drawn. Anything hovered, a room or a shelf
      open, a hidden tab, a phone or reduced motion: it stops on black ── */
   const CVR = (() => {
-    const cover = (new URLSearchParams(location.search).get("cover") || "").toLowerCase();
+    /* on by default since 15 Oct, his pick of Mix on the reel's motion;
+       ?cover=off for the plain black field */
+    const cover = (new URLSearchParams(location.search).get("cover") || "").toLowerCase(), on = cover !== "off";
     /* the film (22 Oct 2026, his "the desktop video is amazing! let's push
        it up"): the uber reel from the lab, cut twelve since 25 Oct (his
        notes on cut eleven's landings and chapter breaks; cut eleven
        played from 22 Oct) (/lab/cover-fable.html?c=uber12, his take
        uber12-1), rendered frame
        by frame without the statement, plays in the field at rest on a
-       desk, by default. ?cover=reel brings back the pictures cut below
-       (Mix), ?cover=off the plain black; on a phone's tab (H's glass) the
-       phone render plays (23 Oct, his "mobile version of this sizzle");
-       reduced motion or a data saver keeps the black */
-    const FILM = cover !== "reel" && cover !== "off" && !phone() && !(navigator.connection && navigator.connection.saveData);
-    if (!(FILM || cover === "reel") || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {} };
+       desk, by default; on a phone's tab (H's glass), its phone render
+       (23 Oct, his "mobile version of this sizzle"). ?cvx= or ?cover=reel
+       brings back the reels below, ?cover=off the plain black; reduced
+       motion or a data saver keeps the black */
+    const FILM = on && cover !== "reel" && !phone() && !new URLSearchParams(location.search).has("cvx") && !(navigator.connection && navigator.connection.saveData);
+    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {} };
     const HOLD = 3500, PER = 6;
     /* how a picture arrives (12 Oct, his "maybe it's a tiny bit too fast?
        or, do we work some quick transition in like faux reel has or some
@@ -2220,7 +2222,12 @@
        two like faux reel has?"): each run plays one of four sentences of
        moves, straight cuts between the moving ones and a burn in each, and
        goes back to black by the black coming up or by a cut */
-    const MODE = (() => { const q = (new URLSearchParams(location.search).get("cvx") || "").toLowerCase(); return ["cut", "wipe", "rise", "slide", "mix"].includes(q) ? q : "mix"; })();
+    /* and since 16 Oct, the six sizzles of cover-reel.js (his "let's put
+       together 5 or 6 options and then take a look at those"): reel,
+       words, credits, band, colour, sheet. A picker on the field's head
+       (this machine, or ?cvx= in the address) switches them live */
+    const XR = window.CoverReel || null;
+    let mode = (() => { const q = (new URLSearchParams(location.search).get("cvx") || "").toLowerCase(); return ["cut", "wipe", "rise", "slide", "mix"].includes(q) ? q : (XR && XR.id(q)) || "mix"; })();
     const MIX = [
       { ins: ["burn", "cut", "cut", "rise", "cut", "wipe"], out: "rise" },
       { ins: ["rise", "cut", "wipe", "cut", "burn", "cut"], out: "rise" },
@@ -2231,7 +2238,7 @@
     const EZS = { wipe: "cubic-bezier(0.45, 0, 0.2, 1)", rise: "cubic-bezier(0.2, 0.7, 0.2, 1)", slide: "cubic-bezier(0.7, 0, 0.15, 1)", burn: "cubic-bezier(0.72, 0, 0.18, 1)" };
     /* a straight cut is quicker among moving pictures than alone; a burn
        is Faux Reel's beat, 640ms */
-    const stepOf = (kind) => (kind === "cut" ? (MODE === "mix" ? 200 : 230) : kind === "burn" ? 640 : MOVE + STILL);
+    const stepOf = (kind) => (kind === "cut" ? (mode === "mix" ? 200 : 230) : kind === "burn" ? 640 : MOVE + STILL);
     /* when the picture under the new one can go: once the new one covers it */
     const coverAt = (kind) => (kind === "cut" ? 0 : kind === "burn" ? 200 : MOVE + 20);
     const enter = (kind, im, prev) => {
@@ -2347,7 +2354,7 @@
        images we have in the case studies"): a room's top picture, opaque
        and at least 2400px across */
     /* TAB: a run knows its line, so a phone wires the line's entry too (tabReel) */
-    const runs = () => (G.lines ? G.lines.items : []).map((o) => ({ name: nameOf(o), line: o.line, pics: shelfOrder(o).map((k) => ({ k, p: D.study(k) && D.study(k).top })).filter((x) => x.p && x.p.src && x.p.w >= 2400 && !x.p.alpha) }))
+    const runs = () => (G.lines ? G.lines.items : []).map((o) => { const ks = shelfOrder(o); return { name: nameOf(o), line: o.line, ks, pics: ks.map((k) => ({ k, p: D.study(k) && D.study(k).top })).filter((x) => x.p && x.p.src && x.p.w >= 2400 && !x.p.alpha) }; })
       .filter((r) => r.pics.length >= 3);
     /* a hero averages a megabyte, so the site asks the image service for
        the width the field draws it at (cover in a tall field draws it
@@ -2371,13 +2378,40 @@
       setTimeout(() => fin(im.complete && im.naturalWidth ? im : null), 3000);
       im.src = src;
     });
-    const clear = () => { if (TAB()) tabReel.run(null); if (film) film.halt(); box.classList.remove("on"); frames.replaceChildren(); name.textContent = ""; box.querySelectorAll(".cvr-k, .cvr-p, .cvr-w").forEach((x) => x.remove()); };
+    const clear = () => { if (TAB()) tabReel.run(null); if (XR) XR.halt(); if (film) film.halt(); box.classList.remove("on"); frames.replaceChildren(); name.textContent = ""; box.querySelectorAll(".cvr-k, .cvr-p, .cvr-w").forEach((x) => x.remove()); };
     const stop = () => { live = false; gen++; clearTimeout(t); t = null; clear(); };
-    const later = () => { clearTimeout(t); t = setTimeout(run, HOLD); };
+    const sizzle = () => (XR ? XR.get(mode) : null);
+    /* a sizzle's next run is planned the same way twice, so its pictures
+       can be fetched and decoded during the black before it */
+    const planOf = (X, R) => X.plan({ R, r: R[li % R.length], n: li, lap, study: D.study, title: D.title, year: D.year });
+    const later = () => {
+      clearTimeout(t); const X = sizzle();
+      if (X) { try { const R = runs(); if (R.length) (planOf(X, R).pics || []).forEach((x) => load(srcOf(x.p))); } catch (e) { /* plans again when it plays */ } }
+      t = setTimeout(run, X ? X.hold : HOLD);
+    };
     const run = async () => {
       const my = ++gen; if (!ok()) { stop(); return; }
       if (film) { film.run(my); return; }
       const R = runs(); if (!R.length) return;
+      const X = sizzle();
+      if (X) {
+        const rr = R[li % R.length];
+        const P = planOf(X, R); li++; if (li % R.length === 0) lap++;
+        const pics = P.pics || [];
+        const got = await Promise.all(pics.map((x) => load(srcOf(x.p))));
+        if (my !== gen) return;
+        if (!ok()) { stop(); return; }
+        pics.forEach((x, i) => { x.im = got[i]; });
+        P.pics = pics.filter((x) => x.im);
+        if (P.groups) P.groups.forEach((g) => { g.pics = g.pics.filter((x) => x.im); });
+        if (pics.length && P.pics.length < 3) { later(); return; }
+        box.classList.add("on");
+        if (TAB()) tabReel.run(rr, P.pics.map((x) => x.k));
+        try { await X.play(box, P); } catch (e) { if (window.console) console.warn("cover sizzle", e); }
+        if (my !== gen) return;
+        clear(); if (ok()) later(); else stop();
+        return;
+      }
       const r = R[li % R.length]; li++; if (li % R.length === 0) lap++;
       /* each lap starts a line's run further along its studies, so a run is seldom the same six twice */
       const start = (lap * PER) % r.pics.length, order = [], pick = [];
@@ -2396,7 +2430,7 @@
       name.textContent = r.name;
       box.classList.add("on");
       if (TAB()) tabReel.run(r, iks);
-      const plan = MODE === "mix" ? MIX[(li - 1) % MIX.length] : { ins: ims.map(() => MODE), out: MODE };
+      const plan = mode === "mix" ? MIX[(li - 1) % MIX.length] : { ins: ims.map(() => mode), out: mode };
       let at = 0;
       ims.forEach((im, i) => {
         const kind = plan.ins[i] || "cut";
@@ -2419,9 +2453,26 @@
       }, at);
     };
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (ok()) { live = true; later(); } });
+    /* the picker: on this machine, or with ?cvx= in the address. A pick
+       plays at once and goes in the address, so a reload keeps it */
+    const playNow = () => { if (!ok()) return; stop(); live = true; run(); };
+    if (XR && !film && (LOCAL || new URLSearchParams(location.search).has("cvx"))) XR.picker({
+      get: () => mode,
+      set: (m) => {
+        mode = m;
+        try { const u = new URL(location.href); u.searchParams.set("cvx", m); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) { /* no address */ }
+        playNow();
+      },
+      play: playNow,
+    });
     return {
       /* the field at rest or not, from render */
       sync(rest) {
+        if (XR) XR.rest(rest && !phone());
+        /* a sizzle works on the statement it found, so a fresh one (a
+           resize, a hover that kept the rest) stops it and starts the
+           black's clock again */
+        if (rest && live && XR && XR.playing()) { stop(); live = true; later(); return; }
         if (rest && !live) { live = true; later(); }
         else if (!rest && live) stop();
       },

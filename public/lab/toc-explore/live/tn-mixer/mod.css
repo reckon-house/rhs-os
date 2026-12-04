@@ -1,0 +1,205 @@
+/* TN-MIXER (31 Oct 2026, the Mixer lane; spacing page added 31 Oct
+   evening on his "can the mixer give me options to tweaking the padding
+   in these sections as well? above, below, with each individual box and
+   section too"): the fine-tuning itself, as a panel.
+
+   The idea in a sentence: the live page is the base model and its type
+   sizes, weight, leading and spacing are parameters on sliders, so a tune
+   is set by hand, read as a table, sent as a link and handed over as
+   plain CSS.
+
+   How it works. mod.js builds a small fixed panel (#mx, bottom right,
+   256px, over the cover, never over #idx; H hides it) with two pages:
+   Type (eleven sliders) and Space (twenty-five). Each slider sets one
+   custom property on <html> and the rules below map every live selector
+   to them, each with the live value as its fallback. The rules are gated
+   on html[data-mx], which mod.js sets only when a state is stored: with
+   nothing stored not one rule applies and the page is the live page to
+   the pixel. The six words and the lead titles are fitted by crossref2.js
+   (fitE sets --fl on html and probes the names with an inline --fl;
+   fitFeat sets the titles' font-size inline), so those two are gated on
+   their own attribute (html[data-mx-words], html[data-mx-lead]) and the
+   titles take !important. After a change mod.js calls XREF.fit() (fitE,
+   packE, the cell grid) and XREF.rewire(), throttled to one every 120ms.
+   State: localStorage["tn-mixer"] as JSON of the knobs set, and ?tune=
+   <the same JSON> in the address (a link's state wins over the stored one
+   and is then stored). Copy CSS writes the knobs that differ from live as
+   a plain stylesheet (the live selectors, concrete values, no --mx
+   variables) to the clipboard and a textarea; Copy link copies the
+   address. Double-click a knob's name to put that one back to live.
+
+   The Type page (live value, range):
+     Words       26px (fitE, cap 26)     20 to 56     .e.el --fl → .t, .nr, .cnt lift
+     Lead titles 22px (fitFeat, cap 26)  14 to 30     .e.ef .t !important; the reels' titles (.e.ereel .t, live 17/700) follow it
+     Years       21px                    14 to 28     .e.ey .t
+     Figures     34px                    20 to 44     .e.efig .fn
+     Lead caps   15px                    11 to 18     .e.ecap:not(.ecrd)
+     Lists       11px (--fs)             10 to 13     #idx font-size (work rows, runs, tools, credits)
+     Sentences   12px                    10 to 14     .e .dk
+     Labels      11px                    8 to 12      h2.eh, .kk.caps, .cr.caps
+     Big weight  600                     500 to 800   .e.el .t, .e.ef .t, .e.ey .t, .e.efig .fn
+     Leading     1.45                    1.25 to 1.7  .e .dk line-height
+     Picture     own (--r per card)      1.2 to 1.6   .e.ef .th.fth aspect-ratio
+
+   The Space page. Sections (the air around a block):
+     Mark to index   26px   0 to 60     .ixtop margin-bottom
+     Column gap      20px   0 to 48     #idx --eg (columns, rules, box highlight, cell grid)
+     Section gap     50px   16 to 96    .ecol gap
+     Card to card    -8px   -24 to 32   .ecol > .c-feat + .c-feat margin-top (the second lead card under a card)
+     Label below     14px   0 to 32     .grp h2.eh margin-bottom (the label to its first row)
+     Lead to run     16px   0 to 40     .ecaps, .etools margin-bottom (the lead capabilities or tools to the run)
+     Figs to run     24px   0 to 48     .ebig margin-bottom (the big figures to the run)
+   Rows (each kind of box: the air under it, and the gap inside it):
+     Line below      19px   0 to 40     .e.el padding-bottom (box foot --bb follows, 5px less)
+     Line gap        10px   0 to 24     .e.el .dk margin-top (word to sentence)
+     Picture below   11px   0 to 24     .e.ef .th.fth margin-bottom (picture to title)
+     Card gap         8px   0 to 20     .e.ef .nr + .dk margin-top (title to sentence)
+     Card kind        7px   0 to 20     .e.ef .cr margin-top (sentence to kind line)
+     Work below       7px   0 to 20     .e.ew padding-bottom (--bb follows, 2px less)
+     Year below       2px   0 to 16     .e.ey padding-bottom (--bb follows, 1px more)
+     About below     13px   0 to 32     .e.ea:not(.ereel) padding-bottom (--bb follows, 3px less)
+     About gap        3px   0 to 16     .e.ea:not(.ereel) .dk margin-top
+     Figure between  24px   8 to 48     .e.efig + .e.efig margin-top
+     Figure gap       7px   0 to 20     .e.efig .dk margin-top
+     Cap below        5px   0 to 20     .e.ecap:not(.ecrd) padding-bottom (--bb follows, 1px less)
+     Tool below      10px   0 to 24     .e.etool padding-bottom (--bb follows, 3px less)
+     Tool bar         4px   0 to 12     .e.etool .bar margin-top
+     Credit rows      6px   0 to 16     .e.ecap.ecrd padding (live .55em / .6em of 11px)
+     Run leading     1.5    1.1 to 2.2  .erun line-height (the capability, tool and figure runs; the cell grid follows)
+     Reel around     16px   0 to 40     .grp.ec .e.ereel margin-top, margin-bottom 2px more (a first reel under a label keeps 2px)
+     Reel gap        10px   0 to 24     .e.ereel .rl margin-bottom (reel to title)
+   Where a row's padding changes, the hover box's foot (--bb) moves with
+   it, so the lit box keeps the same paper under the words as live.
+
+   The presets (words, lead, years, figs, caps, lists, sentences, labels,
+   weight, leading, column gap, section gap, picture), Type knobs only;
+   a preset replaces the whole state, the Space knobs included:
+     Live   26  22  21  34  15  11    12    11  600  1.45  20  50  own
+     Loud   30  22  24  42  14  10.5  11    10  700  1.40  20  56  own
+     Quiet  20  16  15  20  12  11.5  11.5  11  700  1.45  20  44  own
+     Air    26  22  21  34  15  11    11.5  11  600  1.55  32  72  own
+     Tight  24  20  19  30  14  10.5  11    10  600  1.32  14  32  1.5
+     Yours  his own tune of 31 Oct evening, every knob (see live/tn-jeremy/mod.css)
+   Loud's words stop at 30: "Campaigns" with its count fills the first
+   column at 29.3px (1512) and the names are set nowrap, so anything
+   larger runs into the gutter; the lead titles stop at 22 for the same
+   reason ("personalization" fits to 22.3px).
+
+   Rough: past the column's fit the page shows it honestly (words into the
+   gutter above 29.3px at 1512, lead titles breaking mid-name above 22.3px;
+   rules on the text at column gap 0). With a state stored the page paints
+   live first and retunes once mod.js runs, a short flash on load. The
+   masonry packs by measured height, so a spacing change can move a
+   section to another column, as a resize does on the live page.
+
+   Next: a row's "above" as padding-top where he wants it (the box's head
+   --bt would follow); the counts (9px) and the kind lines (9.5px); a
+   second row of presets he saves himself. */
+
+/* ── the mapping: every live selector read from a property on html,
+   the live value as the fallback, nothing applied until html[data-mx] ── */
+html[data-mod="tn-mixer"][data-mx] #idx { font-size: var(--mx-list, var(--fs)); --eg: var(--mx-eg, 20px); }
+html[data-mod="tn-mixer"][data-mx] #idx .ecol { gap: var(--mx-gap, 50px); }
+html[data-mod="tn-mixer"][data-mx-words] #idx .e.el { --fl: var(--mx-words); }
+html[data-mod="tn-mixer"][data-mx-lead] #idx .e.ef .t { font-size: var(--mx-lead) !important; }
+/* the reels (the special cards under Tools, Capabilities and Worked With) take the lead titles' size and set */
+html[data-mod="tn-mixer"][data-mx-lead] #idx .e.ereel .t { font-size: var(--mx-lead); letter-spacing: -0.04em; line-height: 0.98; text-wrap: balance; }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ey .t { font-size: var(--mx-years, 21px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.efig .fn { font-size: var(--mx-figs, 34px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ecap:not(.ecrd) { font-size: var(--mx-caps, 15px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e .dk { font-size: var(--mx-dk, 12px); line-height: var(--mx-lh, 1.45); }
+html[data-mod="tn-mixer"][data-mx] #idx :is(.grp h2.eh, .e .kk.caps, .e .cr.caps) { font-size: var(--mx-labels, 11px); }
+html[data-mod="tn-mixer"][data-mx] #idx :is(.e.el .t, .e.ef .t, .e.ereel .t, .e.ey .t, .e.efig .fn) { font-weight: var(--mx-weight, 600); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ef .th.fth { aspect-ratio: var(--mx-ratio, var(--r, 1.4)); }
+
+/* ── the Space page: sections, then each kind of row; the hover box's
+   foot (--bb) follows a row's padding so the lit box keeps live's paper ── */
+html[data-mod="tn-mixer"][data-mx][data-ix="e"] .ixtop { margin-bottom: var(--mx-top, 26px); }
+html[data-mod="tn-mixer"][data-mx][data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: var(--mx-cc, -8px); }
+html[data-mod="tn-mixer"][data-mx] #idx .grp h2.eh { margin-bottom: var(--mx-hb, 14px); }
+html[data-mod="tn-mixer"][data-mx] #idx :is(.ecaps, .etools) { margin-bottom: var(--mx-run, 16px); }
+html[data-mod="tn-mixer"][data-mx] #idx .ebig { margin-bottom: var(--mx-figrun, 24px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.el { padding-bottom: var(--mx-el, 19px); --bb: calc(var(--mx-el, 19px) - 5px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.el .dk { margin-top: var(--mx-elg, 10px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ef .th.fth { margin-bottom: var(--mx-pic, 11px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ef .nr + .dk { margin-top: var(--mx-efg, 8px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ereel .dk { margin-top: var(--mx-efg, 6px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ef .cr { margin-top: var(--mx-efk, 7px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ew { padding-bottom: var(--mx-ew, 7px); --bb: calc(var(--mx-ew, 7px) - 2px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ey { padding-bottom: var(--mx-ey, 2px); --bb: calc(var(--mx-ey, 2px) + 1px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ea:not(.ereel) { padding-bottom: var(--mx-ea, 13px); --bb: calc(var(--mx-ea, 13px) - 3px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ea:not(.ereel) .dk { margin-top: var(--mx-eag, 3px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.efig + .e.efig { margin-top: var(--mx-fig, 24px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.efig .dk { margin-top: var(--mx-figg, 7px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ecap:not(.ecrd) { padding-bottom: var(--mx-cap, 5px); --bb: calc(var(--mx-cap, 5px) - 1px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.etool { padding-bottom: var(--mx-tool, 10px); --bb: calc(var(--mx-tool, 10px) - 3px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.etool .bar { margin-top: var(--mx-bar, 4px); }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ecap.ecrd { padding-top: var(--mx-crd, 0.55em); padding-bottom: calc(var(--mx-crd, 0.55em) + 0.05em); }
+html[data-mod="tn-mixer"][data-mx] #idx .erun { line-height: var(--mx-rl, 1.5); }
+html[data-mod="tn-mixer"][data-mx] #idx .grp.ec .e.ereel { margin-top: var(--mx-reel, 16px); margin-bottom: calc(var(--mx-reel, 16px) + 2px); }
+html[data-mod="tn-mixer"][data-mx] #idx .grp.ec h2.eh + .e.ereel { margin-top: 2px; }
+html[data-mod="tn-mixer"][data-mx] #idx .e.ereel .rl { margin-bottom: var(--mx-reelg, 10px); }
+
+/* ── the panel: paper, a hairline, Avenir 11px; over the cover side at
+   the bottom right, above the wires (6) and the stage (5), under a
+   flyer (60); outside #idx, so nothing in it is an entry ── */
+html[data-mod="tn-mixer"] #mx { position: fixed; right: calc(var(--m) + 16px); bottom: calc(var(--m) + 16px); z-index: 30; width: 256px; max-height: calc(100vh - 2 * (var(--m) + 16px)); overflow: auto; overscroll-behavior: contain; box-sizing: border-box;
+  padding: 10px 12px 11px; border: 1px solid var(--hair); border-radius: var(--pr, 4px); background: var(--paper); color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 24px rgba(0, 0, 0, 0.1);
+  font-family: var(--sans); font-size: 11px; font-weight: 400; line-height: 1.3; letter-spacing: 0; -webkit-font-smoothing: antialiased; user-select: none; }
+html[data-mod="tn-mixer"] #mx.off { display: none; }
+html[data-mod="tn-mixer"] #mx * { box-sizing: border-box; }
+html[data-mod="tn-mixer"] #mx button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+
+html[data-mod="tn-mixer"] #mx .mx-h { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 7px; }
+html[data-mod="tn-mixer"] #mx .mx-h b { font-weight: 600; }
+html[data-mod="tn-mixer"] #mx .mx-h .mx-hide { color: var(--grey); font-weight: 500; }
+html[data-mod="tn-mixer"] #mx .mx-h .mx-hide:hover { color: var(--ink); }
+
+/* the presets: five words on one line, the one in force in ink */
+html[data-mod="tn-mixer"] #mx .mx-p { display: flex; gap: 12px; padding: 0 0 8px; margin: 0 0 7px; border-bottom: 1px solid var(--hair); }
+html[data-mod="tn-mixer"] #mx .mx-p button { color: var(--grey); font-weight: 500; }
+html[data-mod="tn-mixer"] #mx .mx-p button:hover { color: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-p button.on { color: var(--ink); font-weight: 600; box-shadow: 0 1px 0 var(--ink); }
+
+/* the pages: Type and Space, two words under the presets, the open one in ink */
+html[data-mod="tn-mixer"] #mx .mx-tabs { display: flex; gap: 12px; margin: 0 0 7px; }
+html[data-mod="tn-mixer"] #mx .mx-tabs button { color: var(--grey); font-weight: 500; }
+html[data-mod="tn-mixer"] #mx .mx-tabs button:hover { color: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-tabs button.on { color: var(--ink); font-weight: 600; box-shadow: 0 1px 0 var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-tabs .mx-k { margin-left: auto; color: var(--grey); }
+html[data-mod="tn-mixer"] #mx .mx-pg[hidden] { display: none; }
+/* a group's name, small, over its rows */
+html[data-mod="tn-mixer"] #mx .mx-gn { margin: 0 0 3px; color: var(--grey); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* a row: the knob's name, its slider on a hairline with a tick where the
+   live value sits, its reading tabular at the right; a reading that
+   differs from live is set in ink, one at live stays grey */
+html[data-mod="tn-mixer"] #mx .mx-g { display: block; }
+html[data-mod="tn-mixer"] #mx .mx-g + .mx-g { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--hair); }
+html[data-mod="tn-mixer"] #mx .mx-r { display: grid; grid-template-columns: 82px minmax(0, 1fr) 34px; align-items: center; column-gap: 8px; height: 19px; }
+html[data-mod="tn-mixer"] #mx .mx-l { color: var(--grey); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; }
+html[data-mod="tn-mixer"] #mx .mx-r.set .mx-l { color: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-s { position: relative; height: 14px; }
+html[data-mod="tn-mixer"] #mx .mx-s i { position: absolute; top: 4px; left: calc(4px + (100% - 9px) * var(--at, 0)); width: 1px; height: 6px; background: rgba(0, 0, 0, 0.3); pointer-events: none; }
+html[data-mod="tn-mixer"] #mx .mx-s input { position: absolute; inset: 0; width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; }
+html[data-mod="tn-mixer"] #mx .mx-s input:focus { outline: none; }
+html[data-mod="tn-mixer"] #mx .mx-s input::-webkit-slider-runnable-track { height: 1px; background: rgba(0, 0, 0, 0.2); border: 0; }
+html[data-mod="tn-mixer"] #mx .mx-s input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 9px; height: 9px; margin-top: -4px; border: 0; border-radius: 50%; background: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-s input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-s input::-moz-range-track { height: 1px; background: rgba(0, 0, 0, 0.2); border: 0; }
+html[data-mod="tn-mixer"] #mx .mx-s input::-moz-range-thumb { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-v { text-align: right; color: var(--grey); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html[data-mod="tn-mixer"] #mx .mx-r.set .mx-v { color: var(--ink); font-weight: 600; }
+
+/* the foot: Copy CSS, Copy link; the stylesheet in a textarea under them */
+html[data-mod="tn-mixer"] #mx .mx-f { display: flex; gap: 6px; margin: 9px 0 0; padding: 9px 0 0; border-top: 1px solid var(--hair); }
+html[data-mod="tn-mixer"] #mx .mx-f button { padding: 3px 8px 4px; border: 1px solid rgba(0, 0, 0, 0.22); border-radius: 3px; font-weight: 600; line-height: 1.2; }
+html[data-mod="tn-mixer"] #mx .mx-f button:hover { border-color: var(--ink); }
+html[data-mod="tn-mixer"] #mx .mx-f button.did { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+html[data-mod="tn-mixer"] #mx .mx-f .mx-n { margin-left: auto; align-self: center; color: var(--grey); }
+html[data-mod="tn-mixer"] #mx textarea.mx-t { display: block; width: 100%; height: 132px; margin: 8px 0 0; padding: 6px 7px; border: 1px solid var(--hair); border-radius: 3px; resize: vertical;
+  background: #FAFAF9; color: var(--ink); font-family: var(--sans); font-size: 10px; line-height: 1.35; white-space: pre; overflow: auto; user-select: text; }
+html[data-mod="tn-mixer"] #mx textarea.mx-t:focus { outline: none; border-color: rgba(0, 0, 0, 0.3); }
+html[data-mod="tn-mixer"] #mx textarea.mx-t[hidden] { display: none; }

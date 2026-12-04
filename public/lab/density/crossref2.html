@@ -320,6 +320,22 @@ if (/[?&]at=index\b/.test(location.search)) document.documentElement.classList.a
    any other tweaks that might be left") */
 if (/[?&]lab\b/.test(location.search)) document.documentElement.dataset.lab = "";
 document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.search) || [0, "d"])[1]).toLowerCase();</script>
+<!-- THE BENTO (4 Dec 2026, his "i've made a million changes to the site - it's time to push it live as-is!"):
+     the index is the bento from the lab (public/lab/toc-explore/bento/live.html), his picks as the defaults:
+     Transit x Dots, Accents, the right side in the bento skin, one step lighter. Phones and narrow windows
+     (under 900px) keep the index as it was; the bento was never tuned for a phone. ?bento=0 turns it off,
+     ?deck shows the Motion toolbar -->
+<script>(function () { var q = new URLSearchParams(location.search), H = document.documentElement;
+  var on = q.get("bento") !== "0" && (q.get("bento") === "1" || (innerWidth >= 900));
+  if (!on) return; window.BENTO_HOME = true; H.classList.add("bento-home");
+  H.dataset.bentoLook = "td"; H.dataset.bentoTone = "accents";
+  H.dataset.look = q.get("look") || "td";
+  if (q.get("skin") !== "0") H.classList.add("bskin");
+  var css = ["/lab/toc-explore/bento/bento.css", "/lab/toc-explore/bento/looks/looks.css", "/lab/toc-explore/bento/looks/transit.css", "/lab/toc-explore/bento/looks/hifi.css", "/lab/toc-explore/bento/looks/dots.css", "/lab/toc-explore/bento/looks/sleeves.css", "/lab/toc-explore/bento/looks/mix.css", "/lab/toc-explore/bento/looks/td.css", "/lab/toc-explore/bento/looks/td-fit.css", "/lab/toc-explore/bento/live-bridge.css", "/lab/toc-explore/bento/live-skin.css", "/lab/toc-explore/bento/depth.css", "/lab/toc-explore/bento/figs.css", "/lab/toc-explore/bento/work-open.css", "/lab/toc-explore/bento/hi.css", "/lab/toc-explore/bento/nums.css", "/lab/toc-explore/bento/open-lists.css", "/lab/toc-explore/bento/xk-skin.css", "/lab/toc-explore/bento/loader.css", "/lab/toc-explore/bento/fit-bottom.css", "/lab/toc-explore/bento/weights.css"];
+  if (q.get("weight") !== "full") css.push("/lab/toc-explore/bento/weights.css");
+  css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
+  if (!q.has("deck")) document.write("<style>.mo { display: none !important; }</style>");
+})();</script>
 </head>
 <body>
 <!-- THE PLAIN INDEX, the board's: the index is drawn by script, so a fetcher
@@ -357,6 +373,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <script src="/lab/density/chapters.js" onerror="this.remove()"></script>
 <script src="/lab/density/edits.js" onerror="this.remove()"></script>
 <script src="/lab/density/signal.js" onerror="this.remove()"></script>
+<!-- the cover's sizzles (16 Oct 2026): six ?cvx= options beside Mix, and their picker -->
+<script src="/lab/density/cover-reel.js" onerror="this.remove()"></script>
 <!-- Signal's drafts, for his read only (6 Oct 2026): /?drafts#study/signal-drafts.
      The file is built by npm run signal and ignored by git, so it never ships -->
 <script>if (/[?&]drafts\b/.test(location.search)) document.write('<script src="/lab/density/signal-drafts.js" onerror="this.remove()"><\/script>');</script>
@@ -365,6 +383,14 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
      index and the glass -->
 <script src="/lab/density/phone-tab.js"></script>
 <script src="/lab/density/burn.js"></script>
+<!-- the bento, after the homepage's own scripts (see THE BENTO in the head); written only when it is on -->
+<script>if (window.BENTO_HOME) {
+/* the bento's host, in the homepage's index */
+(function () { const i = document.getElementById('idx'); const t = document.createElement('div'); t.className = 'toc'; t.id = 'toc';
+  t.innerHTML = '<div class="top"><div class="mark">Reckon*House</div></div><div class="bx" id="bx"></div>'; i.appendChild(t);
+  const fx = document.createElement('div'); fx.className = 'bx-fx'; fx.id = 'fx'; document.body.appendChild(fx); })();
+  ["/lab/toc-explore/kit/toc-data.js", "/lab/toc-explore/kit/xref.js", "/lab/toc-explore/bento/live-stage-stub.js", "/lab/toc-explore/bento/motion.js", "/lab/toc-explore/bento/looks/looks.js", "/lab/toc-explore/bento/looks/transit.js", "/lab/toc-explore/bento/looks/hifi.js", "/lab/toc-explore/bento/looks/dots.js", "/lab/toc-explore/bento/looks/sleeves.js", "/lab/toc-explore/bento/looks/mix.js", "/lab/toc-explore/bento/looks/td.js", "/lab/toc-explore/bento/figs.js", "/lab/toc-explore/bento/hi.js", "/lab/toc-explore/bento/open-lists.js", "/lab/toc-explore/bento/bento.js", "/lab/toc-explore/bento/moves.js", "/lab/toc-explore/bento/live-bridge.js", "/lab/toc-explore/bento/depth.js", "/lab/toc-explore/bento/work-open.js", "/lab/toc-explore/bento/open-order.js", "/lab/toc-explore/bento/nums.js", "/lab/toc-explore/bento/deck-tidy.js", "/lab/toc-explore/bento/fit-bottom.js", "/lab/toc-explore/bento/open-life.js", "/lab/toc-explore/bento/xk-skin.js", "/lab/toc-explore/bento/loader.js"].forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+}</script>
 <!-- the type tweaks panel (27 Sept): a lab tool, the "Type" button at the foot;
      loaded only with the lab flag, so a visitor never sees it -->
 <script>if ("lab" in document.documentElement.dataset) { const s = document.createElement("script"); s.src = "/lab/density/tweaks.js"; document.body.appendChild(s); }</script>

@@ -1,0 +1,53 @@
+/* IN-PANEL: a small instrument panel at the head of the first column that
+   reads whatever you rest on. Ink and the site's greys only; no accent.
+   See mod.js for the idea. */
+html[data-mod="in-panel"] #idx .in-panel { --ip: rgba(0, 0, 0, 0.22); padding: 10px 0 0; border-top: 1px solid var(--ink); }
+html[data-mod="in-panel"] #idx .in-panel svg { display: block; overflow: visible; }
+
+/* ── the dial of the six disciplines: a hairline ring, six positions, a
+   spoke from the hub for each line drawn to its count (at rest) or to its
+   share of the rested entry's studies; the needle swings to the line the
+   entry belongs to most and shows only while something is rested on ── */
+html[data-mod="in-panel"] #idx .in-panel .ipa { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; align-items: center; }
+html[data-mod="in-panel"] #idx .in-panel .dial { width: 48px; height: 48px; }
+html[data-mod="in-panel"] #idx .in-panel .ring { fill: none; stroke: var(--ip); stroke-width: 1; }
+html[data-mod="in-panel"] #idx .in-panel .tk { stroke: var(--ip); stroke-width: 1; }
+html[data-mod="in-panel"] #idx .in-panel .sp { stroke: var(--ip); stroke-width: 1.25; transition: stroke-dashoffset 0.55s var(--ease), stroke 0.25s ease; }
+html[data-mod="in-panel"] #idx .in-panel.live .sp { stroke: var(--ink); }
+html[data-mod="in-panel"] #idx .in-panel .nd { stroke: var(--ink); stroke-width: 1.25; opacity: 0; transform-origin: 24px 24px;
+  transition: transform 0.6s var(--ease), opacity 0.25s ease; }
+html[data-mod="in-panel"] #idx .in-panel.live .nd { opacity: 1; }
+html[data-mod="in-panel"] #idx .in-panel .hub { fill: var(--ink); }
+html[data-mod="in-panel"] #idx .in-panel .names { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, 15px); grid-template-columns: 1fr 1fr; column-gap: 6px; }
+html[data-mod="in-panel"] #idx .in-panel .nm { font-size: 8.5px; font-weight: 600; letter-spacing: -0.005em; line-height: 15px;
+  color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.2s ease; }
+html[data-mod="in-panel"] #idx .in-panel.live .nm { color: rgba(0, 0, 0, 0.2); }
+html[data-mod="in-panel"] #idx .in-panel.live .nm.lit { color: var(--ink); }
+
+/* ── the counter and the clock: a two-digit window that rolls to the
+   count of studies over the whole (/31), and a 300° clock of the fourteen
+   years, a tick each, the years in play drawn longer and in ink, the hand
+   at the latest ── */
+html[data-mod="in-panel"] #idx .in-panel .ipb { display: flex; justify-content: space-between; align-items: flex-end; margin: 10px 0 0; padding: 10px 0 12px;
+  border-top: 1px solid var(--hair); }
+html[data-mod="in-panel"] #idx .in-panel .odo { display: flex; align-items: flex-end; margin-left: -0.03em; font-size: 28px; font-weight: 400; letter-spacing: -0.03em; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--ink); }
+html[data-mod="in-panel"] #idx .in-panel .od { display: block; height: 1em; overflow: hidden; }
+html[data-mod="in-panel"] #idx .in-panel .od i { display: block; font-style: normal; transform: translateY(calc(var(--n, 0) * -1em)); transition: transform 0.5s var(--ease); }
+html[data-mod="in-panel"] #idx .in-panel .od b { display: block; height: 1em; line-height: 1; font-weight: 400; }
+html[data-mod="in-panel"] #idx .in-panel .of { margin: 0 0 1px 4px; font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; line-height: 1; color: var(--grey); }
+html[data-mod="in-panel"] #idx .in-panel .ck { display: flex; flex-direction: column; align-items: center; }
+html[data-mod="in-panel"] #idx .in-panel .clock { width: 40px; height: 40px; }
+html[data-mod="in-panel"] #idx .in-panel .arc { fill: none; stroke: var(--ip); stroke-width: 1; }
+html[data-mod="in-panel"] #idx .in-panel .yt { stroke: var(--ip); stroke-width: 1; transition: stroke-dashoffset 0.4s var(--ease), stroke 0.2s ease; }
+html[data-mod="in-panel"] #idx .in-panel.live .yt.on { stroke: var(--ink); }
+html[data-mod="in-panel"] #idx .in-panel .hd { stroke: var(--ink); stroke-width: 1.25; opacity: 0; transform-origin: 20px 20px;
+  transition: transform 0.6s var(--ease), opacity 0.25s ease; }
+html[data-mod="in-panel"] #idx .in-panel.live .hd { opacity: 1; }
+html[data-mod="in-panel"] #idx .in-panel .yr { margin: 5px 0 0; font-size: 8.5px; font-weight: 600; letter-spacing: 0.04em; line-height: 1; color: var(--grey);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+html[data-mod="in-panel"] #idx .in-panel.live .yr { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="in-panel"] #idx .in-panel :is(.sp, .nd, .nm, .od i, .yt, .hd) { transition: none; }
+}

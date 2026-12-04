@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ap-rows · Rows</title>
+<!--
+ap-rows, "Rows" (8 Nov 2026, BRIEF-10, the App meets editorial lane).
+
+The idea. The whole index is result rows (references 4 and 9): a number,
+the name large, the kind and year small, a picture that slides out of the
+row when you rest on it, an arrow. The rows are grouped in sections that
+open the way the rooms' sections do, with a square-bullet label and the
+section's number set as a giant Bodoni numeral in light grey (reference
+1's page numerals), and a thin running head at the top carries the
+section numbers 01 to 09, lighting as you pass them, each a button that
+scrolls there (the rooms' bar). What I Make is six big rows whose lead
+picture slides out beside the name. Selected work is the rooms' cover
+grammar, each feature with its disciplines as tags joined by a connector
+line (reference 4: a box, then pills). The three long lists (Figures,
+Capabilities, Tools) are accordions; while one is closed, resting on any
+entry prints how many of its rows the hover reaches, as a count on the
+closed head, so the cross-reference still shows through. Years is a
+scrubber: drag it and the index lights what was made that year, the
+right side becomes the year, and the count of work that year is the
+Bodoni readout.
+
+Room traits used: the 34px margin, the two-tone statement, 13px body,
+10.5px grey caps, hairline rows, pictures edge to edge, the running head
+bar with section numbers, the study's own fill as the ground of a
+feature while it is rested on.
+
+Controls (real buttons and one range input, keyboard-reachable): the
+running head's section numbers; Open / Close on the three accordions and
+on the five About rows (their ledes); the year scrubber (arrow keys step
+it). One-word labels added: Open, Close.
+
+Motion: rows rise in as they enter (scroll-driven); a picture slides
+out of its row on hover; the name steps right with the arrow; accordions
+open on a height; the scrubber's readout counts; the running head's
+numbers light. prefers-reduced-motion stops all of it.
+
+Every entry is still here. All 233 carry data-key: 6 disciplines as the
+big rows, 31 studies as rows (and six of them again as features; Work
+labels, never titles), 14 years along the scrubber, 5 About rows, 60
+figures (four as big figures, the rest as compact rows), 63 capabilities
+(five lead tags, two cards, the rest as compact rows), 41 tools (one card,
+four bars, the rest as compact rows), 13 credits as compact rows. What
+starts hidden: the bodies of the Figures, Capabilities and Tools
+accordions (164 entries); Open on each head shows them, and a closed
+head prints how many of its rows a hover reaches.
+
+Faces: Avenir Next 400 to 700 (frame.css); Bodoni Moda (kit/fonts.css,
+OFL) for the section numerals and the scrubber's readout. No system faces.
+
+Flip (?flip=1): the running head and every row mirror (number on the
+outer edge, picture and arrow on the gutter side, text set right), the
+giant numerals move to the right, the scrubber runs right to left.
+
+Next: let a row open in place into its room's first screen, and let the
+scrubber's thumb carry the year's lead picture.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="rows.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="rows.js"></script>
+</body>
+</html>

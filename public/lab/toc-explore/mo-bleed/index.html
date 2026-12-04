@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mo-bleed · Bleeds</title>
+<!--
+mo-bleed, "Bleeds" (8 Nov 2026, BRIEF-10, the Motion and bleed lane).
+
+The idea. The six disciplines are the sections, and each one opens the way
+a room opens: a plate. The lead study's picture fills the width of the half
+at the size its pixels allow (the full 1536px file, so 748 CSS px is honest),
+set on the study's own colour as the ground, with the discipline word huge
+across it, crossing the picture's lower edge the way the letters cross the
+portrait in reference 3. The word and the picture move at different speeds
+as you scroll (scroll-driven css on the plate's view timeline: the picture
+drifts at about a tenth of the scroll, the word rises at about half),
+the count is a Bodoni numeral in the corner, and the lead's name and kind
+sit in black highlight bars over the picture, from reference 2. Reference 1
+gives the plate its page numeral and the sentence set small over the
+picture. Under each plate the index lists hang in the rooms' statement type
+(26 to 34px, 600, tight), Count II's distribution: Digital carries Work, Apps
+carries About, Systems carries Figures, Campaigns carries Capabilities,
+Branding carries Tools, Interiors carries Years and the credits. Over Work a
+small picture follows the cursor, showing the study you are on.
+
+Room traits used: the full-bleed cover then the huge name, the two-tone
+statement (ink then grey), label then statement then 13px body, a pair of
+plates at one height (the Selected work rows), the running numerals.
+
+Controls and motion. No buttons this time; the motion is the point: the
+plate parallax (css, scroll-driven), the word's and the bars' rise as a
+plate lands (IntersectionObserver adds .in, css transitions), the cursor
+preview over Work (a fixed picture that lerps toward the pointer), the hover
+and the wires. STAGE.redraw() is called whenever the preview or a rise moves
+a lit entry. prefers-reduced-motion stops the parallax, the rises and the
+preview's lag.
+
+Faces. Avenir Next 400 to 800 (frame.css) for everything that is a word;
+Bodoni Moda roman (kit/fonts.css, OFL) only for the big counts and the
+readout on the right. No system faces.
+
+Every entry is still here: 233 data-key hover targets, none hidden. The six
+discipline words on their plates, the six Selected work rows (Work labels,
+never study titles), the 31 Work rows, 14 years, 5 About, 60 figures, 63
+capabilities, 41 tools, 13 credits. Words added: none beyond the site's own
+and the section numerals.
+
+Flip (?flip=1): the plates mirror (count, bars, word and sentence change
+sides), the lists set right, the preview sits left of the pointer.
+
+Next. Let the plate's ground colour carry down into its list as a hairline,
+and try the Work preview as the right side's own focus picture.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="bleed.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="bleed.js"></script>
+</body>
+</html>

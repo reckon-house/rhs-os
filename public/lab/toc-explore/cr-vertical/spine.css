@@ -1,0 +1,140 @@
+/* cr-vertical "Spine": the section's name stands up the outer edge, fitted
+   to the height of the screen; Credits' runs fill the rest. Avenir Next +
+   Bodoni Moda. The system cuts below would need a web licence. */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+
+:root { --grey: rgba(0, 0, 0, 0.5); --hair: rgba(0, 0, 0, 0.14); --stg-wire: rgba(0, 0, 0, 0.42); --m: 28px;
+  --bo: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif; }
+.toc { padding: 0; font-feature-settings: "tnum", "kern"; }
+.e { cursor: default; }
+sup { font-size: 9px; font-weight: 500; font-family: var(--sans); font-style: normal; text-transform: none; letter-spacing: 0; vertical-align: text-top; position: relative; top: 0.3em; margin-left: 0.14em; color: var(--grey); line-height: 1; }
+
+/* the nine treatments a run cycles through: Credits' six, and three from Chamberí */
+.t-r { font-weight: 400; }
+.t-c { font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.8em; }
+.t-h { font-weight: 800; letter-spacing: -0.02em; }
+.t-i { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.t-hi { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 800; letter-spacing: -0.02em; }
+.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 1.1em; letter-spacing: 0; }
+.t-b { font-family: var(--bo); font-weight: 500; font-size: 1.12em; letter-spacing: 0; }
+.t-bi { font-family: var(--bo); font-style: italic; font-weight: 500; font-size: 1.12em; letter-spacing: 0; }
+.t-bc { font-family: var(--bo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.98em; }
+
+/* a spread: the band on the outer edge, the body beside it; a hairline for the page edge */
+.sp { position: relative; display: flex; align-items: flex-start; min-height: 100vh; }
+html[data-flip] .sp { flex-direction: row-reverse; }
+.sp + .sp { border-top: 1px solid var(--hair); }
+.band { position: sticky; top: 0; height: 100vh; flex: none; width: var(--bw, 220px); overflow: clip; }
+/* the line box is 1.1em wide so no glyph side is cut by the band's clip; italics get extra */
+.vw { position: absolute; left: var(--m); bottom: 0; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; line-height: 1.2; font-size: var(--fs, 200px); }
+html[data-flip] .vw { left: auto; right: var(--m); }
+.vw.top { bottom: auto; top: 0; }
+.vw.down { transform: none; bottom: auto; top: 0; }
+.vw.sans { font-weight: 800; letter-spacing: -0.04em; }
+.vw.sans4 { font-weight: 400; letter-spacing: -0.03em; }
+.vw.bo9 { font-family: var(--bo); font-weight: 900; letter-spacing: -0.01em; }
+.vw.bo4 { font-family: var(--bo); font-weight: 400; letter-spacing: 0; }
+.vw.boi { font-family: var(--bo); font-weight: 900; font-style: italic; letter-spacing: 0; }
+.body { flex: 1; min-width: 0; position: relative; padding: 92px var(--m) 84px 20px; min-height: 100vh; }
+html[data-flip] .body { padding: 92px 20px 84px var(--m); }
+.fo { position: absolute; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; z-index: 2; }
+.fo sup { top: 0; vertical-align: baseline; margin-left: 0.5em; }
+.fo-in { top: 22px; right: var(--m); }
+.fo-out { bottom: 20px; right: var(--m); font-weight: 400; color: var(--grey); }
+html[data-flip] .fo-in, html[data-flip] .fo-out { right: auto; left: var(--m); }
+.mark { position: absolute; top: 20px; left: 20px; font-size: 13px; font-weight: 600; }
+html[data-flip] .mark { left: auto; right: 20px; }
+
+/* a run: Credits' list */
+.run { margin: 0; font-size: 14px; line-height: 1.34; letter-spacing: 0; }
+.run.j { text-align: justify; text-align-last: left; }
+.run.ctr { text-align: center; }
+.run .e { display: inline-block; white-space: nowrap; }
+.run .e.wrap { display: inline; white-space: normal; }
+.lab { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.lab sup { top: 0; vertical-align: baseline; margin-left: 0.5em; }
+
+/* footnotes: the leads' sentences */
+.fn { display: grid; gap: 16px 24px; font-size: 10px; line-height: 1.45; margin-top: 40px; }
+.fn.two { grid-template-columns: 1fr 1fr; }
+.fn .e { font-weight: 600; font-size: 11px; display: block; margin-bottom: 2px; }
+.fn p { margin: 0; color: var(--grey); }
+
+/* 01 What I Make: six spines in a row, each on its lead picture, the leads' words beneath */
+.sp-1 .body { padding-top: 60px; display: flex; flex-direction: column; justify-content: flex-end; }
+.spines { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.spine { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.spine .e { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 44px; line-height: 1; margin-bottom: 14px; }
+.spine .e sup { writing-mode: horizontal-tb; transform: rotate(180deg); display: inline-block; position: static; margin: 0 0 0.6em; vertical-align: middle; }
+.spine figure { margin: 0; width: 76px; }
+.spine img { width: 100%; height: auto; }
+.caps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px 20px; margin-top: 30px; font-size: 10px; line-height: 1.42; }
+.caps .sent { margin: 0 0 4px; color: var(--grey); }
+.caps .e { font-weight: 600; font-size: 11px; display: block; }
+.caps .kind { display: block; color: var(--grey); }
+.caps p { margin: 2px 0 0; color: var(--grey); }
+
+/* 02 Work: the run hung from the top, years as superiors */
+.sp-2 .run { font-size: 15px; line-height: 1.36; }
+
+/* 03 Years: the word hangs from the top at three quarters, the years stand as a picket at the foot */
+.sp-3 .body { display: flex; flex-direction: column; justify-content: flex-end; }
+.picket { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.picket .e { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 26px; line-height: 0.95; }
+.picket .e sup { writing-mode: horizontal-tb; transform: rotate(180deg); display: inline-block; position: static; margin: 0 0 0.5em; vertical-align: middle; }
+
+/* 04 About: a book page, the five entries centred with their ledes */
+.sp-4 .body { display: flex; flex-direction: column; justify-content: center; }
+.abouts { text-align: center; margin: 0 auto; max-width: 340px; }
+.abouts > div { margin-bottom: 26px; }
+.abouts .e { font-size: 20px; line-height: 1.1; }
+.abouts p { margin: 6px 0 0; font-size: 11px; line-height: 1.45; color: var(--grey); }
+
+/* 05 Figures: a large justified run that outruns the screen while the word pins */
+.sp-5 .run { font-size: 20px; line-height: 1.3; }
+.sp-5 .fn { grid-template-columns: 1fr; max-width: 300px; margin-top: 56px; }
+
+/* 06 Capabilities */
+.sp-6 .run { font-size: 16px; line-height: 1.34; }
+.sp-6 .fn { max-width: 460px; }
+
+/* 07 Tools: the card first, the run centred */
+.sp-7 .card { font-size: 10px; line-height: 1.45; max-width: 300px; margin-bottom: 44px; }
+.sp-7 .card .e { font-weight: 600; font-size: 11px; display: block; margin-bottom: 2px; }
+.sp-7 .card p { margin: 0; color: var(--grey); }
+.sp-7 .run { font-size: 14px; }
+
+/* 08 Worked With: the names large, the section's full name beneath */
+.sp-8 .run { font-size: 26px; line-height: 1.25; }
+.sp-8 .lab { display: block; margin-top: 40px; }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink */
+.xr [data-key], .c { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr .c { opacity: 0.16; }
+.xr :is(.spine, .caps > div, .fn > div, .abouts > div, .card):has(.xr-hit, .xr-self) .c { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.xr .spine .xr-self, .xr .picket .xr-self { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .xr [data-key], .c { transition: none; } }
+
+/* the right side in the same grammar: the name stands up the cover's outer
+   edge, the sentence and pictures fill the rest */
+.cover .stg { padding: 26px 28px 28px; }
+.stg-k { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0; }
+.stg-hd { display: block; margin: 96px 0 0; padding: 0; width: calc(100% - var(--nbw, 160px)); }
+html[data-flip] .stg-hd, html[data-flip] .stg-k { margin-left: var(--nbw, 160px); }
+.stg-t { font-size: 16px; font-weight: 400; max-width: 26em; line-height: 1.4; letter-spacing: 0; }
+.stg-n { position: absolute; bottom: 28px; right: 28px; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 800; letter-spacing: -0.035em; line-height: 1.2; font-size: var(--nfs, 120px); }
+html[data-flip] .stg-n { right: auto; left: 28px; }
+.stg-s { display: block; font-family: var(--bo); font-style: italic; font-weight: 500; font-size: 18px; color: rgba(0, 0, 0, 0.6); margin-top: 10px; }
+.stg-c { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0; margin-top: 18px; }
+.stg-c b { font-weight: 400; color: var(--grey); }
+.stg-pics { position: absolute; left: 28px; bottom: 28px; width: calc(100% - 56px - var(--nbw, 160px)); grid-template-columns: repeat(2, 1fr); gap: 14px; }
+html[data-flip] .stg-pics { left: auto; right: 28px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 10px; margin-top: 7px; gap: 6px; }

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One paragraph: the index set as a single block</title>
+<!--
+  ONE PARAGRAPH (wild-paragraph, 29 Oct 2026)
+
+  The idea: the whole index is one justified block of running text, the way a
+  type specimen or a colophon sets its block: one face, one size, one column,
+  the eight groups as run-in heads, every one of the 233 entries a word in
+  the run. Above it, a plate of all 31 studies' pictures set the same way, as
+  justified lines of pictures. Rest on any word or picture and the threads
+  pull through the block: what shares a study stays in ink, the rest goes
+  faint, curved hairlines run from the word to each related one.
+
+  What got calmer: one text size (14px, with the counts set small) and
+  three weights (regular for the index, medium for disciplines and studies,
+  demibold for the eight run-in heads) instead of six sizes;
+  one grammar (a run of words) instead of cards, lists, clouds, bars and pips;
+  no masonry, nothing to line up because there is one column; the grey
+  paragraphs are folded into a single caption line at the foot that fills
+  only for the entry under the pointer.
+
+  How density was kept: every entry is in the block (6 disciplines, 31
+  studies, 14 years, 5 about, 60 figures, 63 capabilities, 41 tools, 13
+  credits), each a hover target, plus every study's picture in the plate.
+  The whole index fits in about a screen and a third.
+
+  Next: try the plate set at the foot as an end plate so the block opens the
+  page; try a 13px/19px setting to bring the block under one screen; try
+  letting a study's second picture (pic2) swap in under the pointer.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  .toc { padding: 22px 20px 0; font-size: 14px; line-height: 21px; --xr-wire: rgba(0, 0, 0, 0.32); }
+  .mark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: block; margin-bottom: 30px; }
+  .mark i { font-style: normal; }
+
+  /* the plate: every study's picture, set as justified lines */
+  .plate { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 30px; }
+  .plate a { display: block; flex: 0 0 auto; overflow: hidden; background: #eee; }
+  .plate a img { width: 100%; height: 100%; object-fit: cover; }
+  .plate .row { display: flex; gap: 4px; width: 100%; }
+
+  /* the block */
+  .block { margin: 0; text-align: justify; text-justify: inter-word; hyphens: none; }
+  .block .h { font-weight: 600; }
+  .block .gap { display: inline-block; width: 1.6em; }
+  .block .w { font-weight: 500; }
+  .block i { font-style: normal; color: var(--grey); font-size: 11.5px; font-weight: 400; margin-left: 0.2em; }
+  .block .q { color: var(--grey); }
+  .block .sep { color: var(--faint); }
+
+  /* the cross-reference: everything not touched steps back to faint ink */
+  .toc.xr .block { color: rgba(0, 0, 0, 0.2); }
+  .toc.xr .block .q, .toc.xr .block i, .toc.xr .block .sep { color: rgba(0, 0, 0, 0.13); }
+  .toc.xr .block .xr-hit, .toc.xr .block .xr-self { color: var(--ink); }
+  .toc.xr .block .xr-hit i, .toc.xr .block .xr-self i { color: var(--grey); }
+  .toc.xr .block .xr-self { text-decoration: underline; text-decoration-thickness: 0.75px; text-underline-offset: 3px; }
+  .plate a { transition: opacity 0.18s ease; }
+  .toc.xr .plate a:not(.xr-hit):not(.xr-self) { opacity: 0.14; }
+  .toc.xr .plate a.xr-self { outline: 1px solid #000; outline-offset: 1px; }
+
+  /* the caption line at the foot: the entry under the pointer, in the site's own words */
+  .foot { position: sticky; bottom: 0; margin: 28px -20px 0; padding: 8px 20px 12px; min-height: 40px;
+    background: var(--paper); box-shadow: 0 -1px 0 var(--hair); font-size: 11.5px; line-height: 16px; color: var(--grey); }
+  .foot b { color: var(--ink); font-weight: 500; }
+  .foot i { font-style: normal; margin-right: 0.4em; }
+  .foot:empty { background: transparent; box-shadow: none; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="./xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const SEP = '<span class="sep">&nbsp;·</span> ';
+  const head = (name, count, first) => (first ? '' : '<span class="gap"></span>') + `<span class="h">${esc(name)}<i>${count}</i></span> `;
+  const ent = (e, cls, extra) => `<a data-key="${e.key}"${cls ? ` class="${cls}"` : ''}>${esc(e.label)}${extra || ''}</a>`;
+
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a>`;
+
+  // the plate: every study's picture in the order of Work
+  h += '<div class="plate"></div>';
+
+  // the block
+  let b = '';
+  b += head('What I Make', 6, true);
+  b += T.lines.map((e) => ent(e, 'w', `<i>${e.count}</i>`) + ' <span class="q">' + esc(e.sentence) + '</span>').join(SEP);
+  b += head('Work', T.work.length);
+  b += T.work.map((e) => ent(e, 'w', `<i>${T.studies[e.k].year}</i>`)).join(SEP);
+  b += head('Years', T.years.length);
+  b += T.years.map((e) => ent(e, '')).join(SEP);
+  b += head('About', T.about.length);
+  b += T.about.map((e) => ent(e, '') + ' <span class="q">' + esc(e.lede) + '</span>').join(SEP);
+  b += head('Figures', T.figures.length);
+  b += T.figures.map((e) => ent(e, '')).join(SEP);
+  b += head('Capabilities', T.capabilities.length);
+  b += T.capabilities.map((e) => ent(e, '')).join(SEP);
+  b += head('Tools', T.tools.length);
+  b += T.tools.map((e) => ent(e, '')).join(SEP);
+  b += head('Worked With, Spotted by & Featured In', T.credits.length);
+  b += T.credits.map((e) => ent(e, '')).join(SEP);
+  h += `<p class="block">${b}</p>`;
+  h += '<div class="foot"></div>';
+  toc.innerHTML = h;
+
+  // justified rows of pictures, like lines of type
+  const plate = toc.querySelector('.plate');
+  const items = T.work.map((e) => { const s = T.studies[e.k]; return { key: e.key, src: s.pic, ar: s.picW / s.picH, alt: s.title }; });
+  function layoutPlate() {
+    const W = plate.clientWidth, H = 62, G = 4;
+    let rows = [], row = [], sum = 0;
+    items.forEach((it) => {
+      row.push(it); sum += it.ar;
+      if (sum * H + G * (row.length - 1) >= W) { rows.push(row); row = []; sum = 0; }
+    });
+    if (row.length) rows.push(row);
+    plate.innerHTML = rows.map((r, ri) => {
+      const sumAr = r.reduce((a, it) => a + it.ar, 0);
+      let hh = (W - G * (r.length - 1)) / sumAr;
+      const last = ri === rows.length - 1 && hh > H * 1.25;
+      if (last) hh = H;
+      return '<div class="row">' + r.map((it) => `<a data-key="${it.key}" style="width:${(it.ar * hh).toFixed(2)}px;height:${hh.toFixed(2)}px"><img src="${it.src}" alt="${esc(it.alt)}" loading="eager"></a>`).join('') + '</div>';
+    }).join('');
+  }
+  layoutPlate();
+  addEventListener('resize', layoutPlate);
+
+  // the caption line: the site's own words for whatever is under the pointer
+  const copy = new Map();
+  T.lines.forEach((e) => copy.set(e.key, e.sentence));
+  T.about.forEach((e) => copy.set(e.key, e.lede));
+  T.figureLeads.forEach((e) => copy.set(e.key, e.text));
+  T.capabilityLeads.cards.forEach((e) => copy.set(e.key, e.text));
+  T.toolLeads.cards.forEach((e) => copy.set(e.key, e.text));
+  T.work.forEach((e) => { const s = T.studies[e.k]; copy.set(e.key, `${s.kind}, ${s.year}. ${s.fact}`); });
+  const foot = toc.querySelector('.foot');
+  toc.addEventListener('pointerover', (ev) => {
+    const el = ev.target.closest && ev.target.closest('[data-key]'); if (!el) return;
+    const k = el.dataset.key, e = XR.entry(k) || (k.startsWith('study/') && T.work.find((w) => w.key === k));
+    if (!e) return;
+    const c = copy.get(k);
+    foot.innerHTML = `<b>${esc(e.label)}</b>${e.count > 1 ? ' <i>' + e.count + '</i>' : ''} ${c ? esc(c) : ''}`;
+  });
+  toc.addEventListener('pointerleave', () => { foot.innerHTML = ''; });
+
+  XR.init({ root: toc, wires: true, dimDefault: false, wireMax: 48 });
+})();
+</script>
+</body>
+</html>

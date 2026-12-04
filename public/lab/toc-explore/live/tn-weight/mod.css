@@ -1,0 +1,80 @@
+/* tn-weight (Hierarchy lane, 31 Oct 2026): WEIGHT.
+
+   THE IDEA. Every size on the page is brought inside one 1.4 ratio
+   (15 / 13 / 11: the capabilities' live 15px becomes the one display
+   size, the lists keep their live 11) and weight alone says what leads:
+   Heavy for everything that led by size (the six words, the lead titles,
+   the years, the figures, the reels), DemiBold for the names that follow
+   (capabilities, tool leads, About, section labels), Regular for
+   everything read (sentences, lists, runs, kickers, counts, kind lines).
+   Greys, gutters, section gaps, pictures, hover and wires are the live
+   page's.
+
+   THE WEIGHTS. The full range (800 / 700 / 600 / 500 / 400) was set
+   first (shots in /home/claude/toc/shots/live-tn-weight-five, its css
+   beside them). Two steps could not be seen: 700 beside 800 at 15px (a
+   lead title beside a discipline word, a year beside a figure), and 500
+   beside 400 at 11px in grey (a kicker beside a kind line). Three steps
+   is the fewest that still read: 800 / 600 / 400.
+
+   PARAMETERS (live -> tune)
+   six words .e.el .t ............ 26px 600 -0.05em  -> 15px 800 -0.03em
+     count .e.el .cnt ............ 9px 600            -> 11px 400 (lift follows --cn)
+     word to sentence .dk ........ margin-top 10px    -> 6px
+     row air .e.el ............... padding-bottom 19px -> 22px
+   lead titles .e.ef .t .......... 22px 600 -0.04em lh 0.98 -> 15px 800 -0.03em lh 1.15
+   years .e.ey .t ................ 21px 600 -0.045em lh 1.08 -> 15px 800 -0.03em lh 1.35
+   figures .e.efig .fn ........... 34px 600 -0.05em lh 1 -> 15px 800 -0.03em lh 1.2
+     units .fu ................... 12.5px 600         -> 13px 600
+   capabilities .e.ecap .......... 15px 600            -> 15px 600 (as live)
+     count .cnt .................. 9px 600 top -0.55em -> 11px 400 top -0.3em
+   reels .e.ereel .t ............. 17px 700 -0.035em lh 1.05 -> 15px 800 -0.03em lh 1.15
+   sentences .e .dk .............. 12px 400 lh 1.45    -> 13px 400 lh 1.42
+   About names .e.ea .t .......... 12.5px 600          -> 13px 600
+     row air / name to sentence .. 13px / 3px          -> 10px / 2px
+   tool leads .e.etool .er ....... 11px 600            -> 13px 600
+     count .cnt .................. 10px 600            -> 11px 400
+   section labels h2.eh .......... 11px 600            -> 11px 600 (as live); count .n 600 -> 400
+   kickers .kk.caps .............. 11px 600            -> 11px 400
+   kind lines .cr.caps ........... 11px 500            -> 11px 400
+   work list .e.ew ............... names 11px 400 (as live); years 500 -> 400; kind .cr 9.5px -> 11px
+   credits .e.ecrd ............... 11px 400 (as live); rows 0.55em/0.6em -> 0.6em/0.65em
+   runs .erun .................... 11px 500            -> 11px 400
+   (mark, greys, --eg 20px, .ecol gap 50px, pictures: unchanged)
+
+   NEXT. 700 / 500 / 400 if Heavy shouts at 15px on his glass; the four
+   figures one point up (16px) as the single exception; counts at 10px
+   as a fourth size if 11 crowds the words; the runs back to 500 if the
+   160 small names read thin. mod.js only refits the index once the
+   stylesheet and fonts are in, so the masonry packs on the tune's
+   heights (it packs as the live page at 1512). */
+
+/* L 15, Heavy: the six words, lead titles, years, figures, reels; the capabilities stay 15 DemiBold */
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.el .nr { --fl: 15px; --cn: 11px; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.el .t { font-size: 15px !important; font-weight: 800; letter-spacing: -0.03em; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.el .nr .cnt { font-size: 11px; font-weight: 400; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.el .dk { margin-top: 6px; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.el { padding-bottom: 22px; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ef .t { font-size: 15px !important; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ey .t { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.efig .fn { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.efig .fu { font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ecap .cnt { font-size: 11px; font-weight: 400; top: -0.3em; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ereel .t { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+
+/* M 13: sentences Regular; About names, figure units, tool leads DemiBold */
+html[data-mod="tn-weight"][data-ix="e"] #idx .e .dk { font-size: 13px; font-weight: 400; line-height: 1.42; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 10px; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.etool .er { font-size: 13px; font-weight: 600; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.etool .cnt { font-size: 11px; font-weight: 400; }
+
+/* S 11: section labels stay DemiBold; kickers, kind lines, counts, lists and runs Regular */
+html[data-mod="tn-weight"][data-ix="e"] #idx .grp h2.eh .n { font-weight: 400; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e .kk.caps { font-size: 11px; font-weight: 400; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e .cr.caps { font-size: 11px; font-weight: 400; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ew .y { font-weight: 400; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ew .cr { font-size: 11px; font-weight: 400; line-height: 1.3; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .e.ecap.ecrd { padding: 0.6em 0 0.65em; }
+html[data-mod="tn-weight"][data-ix="e"] #idx .erun { font-weight: 400; }

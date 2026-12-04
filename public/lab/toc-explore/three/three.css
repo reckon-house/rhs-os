@@ -1,0 +1,114 @@
+/* THREE (8 Nov 2026): the live homepage, index in three columns instead of
+   four, everything a step larger. Only these rules and three lines of
+   crossref2.js (the column count, the rules, where the six leads go) differ
+   from the live page. His tune (index-tune.css) scaled by about 1.2:
+
+   knob: live → three
+   Columns 4 → 3 · Words, lead titles, years, figures, reel titles 20 → 24
+   Lead caps 13 → 15 · Sentences 11 → 13 · Lists (work, runs) 11 → 13
+   Labels and kinds 8 → 10 · Gaps and paddings as live */
+
+html:not(.stack, .tab)[data-ix="e"] .emas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html:not(.stack, .tab)[data-ix="e"] .vr1 { left: calc((100% - 2 * var(--eg)) / 3 + var(--eg) / 2); }
+html:not(.stack, .tab)[data-ix="e"] .vr2 { left: calc((100% - 2 * var(--eg)) * 2 / 3 + var(--eg) * 1.5); }
+
+html:not(.stack, .tab)[data-ix="e"] #idx .e.el :is(.t, .nr) { font-size: 24px; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e.ef .t { font-size: 24px !important; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e.ey .t { font-size: 24px; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e.efig .fn { font-size: 24px; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .t { font-size: 24px; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 15px; }
+html:not(.stack, .tab)[data-ix="e"] #idx .e .dk { font-size: 13px; }
+html:not(.stack, .tab)[data-ix="e"] #idx :is(.grp h2.eh, .e .kk.caps, .e .cr.caps) { font-size: 10px; }
+html:not(.stack, .tab)[data-ix="e"] #idx :is(.elist, .erun, .ecred, .eabout, .etools) { font-size: 13px; }
+
+/* ?weights=on: the runs (figures, capabilities, tools) in Credits' Avenir
+   cuts, one per entry in turn, and the dots between them dropped. Avenir
+   Next's italics and condensed are Mac system cuts (a web licence to ship);
+   the Bold and Heavy italics are the site's own files */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 15px; line-height: 1.75; }
+html[data-weights="on"] #idx .erun .sep { display: none; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-r { font-weight: 400 !important; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-h { font-weight: 800 !important; letter-spacing: -0.02em !important; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-c { font-weight: 600 !important; text-transform: uppercase !important; letter-spacing: 0.07em !important; font-size: 0.8em !important; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-i { font-family: 'AN Italic', var(--sans, 'Avenir Next'), sans-serif !important; font-style: italic !important; font-weight: 500 !important; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-hi { font-family: 'AN Italic', var(--sans, 'Avenir Next'), sans-serif !important; font-style: italic !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+html[data-weights="on"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.w-n { font-family: 'AN Cond', var(--sans, 'Avenir Next'), sans-serif !important; font-weight: 600 !important; font-size: 1.1em !important; }
+
+/* ?weights=cloud: Chapters' cloud in the narrow columns. One cut (Medium),
+   ink and grey by turns, a small picture inline every fourth entry; the dots
+   go, each entry stays whole on its line */
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 16px; line-height: 1.42; letter-spacing: -0.02em; }
+html[data-weights="cloud"] #idx .erun .sep { display: none; }
+html[data-weights="cloud"] #idx .erun .it { white-space: nowrap; }
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e { font-weight: 500 !important; font-family: inherit !important; font-style: normal !important; text-transform: none !important; }
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.c-i { color: #000; }
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun .e.c-g { color: rgba(0, 0, 0, 0.42); }
+html[data-weights="cloud"] #idx .erun .th.rth { position: relative; display: inline-block; width: 1.7em; height: 0.8em; margin: 0 0.24em 0 0; vertical-align: -0.04em;
+  border-radius: 0.14em; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
+html[data-weights="cloud"] #idx .erun .th.rth img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ?cols=2: two columns, one rule down the middle, a further step up
+   (words 24 → 28, sentences and lists 13 → 14, labels 10 → 11) */
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] .emas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] .vr1 { left: 50%; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.el :is(.t, .nr),
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.ey .t,
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .fn,
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .t { font-size: 28px; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .t { font-size: 28px !important; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 16px; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .e .dk { font-size: 14px; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx :is(.grp h2.eh, .e .kk.caps, .e .cr.caps) { font-size: 11px; }
+html[data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx :is(.elist, .erun, .ecred, .eabout, .etools) { font-size: 14px; }
+
+/* ── ?acc=on: section heads as accordion rows with a big popped number ──
+   the small label (number, name) and a plus at the foot of the row, the
+   count big at the right in light Bodoni (?num=sans: Avenir), the section
+   folding away under it */
+html[data-acc="on"]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: end; column-gap: 0; cursor: pointer; padding: 18px 0 14px; margin: 0; background: none; border-top: 1px solid rgba(0, 0, 0, 0.13); }
+html[data-acc="on"] #idx .grp.acc > h2.eh > span:first-child { grid-column: 1; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+html[data-acc="on"] #idx .grp.acc > h2.eh > span:first-child b { font-weight: 400; letter-spacing: 0; color: rgba(0, 0, 0, 0.42); margin-right: 0.9em; }
+html[data-acc="on"] #idx .grp.acc > h2.eh > .n { display: none; }
+html[data-acc="on"] #idx .grp.acc .apm { grid-column: 2; width: 12px; height: 12px; margin: 0 0 1px 10px; color: rgba(0, 0, 0, 0.42); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+html[data-acc="on"] #idx .grp.acc:not(.shut) .apm { transform: rotate(45deg); color: #000; }
+html[data-acc="on"] #idx .grp.acc .bign { grid-column: 4; justify-self: end; font-family: 'Bodoni Moda', Didot, serif; font-weight: 400; font-size: 96px; line-height: 0.74;
+  letter-spacing: -0.03em; color: #D0D0D0; font-variant-numeric: lining-nums; transition: color 0.3s ease; text-transform: none; }
+html[data-acc="on"][data-num="sans"] #idx .grp.acc .bign { font-family: 'Avenir Next', sans-serif; font-weight: 400; letter-spacing: -0.05em; line-height: 0.76; }
+html[data-acc="on"] #idx .grp.acc > h2.eh:hover .bign, html[data-acc="on"] #idx .grp.acc:not(.shut) .bign { color: #BDBDBD; }
+html[data-acc="on"] #idx .grp.acc > h2.eh:focus-visible { outline: none; }
+html[data-acc="on"] #idx .grp.acc > h2.eh:focus-visible > span:first-child { text-decoration: underline; text-underline-offset: 0.3em; }
+html[data-acc="on"] #idx .accb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+html[data-acc="on"] #idx .grp.acc.shut .accb { grid-template-rows: 0fr; }
+html[data-acc="on"] #idx .acci { min-height: 0; overflow: clip; padding-top: 14px; }
+html[data-acc="on"] #idx .acci[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { html[data-acc="on"] #idx .accb, html[data-acc="on"] #idx .apm { transition: none; } }
+/* every part of the head on one row: the plus beside the label, not under it */
+html[data-acc="on"] #idx .grp.acc > h2.eh > * { grid-row: 1; }
+
+/* the cloud at the lead figures' size (his "what if it matched an existing
+   size we have (like 3m)?"): the $3M cut, Avenir Medium at 24 in three
+   columns and 28 in two, its tracking, a touch of leading for the lines */
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 24px; line-height: 1.22; letter-spacing: -0.05em; }
+html[data-weights="cloud"][data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 28px; }
+html[data-weights="cloud"] #idx .erun .e sup, html[data-weights="cloud"] #idx .erun .e .cnt { letter-spacing: 0; }
+/* the fold's grid sizes to the column, not to its widest line */
+html[data-acc="on"] #idx .accb { grid-template-columns: minmax(0, 1fr); }
+html[data-acc="on"] #idx .acci { min-width: 0; }
+/* at the figures' size a long entry (Construction Documentation) is wider
+   than a column: only short ones are kept whole, long ones wrap between words */
+html[data-weights="cloud"] #idx .erun .it { white-space: normal; }
+html[data-weights="cloud"] #idx .erun .it:has(.nw) { white-space: nowrap; }
+html[data-weights="cloud"] #idx .erun .e:not(.nw), html[data-weights="cloud"] #idx .erun .e:not(.nw) * { white-space: normal; }
+
+/* a size down (his "it's a little big...what about this size?", pointing at
+   the lead capabilities): the cloud at the lead capabilities' size and
+   tracking, 16 in two columns, 15 in three; the room between lines the
+   index's own run leading */
+html[data-weights="cloud"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 15px; letter-spacing: -0.025em; line-height: 1.75; }
+html[data-weights="cloud"][data-cols="2"]:not(.stack, .tab)[data-ix="e"] #idx .erun { font-size: 16px; }

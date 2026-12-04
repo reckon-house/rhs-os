@@ -1,0 +1,18 @@
+/* The bento index on the live homepage (15 Nov 2026, his "can we load the full right side of the site so we can
+   play with the entire experience?"). live.html is the homepage with the bento in the index's half: the homepage's
+   own index stays built but hidden, and the bento's entries stand in for its entries (live-bridge.js), so the
+   right side (previews, shelves, studies, the cover film, the wires) is the real one. */
+html[data-look] #idx > :not(#toc) { display: none !important; }
+html[data-look] #idx { padding: 0 !important; overflow-y: auto !important; display: block !important; background: var(--ground); }
+html[data-look] #toc { position: static; width: auto; overflow: visible; background: transparent; }
+html[data-look] #toc .top { height: 64px; }
+html[data-look] #toc .top .mark { visibility: hidden; }
+/* the homepage's marks for a lit or opened entry give way to the bento's own */
+html[data-look] #bx .e, html[data-look] #bx .e.on, html[data-look] #bx .e.lock { background: none; color: inherit !important; box-shadow: none; text-shadow: none; }
+html[data-look] #bx .e:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+html[data-look] #bx .e.lock { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+
+/* the site's crossref2.css sets every entry (.e) to display: block; the bento's words that run in a line (What I Make's
+   headline, the About list, the opened cards' inline words) go back to running in a line, as on the bento's own page
+   (15 Nov 2026: the About list had stacked one word per line and pushed the big word out of the card) */
+:where(#toc) :is(.tw, .w).e { display: inline; }

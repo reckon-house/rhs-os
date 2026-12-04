@@ -1,0 +1,81 @@
+/* rm-rams: one sheet, one grid, an 8px baseline. Every row is 16px or a
+   multiple of it; every table shares the grammar: a 12px margin cell for
+   the mark, then data, with numbers right-aligned in their own column. */
+:root {
+  --ink: #111; --grey: #666; --hair: rgba(0, 0, 0, 0.18); --signal: #e8501b;
+  --rest: 0.7; /* how far the unrelated rows step back while an entry is rested on: barely */
+}
+.toc { color: var(--ink); font-size: 11px; line-height: 16px; font-weight: 400;
+  font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.toc a { cursor: default; }
+.toc a[href] { cursor: pointer; }
+
+/* the head: the mark, then the readout, fixed while the sheet scrolls */
+.hd { position: sticky; top: 0; z-index: 10; background: #fff; padding: 0 20px; }
+.hd-mark { height: 40px; display: flex; align-items: center; box-shadow: inset 0 -1px 0 var(--hair); }
+.mark { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.mark i { font-style: normal; }
+.hd-read { height: 40px; padding-top: 4px; box-shadow: inset 0 -1px 0 var(--hair); }
+.ro { height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--grey); }
+.ro a { margin-right: 14px; }
+.ro a .n { margin-left: 5px; }
+.hd.on .ro1 { color: var(--ink); }
+.ro1 b { font-weight: 600; }
+.ro1 .cnt { margin: 0 10px 0 6px; }
+.ro1 .no { color: var(--grey); }
+.ro1 .no b { color: var(--ink); font-weight: 400; }
+
+.sheet { padding: 0 20px 56px; }
+
+/* the catalogue strip: six equal frames, numbered */
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 8px; padding-top: 8px; }
+.strip a { display: block; }
+.strip img { width: 100%; height: 72px; object-fit: cover; }
+.strip .cap { display: grid; grid-template-columns: 12px 1fr; column-gap: 8px; height: 16px; }
+
+/* tables */
+.t { margin-top: 24px; }
+.t[id], #s-credits { scroll-margin-top: 88px; } /* the contents links land below the fixed head */
+.t.tight { margin-top: 16px; }
+.h, .r { display: grid; column-gap: 8px; box-shadow: inset 0 -1px 0 var(--hair); min-height: 16px; }
+.h { grid-template-columns: 12px 1fr 28px; font-size: 12px; font-weight: 600; }
+.h > span, .r > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r > .wrap { white-space: normal; overflow: visible; text-overflow: clip; hyphens: auto; }
+.n { text-align: right; }
+.g { color: var(--grey); }
+.no { color: var(--grey); }
+.l12 { font-size: 12px; font-weight: 600; }
+
+.r.ln { grid-template-columns: 12px 104px 28px 192px 1fr; }
+.r.w  { grid-template-columns: 12px 20px 250px 1fr 32px; }
+.r.ab { grid-template-columns: 12px 132px 28px 1fr; }
+.r.fl { grid-template-columns: 12px 100px 184px 1fr; }
+.r.fg { grid-template-columns: 12px 100px 1fr; }
+.r.cp { grid-template-columns: 12px 1fr 28px; }
+.r.nt { grid-template-columns: 12px 192px 1fr; }
+
+.cols { display: grid; column-gap: 24px; }
+.cols.c2 { grid-template-columns: 1fr 1fr; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols .h { grid-template-columns: 12px 1fr 28px; }
+.cols .h.blank > span { visibility: hidden; }
+.cols .cols-blank { box-shadow: inset 0 -1px 0 var(--hair); height: 16px; }
+
+/* the years as a scale: a rule from 2008 to 2026, a tick per study, labels where there is work */
+.scale { position: relative; height: 40px; margin-top: 8px; }
+.sc-rule { position: absolute; left: 0; right: 0; top: 16px; height: 1px; background: var(--hair); }
+.tk { position: absolute; top: 0; width: 3px; height: 16px; margin-left: -1px;
+  background: linear-gradient(var(--ink), var(--ink)) bottom center / 1px 8px no-repeat; }
+.tk.xr-hit { background-size: 1px 16px; }
+.tk.xr-self { background-image: linear-gradient(var(--signal), var(--signal)); background-size: 1px 16px; }
+.yr { position: absolute; top: 24px; height: 16px; transform: translateX(calc(-50% + 4px)); white-space: nowrap; }
+.yr .m { display: inline-block; width: 8px; height: 16px; vertical-align: top; }
+
+/* the hover: marks in the margin, the rested entry in the one colour, the rest step back a little */
+.m { position: relative; }
+.m::before { content: ""; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; background: var(--ink); opacity: 0; }
+.xr-hit .m::before { opacity: 1; }
+.xr-self .m::before { opacity: 1; background: var(--signal); }
+.xr-self .l { font-weight: 600; }
+.xr [data-key] { transition: opacity 0.15s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: var(--rest); }

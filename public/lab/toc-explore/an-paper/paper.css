@@ -1,0 +1,87 @@
+/* an-paper: the index as a document on warm paper (29 Oct 2026).
+   Paper #F4F2EC, warm ink #1A1915, grey #76736B, one terracotta accent #D97757 used only
+   on state (the rested or focused entry, the margin marks, the focus ring) and in the
+   asterisk of the mark. Newsreader for the few large words, Avenir Next 12 to 13px on
+   1.5 for everything else. One measure, a margin to its right. */
+:root {
+  --paper: #F4F2EC; --ink: #1A1915; --grey: #76736B; --accent: #D97757;
+  --hair: rgba(26, 25, 21, 0.14); --faint: rgba(26, 25, 21, 0.34);
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mw: 184px; --strip: 18px; --pad-l: 28px; --pad-r: 24px; --fig-ar: 3 / 2;
+}
+@media (min-width: 1600px) { :root { --mw: 204px; --pad-l: 32px; --fig-ar: 16 / 10; } }
+
+html, body { background: var(--paper); color: var(--ink); }
+.toc { position: relative; padding: 26px var(--pad-r) 40px var(--pad-l); font-size: 13px; line-height: 1.5; }
+
+/* the page: measure, a strip for the margin marks, the margin */
+.head, .sec { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip) var(--mw); align-items: start; }
+.head { align-items: end; margin-bottom: 38px; }
+.mark { grid-column: 1; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 1; color: var(--ink); }
+.mark i { font-style: normal; color: var(--accent); }
+.ask { grid-column: 3; margin: 0; }
+.ask input { all: unset; display: block; box-sizing: border-box; width: 100%; font: 500 12px/1.5 var(--sans); color: var(--ink);
+  padding: 2px 0 3px; border-bottom: 1px solid var(--hair); }
+.ask input::placeholder { color: var(--grey); opacity: 1; }
+.ask input:focus-visible { border-bottom-color: var(--accent); }
+
+.sec { margin-top: 28px; }
+.head + .sec { margin-top: 0; }
+.sec .m { grid-column: 1; min-width: 0; }
+.sec .g { grid-column: 3; min-width: 0; font-size: 11px; line-height: 1.45; color: var(--grey); padding-top: 10px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 29px; line-height: 1.15; letter-spacing: -0.005em; margin: 0 0 10px; color: var(--ink); }
+
+/* entries: every one a link, in reading order; the label (.t) is set in the same weight as its line */
+.e { color: inherit; text-decoration: none; cursor: default; border-radius: 2px; transition: opacity 0.2s ease; }
+.e .t { font-weight: 400; }
+.e .n { color: var(--grey); font-variant-numeric: tabular-nums; }
+.e:focus { outline: none; }
+.e:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+.toc.xr .e:not(.xr-hit):not(.xr-self) { opacity: 0.38; }
+.e.xr-self .t { color: var(--accent); }
+.fig.xr-self figcaption { color: var(--accent); }
+
+/* What do you make? the six lines as prose */
+.lines { max-width: 44em; }
+.line { display: block; width: fit-content; max-width: 100%; margin-bottom: 9px; }
+.line .t { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.005em; }
+.line .n { margin-left: 9px; font-size: 12px; }
+.line .sn { display: block; margin-top: 1px; }
+
+/* What have you made? the chronology, years as its scale */
+.chron { display: grid; grid-template-columns: 56px minmax(0, 1fr); row-gap: 5px; align-items: baseline; }
+.chron .y .t { font-weight: 500; font-variant-numeric: tabular-nums; }
+.chron .r { margin: 0; }
+.k { color: var(--grey); font-size: 12px; }
+.k::before { content: " "; }
+.sep { color: var(--faint); padding: 0 0.4em; }
+
+/* runs and short paragraphs */
+.run { margin: 0; font-size: 12px; line-height: 1.5; max-width: 46em; }
+.run.big { font-size: 13px; line-height: 1.5; margin-bottom: 9px; }
+.run .e .n { margin-left: 4px; }
+.gh { color: var(--grey); font-weight: 500; }
+.para { display: block; width: fit-content; max-width: 100%; margin: 0 0 8px; }
+.para .t { font-weight: 500; }
+.para .t::after { content: " "; }
+
+/* the margin: the index's own labels and counts, and the figures */
+.g .lab { margin: 0 0 12px; }
+.g .lab + .lab { margin-top: -9px; }
+.fig { margin: 0 0 14px; }
+.fig img { width: 100%; height: auto; aspect-ratio: var(--fig-ar); object-fit: cover; display: block; }
+.fig figcaption { margin-top: 4px; }
+.fig .fn { margin-right: 5px; }
+
+/* the cross-reference in the margin: the note and the marks (no wires: the marks do their job) */
+.note { position: absolute; z-index: 7; background: var(--paper); box-shadow: 0 0 0 6px var(--paper); font-size: 11px; line-height: 1.45;
+  color: var(--grey); pointer-events: none; padding: 0 0 8px; }
+.note[hidden] { display: none; }
+.note img { width: 100%; display: block; margin-bottom: 7px; }
+.note .nh { margin: 0 0 3px; color: var(--ink); font-weight: 500; }
+.note .nh span { color: var(--grey); font-weight: 400; margin-left: 6px; }
+.note .nb { margin: 0; }
+.marks { position: absolute; top: 0; z-index: 6; pointer-events: none; }
+.marks i { position: absolute; left: 8px; width: 2px; background: var(--accent); border-radius: 1px; }
+
+@media (prefers-reduced-motion: reduce) { .e { transition: none; } }

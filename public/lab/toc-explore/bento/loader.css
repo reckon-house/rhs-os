@@ -1,0 +1,3 @@
+/* the black curtain's picture strip on the bento page (loader.js): a little taller, with the bento's rounded corners */
+html.bskin .pt .pq-frames { height: 86px; gap: 6px; }
+html.bskin .pt .pq-fr { border-radius: 8px; }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-bound · Bound</title>
+<!--
+cr-bound, "Bound" (8 Nov 2026, BRIEF-9, Credits pushed: the full issue).
+
+The idea. Credits' run (one block of type where every entry takes the next
+treatment) is the thread through a whole issue, and every spread around it
+is composed differently, with the loud and quiet ones set in an order on
+purpose. Six spreads, one per discipline: Digital in Credits' own Avenir
+stack, then Work beside a Bodoni 31 taller than the screen that holds,
+cropped through the top, while the 31 studies run past it (Numeral's
+numeral, Held's pin). Apps quiet in Bodoni italic, the Years as one line
+of Bodoni numerals, then About as the book's page of almost nothing: the
+lede as a centred serif headline, one small picture, four tiny entries,
+white around (reference 3, Leaves and Display's white). Systems standing
+up the outer gutter and holding while the two leads and the sixty figures
+scroll past it (Ledger's vertical headline), the four lead figures set as
+Bodoni numerals. Campaigns in Bodoni capitals broken across two lines with
+the Robert picture in the gap (Vogue's VIAJE / AL), then the Capabilities
+with its five leads set large. Branding in the Avenir stack, then Tools
+with Claude Code as a pull quote under an oversized mark. Interiors as a
+centred book page, the credits large to close, the mark as the colophon.
+Over all of it: a running head (the mark; the section you are in and its
+count, or the entry you rest on and its count) and a folio standing in the
+outer gutter (the mark, the spread's number), the book's folios pushed.
+The runs themselves now walk nine treatments: Credits' six Avenir cuts
+plus Bodoni roman, italic and capitals (Chamberí's list).
+
+Faces. Avenir Next (frame.css 400 to 800, the BoldItalic and HeavyItalic
+woff2 from /fonts) and Bodoni Moda (kit/fonts.css, OFL, 400 to 900 with
+italic). Plus the macOS system cuts Credits already used, declared under
+my own family names, which would need a web licence to ship: Avenir Next
+Italic and Medium Italic ("AN Italic") and Avenir Next Condensed Demi Bold
+("AN Cond"). Scale runs from 9px superior figures to the 900px numeral.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+the 6 disciplines are the heads (Systems is the vertical word, Interiors
+the centred one), the 31 studies are the Work run (the six leads also sit
+under their heads), 14 years, 5 About (the first as the headline), 60
+figures (four as numerals, 56 in the run), 63 capabilities (five set
+large, 58 in the run, the two cards as footnotes), 41 tools (Claude Code
+also as the pull quote), 13 credits. Work labels are printed, never a
+study's title. No words were added: the numeral 31 is Work's count, the
+folio numbers and the quote mark are marks. Wires run through kit/stage.js
+to a node beside the focus; the focus is restyled in the issue's grammar
+(the name in Bodoni, the sentence in Avenir italic, the count as a numeral
+standing in the corner). Under ?flip=1 the numeral bleeds off the right,
+Systems stands up the right gutter, the stacks and pictures mirror, and
+the folio moves to the right edge.
+
+Next. A second pinned moment late in the issue (the credits run holding
+while the colophon arrives), and the About page's picture as a hover
+target that opens the focus on the page itself.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="bound.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="bound.js"></script>
+</body>
+</html>

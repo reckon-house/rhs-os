@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my-legend · Legend</title>
+<!--
+my-legend (29 Oct 2026). LEGEND: the recommendation, built from parts of the
+twenty concepts in the room.
+
+The idea. One argument, top to bottom: the six disciplines with their lead
+pictures (the range), a legend that shows the six share the same 31 studies
+(the method), the eighteen years it took (the time), then everything else as
+one quiet register (the depth). The cross-reference is shown at rest, as the
+legend's dots and the ruler's ticks, not only on hover, because a visitor
+won't hover 233 things. The parts: the clean-up's card grammar without the
+masonry; gr-matrix's six-row legend and its column lighting; sm-galley's
+register at one size, its common foot and its picture fill; the year ruler
+from dl-wheel and sc-ruler.
+
+What got calmer. Five type sizes and three weights (26, 12, 11, 10, 9; 400,
+500, 600) where today has about ten and four; one picture shape at 3:2 and
+one row grammar for every entry; no masonry, so every section starts on one
+line and every column ends on one line; no leaders, meter bars, pips, grey
+boxes or superscripts; the six study paragraphs are gone, the picture and
+the title carry them; no accent colour, state is ink against grey.
+
+How density was kept. All 233 entries are on the page as hover targets (the
+six twice, as a card and as a legend row; the years twice, on the ruler and
+in Work's margin). Work keeps its kind lines, About its ledes, the figure,
+capability and tool leads their sentences, and the three long tails (56
+figures, 56 capabilities, 36 tools) run on at the same size, a dot after
+each, as today's clouds do; one per line would cost a whole screen. The
+register's widths (inner 200 / 90 / 124 / 144 / 86 at 1512) were measured
+so Work's titles and kinds stay on one line and the capabilities' tail
+packs. Pictures: the six leads as cards, and the short columns' feet filled
+to the common foot with more studies, Nordstrom personalization first (two
+feet at 1512, where the five columns balance within 160px; eight if the
+page is let run to 2.1 screens). Height 1.99 screens at 1512x945, 1.69 at
+1920x1080.
+
+Wires: from any entry to the studies it touches (Work rows and pictures);
+from a study, to everything it touches. The legend and the ruler light up
+instead of being wired, so the fan stays a fan. 15% black, curved.
+
+Rough: the run-on tails carry no numbers (the lists do); the five
+capability leads carry their counts, which the spec did not ask for; a lone
+picture in a foot stretches to the foot as sm-galley's does, so Nordstrom's
+crop runs tall at 1512; the legend's columns are numbered newest first
+while the ruler reads oldest first.
+
+Next. Try the legend's columns in year order so the legend and the ruler
+read the same way; try the ruler's ticks as study targets; try the three
+tails one per line at 1920 where the columns are wider; try the feet
+pictures from pic2 so no picture repeats a card; try wiring every hit
+(one line in wireSkip) to see whether the fan is still readable.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  .toc { --ink: #111; --grey: #777; --faint: #c8c8c8; --hair: rgba(0,0,0,.14); --xr-wire: rgba(0,0,0,.15); --gut: 10px;
+    padding: 22px 20px 32px; font-size: 11px; line-height: 14px; font-weight: 400; color: var(--ink); }
+  .toc [data-key] { cursor: default; }
+  .toc i, .toc em, .toc b { font-style: normal; }
+  .toc i, .toc em, .toc .n, .toc .yr, .toc .yl { font-variant-numeric: tabular-nums; }
+  .mark { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 20px; margin-bottom: 20px; }
+
+  /* section heads: grey, the count at the right, a hairline under */
+  .gh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 500; color: var(--grey);
+    border-bottom: .5px solid var(--hair); padding-bottom: 4px; margin-bottom: 8px; }
+  .gh em { font-weight: 400; }
+
+  /* 1. the six: equal cards, the lead picture at 3:2, the word, its sentence, the lead's title */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 16px; }
+  .card { display: block; min-width: 0; }
+  .card .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
+  .card img { width: 100%; height: 100%; object-fit: cover; transition: opacity .18s; }
+  .card img[data-k="arc"] { object-position: 50% 40%; }
+  .card .w { display: flex; align-items: baseline; gap: 7px; font-size: 26px; line-height: 30px; font-weight: 600; letter-spacing: -0.02em; margin-top: 8px; }
+  .card .w em { display: inline-block; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0; color: var(--grey); }
+  .card .s { display: block; font-size: 12px; line-height: 15px; color: var(--grey); margin-top: 3px; }
+  .card .t { display: flex; gap: 5px; margin-top: 5px; font-weight: 600; }
+  .card .t i { font-size: 10px; font-weight: 400; color: var(--grey); }
+
+  /* 2. the legend: six rows by 31 columns, from gr-matrix */
+  .legend { margin-top: 24px; padding-top: 8px; border-top: .5px solid var(--hair); }
+  .lrow { display: grid; grid-template-columns: 84px 1fr 32px; align-items: center; height: 14px; }
+  .lrow .l { font-weight: 600; white-space: nowrap; }
+  .lrow .n { text-align: right; color: var(--grey); }
+  .lrow .f { display: grid; grid-template-columns: repeat(31, 1fr); height: 14px; }
+  .lrow .f i { display: block; position: relative; }
+  .lrow .f i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; margin: -1px 0 0 -1px; border-radius: 50%;
+    background: var(--faint); transition: background .15s ease; }
+  .lrow .f i.on::after { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--ink); }
+  .lrow.head { height: 16px; align-items: end; margin-bottom: 3px; }
+  .lrow.head .f { height: 16px; align-items: end; }
+  .lrow.head .f b { display: block; font-size: 9px; line-height: 12px; font-weight: 500; color: var(--grey); text-align: center; transition: color .15s; }
+
+  /* 3. the ruler: 2008 to 2026, one tick per study at its year */
+  .ruler { display: grid; grid-template-columns: repeat(19, 1fr); margin-top: 20px; height: 40px; }
+  .yc { position: relative; height: 40px; }
+  .yc .tk { position: absolute; left: 0; right: 0; top: 0; height: 18px; display: flex; justify-content: space-evenly; align-items: flex-end;
+    border-bottom: .5px solid var(--hair); }
+  .yc .tk i { display: block; width: 1px; height: 12px; background: #999; transition: background .15s, transform .15s; }
+  .yc.mute .tk i { height: 5px; background: var(--faint); }
+  .yc .yl { position: absolute; left: 0; right: 0; top: 23px; text-align: center; font-size: 10px; line-height: 14px; font-weight: 500; color: var(--grey); }
+
+  /* 4. the register: five columns at one size, from sm-galley */
+  /* widths so Work's titles and kinds stay on one line and the capabilities' tail packs: inner 200 / 90 / 124 / 144 / 86 at 1512, 16px gutters */
+  .galley { display: grid; grid-template-columns: 208fr 106fr 140fr 160fr 94fr; align-items: start; margin-top: 22px; --gut: 8px; }
+  .col { min-width: 0; display: flex; flex-direction: column; padding: 0 var(--gut); }
+  .col.c1 { padding-left: 0; } .col.c5 { padding-right: 0; }
+  .col + .col { border-left: .5px solid var(--hair); }
+  .grp + .grp { margin-top: 18px; }
+  .ln { display: flex; align-items: baseline; }
+  .ln + .ln { margin-top: 2px; }
+  .ln > i { width: 16px; flex: none; font-size: 10px; color: var(--grey); }
+  .ln .x { flex: 1 1 auto; min-width: 0; }
+  .ln .x b { font-weight: 600; }
+  .ln .x em { color: var(--grey); }
+  .ln .x small { display: block; font-size: inherit; color: var(--grey); }
+  .ln > .n { flex: none; color: var(--grey); padding-left: 6px; }
+  /* a numbered paragraph: the name demi, its sentence grey, the lines wrapping to the column's edge */
+  .pg { margin: 0 0 4px; }
+  .pg + .ln, .ln + .pg { margin-top: 2px; }
+  .pg i { display: inline-block; width: 16px; font-size: 10px; color: var(--grey); }
+  .pg b { font-weight: 600; }
+  .pg em { color: var(--grey); }
+  /* a run-on: the lines fill, a dot after each label */
+  .run { margin: 6px 0 0; }
+  .run .d { color: var(--faint); margin: 0 3px; }
+
+  /* work: a chronology, the year once in the margin */
+  .work .row { display: grid; grid-template-columns: 30px 1fr; }
+  .work .row + .row { margin-top: 2px; }
+  .yr { color: var(--grey); font-weight: 500; }
+
+  /* the feet: pictures filling a short column to the common foot */
+  .feet { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .st { display: flex; flex-direction: column; flex: none; }
+  .st .pic { aspect-ratio: 3 / 2; background: #eee; overflow: hidden; }
+  .st.fill { flex: 1 1 0; min-height: 0; }
+  .st.fill .pic { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
+  .st img { width: 100%; height: 100%; object-fit: cover; transition: opacity .18s; }
+  .st .c { display: flex; gap: 4px; margin-top: 3px; font-size: 10px; white-space: nowrap; overflow: hidden; }
+  .st .c i { color: var(--grey); flex: none; }
+  .st .c span { overflow: hidden; text-overflow: ellipsis; }
+
+  /* the cross-reference: the rested entry ink with a hairline under, hits ink, the rest grey */
+  .toc [data-key], .toc .gh, .toc .run .d { transition: color .18s; }
+  .toc.xr [data-key]:not(.xr-hit):not(.xr-self) { color: var(--faint); }
+  .toc.xr [data-key]:not(.xr-hit):not(.xr-self) :is(i, em, small, b, .s, .n, .yl) { color: inherit; }
+  .toc.xr .gh, .toc.xr .run .d { color: var(--faint); }
+  .toc.xr .yr.xr-hit, .toc.xr .yr.xr-self, .toc.xr .yc.xr-hit .yl, .toc.xr .yc.xr-self .yl { color: var(--ink); }
+  .toc.xr .lrow.head b.xr-hit, .toc.xr .lrow.head b.xr-self { color: var(--ink); font-weight: 600; }
+  .toc.xr :is(.st, .card):not(.xr-hit):not(.xr-self) img { opacity: .25; }
+  .toc .xr-self > .nm, .toc .xr-self > .x > .nm, .toc .xr-self > .c > .nm, .toc .yr.xr-self, .toc .run a.xr-self {
+    text-decoration: underline; text-decoration-thickness: .5px; text-underline-offset: 3px; }
+  /* the legend: the rested row's dots and the lit columns go ink, the rest faint */
+  .toc.xr .lrow .f i.on::after { background: var(--faint); }
+  .toc.xr .lrow .f i.col::after { background: #aaa; }
+  .toc.xr .lrow .f i.on.col::after { background: var(--ink); }
+  /* the ruler: the touched studies' ticks go ink */
+  .toc.xr .yc .tk i { background: var(--faint); }
+  .toc.xr .yc .tk i.lit { background: var(--ink); transform: scaleX(2); }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const study = (k) => T.studies[k];
+  const two = (i) => String(i + 1).padStart(2, '0');
+
+  // Work in year order, newest first; its numbers index the legend's columns and the pictures' captions
+  const work = T.work.slice().sort((a, b) => study(b.k).year - study(a.k).year);
+  const order = work.map((w) => w.k);
+  const colOf = new Map(order.map((k, i) => [k, i]));
+  const WN = new Map(order.map((k, i) => [k, two(i)]));
+
+  const head = (name, count) => `<div class="gh"><span>${esc(name)}</span><em>${count}</em></div>`;
+
+  let h = `<a class="mark" href="/">Reckon*House</a>`;
+
+  // 1. the six
+  h += '<section class="six">' + head('What I Make', 6) + '<div class="cards">' + T.lines.map((l) => {
+    const s = study(l.lead);
+    return `<div class="card" data-key="${l.key}"><div class="pic"><img src="${s.pic}" alt="" data-k="${s.k}"></div>` +
+      `<span class="w nm">${esc(l.label)}<em>${l.count}</em></span><span class="s">${esc(l.sentence)}</span>` +
+      `<span class="t" data-key="study/${s.k}"><i>${WN.get(s.k)}</i><span class="nm">${esc(s.title)}</span></span></div>`;
+  }).join('') + '</div></section>';
+
+  // 2. the legend
+  const field = (studies) => {
+    const on = new Set(studies); let f = '<span class="f">';
+    for (let i = 0; i < 31; i++) f += `<i class="${on.has(order[i]) ? 'on' : ''}" data-c="${i}"></i>`;
+    return f + '</span>';
+  };
+  h += '<section class="legend"><div class="lrow head"><span class="l"></span><span class="f">' +
+    order.map((k, i) => `<b data-key="study/${k}">${two(i)}</b>`).join('') + '</span><span class="n"></span></div>' +
+    T.lines.map((l) => `<div class="lrow" data-key="${l.key}"><span class="l nm">${esc(l.label)}</span>${field(l.studies)}<span class="n">${l.count}</span></div>`).join('') +
+    '</section>';
+
+  // 3. the ruler
+  const byYear = new Map();
+  order.forEach((k) => { const y = study(k).year; if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(k); });
+  h += '<section class="ruler">';
+  for (let y = 2008; y <= 2026; y++) {
+    const ks = byYear.get(y);
+    h += ks ? `<div class="yc" data-key="year/${y}"><span class="tk">${ks.map((k) => `<i data-s="${k}"></i>`).join('')}</span><span class="yl nm">${y}</span></div>`
+            : '<div class="yc mute"><span class="tk"><i></i></span></div>';
+  }
+  h += '</section>';
+
+  // 4. the register
+  const runon = (list) => '<p class="run">' + list.map((e) => `<a data-key="${e.key}">${esc(e.label)}</a>`).join('<span class="d">·</span> ') + '</p>';
+  const lead = (key, n, label, text) => `<p class="pg" data-key="${key}"><i>${n}</i><b class="nm">${esc(label)}</b> <em>${esc(text)}</em></p>`;
+  const counted = (key, n) => { const e = XR.entry(key); return `<div class="ln" data-key="${key}"><i>${n}</i><span class="x"><b class="nm">${esc(e.label)}</b></span><em class="n">${e.count}</em></div>`; };
+
+  let lastY = 0, workHTML = head('Work', T.work.length);
+  work.forEach((e) => {
+    const s = study(e.k), y = s.year;
+    const yr = y !== lastY ? `<span class="yr nm" data-key="year/${y}">${y}</span>` : '<span></span>'; lastY = y;
+    workHTML += `<div class="row">${yr}<div class="ln" data-key="${e.key}"><i>${WN.get(e.k)}</i><span class="x"><b class="nm">${esc(e.label)}</b><small>${esc(s.kind)}</small></span></div></div>`;
+  });
+
+  const aboutHTML = head('About', T.about.length) + T.about.map((a, i) => lead(a.key, two(i), a.label, a.lede)).join('');
+  const creditsHTML = head(T.groups.find((g) => g.id === 'credits').name, T.credits.length) +
+    T.credits.map((c, i) => `<div class="ln" data-key="${c.key}"><i>${two(i)}</i><span class="x nm">${esc(c.label)}</span></div>`).join('');
+
+  const figLeads = new Set(T.figureLeads.map((f) => f.key));
+  const figHTML = head('Figures', T.figures.length) + T.figureLeads.map((f, i) => lead(f.key, two(i), f.label, f.text)).join('') +
+    runon(T.figures.filter((f) => !figLeads.has(f.key)));
+
+  const capLeads = T.capabilityLeads.list, capCards = T.capabilityLeads.cards;
+  const capSkip = new Set(capLeads.concat(capCards.map((c) => c.key)));
+  const capHTML = head('Capabilities', T.capabilities.length) + capLeads.map((k, i) => counted(k, two(i))).join('') +
+    capCards.map((c, i) => lead(c.key, two(capLeads.length + i), c.label, c.text)).join('') +
+    runon(T.capabilities.filter((e) => !capSkip.has(e.key)));
+
+  const toolCard = T.toolLeads.cards[0], bars = T.toolLeads.bars;
+  const toolSkip = new Set([toolCard.key].concat(bars));
+  const toolHTML = head('Tools', T.tools.length) + lead(toolCard.key, '01', toolCard.label, toolCard.text) +
+    bars.map((k, i) => counted(k, two(1 + i))).join('') + runon(T.tools.filter((e) => !toolSkip.has(e.key)));
+
+  const col = (n, inner) => `<div class="col c${n}"><div class="txt">${inner}</div><div class="feet"></div></div>`;
+  h += '<section class="galley">' +
+    col(1, `<div class="grp work">${workHTML}</div>`) +
+    col(2, `<div class="grp">${aboutHTML}</div><div class="grp">${creditsHTML}</div>`) +
+    col(3, `<div class="grp">${figHTML}</div>`) +
+    col(4, `<div class="grp">${capHTML}</div>`) +
+    col(5, `<div class="grp">${toolHTML}</div>`) + '</section>';
+  toc.innerHTML = h;
+
+  // fill the short columns' feet with pictures to the common foot: Nordstrom personalization first, then the rest by year
+  const leads = new Set(T.lines.map((l) => l.lead));
+  const pics = ['nordstrom-personalization'].concat(order.filter((k) => !leads.has(k) && k !== 'nordstrom-personalization'));
+  const fill = () => {
+    const cols = [1, 2, 3, 4, 5].map((n) => toc.querySelector('.col.c' + n)), txt = cols.map((c) => c.querySelector('.txt').offsetHeight);
+    const H = Math.max(...txt); let p = 0;
+    cols.forEach((c, i) => {
+      const feet = c.querySelector('.feet'); feet.innerHTML = ''; feet.style.height = '';
+      const avail = H - txt[i] - 14; if (avail < 56) return;
+      const w = feet.clientWidth, gap = 10, stampH = Math.round(w / 1.5) + 17;
+      let n = Math.floor((avail + gap) / (stampH + gap)); const rem = avail - n * (stampH + gap);
+      if (rem > 70 || n === 0) n += 1;
+      let s = '';
+      for (let j = 0; j < n && p < pics.length; j++, p++) {
+        const st = study(pics[p]);
+        s += `<div class="st${j === n - 1 ? ' fill' : ''}" data-key="study/${st.k}"><div class="pic"><img src="${st.pic}" alt=""></div>` +
+          `<div class="c"><i>${WN.get(st.k)}</i><span class="nm">${esc(st.title)}</span></div></div>`;
+      }
+      feet.innerHTML = s; feet.style.height = avail + 'px';
+    });
+  };
+  fill(); document.fonts.ready.then(fill); window.addEventListener('resize', fill);
+
+  // lighting: the legend's columns and the ruler's ticks of the touched studies
+  const cols31 = []; for (let i = 0; i < 31; i++) cols31.push([...toc.querySelectorAll(`.lrow i[data-c="${i}"]`)]);
+  const ticks = new Map(); toc.querySelectorAll('.yc .tk i[data-s]').forEach((t) => ticks.set(t.dataset.s, t));
+  let lit = [];
+  const light = (studies) => {
+    lit.forEach((e) => e.classList.remove('col', 'lit')); lit = [];
+    studies.forEach((k) => {
+      const i = colOf.get(k); if (i != null) cols31[i].forEach((d) => { d.classList.add('col'); lit.push(d); });
+      const t = ticks.get(k); if (t) { t.classList.add('lit'); lit.push(t); }
+    });
+  };
+  const isStudy = (el) => el.dataset.key.startsWith('study/');
+  const noWire = (el) => el.matches('.lrow, .lrow b, .yc, .yr, .card .t');
+  XR.init({
+    root: toc, wires: true, dimDefault: false,
+    wireBox: (el) => (el.querySelector(':scope > .w, :scope > .l, :scope > .yl') || el).getBoundingClientRect(),
+    // from an entry, wires run to the studies it touches; from a study, to everything; the legend and ruler light instead
+    wireSkip: (hit, el) => noWire(hit) || (!isStudy(el) && !isStudy(hit)),
+    onShow: (key, el, hits, studies) => light(studies),
+    onClear: () => light([])
+  });
+})();
+</script>
+</body>
+</html>

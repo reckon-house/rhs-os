@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento · TOC rounds fourteen to seventeen</title>
+<!-- Round seventeen (15 Nov 2026): Transit x Dots in Rams tones
+     (?look=td&tone=rams, Rams on the deck), from his Dieter Rams palette
+     cards: muted knobs and dots, sage and off-white cards, warm charcoal,
+     and no textures behind the cards (?mat=1 brings the cutting mat back).
+     Every effect stays. See looks/td.css.
+
+     Round sixteen (14 Nov 2026): Transit x Dots (?look=td), with Worked With
+     as a watch face, a hint of a maker and of a model at work (Hint on the
+     deck, ?hint=0), and the opened cards drawn in the same theme (looks can
+     supply bodies now). See looks/td.js.
+
+     Round fifteen (14 Nov 2026): looks for the Grid (?v=grid&look=), every
+     card its own small world, alive at rest, from his fold-phone screens,
+     dot poster, pill dashboard and hi-fi player ("it would be interesting
+     if they all felt alive in a sense - their own little worlds"). Transit,
+     Hi-fi, Dots, Sleeves and Mix; see looks/looks.js. P on the deck steps
+     through the looks, Still (or H) stops the cards at rest.
+
+     Round fourteen (14 Nov 2026): the index as a bento of tiles, from his
+     four dashboard references ("maybe each is its own expandable mini
+     section and opens up with the dense info? instead of just an accordion
+     maybe there's some really fun/interesting animation to open it and the
+     other elements move around it").
+
+     The idea: every section of the index is a tile, the way a dashboard
+     shows one figure per tile. A tile at rest is a label in an outlined
+     pill, its count, and a few of its entries drawn as a chart or a short
+     list (meters for the disciplines and lead capabilities, a hairline bar
+     chart for the years, the six featured studies as pictures with the 31
+     studies' own colours as a strip, avatars for the credits). Opened, it
+     is the whole section, dense: every entry, with sentences, pictures,
+     meters, keys and stacked bars. The whole index fits one screen at rest.
+     The cover on the right is the biggest tile (rounded, same gutter).
+
+     Eight concepts share this page (?v=): Grid, Dock, Wallet, Count out,
+     Turn, Fold, Springs and Dive; each is a different open animation and a
+     different answer to what the other tiles do (moves.js). The palette
+     follows a reference per concept (?pal=, or P on the motion deck):
+     Paper and Soft (the light board), Field and Night (the saving board),
+     Wallet (the trading cards), Greys (the instrument board), Mono (the
+     site as it is).
+
+     Every entry is reachable: at rest the tiles show the six disciplines,
+     six featured studies, the lead figure in turn, the fourteen years, five
+     lead capabilities, Claude Code and four tool bars, thirteen credits and
+     the five About sections (Count out and Dive show only counts at rest, and
+     Wallet shows each card's label and count with only the front card's face);
+     the rest are in each tile's body, shown when it opens (click a tile or
+     its + button; Escape closes). Every entry is a hover target when shown,
+     wired to the right side by kit/stage.js; nothing dims, lit entries get
+     a box and every tile recounts its own share (12/63) of what you rest on.
+
+     The motion deck (top right of the index; M hides it) slows the open to
+     half, a quarter or a tenth, replays it (R), loops it (L), and scrubs it
+     frame by frame (S, then , and .). One-word labels added: Motion,
+     Replay, Loop, Scrub, and the palette names, all on the deck only.
+
+     Faces: Avenir Next only (frame.css). Pictures are the studies' own
+     @384 files in the tiles and @768 for Dive's covers. Desk only (1512 and
+     1920); under 760px nothing is tuned yet. -->
+<link rel="stylesheet" href="../kit/frame.css">
+<script>/* one step lighter (weights.css) unless ?weight=full */ if (new URLSearchParams(location.search).get('weight') !== 'full') document.write('<link rel="stylesheet" href="weights.css">');</script>
+<link rel="stylesheet" href="bento.css">
+<link rel="stylesheet" href="looks/looks.css">
+<link rel="stylesheet" href="looks/transit.css">
+<link rel="stylesheet" href="looks/hifi.css">
+<link rel="stylesheet" href="looks/dots.css">
+<link rel="stylesheet" href="looks/sleeves.css">
+<link rel="stylesheet" href="looks/mix.css">
+<link rel="stylesheet" href="looks/td.css">
+<link rel="stylesheet" href="looks/td-fit.css">
+<link rel="stylesheet" href="depth.css">
+<link rel="stylesheet" href="figs.css">
+<link rel="stylesheet" href="work-open.css">
+<link rel="stylesheet" href="hi.css">
+<link rel="stylesheet" href="nums.css">
+<link rel="stylesheet" href="open-lists.css">
+</head>
+<body>
+<main class="toc" id="toc">
+  <div class="top"><div class="mark">Reckon*House</div></div>
+  <div class="bx" id="bx"></div>
+</main>
+<div class="cover"></div>
+<div class="bx-fx" id="fx"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="motion.js"></script>
+<script src="looks/looks.js"></script>
+<script src="looks/transit.js"></script>
+<script src="looks/hifi.js"></script>
+<script src="looks/dots.js"></script>
+<script src="looks/sleeves.js"></script>
+<script src="looks/mix.js"></script>
+<script src="looks/td.js"></script>
+<script src="figs.js"></script>
+<script src="hi.js"></script>
+<script src="open-lists.js"></script>
+<script src="bento.js"></script>
+<script src="moves.js"></script>
+<script src="depth.js"></script>
+<script src="work-open.js"></script>
+<script src="open-order.js"></script>
+<script src="nums.js"></script>
+<script src="deck-tidy.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Looks (round fifteen): what every look shares. The face at rest fills the
+   card (each look lays it out itself) and the head floats over it; opened,
+   a card is the round fourteen card, in the look's colours. */
+.tile[data-lk]:not(.open) .face { position: absolute; inset: 0; }
+.tile[data-lk]:not(.open) .hd { z-index: 3; }
+.tile[data-lk] .face [hidden] { display: none !important; }
+/* a stack shows one item at a time (looks.js step); kept weak (:where) so a
+   look can say how its own stacks sit */
+:where(.tile[data-lk]) .stk-i { display: none; }
+:where(.tile[data-lk]) .stk-i:where(.on, .was) { display: block; }
+:where(.tile[data-lk]) .stk-i:where(.was) { position: absolute; z-index: 0; }
+:where(.tile[data-lk]) .stk-i:where(.on) { z-index: 1; }
+/* round fourteen's credits count sits low in its card; a look starts plain */
+[data-lk][data-g="credits"]:not(.open) .num { position: static; font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--mute); }
+/* Still (deck, H, reduced motion), an open card, and a ghost stop the loops */
+html.still .tile[data-lk] *, .tile[data-lk].open .face *, .tile[data-lk].ghost * { animation-play-state: paused !important; }
+.mo button.on[title^="Stop"] { background: #000; color: #fff; }

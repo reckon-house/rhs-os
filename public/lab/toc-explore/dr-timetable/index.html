@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dr-timetable · the cross-reference at rest</title>
+<!--
+dr-timetable: the cross-reference made visible at rest.
+
+The idea. The index is one sheet. The 31 studies are its columns, ordered by
+year, newest first; every other entry (discipline, about, capability, tool,
+credit) is a row, and a small square mark sits where a row touches a study.
+The column heads are the studies themselves, set as a diagonal staircase of
+titles with the kind line hugging the diagonal and the year printed once per
+group, the way a timetable prints the hour once and the minutes beneath it.
+So the whole web of relations is on the page before you touch it: the
+interiors block, the Nordstrom years, which studies are heavy. Resting on a
+row lights its columns up to the heads; resting on a study lights its column
+and every row that touches it. Curved hairlines run only between the primary
+entries (studies, disciplines, about, credits) when they are on screen; the
+rows and columns do the rest of the pointing.
+
+What got calmer. One grammar for everything (label, count, marks), two type
+sizes (11 and 12) and the mark, 14px rows with a hairline every fifth row
+like ruled paper, no cards, no clouds, no superscripts, no boxes. The six
+pictures sit in the discipline rows at one size.
+
+How density was kept. Nothing is dropped: 148 rows and 31 columns, with
+figures (60) as the sheet's notes under it because nearly all of them belong
+to one study. Every entry is a hover target. Per screen it carries more
+entries than the page does today, and the relations as well.
+
+Next. Try the two empty corners of the staircase for two more pictures; try
+sorting the capability rows by count so the sheet reads as a histogram; try
+15px rows if 14 feels tight on his glass; and try the ruler carrying the
+year groups at rest, not only the lit heads on hover.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<nav class="toc"><div id="sheet"></div></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="xref.js"></script>
+<script src="sheet.js"></script>
+</body>
+</html>

@@ -33,6 +33,20 @@
         "/Volumes/ReckonHouse/A.R.C./arc-portfolio-demo/static-demo"
       ],
       "port": 8080
+    },
+    {
+      "name": "sally-canvas",
+      "runtimeExecutable": "/usr/bin/python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8090",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Volumes-ReckonHouse-RHS-OS/a299d856-bcee-44fb-932e-09401a34525c/scratchpad/sally-canvas"
+      ],
+      "port": 8090
     }
   ]
 }

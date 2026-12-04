@@ -1,0 +1,47 @@
+/* ed-almanac: the back-of-book index. One size, run-in heads, numbered plates. */
+.toc {
+  --T: 11.5px; --lh: 17px;
+  --ink2: rgba(0, 0, 0, 0.58); --ref: rgba(0, 0, 0, 0.46);
+  --strip: 220px; --gut: 12px;
+  --xr-wire: rgba(0, 0, 0, 0.3);
+  padding: 22px var(--edge) 72px;
+  font-size: var(--T); line-height: var(--lh); font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.mast { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 26px; }
+.mark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.mark i { font-style: normal; }
+.mast .mh { font-weight: 500; color: var(--ref); }
+
+.book { display: grid; grid-template-columns: var(--strip) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+
+/* the plates: thirty-one, two across, all one shape */
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px var(--gut); }
+.pl { display: block; }
+.pl img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; display: block; }
+.pl .pn { display: flex; justify-content: space-between; margin-top: 3px; line-height: 15px; }
+.pl .pn b { font-weight: 600; }
+.pl .pn span { color: var(--ref); }
+
+/* the index: two columns of one-size text with run-in heads */
+.index { columns: 2; column-gap: 24px; }
+.g { margin: 0 0 13px; break-inside: auto; }
+.g .gh { font-weight: 600; margin-right: 6px; }
+.g .gh small { font-size: inherit; font-weight: 500; color: var(--ref); margin-left: 4px; }
+.e { display: inline; margin-right: 1.05em; }
+.e .l { white-space: nowrap; font-weight: 500; }
+.e .s { color: var(--ink2); }
+.e .r { color: var(--ref); }
+.e .r i { font-style: normal; white-space: nowrap; }
+/* lined groups: what i make, work, about; the head runs into the first line */
+.g.lined .e { display: block; margin: 0; }
+.g.lined .gh { display: block; }
+.g.lined .e .l { white-space: normal; }
+.g.lined .e.w .l b { font-weight: 600; display: inline-block; min-width: 18px; }
+.g.lined .e.w .l small { font-size: inherit; color: var(--ref); }
+.g.lined .e.ab .l, .g.lined .e.li .l { font-weight: 500; }
+
+/* the cross-reference: xref dims what is not lit; the rested entry is ruled */
+.toc.xr [data-key] { transition: opacity 0.18s ease; }
+.toc.xr .e.xr-self .l { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.toc.xr .pl.xr-self .pn b { text-decoration: underline; text-underline-offset: 0.18em; }

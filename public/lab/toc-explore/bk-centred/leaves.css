@@ -1,0 +1,122 @@
+/* bk-centred · Leaves (7 Nov 2026). A book of mostly white pages. */
+:root {
+  --serif: "Newsreader", "Baskerville", Georgia, serif;
+  --ink-2: rgba(0, 0, 0, 0.62);
+  --stg-wire: rgba(0, 0, 0, 0.32);
+}
+
+.toc { padding: 0; scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+/* a page: a screen or more of white, the type near the top, the white below shaped by it */
+.page { position: relative; scroll-snap-align: start; min-height: min(100%, 1100px); padding: 128px 64px 110px; display: flex; flex-direction: column; align-items: center; }
+.page.p-tight { padding-top: 112px; }
+.page .spine { width: 100%; display: flex; flex-direction: column; align-items: center; }
+
+/* the headline: a bold serif in three or four short lines, tight, centred */
+.hd { font-family: var(--serif); font-weight: 800; font-size: 46px; line-height: 0.97; letter-spacing: -0.012em; text-align: center;
+  margin: 0; max-width: 9em; font-optical-sizing: auto; font-variation-settings: "opsz" 72; }
+.hd.hd-s { font-size: 36px; max-width: 11em; }
+.hd.hd-xs { font-size: 28px; max-width: 14em; }
+.hd a, .hd .w { display: inline; cursor: default; }
+.hd .stack a { display: inline-block; }
+.hd .stack { display: block; }
+.hd sup, .run sup, .list sup, .leads sup { font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: 0; color: var(--grey);
+  vertical-align: top; position: relative; top: 0.35em; margin-left: 4px; display: inline-block; font-style: normal; line-height: 1; }
+.hd sup { top: 0.55em; }
+
+/* the run of numerals (Years): big, wrapped, centred */
+.hd.years { font-size: 44px; max-width: 12em; line-height: 1.12; word-spacing: 0.18em; }
+.hd.years a { display: inline-block; margin: 0 0.1em; }
+.hd.years sup { top: 0.5em; }
+
+/* one small picture, placed */
+.pic { margin: 30px 0 0; }
+.pic img { display: block; background: #eee; }
+.pic.before { margin: 0 0 30px; }
+.pic.dim img { opacity: 0.22; transition: opacity 0.18s ease; }
+.pic img { transition: opacity 0.18s ease; }
+
+/* the small type: sentences in italic, lists in roman, labels in the sans */
+.say { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16px; line-height: 1.42; color: var(--ink-2);
+  text-align: center; max-width: 24em; margin: 24px 0 0; }
+.say b { font-style: normal; font-weight: 600; color: var(--ink); }
+.kicker { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey);
+  text-align: center; margin: 16px 0 0; }
+.kicker.top { margin: 0 0 26px; font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink-2); }
+.kicker.top .lb { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin-right: 9px; }
+.kicker a { cursor: default; }
+
+.list { font-family: var(--serif); font-size: 15px; line-height: 1.5; text-align: center; margin: 34px 0 0; max-width: 30em; }
+.list .it { display: block; cursor: default; }
+.list .it .k { font-family: var(--sans); font-size: 10px; letter-spacing: 0.04em; color: var(--grey); margin-left: 8px; font-weight: 500; }
+.list .it .y { font-family: var(--sans); font-size: 10px; color: var(--grey); margin-left: 6px; font-weight: 500; }
+.list .it a { cursor: default; }
+
+/* the six sentences on page 1, and the About ledes: small blocks led by a label */
+.ledes { margin: 30px 0 0; max-width: 27em; text-align: center; }
+.ledes .ld { font-family: var(--serif); font-size: 14px; line-height: 1.4; margin: 0 0 10px; color: var(--ink-2); }
+.ledes .ld .lb { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-right: 8px; }
+
+/* About: five heads with their ledes, one page */
+.about .ab { text-align: center; margin: 0 0 30px; }
+.about .ab .hd { font-size: 30px; margin: 0 auto; }
+.about .ab .say { font-size: 14.5px; margin: 8px auto 0; max-width: 28em; }
+
+/* Figures / Capabilities leads: the figure in bold then its sentence, small */
+.leads { margin: 28px 0 0; max-width: 29em; }
+.leads .lead { font-family: var(--serif); font-size: 14px; line-height: 1.42; text-align: center; color: var(--ink-2); margin: 0 0 12px; }
+.leads .lead b { font-weight: 700; color: var(--ink); font-style: normal; }
+.leads .lead a { cursor: default; }
+
+/* the long lists: centred runs of small roman type, counts as superiors */
+.run { font-family: var(--serif); font-size: 15px; line-height: 1.62; text-align: center; max-width: 36em; margin: 28px 0 0; }
+.run a { display: inline; cursor: default; white-space: nowrap; }
+.run .dot { color: var(--faint); margin: 0 0.45em; }
+.run.small { font-size: 13.5px; line-height: 1.6; max-width: 40em; }
+
+/* the credits: names changing style mid-line, one centred block (reference 2) */
+.credits { font-family: var(--serif); font-size: 30px; line-height: 1.22; text-align: center; max-width: 15em; margin: 0; letter-spacing: -0.005em; }
+.credits a { cursor: default; white-space: nowrap; }
+.credits a.r { font-weight: 400; }
+.credits a.c { font-weight: 400; text-transform: uppercase; font-size: 0.86em; letter-spacing: 0.02em; }
+.credits a.bi { font-weight: 700; font-style: italic; }
+.credits a.i { font-weight: 400; font-style: italic; }
+.credits a.b { font-weight: 700; }
+.byline { font-family: var(--sans); font-size: 11px; color: var(--grey); text-align: center; margin: 60px 0 0; }
+.byline span { margin: 0 10px; }
+.byline span + span + span { text-decoration: underline; text-underline-offset: 3px; }
+.mark-end { font-family: var(--sans); font-size: 13px; font-weight: 600; margin: 120px 0 0; }
+
+/* the folio marks: in each page's corners and at its outer edge, as a printed page carries them */
+.fo { position: absolute; white-space: nowrap; font-family: var(--sans); font-size: 11px; pointer-events: none; }
+.fo-tl { left: 22px; top: 22px; font-weight: 600; font-size: 12px; }
+.fo-tr { right: 22px; top: 23px; font-weight: 500; }
+.fo-tr b { font-weight: 600; margin-left: 5px; }
+.fo-ml { left: 22px; top: 50%; transform: translateY(-50%); font-weight: 500; }
+.fo-mr { right: 22px; top: 50%; transform: translateY(-50%); color: var(--grey); font-weight: 500; }
+
+/* the cross-reference: hits stay in ink, the rest goes to a light grey; the entry rested on takes a hairline */
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.2; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.hd .xr-self { text-decoration-thickness: 2px; text-underline-offset: 0.1em; }
+
+/* the right side, set as the facing page */
+.cover .stg { padding: 0; text-align: center; }
+.cover .stg .stg-k { position: absolute; left: 22px; top: 6px; margin: 0; font-size: 11px; font-weight: 500; text-align: left; }
+.cover .stg .stg-c { position: absolute; right: 22px; top: 6px; padding: 0; font-size: 11px; font-weight: 500; }
+.cover .stg .stg-c b { font-weight: 600; margin-left: 5px; }
+.cover .stg .stg-hd { display: block; margin: 108px 60px 0; padding: 0; }
+.cover .stg .stg-t { font-family: var(--serif); font-weight: 800; font-size: 40px; line-height: 0.98; letter-spacing: -0.012em; margin: 0 auto; max-width: 10.5em;
+  font-optical-sizing: auto; font-variation-settings: "opsz" 72; }
+.cover .stg .stg-n { display: block; }
+.cover .stg .stg-s { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16px; line-height: 1.42; letter-spacing: 0; color: var(--ink-2);
+  max-width: 24em; margin: 22px auto 0; }
+.cover .stg .stg-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 14px; margin: 30px 70px 0; }
+.cover .stg .stg-pic { margin: 0; width: 148px; }
+.cover .stg .stg-pic:first-child { width: 300px; flex-basis: 100%; display: flex; flex-direction: column; align-items: center; }
+.cover .stg .stg-pic .im { width: 148px; aspect-ratio: 3 / 2; }
+.cover .stg .stg-pic:first-child .im { width: 300px; aspect-ratio: 3 / 2; }
+.cover .stg .stg-cap { display: block; font-size: 10.5px; font-weight: 500; margin-top: 7px; text-align: center; line-height: 1.3; }
+.cover .stg .stg-cap span { display: block; color: var(--grey); font-weight: 500; }
+.cover .stg .stg-pic:first-child .stg-cap { font-size: 11px; width: 300px; }
+.cover .stg .stg-pic:first-child .stg-cap span { display: inline; margin-left: 6px; }

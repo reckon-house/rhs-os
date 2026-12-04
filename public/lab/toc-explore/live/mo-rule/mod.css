@@ -1,0 +1,33 @@
+/* mo-rule: a scroll ruler in the gutter between the index and the cover.
+   Everything here is prefixed html[data-mod="mo-rule"]. No accent: ink,
+   grey and paper only. */
+html[data-mod="mo-rule"] #mo-rule { position: fixed; top: 0; bottom: 0; z-index: 4; pointer-events: none; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+/* the lane holds the ticks; it alone takes the pointer (a click scrolls the index there) */
+html[data-mod="mo-rule"] #mo-rule .mr-lane { position: absolute; top: 0; bottom: 0; left: 0; right: 0; pointer-events: auto; cursor: pointer; }
+html[data-mod="mo-rule"] #mo-rule .mr-t { position: absolute; right: 0; height: 1px; background: var(--ink); opacity: 0.42; transition: opacity 0.26s ease, height 0.2s ease; }
+/* a section head: a full, heavier tick */
+html[data-mod="mo-rule"] #mo-rule .mr-t.h { left: 0; height: 2px; opacity: 1; }
+/* the scale's ends */
+html[data-mod="mo-rule"] #mo-rule .mr-end { position: absolute; left: 0; right: 0; height: 1px; background: var(--ink); opacity: 0.5; }
+/* the window: where the glass is on the scale. A hairline at the lane's
+   left edge with two serifs, moved by transform on every scroll */
+html[data-mod="mo-rule"] #mo-rule .mr-w { position: absolute; left: 0; top: 0; width: 1px; background: var(--ink); will-change: transform; }
+html[data-mod="mo-rule"] #mo-rule .mr-w::before, html[data-mod="mo-rule"] #mo-rule .mr-w::after { content: ""; position: absolute; left: 0; width: 5px; height: 1px; background: var(--ink); }
+html[data-mod="mo-rule"] #mo-rule .mr-w::before { top: 0; }
+html[data-mod="mo-rule"] #mo-rule .mr-w::after { bottom: 0; }
+/* the readout: how many of the 233 are on the glass, set turned 90° in
+   the mark's row above the scale, like the numerals on a ruler */
+html[data-mod="mo-rule"] #mo-rule .mr-n { position: absolute; right: 1px; top: 22px; height: 34px; writing-mode: vertical-rl; transform: rotate(180deg); transform-origin: center; font-size: 10px; font-weight: 500; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+html[data-mod="mo-rule"] #mo-rule .mr-n small { font-size: 8px; font-weight: 400; color: var(--grey); letter-spacing: 0.06em; }
+/* the web on the scale: rest on an entry and only its ticks keep ink,
+   so the reach shows along the whole index, below the fold too */
+html[data-mod="mo-rule"] body.x #mo-rule .mr-t, html[data-mod="mo-rule"] body.staged #mo-rule .mr-t { opacity: 0.07; }
+html[data-mod="mo-rule"] body.x #mo-rule .mr-t.h, html[data-mod="mo-rule"] body.staged #mo-rule .mr-t.h { opacity: 0.22; }
+html[data-mod="mo-rule"] body.x #mo-rule .mr-t.on, html[data-mod="mo-rule"] body.staged #mo-rule .mr-t.on { opacity: 1; }
+html[data-mod="mo-rule"] body.x #mo-rule .mr-t.me, html[data-mod="mo-rule"] body.staged #mo-rule .mr-t.me { height: 2px; left: 0; opacity: 1; }
+/* the mark's asterisk is the progress dial: one turn over the whole scroll */
+html[data-mod="mo-rule"] #mark i { display: inline-block; transform: rotate(var(--mo-turn, 0deg)); transform-origin: 50% 54%; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="mo-rule"] #mo-rule .mr-t { transition: none; }
+  html[data-mod="mo-rule"] #mark i { transform: none; }
+}

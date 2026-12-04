@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bl-bands · Bands</title>
+<!--
+bl-bands, "Bands" (8 Nov 2026, BRIEF-10, the Big lists lane).
+
+The idea. The index is cut into sections by black bands, the way
+reference 5 breaks its manifesto: each band carries its section's word
+huge in white, one whole word in Avenir Next Heavy caps fitted to the
+width of the half, with its count in Bodoni above it. Between the bands
+the lists are set big and centred, one name per line, the way the
+manifesto centres its blocks. The first band is Selected work and it
+holds the six features as full-bleed plates on the black, each name
+set over the foot of its picture in black highlight bars (reference 2's
+caption bars), with the sentence and kind in white under it. The long
+lists (Capabilities, Figures, Tools) open from their leads with a black
+arrow button, in place, the rows rising in turn.
+
+References: 5 (black bands with huge caps, centred blocks), 8 (a big
+list of names, the black arrow button), 2 (captions in black highlight
+bars over a picture), 7 (very large rows), 1 (page numerals in a serif
+beside the pictures). Room traits copied from study-panel.css: the
+black field (sp-black: white figures on #000 with the caption at 0.55),
+the title cut (700 / -0.055em / 0.9), the stand (600 / -0.03em / 1.18),
+the caps label, the 15px body, plates edge to edge, one grey, the
+unveil of a picture down its frame.
+
+Controls (real buttons, keyboard-reachable): a black arrow button under
+Capabilities, Figures and Tools that opens the rest of the list in
+place and closes it again. One-word labels added: More, Close. Hidden
+at rest: the 56 capabilities that are not the five leads or the two
+cards, the 56 figures that are not the four leads, and the 36 tools
+that are not Claude Code and the four bars (148 entries); each More
+button shows its list, and every entry becomes a hover target when
+shown (checked by script). Motion: a band's black slides in from the
+gutter as it arrives and its word drifts slower than the page
+(scroll-driven, view()), rows rise as they enter, the Selected plates
+unveil down their frame, the band counts count up, the opened rows rise
+in turn, the arrow turns, the hover picture slides in beside its row (it shrinks
+to the air the row leaves and steps aside when a centred run reaches
+the gutter, as the Years run does; the right side carries the pictures
+there).
+STAGE.redraw() runs after every open and close.
+prefers-reduced-motion stops all of it.
+
+Faces: Avenir Next 500 / 600 / 700 / 800 (frame.css); Bodoni Moda 400
+(kit/fonts.css, OFL) only as the big highlight: the count in every band
+and the count on the right. No system cuts.
+
+Every entry is here: 6 disciplines, 31 studies (Work labels, never
+study titles), 14 years, 5 About, 60 figures, 63 capabilities, 41
+tools, 13 credits. Marks only: counts, years, commas in the runs, the
+arrow and cross icons. Wires through kit/stage.js; the focus on the
+right opens with its own black band. Under ?flip=1 the band counts and
+the Selected names change sides, the bands slide in from the other
+edge, the hover picture appears on the left, the focus mirrors; the
+centred lists stay centred.
+
+Next: let the band's word scrub across the width as the reader passes
+(a long word travelling like Count's numerals); let a rested entry's
+study fill flood its band.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="bands.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="bands.js"></script>
+</body>
+</html>

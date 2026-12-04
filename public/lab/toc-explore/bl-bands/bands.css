@@ -1,0 +1,152 @@
+/* bl-bands "Bands": black bands carry each section's word, the lists between
+   them set big and centred; the cuts are the rooms' (study-panel.css: the
+   title 700 / -0.055em / 0.9, the stand 600 / -0.03em, the black field with
+   its caption at 0.55, the caps label, the 15px body, plates edge to edge). */
+:root { --pad: 28px; --grey: rgba(0, 0, 0, 0.42); --grey2: rgba(0, 0, 0, 0.3); --hair: rgba(0, 0, 0, 0.13);
+  --stg-wire: rgba(0, 0, 0, 0.42); --didone: 'Bodoni Moda', 'Didot', serif; --ez: cubic-bezier(0.16, 1, 0.3, 1); --ezw: cubic-bezier(0.22, 1, 0.36, 1); }
+.toc { padding: 24px 0 180px; background: #fff; font-feature-settings: "kern"; -webkit-font-smoothing: antialiased; }
+.toc :is(p, h2, figure, ul) { margin: 0; }
+.toc ul { padding: 0; list-style: none; }
+.toc [hidden] { display: none; }
+.e { cursor: default; }
+.mark { font-size: 13px; font-weight: 600; padding: 0 var(--pad); }
+sup { font-size: 11px; font-weight: 600; letter-spacing: 0; vertical-align: top; position: relative; top: 0.35em; margin-left: 0.18em; color: var(--grey); line-height: 1; font-variant-numeric: tabular-nums; }
+.toc .s { color: var(--grey); font-size: 15px; font-weight: 500; letter-spacing: -0.006em; line-height: 1.5; max-width: 30em; margin: 10px auto 0; }
+
+/* the cover keeps only its black at rest: its words open the index */
+.cover > .cv-head, .cover > .cv-foot { display: none; }
+
+/* the opening: byline, then the statement, centred like the manifesto's blocks */
+.opening { padding: 110px var(--pad) 0; text-align: center; }
+.by { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-bottom: 30px; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; }
+.by span:first-child { color: var(--grey); }
+.by span + span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.toc .say { font-size: 40px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; max-width: 16em; margin: 0 auto; text-wrap: balance; }
+.say .gr { color: var(--grey); }
+
+/* a band: the section's count in Bodoni, then its word in Heavy caps fitted to the half (bands.js) */
+.sec { margin-top: 140px; }
+.sec-sel { margin-top: 110px; }
+.bh { position: relative; padding: 26px var(--pad) 24px; background: #000; color: #fff; overflow: hidden; }
+.bn { display: block; font-family: var(--didone); font-weight: 400; font-size: 96px; line-height: 0.8; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; margin: 0 0 20px -0.03em; min-height: 0.8em; }
+.bw { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; line-height: 0.84; white-space: nowrap; margin-left: -0.03em; }
+.bh + .rows, .bh + .figleads, .bh + .run, .bh + .full { margin-top: 48px; }
+
+/* Selected work: the band holds the six plates on the black, each name over the foot of its picture in a black bar */
+.sel { background: #000; color: #fff; padding: 36px 0 56px; }
+.sf + .sf { margin-top: 72px; }
+.sf-p { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--fill, #222); }
+.sf-p img { width: 100%; height: 100%; object-fit: cover; }
+.sf-t { position: relative; z-index: 1; margin-top: -0.72em; padding: 0 var(--pad); font-size: 54px; }
+.sf-n { display: inline; font-size: 54px; font-weight: 700; letter-spacing: -0.05em; line-height: 1.16; }
+.sf-n i { font-style: normal; background: #000; color: #fff; padding: 0.02em 0.22em 0.06em 0.2em; margin-left: -0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.toc .sf-s { margin-top: 20px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; max-width: 24em; }
+.sf-c { display: block; margin-top: 12px; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; color: rgba(255, 255, 255, 0.55); }
+.sf-c i { font-style: normal; margin-left: 0.8em; }
+.sf-c i:last-child { color: rgba(255, 255, 255, 0.32); font-variant-numeric: tabular-nums; }
+
+/* the lists: centred, one name per line */
+.toc .lab { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin-bottom: 30px; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; }
+.lab b { font-weight: 600; color: var(--grey); font-variant-numeric: tabular-nums; }
+.toc .rows { padding: 0 var(--pad); text-align: center; }
+.row { position: relative; }
+.row .e { display: block; }
+.rows.big .e { font-size: 48px; font-weight: 700; letter-spacing: -0.05em; line-height: 0.98; text-wrap: balance; }
+.rows.big .row + .row { margin-top: 14px; }
+.rows:not(.big) .e { font-size: 34px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+.rows:not(.big) .row + .row { margin-top: 2px; }
+.row .k { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; color: var(--grey); }
+.sec-work .rows.big .row + .row { margin-top: 20px; }
+.rows .s { margin-bottom: 26px; }
+.sec-lines .row + .row, .sec-about .row + .row { margin-top: 28px; }
+
+/* the long lists: the leads show, the rest opens in place from a black arrow button, the rows rising in turn */
+.morewrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s var(--ezw); }
+.sec.opened .morewrap { grid-template-rows: 1fr; }
+.more-rows { overflow: hidden; min-height: 0; }
+ul.more-rows { padding-top: 2px; }
+.more-rows .row.rise { animation: none; opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease calc(var(--i, 0) * 16ms), transform 0.6s var(--ez) calc(var(--i, 0) * 16ms); }
+.sec.opened .more-rows .row.rise { opacity: 1; transform: none; }
+.more-rows .run { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease 0.1s, transform 0.7s var(--ez) 0.1s; }
+.sec.opened .more-rows .run { opacity: 1; transform: none; margin-top: 44px; }
+.more { display: flex; align-items: center; gap: 14px; width: fit-content; margin: 40px auto 0; padding: 11px 16px 11px 20px; border: 0; border-radius: 999px; background: #000; color: #fff;
+  font: 600 13px/1 var(--sans); letter-spacing: -0.004em; cursor: pointer; transition: background 0.2s ease; }
+.more:hover { background: #333; }
+.more:focus-visible { outline: 1px solid #000; outline-offset: 3px; }
+.more svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: square; transition: transform 0.55s var(--ez); }
+.more.on svg { transform: rotate(180deg); }
+.more .mc { display: none; }
+.more.on .ml { display: none; }
+.more.on .mc { display: inline; }
+
+/* Figures: the four leads huge with their sentence, the rest a run */
+.figleads { display: grid; gap: 54px; padding: 0 var(--pad); text-align: center; }
+.fig .fn { display: block; font-size: 80px; font-weight: 800; letter-spacing: -0.055em; line-height: 0.88; margin-left: -0.04em; text-wrap: balance; }
+.fig .fs { margin: 14px auto 0; max-width: 25em; font-size: 13.5px; font-weight: 500; letter-spacing: -0.004em; line-height: 1.52; }
+.run { padding: 0 var(--pad); text-align: center; font-size: 30px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.18; text-wrap: pretty; }
+.run .e { white-space: nowrap; }
+.yearrun { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+.credrun { font-size: 34px; }
+.full { text-align: center; font-size: 12px; font-weight: 600; color: var(--grey); }
+.full + .run { margin-top: 22px; }
+
+/* the hover picture beside the rested row, on the gutter side */
+.peek { position: absolute; right: var(--pad); width: 170px; translate: 0 -50%; transform: translateX(14px); opacity: 0; pointer-events: none; z-index: 4;
+  transition: opacity 0.26s ease, transform 0.5s var(--ez); }
+.peek img { display: block; width: 170px; height: 120px; object-fit: cover; background: #eee; }
+.peek.on { opacity: 1; transform: none; }
+
+/* motion: a band's black slides in from the gutter as it arrives and its word drifts slower than the page; rows rise; plates unveil */
+@keyframes band-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes band-in-flip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes drift { from { transform: translateY(0.14em); } to { transform: translateY(-0.14em); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); scale: 1.06; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+.bh { animation: band-in linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+.bw { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+.rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+.sf-p img { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink; on the black, a rested name's bar turns white */
+.xr [data-key], .xr .s, .xr .fs, .xr .sf-s, .xr .sf-c, .xr .k { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr :is(.s, .fs, .sf-s, .sf-c, .k) { opacity: 0.16; }
+.xr :is(.row, .fig, .sf):has(.xr-hit, .xr-self) :is(.s, .fs, .sf-s, .sf-c, .k) { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 0.03em; text-underline-offset: 0.12em; }
+.xr figure.xr-self, .xr .sf-n.xr-self { text-decoration: none; }
+.xr .sf-n.xr-self i { background: #fff; color: #000; }
+.xr .sf-p.xr-self::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #fff; }
+
+/* the right side: the focus opens with its own black band, then the name huge, the sentence grey, the count in Bodoni, four plates at the foot */
+.cover .stg { padding: 0 0 34px; display: flex; flex-direction: column; }
+.stg-k { background: #000; color: #fff; padding: 22px 34px 20px; font-size: 12px; font-weight: 600; margin-bottom: 0; }
+.stg-hd { display: block; margin: 64px 34px 0; padding: 0; }
+.stg-t { font-size: clamp(22px, 2.1vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.18; max-width: 22em; }
+.stg-n { display: block; font-size: clamp(44px, 4.6vw, 72px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.9; margin: 0 0 22px -0.04em; }
+.stg-s { color: var(--grey); }
+.stg-c { display: block; margin: 30px 34px 0; padding: 0; font-size: 12px; font-weight: 600; }
+.stg-c b { display: block; margin: 6px 0 0 -0.03em; font-family: var(--didone); font-weight: 400; font-size: clamp(64px, 6.4vw, 104px); line-height: 0.86; letter-spacing: -0.02em; }
+.stg-pics { margin: auto 34px 0; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 11px; margin-top: 7px; gap: 6px; }
+
+/* the flip: the index on the right; the band count and the Selected names change sides, the bands slide in from the other edge, the hover picture appears on the left; the centred lists stay centred */
+html[data-flip] .bh { text-align: right; animation-name: band-in-flip; }
+html[data-flip] .bn { margin-left: 0; margin-right: -0.03em; }
+html[data-flip] .bw { margin-left: 0; margin-right: -0.03em; }
+html[data-flip] .sf-t { text-align: right; }
+html[data-flip] .sf-n i { margin-left: 0; margin-right: -0.2em; }
+html[data-flip] .sf-s { margin-left: auto; }
+html[data-flip] .peek { right: auto; left: var(--pad); transform: translateX(-14px); }
+html[data-flip] .peek.on { transform: none; }
+html[data-flip] .mark { text-align: right; }
+html[data-flip] .cover .stg { text-align: right; }
+html[data-flip] .stg-t { margin-left: auto; }
+html[data-flip] .stg-n { margin-left: 0; margin-right: -0.04em; }
+html[data-flip] .stg-c b { margin-left: 0; margin-right: -0.03em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bh, .bw, .rise, .sf-p img { animation: none; }
+  .more-rows .row.rise, .more-rows .run, .morewrap, .more svg, .peek, .xr [data-key], .cover .stg { transition: none; }
+}

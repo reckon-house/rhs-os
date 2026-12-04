@@ -1,0 +1,3 @@
+/* fit-bottom.js: the bento ends 20px from the bottom, the same as the right card, instead of 140px of empty scroll.
+   The grid already leaves one 10px gap under its last row, so the margin is the other 10. */
+html[data-look] #idx #bx.bx { margin-bottom: 10px; }

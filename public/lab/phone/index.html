@@ -57,6 +57,107 @@
   <p class="sub">On a desk the index and the room share the page: the index stays on the left, and while a study is open it is that study's spec sheet. <span class="g">A phone has room for one of them. Each concept below is one answer to where the other one goes, and how you move between the index, a shelf and a room, and from room to room. All of them run on the real index and the real rooms.</span></p>
 </header>
 
+<!-- H (19 Oct 2026): his "norgram has a split desktop like mine and they
+     do a toggle/tab in mobile at the bottom - would something like that
+     be simple and work?", with the wires kept, the index in columns and
+     C's wires "connecting from left side to right side". The phone runs
+     the desk itself: the index and the glass side by side on one strip,
+     and Norgram's tab at the foot slides between them. Built as h-tab.html
+     (.css, .js, on h-xref.js, a marked copy of crossref2.js) and ported to
+     the homepage the same day, his pick: "Port H". The frames here run the
+     homepage itself; phone-tab.css and .js are the strip and its tab. -->
+<section>
+  <h2 class="lab">H, the desk on a strip, now the homepage</h2>
+  <p class="note">The newest, from 19 Oct, and the homepage's phone version since that day: these frames run the homepage itself. In a frame, drag sideways with the mouse as a finger would, or use the tab at the foot. Open it on a phone to swipe.</p>
+  <div class="cards">
+    <article class="card pick" id="h">
+      <div class="phone"><iframe loading="lazy" src="/" data-start="/" title="H, Tab"></iframe></div>
+      <h3><span>H · Tab</span><span class="acts"><button type="button" class="again">Again</button><a href="/" target="_blank">Open</a></span></h3>
+      <p class="his">Norgram's toggle at the foot, on the desk's own two halves.</p>
+      <dl>
+        <dt>What changes</dt><dd>The phone runs the desk rather than a stacked page: the index on the left, the glass on the right, side by side on one strip a screen and a sliver wide. The tab at the foot says Index or what the glass holds (Cover, a study's name, a shelf's, Ask) and slides between them, and so does a sideways swipe.</dd>
+        <dt>Wires</dt><dd>Kept, and they ride the strip. At the index the cover's reel wires each run's studies to the black card's edge; with a study open, its disciplines and its entry are wired to the room's edge; a shelf wires its entry to its pictures. Mid-swipe both ends show.</dd>
+        <dt>Columns</dt><dd>The desk's own index, two columns where the desk has four.</dd>
+        <dt>Opening</dt><dd>On the cover: the black card at full phone height with the statement over it and the homepage's reel playing on it whenever the reel is on, which a phone did not get before.</dd>
+        <dt>Close</dt><dd>Close all the way lands where you opened from: a study opened from the index comes back to the index.</dd>
+      </dl>
+    </article>
+    <article class="card" id="h-index">
+      <div class="phone"><iframe loading="lazy" src="/?at=index" data-start="/?at=index" title="H, at the index"></iframe></div>
+      <h3><span>H · At the index</span><span class="acts"><button type="button" class="again">Again</button><a href="/?at=index" target="_blank">Open</a></span></h3>
+      <p class="his">The same page, opened on the index.</p>
+      <dl>
+        <dt>Sliver</dt><dd>The right 32px is the glass: the black card's edge at rest, the reel's pictures moving in it, or the room or shelf that is open. A tap on it brings it over.</dd>
+        <dt>Reel</dt><dd>While a run plays, its studies are wired to the card, the one on the glass in ink.</dd>
+      </dl>
+    </article>
+    <article class="card" id="h-room">
+      <div class="phone"><iframe loading="lazy" src="/#study/arc" data-start="/#study/arc" title="H, a study"></iframe></div>
+      <h3><span>H · A study</span><span class="acts"><button type="button" class="again">Again</button><a href="/#study/arc" target="_blank">Open</a></span></h3>
+      <p class="his">Opened at A.R.C. Tap Index for its spec sheet.</p>
+      <dl>
+        <dt>Index</dt><dd>A tap away at the foot, set as the study's spec sheet: its disciplines lit and wired to the room's edge beside it.</dd>
+        <dt>Room</dt><dd>The desk's room at phone width, Close and its sections at the top, Next at the end.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- TODAY (19 Oct 2026): his "at one point i was working on mobile
+     concepts and that got put on the backburner - we should revisit and
+     figure it out before we start doing outreach". None of the seven was
+     built into the site; these frames run the site as it is beside G, so
+     the choice is made against what a visitor gets now. Since H went into
+     the homepage (19 Oct) they frame the live site, reckon.house, which
+     keeps the stacked phone until the port is pushed. Measured at
+     390x844: the band is min(46svh, 400px), 388px; with the cover reel
+     off on a phone its top 184px holds nothing until an entry is tapped. -->
+<section>
+  <h2 class="lab">Before H, beside G</h2>
+  <p class="note">The site as a phone got it before H, from the same address a letter would send someone to, next to G, the pick from 29 Sept. These frames run reckon.house live, which shows the stacked phone until H is pushed. None of the seven below was built into the site.</p>
+  <div class="cards">
+    <article class="card now" id="now">
+      <div class="phone"><iframe loading="lazy" src="https://reckon.house/" data-start="https://reckon.house/" title="Before H, the index"></iframe></div>
+      <h3><span>Before H · The index</span><span class="acts"><button type="button" class="again">Again</button><a href="https://reckon.house/" target="_blank">Open</a></span></h3>
+      <p class="his">reckon.house on a phone, 19 Oct.</p>
+      <dl>
+        <dt>The index</dt><dd>One column, about ten screens long, under a band pinned to the top that holds the statement. A tap on an entry plays that study's pictures in the band; a second tap opens it.</dd>
+        <dt>Good</dt><dd>The band's preview is a good first taste of a study, and everything works end to end.</dd>
+        <dt>Hard</dt><dd>The band holds 388px of an 844px screen the whole way down, and with the cover reel off on a phone, its top 184px is empty until something is tapped. The first tap only changes the band, so it can read as nothing happening.</dd>
+      </dl>
+    </article>
+    <article class="card now" id="now-room">
+      <div class="phone"><iframe loading="lazy" src="https://reckon.house/#study/arc" data-start="https://reckon.house/#study/arc" title="Before H, a study"></iframe></div>
+      <h3><span>Before H · A study</span><span class="acts"><button type="button" class="again">Again</button><a href="https://reckon.house/#study/arc" target="_blank">Open</a></span></h3>
+      <p class="his">The same, opened at A.R.C.</p>
+      <dl>
+        <dt>The index</dt><dd>Gone while you read. The study is a sheet over it, with its sections along the top and Close in the top corner, which drops you back where you were.</dd>
+        <dt>Next</dt><dd>Next at the very end of the study.</dd>
+        <dt>Good</dt><dd>The room gets the whole glass.</dd>
+        <dt>Hard</dt><dd>It is A's shape without A's index: Close and Next are the only ways on, one at the top, out of a thumb's reach and small and pale over a light picture, the other at the end of a long scroll.</dd>
+      </dl>
+    </article>
+    <article class="card" id="g-now">
+      <div class="phone"><iframe loading="lazy" src="g-bar.html?k=arc" data-start="g-bar.html?k=arc" title="G, Sheet and swipe"></iframe></div>
+      <h3><span>G · Sheet and swipe</span><span class="acts"><button type="button" class="again">Again</button><a href="g-bar.html" target="_blank">Open</a></span></h3>
+      <p class="his">The pick from 29 Sept, the same study open.</p>
+      <dl>
+        <dt>What changes</dt><dd>A bar at the foot says which study you are in and fills as you read. Pull it up for the index, set as that study's spec sheet; swipe it sideways for the next study in the line.</dd>
+        <dt>Kept</dt><dd>The study still gets the glass, and the room's own scroll is untouched.</dd>
+      </dl>
+    </article>
+    <article class="card now" id="now-desk">
+      <div class="phone"><iframe loading="lazy" src="/lab/density/desk.html" data-start="/lab/density/desk.html" title="Next, with the desk"></iframe></div>
+      <h3><span>Next · With the desk</span><span class="acts"><button type="button" class="again">Again</button><a href="/lab/density/desk.html" target="_blank">Open</a></span></h3>
+      <p class="his">The front desk, in its own lab copy of the index for now.</p>
+      <dl>
+        <dt>Adds</dt><dd>Book 30 minutes in the byline and a line to ask a question under the statement, both inside the pinned band, and Ask under About.</dd>
+        <dt>With G</dt><dd>Ask and Book could ride on the bar too, so they are in reach from inside a study.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
 <section>
   <h2 class="lab">Seven ways, live</h2>
   <p class="note">Each frame starts where its idea shows: a study open, the index over or beside it. Drag inside a frame as a finger would. Again starts a frame over; Open gives one the whole window, from the index, which is how to try it on a phone.</p>

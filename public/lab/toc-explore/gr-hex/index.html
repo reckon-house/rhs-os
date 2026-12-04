@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gr-hex · a grille of 37 holes, then every count as dots</title>
+<!--
+gr-hex (Grille lane, 29 Oct 2026). HEX.
+
+The idea. The index opens on one instrument: a hexagonal speaker grille of
+37 holes. Its six corners are the six disciplines, each the lead study's
+picture pressed into a disc with the word and sentence beside it; the 31
+holes inside are the 31 studies, numbered 01 to 31. Rest on anything and
+the holes it touches turn to black knobs. Below, every other entry is set
+the same way: its label and one small dot per study, so the counts are
+drawn, not written, and a shared study lights the same dot in every row.
+
+What got calmer: one picture band (the six corners) instead of six cards
+with paragraphs; one row grammar (label, dots) for 202 entries in three
+columns; no superscripts, pips, boxes, meter bars or leader dots; the
+only big element is the grille.
+
+How density was kept: all 233 entries are on the page as hover targets,
+the 31 studies twice (hole and list row, with number, year, title and
+kind), the about ledes and the six discipline sentences kept. 2.5 screens
+at 1512x945. Wires run from an entry to its holes, and from a hole back to
+its disciplines, list row, years and about; a caption under the grille
+names whatever you rest on.
+
+Accent: one yellow dot (#F2C400), the knob's pointer, on the entry you rest
+on and nowhere else. Flagging it as the brief asks.
+
+Next: the grille could carry all 31 pictures at rest and show numerals
+only on hover; the years could be a second, smaller grille; P. and N. on
+the caption to step the holes.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --P: 58px; --R: 50px; --hole: #ebebeb; --dim: #c6c6c6; --yel: #F2C400; }
+  @media (min-width: 1800px) { :root { --P: 66px; --R: 56px; } }
+  .toc { padding: 0 20px 90px; font-size: 10.5px; line-height: 1.3; --xr-wire: rgba(0,0,0,.3); }
+  .mark { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; padding: 24px 0 28px; }
+  .mark i { font-style: normal; }
+  .sh { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; font-weight: 600;
+    padding: 26px 0 6px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
+  .sh span { font-weight: 500; color: var(--grey); }
+  .sh:first-of-type { padding-top: 0; }
+
+  /* the grille */
+  .hx { position: relative; height: calc(6 * 0.866 * var(--P) + var(--R)); margin: 18px 0 10px; }
+  .grid { position: absolute; left: 50%; top: 0; width: calc(7 * var(--P)); margin-left: calc(-3.5 * var(--P)); height: 100%; }
+  .disc { position: absolute; width: var(--R); height: var(--R); border-radius: 50%; background: var(--hole);
+    display: flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 500; letter-spacing: .02em; color: rgba(0,0,0,.6);
+    transition: background .15s ease, color .15s ease, opacity .18s ease, transform .15s ease; }
+  .disc img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .disc::after { content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--yel);
+    right: 6px; top: 6px; opacity: 0; transition: opacity .15s ease; }
+  .lab { position: absolute; width: 200px; }
+  .lab .w { display: block; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .lab .d { display: flex; gap: 2px; height: 4px; margin-bottom: 6px; }
+  .lab .d i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); flex: none; }
+  .lab .s { display: block; font-size: 9.5px; line-height: 1.3; color: var(--grey); }
+  .lab.r { text-align: right; } .lab.r .d { justify-content: flex-end; }
+  .lab.tl { right: calc(50% + 2 * var(--P) + 12px); top: 2px; }
+  .lab.tr { left: calc(50% + 2 * var(--P) + 12px); top: 2px; }
+  .lab.ml { right: calc(50% + 3.5 * var(--P) + 12px); top: calc(3 * 0.866 * var(--P)); width: 134px; }
+  .lab.mr { left: calc(50% + 3.5 * var(--P) + 12px); top: calc(3 * 0.866 * var(--P)); width: 134px; }
+  .lab.bl { right: calc(50% + 2 * var(--P) + 12px); bottom: 0; }
+  .lab.br { left: calc(50% + 2 * var(--P) + 12px); bottom: 0; }
+  .cap { height: 16px; font-size: 11px; font-weight: 600; text-align: center; margin: 4px 0 6px; }
+  .cap span { color: var(--grey); font-weight: 500; margin-left: 8px; }
+
+  /* the rows: a label and one dot per study */
+  .e { position: relative; display: flex; align-items: center; gap: 6px; height: 15px; font-size: 10.5px; }
+  .e .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; max-width: 100%; }
+  .e .n { font-size: 8.5px; color: var(--grey); width: 16px; flex: none; }
+  .e .k { color: var(--grey); font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+  .e .y { font-size: 9.5px; color: var(--grey); flex: none; width: 34px; }
+  .e .d { display: flex; gap: 1.5px; margin-left: auto; flex: none; align-items: center; }
+  .e .d i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink); transition: background .15s ease; }
+  .e .d i.p { background: none; box-shadow: inset 0 0 0 0.75px var(--ink); }
+  .e::before { content: ""; position: absolute; left: -11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--yel); opacity: 0; }
+  .e .t b { font-weight: 600; }
+  .cols3 { column-count: 3; column-gap: 12px; }
+  .cols3 .e { break-inside: avoid; height: 14px; font-size: 9.5px; }
+  .cols3 .e .d i { width: 3px; height: 3px; }
+  .inl { display: flex; flex-wrap: wrap; column-gap: 20px; row-gap: 2px; }
+  .inl .e { height: 15px; }
+  .inl .e .t { font-weight: 600; }
+  .inl .e .d { margin-left: 0; }
+  .about .e .t { font-weight: 600; flex: none; }
+  .about .e .k { flex: 1; }
+
+  /* resting on an entry */
+  .xr .e:not(.xr-hit):not(.xr-self) { color: var(--dim); }
+  .xr .e:not(.xr-hit):not(.xr-self) .k, .xr .e:not(.xr-hit):not(.xr-self) .y, .xr .e:not(.xr-hit):not(.xr-self) .n { color: var(--dim); }
+  .xr .e:not(.xr-hit):not(.xr-self) .d i { background: #d9d9d9; }
+  .xr .e:not(.xr-hit):not(.xr-self) .d i.p { background: none; box-shadow: inset 0 0 0 0.75px #d9d9d9; }
+  .xr .e.xr-hit .d i:not(.on) { background: #cfcfcf; }
+  .xr .e.xr-self .t { font-weight: 600; }
+  .xr .e.xr-self::before { opacity: 1; }
+  .xr .disc:not(.xr-hit):not(.xr-self) { background: #f3f3f3; color: #c8c8c8; }
+  .xr .disc.pic:not(.xr-hit):not(.xr-self) { opacity: .25; }
+  .xr .disc.xr-hit, .xr .disc.xr-self { background: var(--ink); color: #fff; }
+  .xr .disc.xr-self { transform: scale(1.08); z-index: 2; }
+  .xr .disc.xr-self::after { opacity: 1; }
+  .xr .disc.pic.xr-self::after { opacity: 1; }
+  .xr .lab:not(.xr-hit):not(.xr-self) { opacity: .28; }
+  .lab { transition: opacity .18s ease; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="xref.js"></script>
+<script>
+(function () {
+  const T = TOC, toc = document.querySelector('.toc');
+  const num = (i) => String(i + 1).padStart(2, '0');
+  const idx = new Map(T.work.map((w, i) => [w.k, i]));
+  const dots = (studies) => '<span class="d">' + studies.map((k) => `<i class="${k.includes(':') ? 'p' : ''}" data-s="${k}"></i>`).join('') + '</span>';
+  const head = (name, count) => `<div class="sh">${name}<span>${count}</span></div>`;
+
+  // the grille: rows of 4,5,6,7,6,5,4 holes in a hexagonal packing; the six corners are the disciplines
+  const rows = [4, 5, 6, 7, 6, 5, 4], P = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--P')), R = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R'));
+  const corner = { '0,0': 0, '0,3': 1, '3,6': 2, '6,3': 3, '6,0': 4, '3,0': 5 };   // Digital, Apps, Systems, Campaigns, Branding, Interiors
+  const cls = { '0,0': 'tl r', '0,3': 'tr', '3,6': 'mr', '6,3': 'br', '6,0': 'bl r', '3,0': 'ml r' };
+  let grid = '', labs = '', s = 0;
+  rows.forEach((n, r) => {
+    for (let i = 0; i < n; i++) {
+      const x = (7 - n) * P / 2 + i * P + (P - R) / 2, y = r * P * 0.866;
+      const c = corner[r + ',' + i];
+      if (c != null) {
+        const l = T.lines[c], st = T.studies[l.lead];
+        grid += `<a class="disc pic" data-key="${l.key}" style="left:${x}px;top:${y}px"><img src="${st.pic}" alt=""></a>`;
+        labs += `<a class="lab ${cls[r + ',' + i]}" data-key="${l.key}"><span class="w">${l.label}</span><span class="d">${'<i></i>'.repeat(l.count)}</span><span class="s">${l.sentence}</span></a>`;
+      } else {
+        const w = T.work[s];
+        grid += `<a class="disc" data-key="${w.key}" style="left:${x}px;top:${y}px">${num(s)}</a>`;
+        s++;
+      }
+    }
+  });
+
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a>`;
+  h += head('What I Make', 6);
+  h += `<div class="hx"><div class="grid">${grid}</div>${labs}</div><div class="cap"></div>`;
+
+  h += head('Work', 31);
+  h += T.work.map((w, i) => { const st = T.studies[w.k];
+    return `<a class="e work" data-key="${w.key}"><span class="n">${num(i)}</span><span class="y">${st.year}</span><span class="t">${w.label}</span><span class="k">${st.kind}</span></a>`; }).join('');
+
+  h += head('Years', 14);
+  h += '<div class="inl">' + T.years.map((y) => `<a class="e" data-key="${y.key}"><span class="t">${y.label}</span>${dots(y.studies)}</a>`).join('') + '</div>';
+
+  h += head('About', 5);
+  h += '<div class="about">' + T.about.map((a) => `<a class="e" data-key="${a.key}"><span class="t">${a.label}</span><span class="k">${a.lede}</span>${dots(a.studies)}</a>`).join('') + '</div>';
+
+  const run = (name, list) => head(name, list.length) + '<div class="cols3">' +
+    list.map((e) => `<a class="e" data-key="${e.key}"><span class="t">${e.label}</span>${dots(e.studies)}</a>`).join('') + '</div>';
+  h += run('Figures', T.figures);
+  h += run('Capabilities', T.capabilities);
+  h += run('Tools', T.tools);
+  h += run('Worked With, Spotted by & Featured In', T.credits);
+  toc.innerHTML = h;
+
+  const cap = toc.querySelector('.cap');
+  const byStudy = new Map();
+  toc.querySelectorAll('.e .d i').forEach((i) => { const k = i.dataset.s; if (!byStudy.has(k)) byStudy.set(k, []); byStudy.get(k).push(i); });
+  let on = [];
+  const coarse = (e) => e.classList.contains('lab') || e.classList.contains('work') || /^(year|about)\//.test(e.dataset.key);
+  XR.init({
+    root: toc, wires: true, dimDefault: false, mid: true,
+    wireBox: (el) => (el.classList.contains('lab') ? el.querySelector('.w') : el.querySelector('.t') || el).getBoundingClientRect(),
+    // wires run from an entry to its holes in the grille; from a hole, back to the disciplines, the list row, years and about
+    wireSkip: (h, el) => {
+      const study = el.dataset.key.startsWith('study/');
+      if (el.classList.contains('disc') || el.classList.contains('lab')) return !(study ? coarse(h) : h.classList.contains('disc') && !h.classList.contains('pic'));
+      return study ? !coarse(h) : !h.classList.contains('disc');
+    },
+    onShow: (key, el, hits, studies) => {
+      on.forEach((i) => i.classList.remove('on')); on = [];
+      studies.forEach((k) => (byStudy.get(k) || []).forEach((i) => { i.classList.add('on'); on.push(i); }));
+      const e = XR.entry(key);
+      if (e) { const st = key.startsWith('study/') ? T.studies[key.slice(6)] : null;
+        cap.innerHTML = (st ? num(idx.get(st.k)) + ' ' : '') + e.label + (st ? `<span>${st.year}</span>` : `<span>${studies.filter((k) => !k.includes(':')).length}</span>`); }
+    },
+    onClear: () => { on.forEach((i) => i.classList.remove('on')); on = []; cap.innerHTML = ''; }
+  });
+})();
+</script>
+</body>
+</html>

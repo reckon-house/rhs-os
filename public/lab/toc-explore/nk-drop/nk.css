@@ -1,0 +1,123 @@
+/* nk-drop: the index as a Nike wall (29 Oct 2026). Anton for the shout, Oswald 700 for the heads
+   and chips, Avenir Next for every small word. Black, white, Nike grey #F5F5F5, volt #CDFF00 on the
+   rested entry only. Hover is a punch, not a hairline: the related go full black and scale 1.02,
+   everything else drops to 30%, in 150ms. Wires off. */
+:root { --nkg: #F5F5F5; --nkg2: #E9E9E9; --volt: #CDFF00; --mute: #767676; --punch: 150ms; --ease: cubic-bezier(.2, .7, .2, 1); }
+.toc { background: #fff; color: #111; font-family: var(--sans); font-size: 11px; line-height: 1.3; -webkit-font-smoothing: antialiased; }
+.toc a { color: inherit; cursor: pointer; }
+.toc .pad { padding-left: 20px; padding-right: 20px; }
+
+/* head */
+.hd { display: flex; justify-content: space-between; align-items: baseline; padding-top: 20px; }
+.mark { font-family: 'Anton', var(--sans); font-size: 16px; letter-spacing: .05em; text-transform: uppercase; line-height: 1; }
+.mark i { font-style: normal; }
+.hd .ix { font: 700 11px/1 'Oswald', var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
+/* the shout: the statement cut to its shortest, as big as the half allows */
+.hero { padding-top: 20px; }
+.hero h1 { margin: 0; font-family: 'Anton', var(--sans); font-weight: 400; text-transform: uppercase; line-height: .88; letter-spacing: -.004em; font-size: 110px; }
+.hero .ln { display: block; clip-path: inset(-4% -2% -16% -2%); }
+.hero .lt { display: inline-block; white-space: nowrap; transform: translateY(125%); transition: transform 460ms var(--ease); will-change: transform; }
+.toc.ready .hero .lt { transform: none; }
+.hero .ln:nth-child(2) .lt { transition-delay: 70ms; }
+
+/* the stat line: an athlete's numbers */
+.stats { display: flex; gap: 0 32px; padding-top: 24px; align-items: flex-end; }
+.stat { display: block; transform-origin: left bottom; }
+.stat b { display: block; font-family: 'Anton', var(--sans); font-weight: 400; font-size: 46px; line-height: .92; letter-spacing: .004em; white-space: nowrap; }
+.stat small { display: inline-block; margin-top: 7px; font: 700 9px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #111; padding: 1px 3px; margin-left: -3px; }
+
+/* section heads */
+.sh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.sh h2 { margin: 0; font: 700 13px/1.1 'Oswald', var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #111; }
+.sh h2 span { color: var(--mute); margin-left: 6px; letter-spacing: .06em; }
+
+/* tiles: a product on Nike grey */
+.tile { display: block; position: relative; transform-origin: center; }
+.pl { position: relative; display: block; background: var(--nkg); overflow: hidden; aspect-ratio: 3 / 2; }
+.pl img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pl.con img { object-fit: contain; }
+.pl .p2 { opacity: 0; transition: opacity 180ms var(--ease); }
+.tile.xr-self .pl .p2 { opacity: 1; }
+.cap { display: block; padding-top: 7px; }
+.cap .t { display: inline; font: 600 11px/1.35 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #111; padding: 0 3px; margin-left: -3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cap .y { font: 500 11px/1.35 var(--sans); letter-spacing: .06em; color: var(--mute); white-space: nowrap; }
+.cap .k { display: block; font: 500 10px/1.35 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-top: 1px; }
+
+/* the drop: 2026, big on grey */
+.drop { padding-top: 32px; }
+.drop .yr { display: inline-block; font-family: 'Anton', var(--sans); font-weight: 400; font-size: 56px; line-height: .9; letter-spacing: 0; margin-bottom: 12px; transform-origin: left bottom; }
+.drop .dg { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; align-items: start; }
+.drop .pl { height: 284px; aspect-ratio: auto; }
+.drop .pl img { left: 6%; top: 6%; width: 88%; height: 88%; object-fit: contain; }
+.drop .small .pl img { left: 10%; top: 10%; width: 80%; height: 80%; }
+.drop .cap { padding-top: 10px; }
+.drop .cap .t { font: 700 15px/1.1 'Oswald', var(--sans); letter-spacing: .04em; }
+.drop .big .cap .t { font: 700 20px/1.05 'Oswald', var(--sans); letter-spacing: .04em; padding: 0 4px; margin-left: -4px; }
+.drop .cap .y { font-size: 12px; }
+
+/* the sports: six disciplines, the lead picture full bleed, the word on it */
+.sports { padding-top: 34px; }
+.sports .sh { margin-bottom: 10px; }
+.sg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px; }
+.sport .pl { aspect-ratio: 16 / 9; background: var(--nkg2); }
+.sport .pl img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.sport .pl::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, 0)); pointer-events: none; }
+.sport .w { position: absolute; left: 12px; bottom: 6px; z-index: 2; color: #fff; font-family: 'Anton', var(--sans); font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+.sport .n { display: inline-block; margin-left: 7px; vertical-align: baseline; font: 700 13px/1 'Oswald', var(--sans); letter-spacing: .04em; color: rgba(255, 255, 255, .85); }
+.sport .lead { display: block; padding-top: 7px; }
+
+/* the wall: Work, five across */
+.wall { padding-top: 34px; }
+.wall .sh { margin-bottom: 10px; }
+.years { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.years a { display: inline-block; font: 700 12px/1 'Oswald', var(--sans); letter-spacing: .05em; padding: 6px 8px 5px; background: var(--nkg); border-radius: 999px; transform-origin: center; }
+.wg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 10px; }
+.wall .cap .t { font-size: 10px; }
+.wall .cap .y { font-size: 10px; }
+
+/* the black block: about, capabilities, tools, credits, figures */
+.blk { background: #0a0a0a; color: #fff; margin-top: 38px; padding: 32px 20px 46px; }
+.blk .sh h2 { color: #fff; }
+.blk .sh h2 span { color: rgba(255, 255, 255, .5); }
+.blk .sec { padding-top: 26px; }
+.blk .sec:first-child { padding-top: 0; }
+.blk .sh { margin-bottom: 11px; }
+.man { display: block; font-family: 'Anton', var(--sans); font-weight: 400; font-size: 38px; line-height: 1; text-transform: uppercase; color: #fff; margin: 0 0 18px; white-space: nowrap; transform-origin: left center; }
+.abs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ab { display: block; transform-origin: left top; }
+.ab b { display: inline-block; font: 700 11px/1.2 'Oswald', var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; padding: 0 3px; margin-left: -3px; }
+.ab span { display: block; font: 500 11px/1.45 var(--sans); color: rgba(255, 255, 255, .62); }
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: 28px; align-items: start; }
+.blk .sh.sub { margin-top: 26px; }
+.run { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.run a { display: inline-block; font: 600 10.5px/1.3 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: rgba(255, 255, 255, .74); padding: 0 3px; margin: 0 -3px; transform-origin: center; white-space: nowrap; }
+
+/* the punch */
+.toc.xr [data-key] { transition: opacity var(--punch) var(--ease), transform var(--punch) var(--ease), color var(--punch) var(--ease), background-color var(--punch) var(--ease); }
+.toc.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: .3; }
+.toc.xr .xr-hit, .toc.xr .xr-self { transform: scale(1.02); }
+.toc.xr .xr-hit .t, .toc.xr .xr-hit .k, .toc.xr .xr-hit .y, .toc.xr .xr-self .t, .toc.xr .xr-self .k, .toc.xr .xr-self .y { color: #000; }
+.toc.xr .xr-hit .cap .t { font-weight: 700; }
+.toc.xr .blk .xr-hit, .toc.xr .blk .xr-hit .t { color: #fff; }
+.toc.xr .blk .ab.xr-hit span { color: #fff; }
+/* volt only on the rested entry */
+.toc.xr .xr-self .cap .t, .toc.xr .cap.xr-self .t, .toc.xr .stat.xr-self small, .toc.xr .ab.xr-self b { background: var(--volt); color: #000; }
+.toc.xr .years a.xr-self { background: var(--volt); color: #000; }
+.toc.xr .years a.xr-hit { background: #111; color: #fff; }
+.toc.xr .run a.xr-self { background: var(--volt); color: #000; }
+.toc.xr .sport .tile.xr-self .w { color: var(--volt); }
+.toc.xr .drop .yr.xr-self { color: #000; text-decoration: underline; text-decoration-color: var(--volt); text-decoration-thickness: .12em; text-underline-offset: .06em; }
+
+/* reveal on scroll: 12px and a fade, 300ms, once */
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(12px); transition: opacity 300ms ease-out, transform 300ms ease-out; }
+  .rv.in { opacity: 1; transform: none; }
+  .toc.xr .rv.in[data-key]:not(.xr-hit):not(.xr-self) { opacity: .3; }
+  .toc.xr .rv.in.xr-hit, .toc.xr .rv.in.xr-self { transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .lt { transform: none; transition: none; }
+  .toc.xr [data-key], .pl .p2, .rv { transition: none; }
+  .toc.xr .xr-hit, .toc.xr .xr-self { transform: none; }
+}

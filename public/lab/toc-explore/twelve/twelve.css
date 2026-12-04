@@ -1,0 +1,281 @@
+/* TWELVE (10 Nov 2026): round twelve of the TOC room, on his two columns with
+   accordions (three/index.html?cols=2&weights=cloud&acc=on). His ask: "what
+   changes would it make to continue to elevate, refine, more negative space,
+   more editorial". Lab only. Every rule is gated on html[data-t], which
+   crossref2.js sets from ?t=, so without it this page is round eleven's.
+
+   Three things were wrong with the page, and each version answers them:
+   1 one size did every job (words, titles, years, figures and reel names all
+     28), so nothing led. Five steps now: 40 / 24 / 16 / 13 / 11.
+   2 a hairline under every row, a rule down the middle and a rule over every
+     head. The rules go; only a section's head keeps one, and it is ink.
+   3 two columns packed by height have no reading order, and the big numbers
+     land wherever their section does.
+
+   ?t=tuned answers 1 and 2 and moves nothing.
+   ?t=order answers 3 as well: buildOrder in crossref2.js sets each section
+   as a band across the index with its body in two columns of its own. */
+
+@font-face { font-family: 'Bodoni Moda'; src: url('../kit/fonts/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: block; }
+
+/* ════ shared by both: the scale, the rules, the numerals ════ */
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .egrid,
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .vr { display: none; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { border-top: 1px solid #000; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh > span:first-child { font-size: 11px; letter-spacing: 0.09em; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc .bign { font-family: 'Bodoni Moda', Didot, serif; color: #D4D4D4;
+  /* the display cut's hairlines vanish in pale grey at this size (41 and 14 read as bars): a text optical size keeps them */
+  font-variation-settings: 'opsz' 28; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh:hover .bign,
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc:not(.shut) .bign { color: #C4C4C4; }
+/* sentences: one grey, a measure that never runs the full column */
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e .dk { font-size: 13px; line-height: 1.5; letter-spacing: -0.005em; text-wrap: pretty; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx :is(.e .kk.caps, .e .cr.caps) { font-size: 10px; letter-spacing: 0.07em; }
+
+/* ════ ?t=order: one reading order, a band a section ════ */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx { --eg: 44px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .emas { grid-template-columns: minmax(0, 1fr); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ecol { gap: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ixtop { margin-bottom: 44px; }
+
+/* the band: its head is a row of the contents page */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.ec { margin: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { padding: 20px 0 18px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc .bign { font-size: 128px; line-height: 0.74; letter-spacing: -0.035em; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--eg); row-gap: 0; align-items: start; padding: 0; }
+/* the air over and under a body is part of what folds: two empty rows, not
+   padding, so a shut section closes to nothing and the heads stack as a contents page */
+/* a folded section's body is out of the layout, as in round eleven. The grid above outranked three.css's
+   [hidden] rule, so a folded body was still laid out under its head and the wires ran to it in blank space */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci[hidden] { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci::before, html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci::after { content: ""; grid-column: 1 / -1; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci::before { height: 28px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci::after { height: 52px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci > * { margin-top: 0; margin-bottom: 48px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci > :is(.elines, .eleads, .elist, .ecaps, .ebig, .erun, .eabout, .eyears) { grid-column: 1 / -1; }
+
+/* 01 what I make: the word, then its sentence across the gutter, on one baseline */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--eg); align-items: baseline; padding: 0 0 10px; --bt: 2px; --bb: 6px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el .kk { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el :is(.t, .nr) { font-size: 40px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el .t { letter-spacing: -0.055em; line-height: 1.04; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el .dk { margin: 0; font-size: 14px; max-width: 30ch; }
+
+/* 02 work: three pairs of plates at one proportion, then the list */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .eleads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--eg); row-gap: 52px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef { display: flex; flex-direction: column; --bt: 10px; --bb: -10px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .fy { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .th.fth { order: 0; aspect-ratio: 4 / 3; margin: 0 0 14px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .kk { order: 1; margin: 0 0 8px; padding: 0; border: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .nr { order: 2; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .t { font-size: 24px !important; letter-spacing: -0.045em; line-height: 1.04; text-wrap: balance; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .dk { order: 3; margin-top: 8px; max-width: 34ch; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .cr { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .elist { columns: 2; column-gap: var(--eg); font-size: 15px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew { padding: 10px 0 11px; border-top: 1px solid rgba(0, 0, 0, 0.1); --bt: 0px; --bb: 0px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew :is(.wn, .ld) { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .er { justify-content: space-between; gap: 12px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .t { font-weight: 500; letter-spacing: -0.02em; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .y { font-size: 11px; color: rgba(0, 0, 0, 0.42); font-variant-numeric: tabular-nums; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .cr { margin: 2px 0 0; font-size: 11px; }
+
+/* a reel is a plate: the picture, its kind, its name, its sentence */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.ec .e.ereel { display: flex; flex-direction: column; margin: 0 0 48px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .rl { order: 0; margin: 0 0 14px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .kk { order: 1; margin: 0 0 8px; padding: 0; border: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .nr { order: 2; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .t { font-size: 24px; letter-spacing: -0.045em; line-height: 1.04; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .dk { order: 3; margin-top: 8px; max-width: 34ch; }
+
+/* 03 capabilities: the five leads as a pair of columns, then the cloud in two */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ecaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--eg); row-gap: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 24px; font-weight: 500; letter-spacing: -0.045em; line-height: 1.1; padding-bottom: 8px; --bb: 6px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .erun { columns: 2; column-gap: var(--eg); font-size: 16px; line-height: 1.7; }
+
+/* 04 figures: the leads as pairs. The serif stays with the counts alone */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ebig { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--eg); row-gap: 40px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig + .e.efig { margin-top: 0; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .fn { font-size: 40px; letter-spacing: -0.055em; line-height: 1; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .fu { font-size: 14px; font-weight: 500; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .dk { margin-top: 10px; max-width: 34ch; }
+
+/* 05 tools, 07 worked with: the plate on the left, the leads beside it */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool { padding: 10px 0 11px; border-top: 1px solid rgba(0, 0, 0, 0.1); --bt: 0px; --bb: 0px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool .er { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool .bar { display: none; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap.ecrd { padding: 10px 0 11px; border-top: 1px solid rgba(0, 0, 0, 0.1); font-size: 15px; font-weight: 500; letter-spacing: -0.02em; --bt: 0px; --bb: 0px; }
+
+/* 06 about: five short paragraphs in two columns */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .eabout { columns: 2; column-gap: var(--eg); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) { break-inside: avoid; padding-bottom: 28px; --bb: 22px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 15px; font-weight: 600; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 4px; max-width: 36ch; }
+
+/* 08 years: one run, last and small */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .eyears { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey { padding: 0; gap: 6px; --bb: 0px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey .t { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey .pips i { width: 4px; height: 4px; }
+/* the last head is closed off with a rule, and the page ends on air */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ecol::after { content: ""; order: 99; border-top: 1px solid #000; height: 140px; }
+
+/* ── ?ed=: the editions. The switch heads the index across from the mark;
+   the cover statement's three words switch too ── */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ixtop { display: flex; justify-content: space-between; align-items: baseline; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw { display: flex; align-items: baseline; gap: 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw .edl { margin-right: 6px; font-weight: 500; color: rgba(0, 0, 0, 0.42); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw button { all: unset; cursor: pointer; padding: 0 0 4px; color: rgba(0, 0, 0, 0.42); border-bottom: 1px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw button:hover { color: #000; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw button[aria-pressed="true"] { color: #000; border-bottom-color: #000; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .edsw button:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+/* a line the edition does not own stays, in grey, and still opens its shelf */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el.ed-off :is(.t, .nr) { color: rgba(0, 0, 0, 0.24); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el.ed-off .dk { color: rgba(0, 0, 0, 0.24); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el.ed-off .cnt { visibility: hidden; }
+/* with no plate beside them, an edition's lead tools and credits take both columns */
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci > :is(.etools, .ecred).wide { grid-column: 1 / -1; columns: 2; column-gap: var(--eg); }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci > :is(.etools, .ecred).wide > .e { break-inside: avoid; }
+html[data-t="order"][data-ed] .say .edw { all: unset; cursor: pointer; text-decoration: underline; text-decoration-thickness: 0.045em; text-underline-offset: 0.14em; transition: opacity 0.25s ease; }
+html[data-t="order"][data-ed]:not([data-ed="all"]) .say .edw { opacity: 0.4; }
+html[data-t="order"][data-ed="brand"] .say .edw[data-ed="brand"],
+html[data-t="order"][data-ed="product"] .say .edw[data-ed="product"],
+html[data-t="order"][data-ed="place"] .say .edw[data-ed="place"] { opacity: 1; text-decoration-thickness: 0.09em; }
+html[data-t="order"][data-ed] .say .edw:focus-visible { outline: 2px solid currentColor; outline-offset: 0.08em; }
+
+/* ════ ?t=tuned: the same page, nothing moved ════
+   knob: round eleven → tuned
+   Words 28 → 36 · Lead and reel titles 28 → 22 · Lead capabilities 16 → 22 · Lead figures 28 → 36
+   Years 28, a row each → 16, one run · Lists 14 → 15 · Sentences 14 → 13 · Labels 11, kinds 11 → 10
+   Row hairlines, middle rule → none · Head rule 13% → ink · Count 96 → 104, Bodoni Moda
+   Column gap 48 → 56 · Section gap 60 → 84 · Head to body 14 → 22 */
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx { --eg: 56px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ecol { gap: 84px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .ecol > .c-feat + .c-feat { margin-top: -28px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { padding: 20px 0 16px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc .bign { font-size: 104px; letter-spacing: -0.035em; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci { padding-top: 22px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el :is(.t, .nr) { font-size: 36px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el .t { letter-spacing: -0.055em; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el { padding-bottom: 18px; --bb: 12px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el .dk { margin-top: 6px; max-width: 32ch; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .t { font-size: 22px !important; letter-spacing: -0.04em; line-height: 1.06; text-wrap: balance; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .kk { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .th.fth { margin-bottom: 14px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 8px; max-width: 34ch; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .t { font-size: 22px; letter-spacing: -0.04em; line-height: 1.06; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel .dk { margin-top: 8px; max-width: 34ch; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 22px; font-weight: 500; letter-spacing: -0.04em; padding-bottom: 8px; --bb: 6px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .fn { font-size: 36px; letter-spacing: -0.055em; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig .dk { margin-top: 8px; max-width: 34ch; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx :is(.elist, .ecred, .eabout, .etools) { font-size: 15px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew { padding: 0 0 16px; --bb: 12px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew :is(.wn, .ld) { display: none; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .er { justify-content: space-between; gap: 12px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .t { font-weight: 500; letter-spacing: -0.02em; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .y { font-size: 11px; color: rgba(0, 0, 0, 0.42); font-variant-numeric: tabular-nums; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew .cr { margin: 2px 0 0; font-size: 11px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool .bar { background: rgba(0, 0, 0, 0.1); }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool .bar i { top: 0; height: 1px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 15px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 4px; max-width: 34ch; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .eyears { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey { padding: 0; gap: 6px; --bb: 0px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey .t { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey .pips i { width: 4px; height: 4px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .erun { line-height: 1.7; }
+
+
+/* ══ ?hd=: the head's count as something other than the big serif number
+   (10 Nov 2026, his "are the big script numbers too 'typical'? ... some
+   sort of tab? tag? could be a san serif too"). The label and the plus
+   stay as they are; only the count changes its form, and the head drops
+   from 134px to between 44 and 72 ══ */
+html[data-t][data-hd][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc .bign { display: none; }
+html[data-t][data-hd][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt { grid-row: 1; grid-column: 4; justify-self: end; font-family: 'Avenir Next', sans-serif; font-variant-numeric: tabular-nums lining-nums; text-transform: none; }
+
+/* figure: the count set as the index sets its figures (Avenir Medium, 40,
+   tracked in), black, at the right of the rule: the folded index reads as
+   a column of figures */
+html[data-t][data-hd="figure"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { padding: 16px 0 14px; }
+html[data-t][data-hd="figure"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt { font-weight: 500; font-size: 40px; line-height: 0.8; letter-spacing: -0.055em; color: #000; margin-bottom: -1px; }
+html[data-t][data-hd="figure"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh > span:first-child, html[data-t][data-hd="figure"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc .apm { margin-bottom: 2px; }
+
+/* tag: the count in a small pill at the right. With something in play the
+   pill fills and reads the section's share, n/all, folded or not */
+html[data-t][data-hd="tag"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { padding: 16px 0 15px; align-items: center; }
+html[data-t][data-hd="tag"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt { font-weight: 500; font-size: 10px; line-height: 1; letter-spacing: 0.05em; color: #000; padding: 5px 9px 4px; min-width: 15px; text-align: center;
+  border: 1px solid #000; border-radius: 999px; transition: background-color 0.25s ease, color 0.25s ease; }
+html[data-t][data-hd="tag"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt .k { font-weight: 600; }
+html[data-t][data-hd="tag"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc.hit > h2.eh .hcnt { background: #000; color: #fff; }
+
+/* marks: the count as tally marks, four strokes and a slash to the five,
+   one stroke an entry, the number small after them. A stroke goes black
+   with its entry, so a folded section still shows what is in play */
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { padding: 16px 0 15px; align-items: center; column-gap: 0; }
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hmk { grid-row: 1; grid-column: 3; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px 5px; margin-left: 24px; }
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hmk svg { display: block; overflow: visible; flex: none; }
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hmk .s { fill: none; stroke: #A8A8A8; stroke-width: 1; transition: stroke 0.25s ease; }
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hmk .s.lit { stroke: #000; stroke-width: 1.5; }
+html[data-t][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt { font-weight: 500; font-size: 11px; line-height: 1; letter-spacing: 0.04em; color: #000; min-width: 24px; text-align: right; }
+
+/* tab: the head as an index divider. The label and the count sit on a tab
+   above the section's rule, and each tab steps along the rule by the
+   section's place (--f, 0 to 1), so the folded index is a staircase of
+   tabs. An open section's tab is black, a folded one outlined */
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { display: flex; align-items: center; gap: 9px; width: max-content; max-width: 100%; box-sizing: border-box; position: relative;
+  left: calc(var(--f, 0) * 100%); transform: translateX(calc(var(--f, 0) * -100%)); margin: 22px 0 0; padding: 9px 13px 8px;
+  border: 1px solid #000; border-bottom: 0; border-radius: 4px 4px 0 0; background: #fff; color: #000; white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc:first-child > h2.eh { margin-top: 0; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc:not(.shut) > h2.eh, html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh:hover { background: #000; color: #fff; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh > span:first-child { font-size: 11px; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hcnt { order: 2; font-weight: 500; font-size: 11px; line-height: 1; letter-spacing: 0.04em; opacity: 0.55; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .apm { order: 3; margin: 0; width: 10px; height: 10px; color: currentColor; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc:not(.shut) .apm { color: currentColor; }
+html[data-t][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > .accb { border-top: 1px solid #000; }
+
+/* on two columns (320 wide): the marks take a row of their own under the
+   label, and a long label wraps inside its tab */
+html[data-t="tuned"][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { row-gap: 13px; }
+html[data-t="tuned"][data-hd="marks"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh .hmk { grid-row: 2; grid-column: 1 / -1; justify-self: start; justify-content: flex-start; margin-left: 0; }
+html[data-t="tuned"][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh { white-space: normal; align-items: baseline; }
+html[data-t="tuned"][data-hd="tab"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .grp.acc > h2.eh > span:first-child { line-height: 1.4; }
+
+
+/* ══ the grey box on every entry with the featured plates' padding and corners (11 Nov 2026, his "can we add
+   padding around the grey highlight on all elements just like the featured projects has? it extends out on that
+   section but the others is really tight and flush. let's round the corners to match as well!").
+   Why it was flush: a section's fold body (.acci) clips (overflow: clip) so it can fold, and that cut every box
+   at the column's edges, rounded corners and all. The featured plates sit in cells with no fold, so theirs
+   showed. The body now reaches a quarter gutter past the column on both sides, with the same padding inside,
+   so nothing moves and the clip falls where the box ends.
+   Then each kind's box stands 10px above the cap height of its first line (or a picture's top edge) and 12px
+   below the baseline of its last line, as the featured plate does, with the plate's 4px corners. Where two lit
+   neighbours would keep under 6px of paper between them, the rows open by the difference. The numbers are
+   measured per version by padgen.cjs ══ */
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .acci { margin-left: calc(var(--eg) / -4); margin-right: calc(var(--eg) / -4); padding-left: calc(var(--eg) / 4); padding-right: calc(var(--eg) / 4); }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el { --bt: 7px; --bb: 14px; padding-bottom: 19px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef { --bt: 9px; --bb: -8px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) { --bt: 7px; --bb: 27px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel { --bt: 9px; --bb: -5px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig { --bt: 7px; --bb: -8px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew { --bt: 7px; --bb: 13px; padding-bottom: 21px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool { --bt: 7px; --bb: 21px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { --bt: 7px; --bb: 14px; padding-bottom: 19px; }
+html[data-t="tuned"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecrd { --bt: 0px; --bb: 7px; padding-bottom: 14px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.el { --bt: 6px; --bb: 12px; padding-bottom: 18px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ef { --bt: 10px; --bb: -5px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ea:not(.ereel) { --bt: 7px; --bb: 23px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ereel { --bt: 10px; --bb: -5px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.efig { --bt: 7px; --bb: -8px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ew { --bt: -4px; --bb: 3px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.etool { --bt: -4px; --bb: 4px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecap:not(.ecrd) { --bt: 7px; --bb: 13px; padding-bottom: 19px; }
+html[data-t="order"][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ecrd { --bt: -4px; --bb: 4px; }
+/* the years are chips in a row: 8 at the sides so two lit neighbours keep paper, 6 above the figures and 7
+   below, and the rows open from 6 to 12 to hold it */
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .eyears { row-gap: 12px; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey { --bt: 2px; --bb: -6px; }
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .e.ey::before { left: -8px; right: -8px; }
+/* the runs: the grey on a word gets the same air in proportion, half an em at the sides */
+html[data-t][data-cols]:not(.stack, .tab)[data-ix="e"] #idx .erun .e { padding: 0.22em 0.5em 0.24em; margin: -0.22em -0.5em -0.24em; }

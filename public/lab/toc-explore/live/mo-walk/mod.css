@@ -1,0 +1,14 @@
+/* mo-walk: a soft cursor that walks the index when nobody is at it.
+   Everything here is prefixed html[data-mod="mo-walk"]. No accent: the
+   cursor is ink with a paper halo. */
+html[data-mod="mo-walk"] #mo-walk { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; will-change: transform; }
+html[data-mod="mo-walk"] #mo-walk.on { opacity: 1; }
+/* a ring with a dot: a knob's pointer, not an arrow */
+html[data-mod="mo-walk"] #mo-walk i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.45); background: radial-gradient(circle at center, var(--ink) 0 2.2px, transparent 3px);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); transition: transform 0.36s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease; }
+/* resting on an entry: the ring presses in */
+html[data-mod="mo-walk"] #mo-walk.rest i { transform: scale(0.7); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="mo-walk"] #mo-walk, html[data-mod="mo-walk"] #mo-walk i { transition: none; }
+}

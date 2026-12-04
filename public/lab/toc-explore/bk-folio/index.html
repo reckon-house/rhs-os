@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bk-folio · Folio</title>
+<!--
+bk-folio: Folio. The index as a bound book you page through: the left half is
+a two-page spread, verso and recto side by side, one spread to a screen with
+the scroll snapping from spread to spread, page numbers at the outer feet
+counting up from 1 to 34, the mark as the verso running head and the section
+as the recto's. It opens on a title page and a contents page (the sections,
+their counts and the page they start on, with leader dots; each line scrolls
+the book there). The 31 studies are numbered plates, 1 to 31 newest first:
+the six leads a page each, the rest four to a spread with one picture a
+page. The back of the book is the long lists set small, dense and centred:
+Figures opens on "$3M" as a numeral taller than its page, then the other
+figures run across a spread; Capabilities and Tools open on their leads on
+the verso with the run on the recto; Worked With closes it.
+
+Drawn from reference 3 for the page: white, a centred head, a small picture,
+folios at the edges; from reference 2 for the giant numeral ("30 / 30") and
+the credits list that changes style mid-line.
+
+Faces: Big Caslon (a macOS system face: Medium only, shipping it needs a
+licence) for every headline, numeral and title; Newsreader (kit/fonts.css)
+for sentences and the runs; Avenir Next for folios, counts and kickers.
+
+Every one of the 233 entries is on a page with data-key: six disciplines on
+pages 3 and 4, 31 plates on pages 5 to 22, 14 years on 23, 5 About on 24,
+60 figures on 25 to 28, 63 capabilities on 29 and 30, 41 tools on 31 and 32,
+13 credits on 33; the mark alone closes it on 34. Nothing is added beyond numerals, leader dots and the
+section labels. The right side is set as a plate of the same book: the
+entry's name in Big Caslon, its sentence in italic, its count as a folio.
+
+Next: arrow keys and a page-corner click to turn; a half-title before each
+section with the section's count as a chapter numeral; a Didone cut of the
+giant figure.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="folio.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="folio.js"></script>
+</body>
+</html>

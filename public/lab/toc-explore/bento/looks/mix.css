@@ -1,0 +1,2 @@
+/* Mix (round fifteen): see mix.js. The cards bring their own css; the page is a light ground. */
+html[data-look="mix"] { --ground: #E4E4E1; --mark: #000; --g: 10px; }

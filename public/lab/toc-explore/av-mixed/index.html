@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>av-mixed · Credits</title>
+<!--
+av-mixed, "Credits" (7 Nov 2026, BRIEF-8, the one-family lane).
+
+The idea. Every list in the index is set the way the Vogue "Chamberí"
+credits block is (reference 2): one run of names, centred or justified,
+where each entry changes treatment as it goes (Regular, CAPITALS, Heavy,
+Italic, Heavy Italic, Condensed), so a whole section is one composed
+block of type instead of a column. Between the blocks the six disciplines
+stand as big stacked heads, broken into two lines that pull left and
+right (the Vogue VIAJE / AL / CENTRO stack), with the lead study's
+picture tucked into the gap beside the short line and the lead's words
+set tiny beneath. The order alternates head, block, head, block: Digital,
+Work; Apps, Years and About; Systems, Figures; Campaigns, Capabilities;
+Branding, Tools; Interiors, Credits. The blocks differ on purpose: Work is
+centred with the years as superior figures, Years is one big line, About
+is five short centred entries with their ledes, Figures and Capabilities
+are justified, Tools centred on a narrow measure, Credits large to close.
+The lead sentences of Figures, Capabilities and Tools sit under their
+blocks as small footnotes.
+
+Faces. Avenir Next only. The site's 400 to 800 uprights from frame.css
+and its own BoldItalic and HeavyItalic woff2 files from /fonts; plus
+these macOS system cuts declared under my own family names, which would
+need a web licence to ship: Avenir Next Italic and Medium Italic (as
+"AN Italic"), and Avenir Next Condensed Demi Bold (as "AN Cond"). Scale
+runs from 9px superior figures to 160px heads.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+the 6 disciplines are the heads, the 31 studies are the Work block (the
+six leads also sit under their heads), 14 years, 5 About, 60 figures, 63
+capabilities, 41 tools, 13 credits. No words were added: the heads are
+the disciplines' own names, the footnote labels repeat the entries'
+labels, and every sentence is from toc-data.js. Wires run through
+kit/stage.js to a node beside the focus; the focus is restyled in the
+same grammar (the name Heavy, the sentence Italic, the label in tracked
+capitals).
+
+Next. Let the treatment follow meaning instead of a cycle: Heavy for the
+entries that touch the most work, Italic for the ones that touch one.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="credits.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="credits.js"></script>
+</body>
+</html>

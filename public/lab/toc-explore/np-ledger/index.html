@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>np-ledger · Ledger</title>
+<!--
+np-ledger, "Ledger" (7 Nov 2026, BRIEF-8 round, the Newsprint lane).
+
+The idea. The index as a numbered ledger: every entry is a line with a
+number at its head and a thin leader running out to a small caption at
+the right (a year and kind, a count), so a whole section reads as one
+designed list and the wires leave from the end of every line in a clean
+bundle. The lead studies, figures, capabilities and tools are numbered
+features inside the same ledger: a large numeral, a picture cut small, a
+sentence. Each spread has one giant word, set vertically up the left
+gutter in the condensed face and cut by the top of the spread when it is
+longer than the page (CAPABILITIES, WORKED WITH), so the big moment is
+always in the same place and the ledger owns the rest.
+
+The reference is 1-personajes-condensed.png: its 01 / 02 numbered items
+with thin lines out to tiny captions, the giant word running up the
+page edge, the rotated labels, and the narrow columns of tiny type. The
+condensed heavy is kept to the one vertical word per spread (and the
+cover's mark), with the weight changing spread to spread (Years and
+Capabilities ultra light, About medium, Tools demi), so it reads as a
+magazine's contents, not a sports poster.
+
+Faces: Avenir Next Condensed, the Mac's system face (ultra light, medium,
+demi bold, bold, heavy), declared as 'ANC' with local(); shipping it
+would need a web licence. Everything else is the site's Avenir Next
+(frame.css) with tabular figures. Black, white and two greys.
+
+Every entry is still here: the six lines (01 to 06 on the cover), 31
+studies (six features, then 07 to 31), 14 years, 5 About with ledes, 60
+figures (four features, 05 to 60 in two columns), 63 capabilities (five
+leads, two features, the 63 in two columns), 41 tools (one feature, four
+set large, 36 in two columns), 13 credits: 233 numbered lines, each a
+data-key hover target. Only the site's own words; the numbers, leaders
+and the vertical section names are the only marks added. Wires leave
+from the right end of each line through kit/stage.js; the focus on the
+right is restyled as a ledger entry too (name, leader, count, numbered
+pictures).
+
+Next: continuous numbering 001 to 233 across the whole index as folio
+numbers; a leader that bends down to a second caption line for the
+features, as the reference does; the Years ledger as a ruled scale.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="ledger.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="ledger.js"></script>
+</body>
+</html>

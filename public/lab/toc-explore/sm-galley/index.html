@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm-galley · the galley</title>
+<!--
+sm-galley: the index set as a galley of ten-point columns.
+
+The idea. Five narrow columns of 10px type, every one starting on the same
+line and ending on the same line, like a page of listings. Each column is a
+numbered list: What I Make with its six sentences and About; Work as a
+chronology with the year printed once in its margin (the Years entries are
+that margin); Figures; Capabilities; Tools and the credits. The columns run
+to different lengths, so the pictures fill what each column has left down
+to the common foot, the way a compositor fills a short column, each one
+captioned with its study's number from the Work column. Rest on any entry
+and its own words (count, sentence, lede, fact, story) appear on the one
+caption line at the head of the page.
+
+What got calmer. One size (10px) and two weights (400, 500 for the ten group
+lines) for everything; hairline rules only; no big words, cards, pips,
+boxes, bars, superscripts or leaders; every column head sits on one line
+and every column ends on one line, so the half is a single rectangle. The
+grey paragraphs are reduced to the six sentences the site uses to gloss the
+disciplines, set at the same size; every other sentence appears one at a
+time at the head on hover. No accent: the chosen entry is underlined, the
+rest goes grey.
+
+How density was kept. All 233 entries are on the page as lines of the
+columns, each a hover target, and the Years are hover targets in the margin
+of Work; the first screen holds nearly the whole index. The pictures (the
+six leads first, then more studies in year order) sit where the columns run
+short, so the picture count is set by the type, not the other way round.
+
+Next. Try the column widths as equal units with Work folded to one line per
+study; try the six discipline sentences off and the first column all
+pictures; try 11px on the glass if 10px proves too small for him; try the
+figures sorted by the study they belong to so that column reads as a second
+chronology.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --fs: 10px; --lh: 13px; --dim: rgba(0,0,0,.26); --ground: #f0f0f0; --xr-wire: rgba(0,0,0,.15); --gut: 10px; }
+  .toc { padding: 20px 20px 40px; font-size: var(--fs); line-height: var(--lh); font-weight: 400; }
+  .toc a { cursor: default; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; min-height: 26px; margin-bottom: 14px; gap: 24px; }
+  .mark { font-size: 11px; font-weight: 600; line-height: 13px; }
+  .cap { flex: 0 1 62%; min-width: 0; color: var(--grey); text-align: right; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cap b { font-weight: 500; color: var(--ink); }
+  .cap i { font-style: normal; font-variant-numeric: tabular-nums; }
+
+  .galley { display: grid; grid-template-columns: 1fr 1.8fr 1fr 1.2fr 1fr; align-items: start; }
+  .col { min-width: 0; display: flex; flex-direction: column; padding: 0 var(--gut); }
+  .col.c1 { padding-left: 0; order: 1; } .col.c2 { order: 2; } .col.c3 { order: 3; } .col.c4 { order: 4; } .col.c5 { order: 5; padding-right: 0; }
+  .col:not(.c1) { border-left: .5px solid var(--hair); }
+  .gh { display: flex; justify-content: space-between; gap: 6px; font-weight: 500; border-top: .5px solid var(--hair); padding-top: 5px; margin-bottom: 2px; }
+  .grp + .grp { margin-top: 14px; }
+  .gh em { font-style: normal; font-weight: 400; color: var(--grey); font-variant-numeric: tabular-nums; }
+  .ln { display: flex; align-items: baseline; transition: color .18s; }
+  .ln i { font-style: normal; color: var(--grey); width: 18px; flex: none; font-variant-numeric: tabular-nums; }
+  .ln span { flex: 1 1 auto; min-width: 0; overflow-wrap: normal; }
+  .ln em { font-style: normal; color: var(--grey); font-variant-numeric: tabular-nums; padding-left: 6px; }
+  .ln.xr-self span, .yr.xr-self { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: .5px; }
+  p.s { margin: 0 0 4px 18px; color: var(--grey); }
+
+  /* work: a chronology with the year once in its margin */
+  .work .row { display: grid; grid-template-columns: 34px 1fr; }
+  .work .row + .row { margin-top: 3px; }
+  .yr { color: var(--grey); font-variant-numeric: tabular-nums; }
+  .work .ln { display: block; }
+  .work .ln i { float: left; width: 18px; }
+  .work .ln span { display: block; margin-left: 18px; }
+  .work .ln small { display: block; margin-left: 18px; font-size: inherit; color: var(--grey); }
+
+  /* the feet: pictures filling a short column to the common foot */
+  .feet { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .st { display: flex; flex-direction: column; flex: none; }
+  .st .pic { aspect-ratio: 3 / 2; background: var(--ground); overflow: hidden; }
+  .st.fill { flex: 1 1 0; min-height: 0; }
+  .st.fill .pic { aspect-ratio: auto; flex: 1 1 0; min-height: 0; }
+  .st img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .18s; }
+  .st .c { display: flex; gap: 4px; margin-top: 3px; white-space: nowrap; overflow: hidden; }
+  .st .c i { font-style: normal; color: var(--grey); font-variant-numeric: tabular-nums; }
+  .st .c span { overflow: hidden; text-overflow: ellipsis; }
+
+  /* the cross-reference: the rest goes grey, the hits stay in ink */
+  .toc.xr [data-key]:not(.xr-hit):not(.xr-self) { color: var(--dim); }
+  .toc.xr .ln:not(.xr-hit):not(.xr-self) i, .toc.xr .gh, .toc.xr p.s { color: var(--dim); }
+  .toc.xr .st:not(.xr-hit):not(.xr-self) img { opacity: .22; }
+  .toc.xr .st.xr-self .c span { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: .5px; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const wb = (s) => esc(s).replace(/-/g, '-<wbr>');
+  const study = (k) => T.studies[k];
+  const two = (i) => String(i + 1).padStart(2, '0');
+  const TOTAL = T.groups.reduce((a, g) => a + g.count, 0);
+  const line = (e, i, count) => `<a class="ln" data-key="${e.key}"><i>${two(i)}</i><span>${wb(e.label)}</span>${count ? `<em>${e.count}</em>` : ''}</a>`;
+  const head = (name, count) => `<div class="gh"><span>${esc(name)}</span><em>${count}</em></div>`;
+  const group = (id, fn) => { const g = T.groups.find((x) => x.id === id); return `<div class="grp ${id}">${head(g.name, g.count)}${T[id].map(fn).join('')}</div>`; };
+
+  // work as a chronology, newest first, the year once in the margin
+  const work = T.work.slice().sort((a, b) => study(b.k).year - study(a.k).year);
+  const WN = new Map(); work.forEach((e, i) => WN.set(e.k, two(i)));
+  let lastY = 0, workHTML = head('Work', T.work.length);
+  work.forEach((e) => { const s = study(e.k), y = s.year;
+    const yr = y !== lastY ? `<a class="yr" data-key="year/${y}">${y}</a>` : '<span></span>'; lastY = y;
+    workHTML += `<div class="row">${yr}<a class="ln" data-key="${e.key}"><i>${WN.get(e.k)}</i><span>${esc(e.label)}</span><small>${esc(s.kind)}</small></a></div>`; });
+
+  const col = (n, inner) => `<div class="col c${n}"><div class="txt">${inner}</div><div class="feet"></div></div>`;
+  // the Work column is first in the DOM so a study's line is its entry; CSS order lays the columns out
+  toc.innerHTML = `<div class="head"><a class="mark" href="/">Reckon*House</a><div class="cap"><i>${TOTAL}</i></div></div><div class="galley">`
+    + col(2, `<div class="grp work">${workHTML}</div>`)
+    + col(1, group('lines', (e, i) => line(e, i, true) + `<p class="s">${esc(e.sentence)}</p>`) + group('about', (e, i) => line(e, i, false)))
+    + col(3, group('figures', (e, i) => line(e, i, false)))
+    + col(4, group('capabilities', (e, i) => line(e, i, false)))
+    + col(5, group('tools', (e, i) => line(e, i, false)) + group('credits', (e, i) => line(e, i, false)))
+    + `</div>`;
+
+  // fill the short columns to the common foot with pictures: the six leads first, then the rest in year order
+  const pics = T.lines.map((l) => l.lead).concat(work.map((e) => e.k).filter((k) => !T.lines.some((l) => l.lead === k)));
+  const fill = () => {
+    const colEls = [1, 2, 3, 4, 5].map((n) => toc.querySelector('.col.c' + n)), txt = colEls.map((c) => c.querySelector('.txt').offsetHeight);
+    const H = Math.max(...txt); let p = 0;
+    colEls.forEach((c, i) => {
+      const feet = c.querySelector('.feet'); feet.innerHTML = ''; feet.style.height = '';
+      const avail = H - txt[i] - 12; if (avail < 60) return;
+      const w = feet.clientWidth, gap = 8, stampH = Math.round(w / 1.5) + 16;
+      let n = Math.floor((avail + gap) / (stampH + gap)); const rem = avail - n * (stampH + gap);
+      if (rem > 70 || n === 0) n += 1;
+      let h = '';
+      for (let j = 0; j < n && p < pics.length; j++, p++) { const s = study(pics[p]);
+        h += `<a class="st${j === n - 1 ? ' fill' : ''}" data-key="study/${s.k}"><div class="pic"><img src="${s.pic}" alt=""></div><div class="c"><i>${WN.get(s.k)}</i><span>${esc(s.title)}</span></div></a>`; }
+      feet.innerHTML = h; feet.style.height = avail + 'px';
+    });
+  };
+  fill(); document.fonts.ready.then(fill); window.addEventListener('resize', fill);
+
+  // the caption at the head: the rested entry's own words
+  const WORDS = new Map();
+  T.lines.forEach((e) => WORDS.set(e.key, e.sentence));
+  T.about.forEach((e) => WORDS.set(e.key, e.lede));
+  T.figureLeads.forEach((e) => WORDS.set(e.key, e.text));
+  T.capabilityLeads.cards.forEach((e) => WORDS.set(e.key, e.text));
+  T.toolLeads.cards.forEach((e) => WORDS.set(e.key, e.text));
+  const cap = toc.querySelector('.cap');
+  const say = (key) => {
+    if (key.startsWith('study/')) { const s = study(key.slice(6)); cap.innerHTML = `<b>${esc(s.title)}</b> <i>${s.year}</i> · ${esc(s.kind)} · ${esc(s.fact)}`; return; }
+    const e = XR.entry(key); if (!e) return; const w = WORDS.get(key);
+    cap.innerHTML = `<b>${esc(e.label)}</b>${e.count ? ' <i>' + e.count + '</i>' : ''}${w ? ' · ' + esc(w) : ''}`;
+  };
+  let pt = 0;
+  toc.addEventListener('pointerover', (ev) => { const el = ev.target.closest('[data-key]'); if (!el) return; clearTimeout(pt); pt = setTimeout(() => say(el.dataset.key), 60); });
+  toc.addEventListener('pointerleave', () => { clearTimeout(pt); cap.innerHTML = `<i>${TOTAL}</i>`; });
+
+  XR.init({ root: toc, wires: true, dimDefault: false });
+})();
+</script>
+</body>
+</html>

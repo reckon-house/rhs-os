@@ -1,0 +1,125 @@
+/* Count II (8 Nov 2026): the statement leads, the heads stay whole. Loaded
+   after count.css; only what changes is here. */
+
+/* the cover keeps only its black: its words now open the index */
+.cover > .cv-head, .cover > .cv-foot { display: none; }
+
+/* the opening in Count's grammar: the byline as a spread's label, the ink
+   sentence as a head (Avenir Heavy, display size), the grey sentence as a
+   head's deck (Bodoni italic, ink), and its four cross-reference words in the
+   treatments of their sections with their counts (discipline Heavy,
+   capability capitals, figure Bodoni, tool condensed) */
+.lead { padding: 118px var(--pad) 0; }
+.lead .by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: 30px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.lead .by .b1, .lead .by .b2 { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lead .say { margin: 0; }
+.lead .say .ink { display: block; font-weight: 800; font-size: calc(var(--hw, 100px) * 0.56); line-height: 0.94; letter-spacing: -0.04em; max-width: 9.6em; }
+.lead .say .gr { display: block; margin-top: 30px; font-family: var(--didone); font-style: italic; font-weight: 400;
+  font-size: clamp(21px, 1.85vw, 30px); line-height: 1.24; letter-spacing: -0.005em; max-width: 19em; color: var(--ink); }
+.lead .x { font-style: normal; cursor: pointer; white-space: nowrap; }
+.lead .x.t-h { font-family: var(--sans); font-weight: 800; letter-spacing: -0.03em; }
+.lead .x.t-c { font-family: var(--sans); font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.66em; }
+.lead .x.t-b { font-family: var(--didone); font-style: normal; font-weight: 400; }
+.lead .x.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 0.98em; }
+.lead .x sup { color: var(--grey); }
+.lead .x:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+html[data-flip] .lead { text-align: right; }
+html[data-flip] .lead .by { justify-content: flex-end; }
+html[data-flip] .lead .say .ink, html[data-flip] .lead .say .gr { margin-left: auto; }
+
+/* ?open=cover: the opening as the cover set it (the first Count II) */
+html[data-open="cover"] .lead { padding-top: 132px; }
+html[data-open="cover"] .lead .by { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; gap: 6px 26px; margin-bottom: 18px; }
+html[data-open="cover"] .lead .by .b0 { color: var(--grey); }
+html[data-open="cover"] .lead .say { font-weight: 600; font-size: clamp(30px, 2.95vw, 50px); line-height: 1.04; letter-spacing: -0.022em; max-width: 14.2em; }
+html[data-open="cover"] .lead .say .ink, html[data-open="cover"] .lead .say .gr { display: inline; font: inherit; letter-spacing: inherit; margin: 0; max-width: none; }
+html[data-open="cover"] .lead .say .gr { color: rgba(0, 0, 0, 0.36); }
+html[data-open="cover"] .lead .x { font: inherit; text-transform: none; letter-spacing: inherit; }
+html[data-open="cover"] .lead .x sup { display: none; }
+html[data-say="serif"] .lead .say .gr { font-family: var(--didone); font-style: italic; font-weight: 400; letter-spacing: -0.005em; color: rgba(0, 0, 0, 0.5); }
+
+/* a whole head: one word on one line at the fitted size, then a row with the
+   deck and the lead's caption on the left and the lead picture on the right */
+.hd.whole { margin: 150px var(--pad) 64px; }
+.hd.whole .w { display: inline-flex; align-items: flex-start; font-size: var(--hw, 120px); line-height: 0.78; white-space: nowrap; }
+.hd.whole .w .l1 { display: inline-block; padding: 0; }
+.hd.whole .w sup { position: static; font-size: 11px; margin: 0.25em 0 0 0.35em; top: 0; letter-spacing: 0; }
+.hd.whole .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin-top: 28px; }
+.hd.whole .cap { position: static; width: 240px; margin: 0; columns: auto; max-width: none; }
+.hd.whole.two .cap { width: 300px; }
+.hd.whole .pics { display: flex; gap: 14px; flex: none; }
+.hd.whole figure { position: static; width: 170px; }
+.hd.whole.two figure { width: 150px; }
+
+html[data-flip] .hd.whole { text-align: right; }
+html[data-flip] .hd.whole .row { flex-direction: row-reverse; text-align: left; }
+html[data-flip] .hd.whole .cap { text-align: right; }
+
+/* ── Avenir first (8 Nov 2026, his "let's keep avenir next as the main used
+   font and the serif as only the big highlight font"): every sentence, deck,
+   lede and small count is Avenir Next; Bodoni stays only for the giant
+   numerals, the readout and the big count on the right ───────────────────── */
+.hd .cap .sent { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 16px; line-height: 1.3; letter-spacing: -0.005em; }
+.lead .say .gr { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(22px, 1.9vw, 30px);
+  line-height: 1.2; letter-spacing: -0.015em; color: rgba(0, 0, 0, 0.42); max-width: 20em; }
+.lead .x.t-b { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.lead .x { color: #000; }
+.lab b { font-family: var(--sans); font-weight: 500; font-size: 11px; letter-spacing: 0; }
+.abouts p { font-family: var(--sans); font-style: normal; font-size: 13px; line-height: 1.45; color: rgba(0, 0, 0, 0.5); }
+.cover .stg-s { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: 1em; color: rgba(0, 0, 0, 0.42); }
+
+/* ── Selected work: the six featured studies ─────────────────────────────── */
+.ft { margin: 0; }
+.ft-k { display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+.ft-p { margin: 0 0 18px; }
+.ft-p img { display: block; width: 100%; height: auto; }
+.ft-t { display: block; font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; font-size: 28px; }
+.ft-s { margin: 12px 0 10px; font-size: 15px; line-height: 1.38; color: rgba(0, 0, 0, 0.5); max-width: 26em; }
+.ft-c { display: block; font-size: 11px; font-weight: 500; }
+/* with a section, the heads drop their small lead captions and pictures */
+html[data-feat="spread"] .hd.whole .cap > :not(.sent), html[data-feat="spread"] .hd.whole .pics,
+html[data-feat="cards"] .hd.whole .cap > :not(.sent), html[data-feat="cards"] .hd.whole .pics { display: none; }
+html[data-feat="spread"] .hd.whole .cap, html[data-feat="cards"] .hd.whole .cap { width: 320px; }
+
+/* spread: over a drawn 6, set like the opening pages of a magazine: one lead
+   across the measure, then pairs that step down, one hung off the outer edge */
+.sp-feat .list { margin-top: -58vh; }
+.sp-feat .feats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 28px; row-gap: 84px; align-items: start; }
+.sp-feat .ft-1 { grid-column: 1 / -1; }
+.sp-feat .ft-1 .ft-t { font-size: 46px; }
+.sp-feat .ft-2 { grid-column: 1 / 4; }
+.sp-feat .ft-3 { grid-column: 4 / 7; margin-top: 140px; }
+.sp-feat .ft-4 { grid-column: 2 / 7; }
+.sp-feat .ft-4 .ft-t { font-size: 38px; }
+.sp-feat .ft-5 { grid-column: 1 / 4; }
+.sp-feat .ft-6 { grid-column: 4 / 7; margin-top: 180px; }
+/* pictures sit flat on the page; the words knock out of the 6 like every run */
+.sp-feat .list .ft-p, .sp-feat .list .ft-p img { mix-blend-mode: normal; }
+.sp-feat .ft-k, .sp-feat .ft-s, .sp-feat .ft-c { mix-blend-mode: difference; color: #fff; }
+.sp-feat .ft-s { color: rgba(255, 255, 255, 0.62); }
+html[data-flip] .sp-feat .ft-4 { grid-column: 1 / 6; }
+html[data-flip] .sp-feat .ft-1, html[data-flip] .sp-feat .ft-4 { text-align: right; }
+html[data-flip] .sp-feat .ft-1 .ft-s, html[data-flip] .sp-feat .ft-4 .ft-s { margin-left: auto; }
+
+/* cards: the live site's cards, two across, no numeral */
+.feat-cards { padding: 120px var(--pad) 40px; }
+.fc-lab { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 26px; }
+.fc-lab b { font-weight: 500; font-size: 11px; letter-spacing: 0; margin-left: 8px; }
+.feat-cards .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
+.feat-cards .ft-p { overflow: hidden; }
+.feat-cards .ft-p img { aspect-ratio: 4 / 3; object-fit: cover; }
+.feat-cards .ft-t { font-size: 26px; font-weight: 500; }
+html[data-flip] .feat-cards .fc-lab { text-align: right; }
+
+/* heads: each discipline's lead grows into a feature under its word */
+html[data-feat="heads"] .hd.whole .row { flex-direction: column-reverse; align-items: stretch; gap: 22px; }
+html[data-feat="heads"] .hd.whole .pics { gap: 20px; }
+html[data-feat="heads"] .hd.whole figure, html[data-feat="heads"] .hd.whole.two figure { width: 100%; flex: 1 1 0; }
+html[data-feat="heads"] .hd.whole .cap { width: auto; max-width: 34em; }
+html[data-feat="heads"] .hd.whole.two .cap { columns: 2; column-gap: 28px; max-width: none; }
+html[data-feat="heads"] .hd.whole .cap .e { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; margin-top: 18px; break-inside: avoid; }
+html[data-feat="heads"] .hd.whole .cap .kind { font-size: 11px; color: #000; margin-top: 6px; }
+html[data-feat="heads"] .hd.whole .cap p:not(.sent) { font-size: 15px; line-height: 1.38; margin-top: 10px; color: rgba(0, 0, 0, 0.5); }
+html[data-flip][data-feat="heads"] .hd.whole .cap { margin-left: auto; }

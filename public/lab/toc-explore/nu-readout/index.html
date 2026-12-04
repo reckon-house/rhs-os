@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nu-readout · the index as a readout</title>
+<!--
+nu-readout (Numeral lane, board 3 with a little of 6): the index as a readout.
+
+The idea. A black block sits at the top of the half and never scrolls away.
+It holds the eight counts of the index set huge (6 31 14 5 60 63 41 13) with
+their section names tiny beneath, like "8.249 steps": they are the tabs, and
+a dot under one shows which section is in view. Below it the white block
+holds the sections themselves in two sizes only: the number big, the words
+tiny. The six disciplines are six picture tiles with their count set large in
+white on the picture; Figures and Capabilities lead with their counts and
+numbers set big; everything else is a tiny tabular list. The readout is live:
+rest on any entry and the eight numerals re-count to how many entries of each
+section it touches (rest on Creative Direction and Work reads 16, Years 10,
+Tools 7...), then fall back when you leave.
+
+What got calmer. Two voices instead of six: numerals (52 and 36px, one
+weight) and text (11 and 10.5px). The six discipline sentences, the five
+ledes, four figure sentences and three card sentences are the only grey
+paragraphs left; the six featured-study paragraphs are gone, the pictures
+carry those studies. One list grammar for Work, Figures, Capabilities, Tools
+and Credits. No masonry: every section runs the full width and starts on a
+hairline. No superscripts, pips, meter bars or boxes.
+
+How density was kept. All 233 entries are here and wired (6/31/14/5/60/63/
+41/13); the runs are five-column lists at 10.5px with their counts set
+right, so the whole of Capabilities fits in the height of one picture row.
+Nine pictures: the six lead studies as tiles, two capability cards and the
+Claude Code card.
+
+Accent: one orange (#E4581B), only for state: the dot under the chosen tab,
+the entry you rest on, and the readout while it re-counts. Wires are grey.
+
+Next. Try the readout as the whole first screen (black to the fold, the eight
+numerals at 120px) with the white block starting below it; try the tiles'
+sentences inside the tile; try the live re-count with a small arrow (board 1's
+"+26.8% ↗") beside each numeral that changed.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --acc: #E4581B; --t: 10.5px; --grey2: rgba(0,0,0,.5); }
+  .toc { background: #fff; --xr-wire: rgba(0, 0, 0, .3); }
+
+  /* the black readout */
+  .rd { position: sticky; top: 0; z-index: 6; background: #000; color: #fff; padding: 20px 20px 10px; }
+  .rd .mark { display: block; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .tabs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0 10px; }
+  .tab { display: block; position: relative; padding-bottom: 14px; cursor: pointer; min-width: 0; }
+  .tab b { display: block; font-size: 52px; font-weight: 400; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tab i { display: block; font-style: normal; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.5); margin-top: 7px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.01em; }
+  .tab::after { content: ""; position: absolute; left: 2px; bottom: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); opacity: 0; transition: opacity .15s; }
+  .tab.on::after { opacity: 1; }
+  .xr .tab b { color: var(--acc); }
+  .xr .tab b.zero { color: rgba(255,255,255,.28); }
+
+  /* the white block */
+  .wb { padding: 6px 20px 70px; font-size: 11px; line-height: 1.4; }
+  .sec { padding-top: 26px; }
+  .sec:first-child { padding-top: 16px; }
+  .sh { display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; color: var(--grey2); letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--hair); padding-bottom: 5px; margin-bottom: 12px; }
+  a[data-key] { display: block; cursor: pointer; }
+
+  /* six tiles */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+  .tile .pic { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
+  .tile .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .tile .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0) 55%); }
+  .tile .num { position: absolute; left: 12px; right: 12px; bottom: 9px; z-index: 1; color: #fff; display: flex; align-items: baseline; gap: 8px; }
+  .tile .num b { font-size: 36px; font-weight: 400; letter-spacing: -0.045em; line-height: 1; }
+  .tile .num span { font-size: 11px; font-weight: 500; }
+  .tile p { margin: 6px 0 0; font-size: var(--t); color: var(--grey); line-height: 1.35; }
+  .xr .tile.xr-self .num { color: var(--acc); }
+
+  /* work list */
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .work a { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 3px 0; border-bottom: 1px solid var(--hair); white-space: nowrap; overflow: hidden; }
+  .work a .t { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+  .work a .t span { font-weight: 400; color: var(--grey); font-size: var(--t); }
+  .work a .y { font-size: var(--t); color: var(--grey); font-variant-numeric: tabular-nums; }
+
+  /* years */
+  .years { display: grid; grid-template-columns: repeat(14, 1fr); }
+  .years a b { display: block; font-size: 19px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .years a i { display: block; font-style: normal; font-size: 10px; color: var(--grey2); margin-top: 5px; padding-left: 1px; }
+
+  /* about */
+  .about a { display: grid; grid-template-columns: 150px 1fr; gap: 0 14px; padding: 4px 0; border-bottom: 1px solid var(--hair); }
+  .about a .t { font-weight: 500; }
+  .about a .t span { color: var(--grey); font-weight: 400; margin-left: 6px; font-size: var(--t); }
+  .about a p { margin: 0; font-size: var(--t); color: var(--grey); }
+
+  /* leads: big number, tiny label */
+  .leads { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 14px; margin-bottom: 16px; }
+  .leads.four { grid-template-columns: repeat(4, 1fr); }
+  .lead b { display: block; font-size: 36px; font-weight: 400; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lead b small { font-size: var(--t); font-weight: 500; letter-spacing: 0; color: var(--ink); margin-left: 5px; }
+  .lead i { display: block; font-style: normal; font-weight: 500; margin-top: 5px; }
+  .lead p { margin: 4px 0 0; font-size: var(--t); color: var(--grey); line-height: 1.35; }
+
+  /* cards with a picture */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin-bottom: 16px; }
+  a.card { display: grid; grid-template-columns: 110px 1fr; gap: 0 12px; align-items: start; }
+  .card .pic { aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
+  .card .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .card b { display: block; font-size: 36px; font-weight: 400; letter-spacing: -0.045em; line-height: 1; }
+  .card i { display: block; font-style: normal; font-weight: 500; margin-top: 5px; }
+  .card p { margin: 4px 0 0; font-size: var(--t); color: var(--grey); line-height: 1.35; }
+
+  /* the runs: five columns, count at the right */
+  .run { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 16px; }
+  .run a { display: flex; justify-content: space-between; gap: 8px; font-size: var(--t); line-height: 1.55; white-space: nowrap; overflow: hidden; }
+  .run a span { overflow: hidden; text-overflow: ellipsis; }
+  .run a em { font-style: normal; color: rgba(0,0,0,.3); font-variant-numeric: tabular-nums; }
+
+  /* state */
+  .xr a[data-key].xr-self { color: var(--acc); }
+  .xr .run a.xr-self em { color: var(--acc); }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const S = T.studies;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const short = { lines: 'What I Make', work: 'Work', years: 'Years', about: 'About', figures: 'Figures', capabilities: 'Capabilities', tools: 'Tools', credits: 'Worked With' };
+
+  // the readout
+  let h = `<div class="rd"><a class="mark" href="/">Reckon*House</a><div class="tabs">`;
+  T.groups.forEach((g) => { h += `<a class="tab" data-sec="${g.id}"><b data-n="${g.count}">${g.count}</b><i>${short[g.id]}</i></a>`; });
+  h += `</div></div><div class="wb">`;
+
+  const sec = (id, name, body) => `<section class="sec" id="s-${id}"><div class="sh"><span>${name}</span></div>${body}</section>`;
+  const run = (list) => `<div class="run">` + list.map((e) => `<a data-key="${e.key}"><span>${esc(e.label)}</span><em>${e.count}</em></a>`).join('') + `</div>`;
+
+  // 1 what i make: six tiles
+  let b = `<div class="tiles">`;
+  T.lines.forEach((l) => {
+    const s = S[l.lead];
+    b += `<a class="tile" data-key="${l.key}"><div class="pic"><img src="${s.pic}" alt=""><div class="num"><b>${l.count}</b><span>${esc(l.label)}</span></div></div><p>${esc(l.sentence)}</p></a>`;
+  });
+  b += `</div>`;
+  h += sec('lines', 'What I Make', b);
+
+  // 2 work: two columns, title · kind, year
+  b = `<div class="work">`;
+  T.work.forEach((w) => { const s = S[w.k]; b += `<a data-key="${w.key}"><span class="t">${esc(w.label)} <span>${esc(s.kind)}</span></span><span class="y">${s.year}</span></a>`; });
+  b += `</div>`;
+  h += sec('work', 'Work', b);
+
+  // 3 years: the year big, its count tiny
+  b = `<div class="years">` + T.years.map((y) => `<a data-key="${y.key}"><b>${y.label}</b><i>${y.count}</i></a>`).join('') + `</div>`;
+  h += sec('years', 'Years', b);
+
+  // 4 about
+  b = `<div class="about">` + T.about.map((a) => `<a data-key="${a.key}"><span class="t">${esc(a.label)}<span>${a.count}</span></span><p>${esc(a.lede)}</p></a>`).join('') + `</div>`;
+  h += sec('about', 'About', b);
+
+  // 5 figures: four leads with the number big and the unit tiny, then the run
+  const leadKeys = new Set(T.figureLeads.map((f) => f.key));
+  b = `<div class="leads four">`;
+  T.figureLeads.forEach((f) => {
+    const e = T.figures.find((x) => x.key === f.key);
+    const m = f.label.match(/^(\S+)\s+(.+)$/);
+    const big = m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(f.label);
+    b += `<a class="lead" data-key="${f.key}"><b>${big}</b><p>${esc(f.text)}</p></a>`;
+  });
+  b += `</div>` + run(T.figures.filter((e) => !leadKeys.has(e.key)));
+  h += sec('figures', 'Figures', b);
+
+  // 6 capabilities: five leads, two cards, the run
+  const capLead = T.capabilityLeads, capUsed = new Set(capLead.list.concat(capLead.cards.map((c) => c.key)));
+  b = `<div class="leads">`;
+  capLead.list.forEach((k) => { const e = XR.entry(k); b += `<a class="lead" data-key="${k}"><b>${e.count}</b><i>${esc(e.label)}</i></a>`; });
+  b += `</div><div class="cards">`;
+  const cardPic = { 'cap/engineering-ai-assisted': S['dsc'].pic, 'cap/ecommerce-design': S['jeffrey-ecommerce'].pic, 'tool/claude-code': S['sally-os'].pic };
+  capLead.cards.forEach((c) => { const e = XR.entry(c.key); b += `<a class="card" data-key="${c.key}"><div class="pic"><img src="${cardPic[c.key]}" alt=""></div><div><b>${e.count}</b><i>${esc(c.label)}</i><p>${esc(c.text)}</p></div></a>`; });
+  b += `</div>` + run(T.capabilities.filter((e) => !capUsed.has(e.key)));
+  h += sec('capabilities', 'Capabilities', b);
+
+  // 7 tools: the claude code card, four leads, the run
+  const tl = T.toolLeads, toolUsed = new Set(tl.bars.concat(tl.cards.map((c) => c.key)));
+  b = `<div class="cards">`;
+  tl.cards.forEach((c) => { const e = XR.entry(c.key); b += `<a class="card" data-key="${c.key}"><div class="pic"><img src="${cardPic[c.key]}" alt=""></div><div><b>${e.count}</b><i>${esc(c.label)}</i><p>${esc(c.text)}</p></div></a>`; });
+  b += `<div class="leads four" style="margin:0">`;
+  tl.bars.forEach((k) => { const e = XR.entry(k); b += `<a class="lead" data-key="${k}"><b>${e.count}</b><i>${esc(e.label)}</i></a>`; });
+  b += `</div></div>` + run(T.tools.filter((e) => !toolUsed.has(e.key)));
+  h += sec('tools', 'Tools', b);
+
+  // 8 credits
+  h += sec('credits', 'Worked With, Spotted by &amp; Featured In', run(T.credits));
+  h += `</div>`;
+  toc.innerHTML = h;
+
+  XR.init({ root: toc, wires: true });
+
+  // the dot: which section is in view
+  const tabs = [...toc.querySelectorAll('.tab')], secs = T.groups.map((g) => document.getElementById('s-' + g.id));
+  const rdH = () => toc.querySelector('.rd').offsetHeight;
+  const spy = () => {
+    const y = toc.scrollTop + rdH() + 40; let i = 0;
+    secs.forEach((s, k) => { if (s.offsetTop <= y) i = k; });
+    if (toc.scrollTop + toc.clientHeight >= toc.scrollHeight - 4) i = secs.length - 1;
+    tabs.forEach((t, k) => t.classList.toggle('on', k === i));
+  };
+  toc.addEventListener('scroll', spy, { passive: true }); spy();
+  tabs.forEach((t, k) => t.addEventListener('click', () => toc.scrollTo({ top: secs[k].offsetTop - rdH() - 8, behavior: 'smooth' })));
+
+  // the live re-count: while an entry is rested on, each numeral reads how many of its section it touches
+  const nums = tabs.map((t) => t.querySelector('b'));
+  let raf = 0;
+  const recount = () => {
+    raf = 0;
+    const on = toc.classList.contains('xr');
+    T.groups.forEach((g, k) => {
+      const n = nums[k];
+      if (!on) { n.textContent = n.dataset.n; n.classList.remove('zero'); return; }
+      const c = secs[k].querySelectorAll('[data-key].xr-hit, [data-key].xr-self').length;
+      n.textContent = c; n.classList.toggle('zero', c === 0);
+    });
+  };
+  new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(recount); })
+    .observe(toc, { attributes: true, attributeFilter: ['class'], subtree: true });
+})();
+</script>
+</body>
+</html>

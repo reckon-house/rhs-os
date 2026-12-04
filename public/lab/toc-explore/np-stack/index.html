@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>np-stack · Broken words</title>
+<!--
+np-stack, "Broken words" (7 Nov 2026, BRIEF-8 round, the Newsprint lane).
+
+The idea. Each section of the index is a magazine spread whose one big
+moment is its own name, set huge in a condensed grotesque and broken
+mid-word across stacked lines (RECK / ON*HO / USE, WO / RK, CAPA / BILI /
+TIES), with letters running off the edge of the half and off the foot of
+the spread. Everything else is really small: the entries sit in narrow
+columns of 10.5px type set hard against the giant letters, section labels
+run up the gutters rotated, and the four lead figures are pull quotes
+with an oversized quote mark. White is the material between.
+
+The reference is 1-personajes-condensed.png (the Personajes magazine):
+its broken title (PERSO / NAJES), the stacked UN / CLUB / DE / GATOS
+running off the page, the giant quote mark, the rotated gutter labels,
+the narrow tiny columns and the small boxed callouts with a tail. To keep
+it a literary magazine and not sportswear, the heavy weight is used for
+only three big moments (the masthead, Work, the figure quotes); the other
+giant words change weight (Capabilities ultra light, Tools medium, the
+year numerals ultra light), and the small type and the white do the rest.
+
+Faces: Avenir Next Condensed, the Mac's system face (ultra light, medium,
+demi bold, heavy), declared as 'ANC' with local() so Chrome finds every
+weight; shipping it would need a web licence. Small type is the site's
+own Avenir Next (frame.css) with 'AN Italic' declared from the system
+italic. Strictly black, white and greys.
+
+Every entry is still here: 6 lines on the masthead spread, 31 studies
+(six as pictures on the Work opener, all 31 on the Work list), 14 years
+(two giant, twelve rotated up the gutter), 5 About with their ledes, 60
+figures (four as pull quotes, 56 as a justified run), 63 capabilities
+(five leads, two callouts, the list of 63), 41 tools (the Claude Code
+column, four set large, 36 as a run), 13 credits rotated up both
+gutters: 233, each a data-key hover target. Only the site's own words;
+the oversized "&" is a character from the credits section's own name.
+Wires leave from the right side of each entry through kit/stage.js; the
+focus on the right is restyled in the same condensed type.
+
+Next: let a study's picture sit inside the counter of a giant letter;
+try the masthead unbroken (RECKON*HOUSE on one line, cut by the edge)
+for him to compare; a second weight pass so no two spreads share a
+weight.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="stack.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="stack.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* dr-timetable: one sheet. Studies are columns, everything else is a row,
+   a mark where they meet. 11px and 12px, rows of 15px, a rule every fifth
+   row, no colour. */
+:root {
+  --cell: 14px; --cols: 31; --rh: 14px; --mk: 5px;
+  --ink: #111; --grey: rgba(0, 0, 0, .46); --hair: rgba(0, 0, 0, .09); --rule: rgba(0, 0, 0, .28); --band: rgba(0, 0, 0, .05);
+}
+@media (min-width: 1700px) { :root { --cell: 16px; } }
+.toc { padding: 20px 20px 60px; font-size: 11px; line-height: 14px; color: var(--ink); --xr-wire: rgba(0, 0, 0, .38); }
+.toc a { cursor: default; }
+.mark { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; line-height: 20px; margin-bottom: 26px; }
+.mark i { font-style: normal; }
+.n { font-size: 11px; color: var(--grey); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+.sheet { position: relative; }
+.colband { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cols) * var(--cell)); pointer-events: none; }
+.colband .cb { grid-column: 2; display: flex; }
+.colband .cb i { flex: 0 0 var(--cell); border-left: 1px solid rgba(0, 0, 0, .045); }
+.colband .cb i:last-child { border-right: 1px solid rgba(0, 0, 0, .045); }
+.colband .cb i.lit { background: var(--band); }
+
+.gh { position: relative; display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; font-weight: 500; letter-spacing: .05em; line-height: 15px; padding: 16px 0 4px; border-bottom: 1px solid var(--ink); margin-bottom: 1px; }
+.gh:first-child { padding-top: 0; }
+.gh b { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cols) * var(--cell)); }
+.grp .row:nth-of-type(5n) { border-bottom: 1px solid var(--hair); margin-bottom: -1px; }
+.gut { display: flex; justify-content: space-between; gap: 8px; padding-right: 10px; min-width: 0; line-height: var(--rh); }
+.gut .t { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.cells { position: relative; height: var(--rh); }
+.cells i { position: absolute; top: 4px; left: calc(var(--i) * var(--cell) + (var(--cell) - var(--mk)) / 2); width: var(--mk); height: var(--mk); background: var(--ink); border-radius: 1px; }
+
+/* the heads: a staircase of studies, the year once per group, the kind hugging the diagonal */
+.hd .yr { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 500; }
+.hd .yr:empty { visibility: hidden; }
+.hd .t { font-size: 12px; flex: 1 1 auto; }
+.hd.yl { border-bottom: 1px solid var(--rule); margin-bottom: -1px; }
+.hd .kind { position: absolute; top: 0; color: var(--grey); white-space: nowrap; line-height: var(--rh); font-style: normal; }
+.hd .kind.r { left: calc((var(--i) + 1) * var(--cell) + 5px); }
+.hd .kind.l { right: calc((var(--cols) - var(--i)) * var(--cell) + 5px); }
+
+/* the ruler: the heads repeated, as a timetable repeats them on every page. It sits under the
+   staircase and sticks to the top once the staircase has scrolled away; on hover its gutter names the lit columns */
+.ruler { position: sticky; top: 0; z-index: 6; background: #fff; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--cols) * var(--cell));
+  height: 15px; border-bottom: 1px solid var(--ink); margin-bottom: -1px; }
+.ruler .rg { display: flex; justify-content: space-between; gap: 8px; padding-right: 10px; min-width: 0; line-height: 14px; }
+.ruler .rg .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--grey); min-width: 0; }
+.ruler .rg .how { flex: 0 0 auto; }
+.ruler .rc { display: flex; }
+.ruler .rc i { flex: 0 0 var(--cell); height: 14px; border-left: 1px solid rgba(0, 0, 0, .045); }
+.ruler .rc i.yg { border-left-color: var(--rule); }
+.ruler .rc i.lit { background: var(--band); }
+.xr .ruler .rg .who { color: var(--ink); }
+
+/* the disciplines: a picture, the word, its sentence */
+.ln { --rh: 80px; }
+.ln .gut { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 10px; line-height: 14px; }
+.ln .pic { display: block; width: 120px; height: 80px; overflow: hidden; background: #ddd; }
+.ln .pic img { width: 100%; height: 100%; object-fit: cover; }
+.ln .txt { display: block; min-width: 0; }
+.ln .t { display: flex; justify-content: space-between; gap: 8px; }
+.ln .say { display: block; color: var(--grey); line-height: 14px; margin-top: 1px; }
+.ln + .ln { margin-top: 5px; }
+.grp.lines .row:nth-of-type(5n) { border-bottom: 0; }
+
+/* about: the label, its sentence */
+.ab .gut { flex-direction: column; gap: 0; }
+.ab .t { display: flex; justify-content: space-between; gap: 8px; }
+.ab .say { display: block; color: var(--grey); line-height: 14px; padding: 1px 0 6px; }
+.grp.about .row:nth-of-type(5n) { border-bottom: 0; }
+
+/* the notes: figures, nearly all of them belonging to one study */
+.notes { margin: 6px 0 0; line-height: 16px; }
+.notes a { white-space: nowrap; }
+.notes a + a::before { content: '·'; color: var(--grey); margin: 0 6px; }
+.notes a.lead { font-weight: 500; font-size: 12px; }
+
+/* state: the row you rest on and its columns go on a band; the rest steps back */
+.row.xr-self, .notes a.xr-self { background: var(--band); }
+.row.xr-self .t, .notes a.xr-self, .pic.xr-self + .txt .t { font-weight: 600; }
+.hd.xr-self .kind { color: var(--ink); }

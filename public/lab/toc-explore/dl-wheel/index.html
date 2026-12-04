@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dl-wheel: the index on a click wheel</title>
+<!--
+  dl-wheel, "Click wheel" (Dial lane, from board 7's iPod wheel and board 4's one yellow dot).
+
+  The idea. The six disciplines sit around one black click wheel, each in its own sixth of
+  the ring, and the ring's scale is the work itself: one white tick per study inside each
+  sector, so Digital's sector is dense with sixteen and Apps' carries four. The hub is a
+  viewfinder that shows the study under the pointer, with a one-line readout beneath it.
+  Under the wheel the whole index runs as one quiet register: "01 /31" with transport arrows,
+  a ruler strip of the years with a tick per study, the 31 studies numbered in two columns,
+  and About, Figures, Capabilities, Tools and the credits as small notes under hairline rules.
+
+  What got calmer. One instrument at the top instead of six big words and six cards; three
+  type sizes below it (12, 11, 10) with one 44px numeral; one grammar for every long set (a
+  tiny bold head, a hairline, a run); the masonry is gone, every section starts on a rule that
+  runs the whole half; the grey paragraphs are kept only where the site uses them as glosses
+  (the six discipline sentences, the five About lines, the four figure leads, the three cards).
+
+  How density was kept. All 233 entries are here and wired: 6 on the wheel (and once more as
+  rows with their lead pictures), 31 in the register, 14 on the ruler, 5 + 60 + 63 + 41 + 13 in
+  the notes. The hub swaps to the picture of whatever you rest on, so every entry has a
+  picture without the page carrying 233 of them; seven pictures sit on the first screen.
+
+  The accent: one yellow dot (#F2C811), the pointer on the wheel, only for the thing you rest
+  on; the ticks it touches go yellow too. Nothing else is ever coloured.
+
+  Next: let the arrows and the scroll wheel step the hub through the 31 with a click, and try
+  the wheel pinned at the top-left so the register scrolls under it.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --panel: #cfd1c6; --wheel: #121212; --dot: #F2C811; --tick: rgba(255,255,255,.55); --xr-wire: rgba(0,0,0,.4); }
+  .toc { padding: 22px 20px 70px; font-size: 12px; line-height: 1.4; font-feature-settings: "tnum"; }
+  .mark { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; display: block; margin-bottom: 20px; }
+  .mark i { font-style: normal; }
+
+  /* the panel with the wheel and the six leads */
+  .panel { background: var(--panel); border-radius: 18px; padding: 24px 24px 20px; display: grid;
+    grid-template-columns: 340px 1fr; gap: 0 28px; align-items: start; }
+  .wheel { position: relative; width: 340px; height: 340px; border-radius: 50%; background: var(--wheel); }
+  .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wheel .tk { stroke: var(--tick); stroke-width: 1.2; }
+  .wheel .tk.lit { stroke: var(--dot); stroke-width: 2; }
+  .wheel .sec { position: absolute; transform: translate(-50%, -50%); color: #fff; font-size: 13px; font-weight: 500;
+    white-space: nowrap; line-height: 1; padding: 6px 4px; }
+  .wheel .sec b { font-weight: 400; opacity: .55; margin-left: 5px; font-size: 11px; }
+  .wheel .dot { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); left: 50%; top: 50%;
+    margin: -4.5px 0 0 -4.5px; opacity: 0; transition: transform .35s cubic-bezier(.3,.7,.2,1), opacity .2s; }
+  .wheel .dot.on { opacity: 1; }
+  .hub { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%;
+    overflow: hidden; background: #2a2a2a; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .hub img { width: 100%; height: 100%; object-fit: cover; }
+  .ro { margin-top: 14px; font-size: 11px; line-height: 1.35; min-height: 30px; text-align: center; width: 340px; }
+  .ro b { font-weight: 600; display: block; }
+  .ro span { color: var(--grey); }
+
+  .leads { display: grid; grid-template-rows: repeat(6, 1fr); height: 340px; }
+  .lead { display: grid; grid-template-columns: 76px 1fr; gap: 0 12px; align-items: center; border-top: 1px solid rgba(0,0,0,.14); }
+  .lead:first-child { border-top: 0; }
+  .lead img { width: 76px; height: 44px; object-fit: cover; display: block; }
+  .lead .w { font-size: 15px; font-weight: 500; line-height: 1.1; }
+  .lead .w b { font-weight: 400; color: var(--grey); font-size: 11px; margin-left: 6px; }
+  .lead .s { font-size: 11px; color: var(--grey); line-height: 1.3; margin-top: 2px; }
+
+  /* the register */
+  .reg { margin-top: 26px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--ink); padding-top: 10px; }
+  .num { font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .num .n { font-size: 44px; }
+  .num > span:last-child { font-size: 12px; font-weight: 500; color: var(--grey); letter-spacing: 0; margin-left: 6px; }
+  .tr { display: flex; gap: 10px; align-self: center; }
+  .tr button { all: unset; cursor: pointer; width: 34px; height: 24px; display: grid; place-items: center; }
+  .tr svg { width: 26px; height: 16px; fill: var(--ink); }
+  .tr button:hover svg { fill: var(--dot); }
+  .lab { font-size: 11px; font-weight: 600; }
+  .lab span { font-weight: 400; color: var(--grey); margin-left: 6px; }
+
+  .ruler { display: grid; grid-template-columns: repeat(19, 1fr); margin-top: 14px; border-bottom: 1px solid var(--hair); }
+  .slot { position: relative; height: 26px; border-left: 1px solid var(--hair); }
+  .slot .st { position: absolute; bottom: 0; width: 1.5px; height: 14px; background: var(--ink); transition: background .15s; }
+  .slot .st.lit { background: var(--dot); height: 20px; }
+  .yr { font-size: 10px; color: var(--grey); padding: 4px 0 0 3px; }
+  .yr[data-key] { color: var(--ink); }
+  .list { list-style: none; margin: 14px 0 0; padding: 0; columns: 2; column-gap: 28px; }
+  .list li { break-inside: avoid; display: grid; grid-template-columns: 22px 1fr auto; gap: 0 6px; padding: 5px 0 4px;
+    border-bottom: 1px solid var(--hair); }
+  .list li > span:first-child { color: var(--grey); font-size: 10px; padding-top: 2px; }
+  .list .t { font-weight: 500; font-size: 12px; }
+  .list .k { grid-column: 2; color: var(--grey); font-size: 10.5px; }
+  .list .y { color: var(--grey); font-size: 10.5px; padding-top: 2px; }
+
+  /* notes */
+  .notes { margin-top: 30px; }
+  .grp { margin-top: 20px; border-top: 1px solid var(--ink); padding-top: 8px; }
+  .grp .lab { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .cols { display: grid; gap: 10px 20px; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .c2 { grid-template-columns: repeat(2, 1fr); }
+  .note b { display: block; font-weight: 600; font-size: 11px; margin-bottom: 2px; }
+  .note p { margin: 0; color: var(--grey); font-size: 11px; line-height: 1.35; }
+  .run { font-size: 11px; line-height: 1.5; margin-top: 10px; }
+  .run a { display: inline; }
+  .run i { font-style: normal; color: var(--faint); margin: 0 5px; }
+  .run a b { font-weight: 400; color: var(--grey); font-size: 9.5px; margin-left: 2px; }
+  .line { display: flex; gap: 16px; font-size: 12px; font-weight: 500; margin-bottom: 8px; flex-wrap: wrap; }
+  .line a b { font-weight: 400; color: var(--grey); font-size: 10px; margin-left: 3px; }
+
+  /* state */
+  [data-key] { cursor: pointer; }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: .25; }
+  .xr .wheel .sec:not(.xr-hit):not(.xr-self) { opacity: .3; }
+  .xr-self { color: inherit; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, S = T.studies, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const byKey = (g) => Object.fromEntries(T[g].map((e) => [e.key, e]));
+  const work = T.work.slice().sort((a, b) => S[b.k].year - S[a.k].year || T.work.indexOf(a) - T.work.indexOf(b));
+  const numOf = Object.fromEntries(work.map((e, i) => [e.k, i + 1]));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* the wheel: six sectors, one tick per study */
+  const R = 170, TKO = 162, TKI = 152, LBL_D = 106, LBL_V = 118, DOT_R = 139;
+  const sectors = T.lines.map((l, i) => ({ l, a0: -90 + i * 60, i }));
+  const tickAngle = (sec, k) => { const n = sec.l.studies.length, span = 46; return sec.a0 + (-span / 2) + (n === 1 ? 0 : (k / (n - 1)) * span); };
+  const P = (r, a) => [R + r * Math.cos(a * Math.PI / 180), R + r * Math.sin(a * Math.PI / 180)];
+  let svg = '', labels = '';
+  sectors.forEach((sec) => {
+    sec.l.studies.forEach((k, j) => { const a = tickAngle(sec, j), [x1, y1] = P(TKO, a), [x2, y2] = P(TKI, a);
+      svg += `<line class="tk" data-s="${k}" data-sec="${sec.i}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; });
+    const vert = sec.a0 === -90 || sec.a0 === 90; // top (Digital) and bottom (Campaigns)
+    const [lx, ly] = P(vert ? LBL_V : LBL_D, sec.a0);
+    labels += `<a class="sec" data-key="${sec.l.key}" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px">${esc(sec.l.label)}<b>${sec.l.count}</b></a>`;
+  });
+  const wheel = `<div class="wheel"><svg viewBox="0 0 ${2 * R} ${2 * R}">${svg}</svg>${labels}<div class="hub"><img alt=""></div><i class="dot"></i></div>`;
+
+  const leads = T.lines.map((l) => { const s = S[l.lead]; return `<div class="lead">
+    <a data-key="study/${l.lead}" title="${esc(s.title)}"><img src="${s.pic}" alt="${esc(s.title)}"></a>
+    <div><a class="w" data-key="${l.key}">${esc(l.label)}<b>${l.count}</b></a><div class="s">${esc(l.sentence)}</div></div></div>`; }).join('');
+
+  /* the register */
+  const years = T.years.slice().sort((a, b) => a.year - b.year);
+  const yk = Object.fromEntries(years.map((y) => [y.year, y]));
+  let ruler = '', ylab = '';
+  for (let y = 2008; y <= 2026; y++) {
+    const e = yk[y], n = e ? e.studies.length : 0;
+    ruler += `<div class="slot">${e ? e.studies.map((k, i) => `<i class="st" data-s="${k}" style="left:${4 + i * (n > 1 ? Math.min(5, 28 / (n - 1)) : 0)}px"></i>`).join('') : ''}</div>`;
+    ylab += e ? `<a class="yr" data-key="${e.key}">${y}</a>` : `<span class="yr">${String(y).slice(2)}</span>`;
+  }
+  const list = work.map((e, i) => { const s = S[e.k]; return `<li data-key="${e.key}"><span>${pad(i + 1)}</span><span class="t">${esc(e.label)}</span><span class="y">${s.year}</span><span class="k">${esc(s.kind)}</span></li>`; }).join('');
+  const arrow = (dir) => `<button data-dir="${dir}" aria-label="${dir > 0 ? 'next' : 'previous'}"><svg viewBox="0 0 26 16">${dir > 0 ? '<path d="M0 0l12 8-12 8zM13 0l12 8-12 8z"/>' : '<path d="M26 0L14 8l12 8zM13 0L1 8l12 8z"/>'}</svg></button>`;
+
+  /* notes */
+  const run = (list, k) => `<div class="run">${list.map((e) => `<a data-key="${e.key}">${esc(e.label)}${k && e.count > 1 ? `<b>${e.count}</b>` : ''}</a>`).join('<i>·</i>')}</div>`;
+  const note = (key, label, text) => `<div class="note" data-key="${key}"><b>${esc(label)}</b><p>${esc(text)}</p></div>`;
+  const figs = byKey('figures'), caps = byKey('capabilities'), tools = byKey('tools');
+  const figLeadKeys = T.figureLeads.map((f) => f.key), capCardKeys = T.capabilityLeads.cards.map((c) => c.key);
+  const notes = `
+    <div class="grp"><div class="lab">About<span>5</span></div><div class="cols c3">${T.about.map((a) => note(a.key, a.label, a.lede)).join('')}</div></div>
+    <div class="grp"><div class="lab">Figures<span>60</span></div><div class="cols c4">${T.figureLeads.map((f) => note(f.key, f.label, f.text)).join('')}</div>
+      ${run(T.figures.filter((f) => !figLeadKeys.includes(f.key)), false)}</div>
+    <div class="grp"><div class="lab">Capabilities<span>63</span></div>
+      <div class="line">${T.capabilityLeads.list.map((k) => `<a data-key="${k}">${esc(caps[k].label)}<b>${caps[k].count}</b></a>`).join('')}</div>
+      <div class="cols c2">${T.capabilityLeads.cards.map((c) => note(c.key, c.label, c.text)).join('')}</div>
+      ${run(T.capabilities.filter((c) => !T.capabilityLeads.list.includes(c.key) && !capCardKeys.includes(c.key)), true)}</div>
+    <div class="grp"><div class="lab">Tools<span>41</span></div>
+      <div class="cols c2">${note('tool/claude-code', 'Claude Code', T.toolLeads.cards[0].text)}
+        <div class="line" style="align-content:start">${T.toolLeads.bars.map((k) => `<a data-key="${k}">${esc(tools[k].label)}<b>${tools[k].count}</b></a>`).join('')}</div></div>
+      ${run(T.tools.filter((t) => t.key !== 'tool/claude-code' && !T.toolLeads.bars.includes(t.key)), true)}</div>
+    <div class="grp"><div class="lab">Worked With, Spotted by &amp; Featured In<span>13</span></div>${run(T.credits, false)}</div>`;
+
+  toc.innerHTML = `<a class="mark" href="/">Reckon<i>*</i>House</a>
+    <section class="panel"><div>${wheel}<div class="ro"><b></b><span></span></div></div><div class="leads">${leads}</div></section>
+    <section class="reg"><div class="head"><div class="num"><span class="n">01</span><span>/31</span></div><div class="tr">${arrow(-1)}${arrow(1)}</div><div class="lab">Work<span>31</span></div></div>
+      <div class="ruler">${ruler}</div><div class="ruler" style="border:0">${ylab}</div><ol class="list">${list}</ol></section>
+    <section class="notes">${notes}</section>`;
+
+  /* the hub, the readout, the dot and the lit ticks follow whatever is rested on */
+  const hub = toc.querySelector('.hub img'), ro = toc.querySelector('.ro'), dot = toc.querySelector('.dot'), numEl = toc.querySelector('.num .n');
+  const ticks = [...toc.querySelectorAll('.wheel .tk')], rulerTicks = [...toc.querySelectorAll('.slot .st')];
+  const studiesOf = (key) => XR.studiesOf(key).filter((k) => S[k]);
+  let cur = Math.max(0, work.findIndex((e) => e.featured)); // at rest the hub shows the first lead study in the register
+  const show = (ks, primary) => {
+    const set = new Set(ks), first = primary || ks[0];
+    ticks.forEach((t) => t.classList.toggle('lit', set.has(t.dataset.s)));
+    rulerTicks.forEach((t) => t.classList.toggle('lit', set.has(t.dataset.s)));
+    const tk = first && ticks.find((t) => t.dataset.s === first);
+    if (tk) { const sec = sectors[+tk.dataset.sec], j = sec.l.studies.indexOf(first), a = tickAngle(sec, j), [x, y] = P(DOT_R, a);
+      dot.style.transform = `translate(${(x - R).toFixed(1)}px, ${(y - R).toFixed(1)}px)`; dot.classList.add('on'); }
+    else dot.classList.remove('on');
+    if (first) { const s = S[first]; hub.src = s.pic; ro.querySelector('b').textContent = s.title; ro.querySelector('span').textContent = s.year + ' · ' + s.kind; numEl.textContent = pad(numOf[first]); }
+  };
+  const rest = () => { ticks.forEach((t) => t.classList.remove('lit')); rulerTicks.forEach((t) => t.classList.remove('lit')); dot.classList.remove('on');
+    const k = work[cur].k, s = S[k]; hub.src = s.pic; ro.querySelector('b').textContent = s.title; ro.querySelector('span').textContent = s.year + ' · ' + s.kind; numEl.textContent = pad(cur + 1); };
+  toc.addEventListener('pointerover', (ev) => { const el = ev.target.closest('[data-key]'); if (!el) return;
+    const ks = studiesOf(el.dataset.key); if (ks.length) show(ks); });
+  toc.addEventListener('pointerleave', rest);
+  toc.querySelectorAll('.tr button').forEach((b) => b.addEventListener('click', () => { cur = (cur + +b.dataset.dir + work.length) % work.length; show([work[cur].k]); XR.show(work[cur].key); setTimeout(() => XR.show(work[cur].key), 160); }));
+  rest();
+  XR.init({ root: toc, wires: true, dimDefault: false });
+})();
+</script>
+</body>
+</html>

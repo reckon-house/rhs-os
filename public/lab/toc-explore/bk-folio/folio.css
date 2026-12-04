@@ -1,0 +1,154 @@
+/* bk-folio · Folio (7 Nov 2026). A bound book: spreads that snap, one to a screen. */
+:root {
+  --disp: "Big Caslon", "Baskerville", "Newsreader", Georgia, serif;
+  --serif: "Newsreader", "Baskerville", Georgia, serif;
+  --ink-2: rgba(0, 0, 0, 0.62);
+  --stg-wire: rgba(0, 0, 0, 0.32);
+  --gut: 56px;
+}
+
+.toc { padding: 0; scroll-snap-type: y mandatory; }
+
+/* a spread: two pages side by side, one screen tall */
+.spread { position: relative; height: min(100%, 1100px); scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: var(--gut); padding: 0 36px; overflow: hidden; }
+.pg { position: relative; padding: 96px 8px 60px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.pg.mid { justify-content: center; padding-top: 60px; }
+
+/* folios: the mark on the verso head, the section on the recto head, numbers at the outer feet */
+.fo { position: absolute; font-family: var(--sans); font-size: 11px; white-space: nowrap; pointer-events: none; }
+.fo-head { top: 22px; }
+.v .fo-head { left: 0; font-weight: 600; font-size: 12px; }
+.r .fo-head { right: 0; font-weight: 500; }
+.fo-num { bottom: 22px; font-weight: 500; }
+.v .fo-num { left: 0; }
+.r .fo-num { right: 0; }
+.fo-sub { top: 23px; font-weight: 500; color: var(--grey); }
+.v .fo-sub { right: 0; }
+.r .fo-sub { left: 0; }
+
+/* display type: Big Caslon, which only has the one weight, so size does the work */
+.hd { font-family: var(--disp); font-weight: 500; font-size: 34px; line-height: 1.02; letter-spacing: -0.005em; text-align: center; margin: 0; max-width: 10em; }
+.hd a { cursor: default; }
+.hd.title { font-size: 58px; letter-spacing: -0.01em; }
+.hd.giant { font-size: 236px; line-height: 0.9; letter-spacing: -0.03em; max-width: none; margin-left: -0.02em; }
+.hd.plate { font-size: 30px; }
+.hd.small { font-size: 24px; max-width: 12em; }
+.hd .stack { display: block; }
+.hd .stack a { display: inline-block; }
+sup { font-family: var(--sans); font-weight: 500; font-size: 10px; letter-spacing: 0; color: var(--grey); vertical-align: top; position: relative;
+  top: 0.4em; margin-left: 4px; display: inline-block; font-style: normal; line-height: 1; }
+.hd sup { top: 0.55em; }
+
+/* the plate number, the kind, the year: the sans, tiny */
+.num { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--grey); margin: 0 0 10px; }
+.kicker { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); text-align: center; margin: 12px 0 0; }
+.kicker span { margin-left: 10px; }
+
+/* sentences */
+.say { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 14.5px; line-height: 1.42; color: var(--ink-2); text-align: center; max-width: 22em; margin: 16px 0 0; }
+.say.lead { font-size: 16px; }
+
+/* pictures, small and placed */
+.pic { margin: 22px 0 0; }
+.pic img { display: block; background: #eee; transition: opacity 0.18s ease; }
+.pic.before { margin: 0 0 22px; }
+.pic.dim img { opacity: 0.22; }
+
+/* the title page and the contents */
+.byline { font-family: var(--sans); font-size: 11px; color: var(--grey); text-align: center; margin: 26px 0 0; line-height: 1.9; }
+.byline span { display: block; }
+.byline span + span + span { text-decoration: underline; text-underline-offset: 3px; }
+.contents { width: 100%; max-width: 270px; margin: 6px 0 0; font-family: var(--serif); font-size: 15px; line-height: 2; }
+.contents a { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
+.contents a .n { white-space: nowrap; }
+.contents a .c { font-family: var(--sans); font-size: 10px; color: var(--grey); font-weight: 500; position: relative; top: -0.4em; }
+.contents a .ld { flex: 1; border-bottom: 1px dotted var(--faint); transform: translateY(-0.35em); }
+.contents a .p { font-family: var(--disp); font-size: 15px; }
+.contents a:hover .n { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+/* What I Make: three to a page, name big, sentence small */
+.line { text-align: center; margin: 0 0 40px; }
+.line .hd { margin: 0 auto; }
+.line .say { margin: 8px auto 0; }
+
+/* Work, four to a spread: two plates on a page */
+.plate2 { text-align: center; margin: 0 0 44px; display: flex; flex-direction: column; align-items: center; }
+.plate2:last-child { margin-bottom: 0; }
+.plate2 .hd { margin: 0 auto; }
+.plate2 .pic { margin-top: 16px; }
+.plate2 .pic.before { margin: 0 0 16px; }
+
+/* Years and About */
+.years { width: 100%; max-width: 230px; font-family: var(--disp); font-size: 22px; line-height: 1.75; }
+.years a { display: flex; align-items: baseline; gap: 8px; cursor: default; }
+.years a .ld { flex: 1; border-bottom: 1px dotted var(--faint); transform: translateY(-0.35em); }
+.years a .c { font-family: var(--sans); font-size: 11px; color: var(--grey); font-weight: 500; }
+.ab { text-align: center; margin: 0 0 24px; }
+.ab .hd { margin: 0 auto; }
+.ab .say { margin: 6px auto 0; font-size: 13.5px; max-width: 24em; }
+
+/* the figure leads under the giant */
+.leads { margin: 0; max-width: 24em; }
+.leads .ld { text-align: center; margin: 0 0 26px; }
+.leads .ld .hd { margin: 0 auto; }
+.leads .ld .say { margin: 6px auto 0; font-size: 13.5px; }
+.leads .ld .say b { font-style: normal; font-weight: 600; color: var(--ink); }
+
+/* the back of the book: runs of small type */
+.run { font-family: var(--serif); font-size: 13.5px; line-height: 1.68; text-align: center; max-width: 24em; margin: 0; }
+.run a { cursor: default; white-space: nowrap; }
+.run .dot { color: var(--faint); margin: 0 0.3em; }
+.run.wide { font-size: 13px; line-height: 1.62; max-width: none; width: 100%; }
+.cards { max-width: 24em; margin: 26px 0 0; }
+.cards .card { font-family: var(--serif); font-size: 13.5px; line-height: 1.45; text-align: center; color: var(--ink-2); margin: 0 0 14px; }
+.cards .card b { font-weight: 600; color: var(--ink); }
+.cards .card a { cursor: default; }
+.bars { font-family: var(--serif); font-size: 15px; margin: 18px 0 0; text-align: center; }
+.bars a { cursor: default; white-space: nowrap; }
+.bars .dot { color: var(--faint); margin: 0 0.4em; }
+
+/* Worked With: names changing style mid-line, one block */
+.credits { font-size: 25px; line-height: 1.26; text-align: center; max-width: 12em; margin: 0; }
+.credits a { cursor: default; white-space: nowrap; }
+.credits a.r { font-family: var(--disp); }
+.credits a.c { font-family: var(--disp); text-transform: uppercase; font-size: 0.84em; letter-spacing: 0.03em; }
+.credits a.i { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.credits a.bi { font-family: var(--serif); font-style: italic; font-weight: 700; }
+.credits a.b { font-family: var(--serif); font-weight: 700; }
+.colophon { font-family: var(--sans); font-size: 11px; color: var(--grey); text-align: center; line-height: 1.9; }
+.colophon .mk { color: var(--ink); font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+.colophon span { display: block; }
+.colophon span + span + span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the cross-reference: hits stay in ink, the rest steps back; the entry rested on takes a hairline */
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.2; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.hd .xr-self { text-underline-offset: 0.08em; }
+.hd.giant .xr-self { text-decoration: none; }
+
+/* the right side as a plate of the same book */
+.cover .stg { padding: 0; text-align: center; }
+.cover .stg .stg-k { position: absolute; right: 22px; top: 6px; margin: 0; font-size: 11px; font-weight: 500; }
+.cover .stg .stg-c { position: absolute; right: 22px; bottom: 22px; padding: 0; font-size: 11px; font-weight: 500; }
+.cover .stg .stg-c b { font-weight: 600; margin-left: 5px; }
+.cover .stg .stg-hd { display: block; margin: 96px 70px 0; padding: 0; }
+.cover .stg .stg-t { font-family: var(--disp); font-weight: 500; font-size: 42px; line-height: 1.02; letter-spacing: -0.005em; margin: 0 auto; max-width: 11em; }
+.cover .stg .stg-n { display: block; }
+.cover .stg .stg-s { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15px; line-height: 1.42; letter-spacing: 0; color: var(--ink-2);
+  max-width: 24em; margin: 16px auto 0; }
+.cover .stg .stg-pics { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 14px; margin: 26px 70px 0; }
+.cover .stg .stg-pic { margin: 0; width: 148px; }
+.cover .stg .stg-pic:first-child { width: 300px; flex-basis: 100%; display: flex; flex-direction: column; align-items: center; }
+.cover .stg .stg-pic .im { width: 148px; aspect-ratio: 3 / 2; }
+.cover .stg .stg-pic:first-child .im { width: 300px; aspect-ratio: 3 / 2; }
+.cover .stg .stg-cap { display: block; font-size: 10.5px; font-weight: 500; margin-top: 7px; text-align: center; line-height: 1.3; }
+.cover .stg .stg-cap span { display: block; color: var(--grey); font-weight: 500; }
+.cover .stg .stg-pic:first-child .stg-cap { font-size: 11px; width: 300px; }
+.cover .stg .stg-pic:first-child .stg-cap span { display: inline; margin-left: 6px; }
+
+/* the giant figure: it starts on the verso and runs across the gutter onto the recto, as reference 2's "30" leaves its page */
+.pg.giant-pg { align-items: flex-start; overflow: visible; }
+.pg.giant-pg .hd.giant { white-space: nowrap; position: relative; z-index: 1; margin-top: -24px; }
+.pg.giant-pg .say { align-self: flex-start; text-align: left; margin-top: 34px; }
+.pg.under { padding-top: 340px; }

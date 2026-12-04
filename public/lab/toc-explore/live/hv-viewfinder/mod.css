@@ -1,0 +1,30 @@
+/* hv-viewfinder: the six lead pictures as viewfinders (see mod.js) */
+html[data-mod="hv-viewfinder"] #idx .e.ef .th.fth { position: relative; }
+html[data-mod="hv-viewfinder"] .hv-vf { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1) var(--hvd, 0ms); }
+html[data-mod="hv-viewfinder"] .hv-vf.in { opacity: 1; }
+html[data-mod="hv-viewfinder"] .hv-vf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1); }
+html[data-mod="hv-viewfinder"] .hv-vf img.on { opacity: 1; }
+/* a soft foot for the caption, no heavier than it needs */
+html[data-mod="hv-viewfinder"] .hv-vf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0)); }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-cap { position: absolute; z-index: 1; left: 9px; right: 9px; bottom: 8px; color: #fff;
+  font-size: 10px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; transform: translateY(4px);
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--hvd, 0ms); }
+html[data-mod="hv-viewfinder"] .hv-vf.in .hv-cap { transform: none; }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-cap i { font-style: normal; font-weight: 500; opacity: 0.7; margin-left: 0.5em; font-variant-numeric: tabular-nums; }
+/* the viewfinder's corners */
+html[data-mod="hv-viewfinder"] .hv-vf .hv-c { position: absolute; z-index: 1; width: 9px; height: 9px; border: 1px solid rgba(255, 255, 255, 0.9); }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-c.tl { top: 7px; left: 7px; border-right: 0; border-bottom: 0; }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-c.tr { top: 7px; right: 7px; border-left: 0; border-bottom: 0; }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-c.bl { bottom: 7px; left: 7px; border-right: 0; border-top: 0; }
+html[data-mod="hv-viewfinder"] .hv-vf .hv-c.br { bottom: 7px; right: 7px; border-left: 0; border-top: 0; }
+/* the caption sits under the bottom corners' line, so it steps in from the left corner */
+html[data-mod="hv-viewfinder"] .hv-vf .hv-cap { left: 20px; right: 20px; }
+/* while a frame shows another study, the card's own words fall back */
+html[data-mod="hv-viewfinder"] #idx .e.ef :is(.nr, .dk, .cr, .kk) { transition: color 300ms ease; }
+html[data-mod="hv-viewfinder"] body.x #idx .e.ef.hv-swap :is(.nr, .nr .t, .dk, .cr, .kk, .kk span) { color: var(--faint); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="hv-viewfinder"] .hv-vf, html[data-mod="hv-viewfinder"] .hv-vf *, html[data-mod="hv-viewfinder"] #idx .e.ef * { transition: none !important; }
+}

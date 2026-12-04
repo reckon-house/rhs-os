@@ -1,0 +1,52 @@
+/* cl-hold · Hold: press and hold an entry and the index folds to what it touches. See mod.js. */
+
+/* a run's items are blocks in the line so each can slide; they still wrap as words */
+html[data-mod="cl-hold"] #idx .erun .it { display: inline-block; }
+html[data-mod="cl-hold"] #idx .erun .it.cl-last .sep { display: none; }
+
+/* the press: a hairline draws under the name for as long as the hold takes */
+html[data-mod="cl-hold"] #idx .e .t { --cl-w: 0%; }
+html[data-mod="cl-hold"] #idx .e.cl-pressing .t {
+  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat;
+  background-size: var(--cl-w) 1px; background-position: 0 100%; }
+
+/* folding: the unrelated fade, then leave the flow; a section with
+   nothing left goes with them, and so does a run's item */
+html[data-mod="cl-hold"] #idx .e { transition: opacity 170ms ease; }
+html[data-mod="cl-hold"] #idx .e.cl-fold { opacity: 0; pointer-events: none; }
+html[data-mod="cl-hold"].cl-folded #idx .e.cl-fold { display: none; }
+html[data-mod="cl-hold"].cl-folded #idx .erun .it:has(> a.e.cl-fold) { display: none; }
+html[data-mod="cl-hold"].cl-folded #idx section.grp.ec.cl-empty { display: none; }
+html[data-mod="cl-hold"].cl-folded #idx .ecol > .c-feat + .c-feat { margin-top: 0; }
+html[data-mod="cl-hold"].cl-folded #idx .ecol > .c-feat:first-child { margin-top: 0; }
+html[data-mod="cl-hold"] #idx .egrid { transition: opacity 180ms ease; }
+html[data-mod="cl-hold"].cl-moving #idx .egrid { opacity: 0; }
+
+/* each head counts what is left of it over what it holds */
+html[data-mod="cl-hold"] #idx .grp.ec h2.eh .cl-n { display: none; color: var(--grey); font-variant-numeric: tabular-nums; }
+html[data-mod="cl-hold"] #idx .grp.ec h2.eh .cl-n .k { font-weight: 700; color: var(--ink); }
+html[data-mod="cl-hold"].cl-folded #idx .grp.ec h2.eh .n { display: none; }
+html[data-mod="cl-hold"].cl-folded #idx .grp.ec h2.eh .cl-n { display: inline; }
+
+/* the readout, beside the mark, which holds the top of the index while folded */
+html[data-mod="cl-hold"] #idx .cl-bar { display: none; align-items: baseline; gap: 14px; font-size: 11px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+html[data-mod="cl-hold"].cl-folded #idx .cl-bar { display: flex; }
+html[data-mod="cl-hold"].cl-folded #idx .ixtop { position: sticky; top: 0; z-index: 6; background: var(--paper);
+  margin: -22px -14px 26px; padding: 22px 14px 10px; }
+html[data-mod="cl-hold"].cl-folded #idx .ixtop::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--hair); }
+/* stuck, the row keeps the index's own air over the mark; the strip above
+   it (the index's padding, where the mark's margin sits) is paper too */
+html[data-mod="cl-hold"].cl-folded #idx .ixtop::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 22px; background: var(--paper); }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-name { max-width: 24ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-at { color: var(--grey); font-weight: 500; font-variant-numeric: tabular-nums; }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-at b { font-weight: 700; color: var(--ink); }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-at i { font-style: normal; }
+html[data-mod="cl-hold"] #idx .cl-bar button { appearance: none; border: 0; background: none; margin: 0; padding: 0 2px; font: inherit; color: var(--ink); cursor: pointer; line-height: inherit; }
+html[data-mod="cl-hold"] #idx .cl-bar button:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--grey); }
+html[data-mod="cl-hold"] #idx .cl-bar button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-x { color: var(--grey); padding-left: 6px; }
+html[data-mod="cl-hold"] #idx .cl-bar .cl-x:hover { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="cl-hold"] #idx .e, html[data-mod="cl-hold"] #idx .egrid { transition: none; }
+}

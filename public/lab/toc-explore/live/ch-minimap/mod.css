@@ -1,0 +1,24 @@
+/* ch-minimap: the index as a barcode beside the mark. A sticky, zero-height
+   block at the head of #idx; its paper band shows only once the index has
+   scrolled, so the strip keeps a ground while the entries pass under it. */
+/* top: 0 is the index's content edge, 22px down, where the mark's row is */
+html[data-mod="ch-minimap"] #idx > .chm { position: sticky; top: 0; z-index: 2; height: 0; margin: 0; padding: 0; pointer-events: none; }
+html[data-mod="ch-minimap"] .chm-band { position: absolute; left: -14px; right: -14px; top: -22px; height: 42px; background: var(--paper);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.075); opacity: 0; transition: opacity 0.15s ease; }
+html[data-mod="ch-minimap"] .chm.stuck .chm-band { opacity: 1; }
+html[data-mod="ch-minimap"] .chm-map { position: absolute; top: 1px; height: 19px; display: block; overflow: visible; pointer-events: auto; cursor: pointer; shape-rendering: crispEdges; }
+html[data-mod="ch-minimap"] .chm-map rect.p { fill: rgba(0, 0, 0, 0.055); }
+html[data-mod="ch-minimap"] .chm-map rect.h { fill: rgba(0, 0, 0, 0.3); }
+html[data-mod="ch-minimap"] .chm-map rect.t { fill: rgba(0, 0, 0, 0.15); transition: fill 0.2s ease; }
+/* under a hover the strip loses ink as the index does, and the hits come
+   back in ink, left to right over a quarter second */
+html[data-mod="ch-minimap"] .chm.x .chm-map rect.t { fill: rgba(0, 0, 0, 0.07); transition-delay: 0ms; }
+html[data-mod="ch-minimap"] .chm.x .chm-map rect.t.on { fill: var(--ink); transition-delay: var(--d, 0ms); }
+/* the afterimage: the last hover's shape, kept in grey until the next */
+html[data-mod="ch-minimap"] .chm.g .chm-map rect.t.on { fill: rgba(0, 0, 0, 0.42); transition: fill 0.6s ease; }
+html[data-mod="ch-minimap"] .chm-map rect.chm-w { fill: none; stroke: rgba(0, 0, 0, 0.32); stroke-width: 1; will-change: transform; }
+html[data-mod="ch-minimap"] .chm-map rect.chm-n { fill: var(--ink); opacity: 0; transition: transform 0.25s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.2s ease; }
+html[data-mod="ch-minimap"] .chm.me .chm-map rect.chm-n { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="ch-minimap"] .chm * { transition: none !important; }
+}

@@ -1,0 +1,101 @@
+/* dr-braun: the index as an instrument panel. One grey body, one grid, one
+   baseline (10px), three sizes (11 / 13 / 24), two weights (400 / 500, the
+   mark at 600), one hairline, one colour for state. */
+:root {
+  --panel: #E3E1DC;            /* the body: Braun's warm light grey */
+  --face: #F0EFEC;             /* a module's face plate */
+  --ink: #161616;
+  --grey: rgba(22, 22, 22, .52);
+  --hair: rgba(22, 22, 22, .14);
+  --rule: rgba(22, 22, 22, .5);
+  --on: #3D9437;               /* state only: the entry you rest on */
+  --gap: 12px;
+}
+html, body { background: var(--panel); color: var(--ink); }
+.toc { padding: 20px 20px 60px; font-size: 12px; line-height: 18px; --xr-wire: rgba(22, 22, 22, .32); }
+.toc a { cursor: default; }
+
+.panel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.s3 { grid-column: span 3; } .s4 { grid-column: span 4; } .s5 { grid-column: span 5; } .s6 { grid-column: span 6; } .s8 { grid-column: span 8; } .s9 { grid-column: span 9; } .s12 { grid-column: 1 / -1; }
+
+.mark { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: .03em; line-height: 20px; height: 30px; }
+.mark i { font-style: normal; }
+
+/* the label strip every section starts with */
+.strip { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; font-weight: 500; letter-spacing: .05em; line-height: 20px; border-bottom: 1px solid var(--rule); margin-top: 12px; }
+.strip:first-of-type { margin-top: 0; }
+.strip b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.n { font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--grey); }
+
+/* a module: a face plate on the body */
+.mod { background: var(--face); border-radius: 2px; padding: 8px 12px 10px; min-width: 0; }
+
+/* a window: a picture in the same frame everywhere */
+.win { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #d9d7d2; }
+.win img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the six keys */
+.key { padding: 0; overflow: hidden; }
+.key .pic { display: block; }
+.key .pic .cap { display: block; padding: 4px 12px 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.key .ctl { display: block; padding: 4px 12px 12px; }
+.word { display: block; font-size: 24px; font-weight: 500; line-height: 30px; letter-spacing: -.01em; }
+.say { display: block; color: var(--grey); }
+
+/* the tick meter: one tick per study */
+.meter { display: flex; align-items: center; gap: 8px; height: 20px; }
+.meter i { display: block; height: 6px; width: calc(var(--n) * 6px - 2px);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 6px); }
+.meter b { font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+
+/* the work register: all 31, newest first, in two halves */
+.reg { grid-column: span 6; min-width: 0; }
+.reg a { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 8px; padding: 1px 0 0; border-bottom: 1px solid var(--hair); line-height: 17px; }
+.reg .yr { font-size: 11px; color: var(--grey); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.reg .t { font-weight: 500; }
+.reg .k { font-size: 11px; color: var(--grey); letter-spacing: .01em; }
+
+/* the years dial: a graduation per year, a tall tick where the work is */
+.dial { grid-column: 1 / -1; position: relative; height: 76px; margin-top: 2px; }
+.dial .axis { position: absolute; left: 0; right: 0; top: 50px; border-top: 1px solid var(--ink); }
+.dial .g { position: absolute; top: 46px; width: 1px; height: 4px; background: var(--grey); margin-left: -.5px; }
+.dial a { position: absolute; top: 0; width: 44px; height: 80px; margin-left: -22px; }
+.dial a i { position: absolute; left: 50%; bottom: 30px; width: 2px; margin-left: -1px; background: var(--ink); height: calc(var(--n) * 4px + 6px); }
+.dial a b { position: absolute; top: 56px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 20px; }
+
+/* a table row: label | sentence (about), reading | sentence (figures) */
+.tbl { grid-column: 1 / -1; }
+.tbl a { display: grid; grid-template-columns: 3fr 9fr; column-gap: var(--gap); padding: 3px 0 5px; border-bottom: 1px solid var(--hair); }
+.tbl .t { font-weight: 500; display: flex; justify-content: space-between; align-items: baseline; padding-right: 12px; }
+.tbl .t .n { margin-left: 8px; }
+.tbl .say { color: var(--grey); }
+.tbl.ro a { grid-template-columns: 4fr 8fr; padding: 5px 0 7px; }
+.tbl.ro .t { align-items: baseline; }
+.tbl.ro .word { line-height: 30px; }
+
+/* a card: a window, then the reading and its sentence beside it */
+.card { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.card .mod { padding: 0; overflow: hidden; }
+.card .cd a { display: grid; grid-template-columns: 3fr 5fr; gap: var(--gap); }
+.card .cd.full a { grid-template-columns: 3fr 9fr; }
+.card .mod .body { display: block; padding: 6px 12px 10px 0; min-width: 0; }
+.card .body .say { margin-top: 2px; }
+
+/* a meters module: label, ticks, count */
+.bars { align-self: stretch; }
+.bars a { display: flex; justify-content: space-between; align-items: center; column-gap: 12px; border-bottom: 1px solid var(--hair); padding: 1px 0 0; line-height: 17px; }
+.bars a:last-child { border-bottom: 0; }
+.bars .t { font-weight: 500; min-width: 0; }
+
+/* the runs: four aligned columns, each entry on its own line with a readout when it is more than one */
+.run { grid-column: 1 / -1; columns: 4; column-gap: var(--gap); }
+.run a { display: flex; justify-content: space-between; gap: 8px; break-inside: avoid; border-bottom: 1px solid var(--hair); padding: 1px 0 0; line-height: 17px; }
+.run a span { min-width: 0; }
+.run a.lead span:first-child { font-weight: 500; }
+
+/* state: the entry you rest on goes green; what it touches stays ink; the rest steps back */
+.xr-self .word, .xr-self .t, .xr-self .cap, .run a.xr-self span:first-child, .dial a.xr-self b { color: var(--on); }
+.xr-self .meter i { background: repeating-linear-gradient(90deg, var(--on) 0 4px, transparent 4px 6px); }
+.dial a.xr-self i { background: var(--on); }
+.xr-self .n, .xr-self .meter b { color: var(--on); }

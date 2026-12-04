@@ -1,0 +1,182 @@
+/* Chapters, second pass (8 Nov 2026, his notes): no greying on hover, Duet's
+   two-family lists in the long chapters, and each discipline its own
+   treatment from the day's other options. Loaded after chapters.css. */
+
+/* Duet's faces: Avenir Next's italics and condensed (Mac system cuts, would
+   need a web licence to ship), its Bold and Heavy italics from /fonts */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+
+/* ── no greying (his "can we remove the hover and everything greying out?
+   it's a little distracting moving from thing to thing"): nothing steps back
+   and nothing fills in grey; the wires and the right side still answer, and
+   the entry you rest on keeps a hairline underline. ?hover=old restores it ── */
+html:not([data-hover-old]) .xr [data-key]:not(.xr-hit):not(.xr-self),
+html:not([data-hover-old]) .xr .hd[data-key]:not(.xr-hit):not(.xr-self),
+html:not([data-hover-old]) .xr .th[data-key]:not(.xr-hit):not(.xr-self),
+html:not([data-hover-old]) .xr .chap:not(.lit) .crow { opacity: 1; }
+html:not([data-hover-old]) .row::before, html:not([data-hover-old]) .crow::before { display: none; }
+html:not([data-hover-old]) .run .e:hover, html:not([data-hover-old]) .x:hover, html:not([data-hover-old]) .ft .say .ink:hover,
+html:not([data-hover-old]) .xr .say .ink.xr-self, html:not([data-hover-old]) .xr .run .e.xr-self,
+html:not([data-hover-old]) .xr .credit [data-key].xr-self, html:not([data-hover-old]) .xr .hd.xr-self { background: none; }
+html:not([data-hover-old]) .xr .xr-self:not(figure):not(.pl):not(.th):not(.fm):not(.card) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+html:not([data-hover-old]) .xr .pl.xr-self .im, html:not([data-hover-old]) .xr .th.xr-self { outline: none; }
+
+/* ── Duet's treatments ── */
+.t-r { font-weight: 400; }
+.t-c { font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.78em; }
+.t-h { font-weight: 800; letter-spacing: -0.02em; }
+.t-i { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.t-hi { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 800; letter-spacing: -0.02em; }
+.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 1.1em; letter-spacing: 0; }
+.t-sr { font-family: var(--didone); font-weight: 400; font-size: 1.1em; letter-spacing: 0; }
+.t-sc { font-family: var(--didone); font-weight: 400; text-transform: uppercase; font-size: 0.88em; letter-spacing: 0.03em; }
+.t-si { font-family: var(--didone); font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: 0; }
+.t-sb { font-family: var(--didone); font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
+.t-sbi { font-family: var(--didone); font-style: italic; font-weight: 800; font-size: 1.08em; letter-spacing: 0; }
+.t-sic { font-family: var(--didone); font-style: italic; font-weight: 400; text-transform: uppercase; font-size: 0.88em; letter-spacing: 0.02em; }
+
+/* a Duet run: one block of names, each its own cut, counts as superiors */
+.drun { margin: clamp(30px, 5.4cqw, 48px) var(--m) 0; font-size: 24px; line-height: 1.3; letter-spacing: -0.012em; color: #000; text-wrap: pretty; }
+.drun .e { display: inline-block; white-space: nowrap; line-height: 1; cursor: default; }
+.drun sup { font-family: var(--sans); font-style: normal; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 9px; color: var(--grey); top: 0.15em; }
+.d-caps { font-size: 22px; line-height: 1.32; text-align: left; }
+.d-figs { font-size: 23px; text-align: center; }
+.d-tools { font-size: 24px; text-align: center; max-width: 560px; margin-left: auto; margin-right: auto; }
+.d-years { font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; text-align: center; }
+.d-years sup { font-size: 10px; }
+.d-cred { font-size: 44px; line-height: 1.14; text-align: center; }
+.d-inter { font-size: 34px; line-height: 1.2; text-align: center; }
+.d-camp { font-size: 30px; line-height: 1.24; text-align: center; color: #fff; margin: 34px 0 0; }
+.d-camp sup { color: rgba(255, 255, 255, 0.5); }
+
+/* About as Duet's centred stanzas */
+.stanzas { margin: clamp(30px, 5.4cqw, 48px) var(--m) 0; text-align: center; display: grid; gap: 30px; }
+.stanzas .e { font-size: 30px; line-height: 1.1; cursor: default; }
+.stanzas p { margin: 8px auto 0; max-width: 26em; font-size: 13px; line-height: 1.6; color: var(--grey); }
+
+/* Digital: Roster's big names, one per line */
+.roster { margin: clamp(26px, 4.6cqw, 40px) var(--m) 0; padding: 0; list-style: none; }
+.roster li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; border-top: 1px solid var(--hair); padding: 8px 0 10px; }
+.roster .rn { font-size: clamp(26px, 5.2cqw, 40px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; cursor: default; }
+.roster .rk { font-size: 12px; color: var(--grey); white-space: nowrap; }
+
+/* Apps: Bleeds' plate on the lead's own colour, the studies set on it */
+.bleed { margin: clamp(26px, 4.6cqw, 40px) 0 0 var(--rm); background: var(--fill); color: #fff; padding: 0 0 clamp(26px, 4cqw, 36px); border-radius: var(--pr); overflow: hidden; }
+.bleed .bl-p { margin: 0; }
+.bleed .bl-p img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.bl-list { margin: 26px calc(var(--m) - var(--rm)) 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; }
+.bl-list a { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; cursor: default; }
+.bl-list span { display: block; margin-top: 4px; font-size: 12px; opacity: 0.7; }
+.bleed + .say.lead { margin-top: clamp(24px, 4cqw, 34px); }
+
+/* Systems: Rows' numbered rows with connector tags */
+.trows { margin: clamp(26px, 4.6cqw, 40px) var(--m) 0; padding: 0; list-style: none; }
+.trows li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr) 20px; gap: 0 14px; align-items: start; padding: 16px 0 18px; border-top: 1px solid var(--hair); }
+.trows .n { font-size: 10px; font-weight: 600; color: var(--grey); padding-top: 0.7em; }
+.trows .tn { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; cursor: default; }
+.trows .tk { display: block; margin-top: 5px; font-size: 12px; color: var(--grey); }
+.tags { display: flex; align-items: center; flex-wrap: wrap; margin-top: 11px; }
+.tg { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid #000; border-radius: 999px; padding: 3px 9px 2px; line-height: 1.2; }
+.tg.box { border-radius: 0; }
+.tl { width: 14px; height: 1px; background: #000; display: inline-block; }
+.trows .ar { width: 18px; height: 18px; margin-top: 0.45em; transition: transform 0.3s var(--ezt); }
+.trows li:hover .ar { transform: translateX(4px); }
+
+/* Campaigns: Bands' black field, the lead plate, a Duet run in white */
+.dband { margin: clamp(26px, 4.6cqw, 40px) 0 0 var(--rm); background: #000; color: #fff; padding: clamp(26px, 4.6cqw, 40px) calc(var(--m) - var(--rm)) clamp(30px, 5cqw, 44px); border-radius: var(--pr); }
+.dband .db-p { margin: 0; }
+
+/* Branding: Filter's picture grid, three across */
+.pgrid { margin: clamp(26px, 4.6cqw, 40px) var(--m) 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 14px; }
+.pgrid .gt { margin: 0; }
+.pgrid .g-p .im { aspect-ratio: 4 / 5; }
+.pgrid .gn { display: block; margin-top: 9px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; cursor: default; }
+.pgrid .gk { display: block; margin-top: 3px; font-size: 11px; color: var(--grey); }
+
+/* flipped: the lists set from the other edge */
+html[data-flip] .d-caps, html[data-flip] .roster, html[data-flip] .trows, html[data-flip] .bl-list { text-align: right; }
+html[data-flip] .roster li { flex-direction: row-reverse; }
+html[data-flip] .trows li { grid-template-columns: 20px minmax(0, 1fr) 2.6em; }
+html[data-flip] .trows li > .n { order: 3; }
+html[data-flip] .trows li > .ar { order: -1; transform: scaleX(-1); }
+html[data-flip] .tags { justify-content: flex-end; }
+html[data-flip] .bleed, html[data-flip] .dband { margin-left: 0; margin-right: var(--rm); }
+@media (prefers-reduced-motion: reduce) { .trows .ar { transition: none; } }
+
+/* ── the cloud: one cut, ink and grey in turn, pictures inline (his ask to
+   keep the font and weight the same and differentiate with colour and
+   thumbnails); the rooms' statement settings, a size down for a list ── */
+.cloud { margin: clamp(30px, 5.4cqw, 48px) var(--m) 0; font-size: clamp(22px, 3.9cqw, 30px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; text-wrap: pretty; }
+.cloud .e { cursor: default; }
+.cloud .ci { color: #000; }
+.cloud .cg { color: rgba(0, 0, 0, 0.42); }
+.cloud sup { font-size: 9px; font-weight: 500; letter-spacing: 0; color: rgba(0, 0, 0, 0.42); top: 0.1em; margin-left: 0.1em; }
+.cloud .th { margin: 0 0.18em 0 0.04em; }
+.cloud .nb { white-space: nowrap; }
+
+/* ── the chapter rows: small words, big numbers (8 Nov 2026) ───────────────
+   'count' (default): number and name small on one line with the discipline's
+   sentence just under them, both at the foot of the row, and the count as a
+   big light Bodoni numeral at the right, the white between them the point.
+   'left': the numeral at the left in a column of its own so every label lines
+   up, a hairline at its foot running to the edge. ?row=big keeps the old rows. */
+html:not([data-row="big"]) .crow { --ctz: clamp(96px, 20cqw, 150px); grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto; grid-template-areas: ". . . ct" "n nm pm ct" "sn sn sn ct"; column-gap: 0; align-items: end; padding: 22px 0 22px; }
+html:not([data-row="big"]) .crow:not(:has(.sn)) { grid-template-rows: 1fr auto; grid-template-areas: ". . . ct" "n nm pm ct"; }
+html:not([data-row="big"]) .crow .n { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--grey); line-height: 1; margin-right: 14px; }
+html:not([data-row="big"]) .crow .nm { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+html:not([data-row="big"]) .crow .pmw { justify-self: start; width: 14px; height: 14px; margin-left: 12px; }
+html:not([data-row="big"]) .crow .pm { width: 14px; height: 14px; }
+html:not([data-row="big"]) .crow .ct { font-size: var(--ctz); line-height: 0.74; color: #D0D0D0; letter-spacing: -0.03em; padding-top: 18px; }
+html:not([data-row="big"]) .crow .sn { margin-top: 9px; max-width: 30em; line-height: 1.5; }
+html:not([data-row="big"]) .crow:hover .ct, html:not([data-row="big"]) .chap.open .crow .ct { color: #BDBDBD; }
+html:not([data-row="big"]) .crow:focus-visible .nm { text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+/* 'left': the numeral's own column, the label and sentence beside its foot */
+html[data-row="left"] .crow { grid-template-columns: calc(var(--ctz) * 1.12) auto auto minmax(0, 1fr);
+  grid-template-areas: "ct . . ." "ct n nm pm" "ct sn sn sn"; border-top: 0; padding-bottom: 30px; }
+html[data-row="left"] .crow:not(:has(.sn)) { grid-template-areas: "ct . . ." "ct n nm pm"; }
+html[data-row="left"] .crow .ct { justify-self: start; }
+html[data-row="left"] .crow .n { margin-left: 28px; }
+html[data-row="left"] .crow .sn { margin-left: 28px; }
+html[data-row="left"] .crow .pmw { justify-self: end; }
+html[data-row="left"] .crow::after { content: ""; position: absolute; left: calc(var(--ctz) * 1.12 + 28px); right: 0; bottom: 22px; height: 1px; background: #000;
+  transform-origin: 0 50%; transition: transform 0.6s var(--ezt); }
+html[data-row="left"] .crow .sn { margin-bottom: 8px; }
+
+/* flipped: the numeral at the outer edge (left), the label set right */
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow { grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "ct . . ." "ct pm nm n" "ct sn sn sn"; text-align: right; }
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow:not(:has(.sn)) { grid-template-areas: "ct . . ." "ct pm nm n"; }
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow .ct { justify-self: start; }
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow .pmw { justify-self: end; margin: 0 12px 0 0; }
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow .n { margin: 0 0 0 14px; }
+html[data-flip]:not([data-row="big"]):not([data-row="left"]) .crow .sn { justify-self: end; }
+html[data-flip][data-row="left"] .crow { grid-template-columns: minmax(0, 1fr) auto auto calc(var(--ctz) * 1.12);
+  grid-template-areas: ". . . ct" "pm nm n ct" "sn sn sn ct"; text-align: right; }
+html[data-flip][data-row="left"] .crow:not(:has(.sn)) { grid-template-areas: ". . . ct" "pm nm n ct"; }
+html[data-flip][data-row="left"] .crow .ct { justify-self: end; }
+html[data-flip][data-row="left"] .crow .pmw { justify-self: start; }
+html[data-flip][data-row="left"] .crow .n { margin: 0 28px 0 14px; }
+html[data-flip][data-row="left"] .crow .nm { margin: 0; }
+html[data-flip][data-row="left"] .crow .sn { justify-self: end; margin: 0 28px 8px 0; }
+html[data-flip][data-row="left"] .crow::after { left: 0; right: calc(var(--ctz) * 1.12 + 28px); }
+
+/* ── Selected work as a sheet: pictures only, edge to edge, no seams and no
+   motion (8 Nov 2026: he tried rows stacking and drifting and called it off,
+   "it loses the 'sheet' feel when they scroll over each other") ── */
+/* the fold clips without becoming a scroller */
+.cin { overflow: clip; }
+.sheet { margin-top: 0; }
+.sh-row { display: flex; gap: 0; aspect-ratio: var(--ar); max-height: 72vh; }
+.sh-row.two { aspect-ratio: auto; height: min(46vh, 440px); }
+.sh-p { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; background: rgba(0, 0, 0, 0.05); cursor: default; }
+.sh-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#c-01 .cin > :last-child { padding-bottom: 0; }
+#c-01 .cin { padding-bottom: clamp(56px, 10cqw, 96px); }
+/* the sheet sits right under its row: no gutter between the label and the pictures */
+html:not([data-row="big"]) #c-01.open .crow { padding-bottom: 10px; }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>is-issue: the issue</title>
+<!--
+  is-issue, "The issue" (7 Nov 2026, BRIEF-8, the scroll-led lane).
+
+  The whole index read as one issue of a magazine. Seven spreads, each a
+  full screen or more with its own treatment, and the scroll itself is
+  the choreography: the masthead opens the cover huge and shrinks into
+  the running head as you leave the cover (a scroll() timeline on a
+  sticky bar); the Work numeral 31 holds on the left while the 31 studies
+  and their 14 years scroll past it (sticky); one picture holds while the
+  five About ledes scroll by; the four lead figures stack up one at a
+  time as the 56 others pass (four sticky numerals with stepped offsets);
+  the five lead capabilities ink in as they enter the page (a view()
+  timeline). A hairline across the running head grows with the scroll,
+  so the reader knows how deep into the issue they are.
+
+  From the references: the cover and About are reference 3 (a headline,
+  a small picture under it, a field of white, folio marks); Work and
+  Figures are reference 2 (numerals taller than the page, a Didone, a
+  credits list whose names change style mid-line, used here for Tools);
+  Capabilities is reference 1 (giant condensed words stacked and broken
+  across lines with a narrow column of tiny type set hard against them,
+  thin leader lines from numerals, an oversized quote mark).
+
+  Faces: Bodoni Moda (kit, OFL) for numerals, the masthead, ledes and the
+  pull quote; Avenir Next (the site's face) for every small line; and
+  Avenir Next Condensed Medium, a macOS system face that would need a web
+  licence to ship, for the giant capability words and small attributions.
+
+  Every one of the 233 entries is present and a data-key hover target:
+  the 6 disciplines and their 6 lead studies on the contents spread, the
+  31 studies and 14 years interleaved on the Work spread (the years head
+  their studies), 5 About ledes, 60 figures (4 leads stacked, 56 in a
+  grid of numerals), 63 capabilities (5 giant, 2 callouts, 56 in the
+  narrow column), 41 tools (1 pull quote, 40 in the credits run), 13
+  credits as the colophon. Only the site's own words; section labels are
+  numbered and Years is folded into Work.
+
+  Next: a second picture per spread (the Figures and Capabilities spreads
+  are type only); let the giant 31 be cropped by the top edge like the
+  Vogue 30; try the About ledes centred with the picture under them and
+  no pin at all; sound out whether the condensed words want Demi Bold at
+  this size.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="toc.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="toc.js"></script>
+</body>
+</html>

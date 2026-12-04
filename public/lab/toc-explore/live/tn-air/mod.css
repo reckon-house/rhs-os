@@ -1,0 +1,108 @@
+/* TN-AIR (31 Oct 2026, the Space lane): the live page with its negative
+   space widened and shaped: the gutters open, the sections stand further
+   apart, every picture gets more air, and the sentences are set a
+   little narrower so the white falls in a ragged right, not just at the
+   foot of each block. Nothing moves but the air; one size follows it.
+
+   knob                                  live        → tune
+   ─────────────────────────────────────────────────────────────────────
+   column gap --eg                       20px        → 30px
+   section gap (.ecol)                   50px        → 72px
+   second card under a card (.c-feat)    -8px        → -16px (cards 56 apart, was 42)
+   index top / bottom padding            22 / 72px   → 32 / 96px
+   mark to index (.ixtop)                26px        → 40px
+   section head to entries (h2.eh)       14px        → 20px
+   sentence measure (.e .dk)             column      → max 12em (144px, 7px in from the column's edge; 11.5em left orphans even with pretty)
+   sentence rag (.e .dk)                 auto        → text-wrap: pretty (no one-word last lines)
+   sentence leading (.e .dk)             1.45        → 1.5
+   line (.e.el) padding-bottom           19px        → 30px
+   line sentence above (.dk)             10px        → 12px
+   card kicker below (.e.ef .kk)         9px         → 12px
+   card picture margin (.th.fth)         2 / 11px    → 4 / 16px
+   card sentence above (.nr + .dk)       8px         → 10px
+   card kind line above (.e.ef .cr)      7px         → 9px
+   lead title size (fitFeat, by column)  22px        → 21px (the column is 7px narrower)
+   work row padding-bottom (.e.ew)       7px         → 10px
+   work kind line above (.e.ew .cr)      1px         → 2px
+   year row padding-bottom (.e.ey)       2px         → 5px
+   about padding-bottom (.e.ea)          13px        → 19px
+   about sentence above                  3px         → 4px
+   figure to figure (.efig + .efig)      24px        → 34px
+   big figures to the run (.ebig)        24px        → 34px
+   figure sentence above / source above  7 / 7px     → 9 / 9px
+   capability padding-bottom (.e.ecap)   5px         → 8px
+   top capabilities to the run (.ecaps)  16px        → 24px
+   tool padding-bottom (.e.etool)        10px        → 14px
+   tool bar above (.bar)                 4px         → 5px
+   top tools to the run (.etools)        16px        → 24px
+   run leading (.erun)                   1.5         → 1.7
+   credit padding (.e.ecrd)              .55/.6em    → .8/.85em
+   reel margin (.e.ereel)                16 / 18px   → 24 / 26px
+   reel kicker below / picture below     8 / 10px    → 11 / 14px
+   hairline --hair                       13%         → 11%
+   column rules and cell grid            7.5%        → 6.5%
+   box highlight foot (--bb) per kind    see below   → kept 7px under a line's sentence, 3px under a row
+
+   Next: try the gutter at 36 with the index 20px wider (--idxw), so the
+   columns keep their 159px and the lead titles their 22px; and try the
+   six pictures at a fixed 3:2 so the column's air repeats. */
+
+/* ── the frame: gutters, sections, the mark ── */
+html[data-mod="tn-air"][data-ix="e"] #idx { --eg: 30px; --hair: rgba(0, 0, 0, 0.11); padding-top: 32px; padding-bottom: 96px; }
+html[data-mod="tn-air"][data-ix="e"] .ixtop { margin-bottom: 40px; }
+html[data-mod="tn-air"][data-ix="e"] .ecol { gap: 72px; }
+html[data-mod="tn-air"][data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: -16px; }
+html[data-mod="tn-air"][data-ix="e"] .vr { background: rgba(0, 0, 0, 0.065); }
+html[data-mod="tn-air"] #idx .egrid i { background: rgba(0, 0, 0, 0.065); }
+html[data-mod="tn-air"][data-ix="e"] #idx .grp h2.eh { margin-bottom: 20px; }
+
+/* ── the sentences: a measure, and a hair more leading ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e .dk { max-width: 12em; line-height: 1.5; text-wrap: pretty; }
+
+/* ── 01 What I Make ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e.el { padding-bottom: 30px; --bb: 23px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.el .dk { margin-top: 12px; }
+
+/* ── the six lead cards ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ef .kk { margin-bottom: 12px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ef .th.fth { margin: 4px 0 16px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 10px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ef .cr { margin-top: 9px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ef { --bt: 11px; --bb: -11px; }
+
+/* ── 02 Work, the list ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ew { padding-bottom: 10px; --bb: 7px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ew .cr { margin-top: 2px; }
+
+/* ── 03 Years ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ey { padding-bottom: 5px; --bb: 5px; }
+
+/* ── 04 About ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 19px; --bb: 14px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 4px; }
+
+/* ── 05 Figures ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .ebig { margin-bottom: 34px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.efig + .e.efig { margin-top: 34px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.efig .dk { margin-top: 9px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.efig .cr { margin-top: 9px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.efig { --bt: 8px; --bb: -10px; }
+
+/* ── 06 Capabilities ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .ecaps { margin-bottom: 24px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ecap:not(.ecrd) { padding-bottom: 8px; --bb: 6px; }
+
+/* ── 07 Tools ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .etools { margin-bottom: 24px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.etool { padding-bottom: 14px; --bb: 10px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.etool .bar { margin-top: 5px; }
+
+/* ── the runs and the credits ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .erun { line-height: 1.7; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ecap.ecrd { padding: 0.8em 0 0.85em; }
+
+/* ── the reels ── */
+html[data-mod="tn-air"][data-ix="e"] #idx .grp.ec .e.ereel { margin: 24px 0 26px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ereel .kk { margin-bottom: 11px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ereel .rl { margin-bottom: 14px; }
+html[data-mod="tn-air"][data-ix="e"] #idx .e.ereel { --bt: 8px; --bb: -8px; }

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>H · Tab · phone · Reckon*House lab</title>
+<!-- ── H · TAB: THE DESK ON A STRIP (19 Oct 2026) ──────────────────────
+     His, with Norgram's phone and desk side by side: "norgram has a
+     split desktop like mine and they do a toggle/tab in mobile at the
+     bottom - would something like that be simple and work?" With it:
+     keep the wires ("is there a world we can keep those somehow?"), put
+     the index's sections back in columns, C's "wires connecting from left
+     side to right side", G's open menu needing work, and "the opening
+     sizzle would need to be thought about as well!"
+
+     The homepage, whole, with the desk's own code running on the phone.
+     The index and the glass sit side by side on one strip, as C had them;
+     a tab at the foot, Norgram's, says Index or Cover and slides the strip
+     between them, and so do a sideways swipe and a tap on the sliver of
+     the glass left at the index's edge. Opening anything brings the glass;
+     the tab's second word becomes what is open (a study's name, a shelf's,
+     Ask). Close all the way back lands where the study was opened from.
+
+     Because it is the desk's code, the desk's things come with it: one
+     tap opens (no first tap to preview), the curtain falls in the glass,
+     a shelf rises, the cover's reel plays on the black card, and the
+     index is E in two columns, the desk's four halved. The wires are the
+     desk's too, drawn between the halves: a room open sends its fan from
+     every entry it holds to its edge in the sliver, a shelf wires its
+     entry to its pictures, and at rest the reel wires each run's studies
+     to the black card's edge while the index is in view.
+
+     The front desk (front-desk.css and .js, the API-credits thread's,
+     unchanged) is loaded as desk.html loads it, so Ask and Book 30
+     minutes are here too; the desk rides the strip with the glass.
+
+     ?at=index opens on the index; a study's address (#study/arc) opens on
+     it. At 761px and wider this page is the homepage, desk and all.
+     The page's code is the homepage's, copied to h-xref.js with its
+     changes marked TAB (h-xref.diff is the whole of them); the strip and
+     the tab are h-tab.css and h-tab.js. -->
+<link rel="stylesheet" href="/lab/density/density.css">
+<link rel="stylesheet" href="/lab/density/study-panel.css">
+<link rel="stylesheet" href="/lab/density/crossref2.css">
+<link rel="stylesheet" href="/lab/density/front-desk.css">
+<link rel="stylesheet" href="/lab/density/curtain.css">
+<link rel="stylesheet" href="/lab/density/shelf-stack.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/shelf-grid.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/shelf-spread.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/phone/h-tab.css">
+<style>
+  /* the index for a fetcher: present for one, off the glass for a reader */
+  #index { position: absolute; left: -10000px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+</style>
+<script>
+/* a phone is the strip (html.tab) where the homepage would stack it */
+if (innerWidth <= 760) document.documentElement.classList.add("tab");
+if (/[?&]at=index\b/.test(location.search)) document.documentElement.classList.add("at-index");
+if (/[?&]lab\b/.test(location.search)) document.documentElement.dataset.lab = "";
+document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.search) || [0, "d"])[1]).toLowerCase();</script>
+</head>
+<body>
+<aside id="index" aria-label="Every study"><p>Reckon House. Jeremy Prasatik makes things across brand, product, and place: apps and ecommerce, campaigns and brand systems, photography and art direction, custom interiors, AI tools. Every study, in its own words, at the links below.</p><ul><li><a href="/#study/ivy-park">Ivy Park by Beyoncé</a> <span>Ecommerce, brand launch</span></li><li><a href="/#study/arc">A.R.C. - AI Home Inventory</a> <span>App &amp; brand development</span></li><li><a href="/#study/hill-country-kitchen">Hill Country home</a> <span>Interior design, kitchen</span></li><li><a href="/#study/robert-rodriguez">Robert Rodriguez x Neiman’s</a> <span>Creative direction, design</span></li><li><a href="/#study/nordstrom-personalization">Nordstrom personalization</a> <span>Design system, direction</span></li><li><a href="/#study/dsc">Dallas Sport Collective</a> <span>Website, custom app</span></li><li><a href="/#study/capitan-boot-co">Capitan Boot Co.</a> <span>Branding, design</span></li><li><a href="/#study/sizzle">Faux Reel</a> <span>Product design, motion</span></li><li><a href="/#study/nordstrom-framework">Nordstrom framework</a> <span>Content direction, design</span></li><li><a href="/#study/hill-country-bath">Hill Country home</a> <span>Interior design, primary bath</span></li><li><a href="/#study/nordstrom-beauty">Nordstrom beauty</a> <span>Digital design, personalized</span></li><li><a href="/#study/hill-country-oak">Hill Country Oakworks</a> <span>Campaign direction, branding</span></li><li><a href="/#study/cosmo-prof">Cosmo Prof</a> <span>Digital design, creative direction</span></li><li><a href="/#study/jeffrey-ecommerce">Jeffrey NYC</a> <span>Ecommerce, web design</span></li><li><a href="/#study/black-white-type">Black &amp; white type</a> <span>Custom typography, patterns</span></li><li><a href="/#study/hill-country-living">Hill Country home</a> <span>Interior design, living room</span></li><li><a href="/#study/j-christianson">J. Christianson</a> <span>Brand development, design</span></li><li><a href="/#study/amber-shockey-co">Amber Shockey &amp; Co.</a> <span>Tableware design, branding</span></li><li><a href="/#study/you-by-sally">You By Sally</a> <span>Brand campaign</span></li><li><a href="/#study/fairview-sitting">The Fairview</a> <span>Interior design, sitting room</span></li><li><a href="/#study/floor-and-decor">Floor &amp; Decor</a> <span>Interiors feature</span></li><li><a href="/#study/fairview-entry">The Fairview</a> <span>Interior Design, foyer</span></li><li><a href="/#study/jeffrey-spring">Jeffrey Spring Campaign</a> <span>Creative direction, design</span></li><li><a href="/#study/loved-by-nordstrom">Loved by Nordstrom</a> <span>Brand campaign, design</span></li><li><a href="/#study/chalet">Mountain View</a> <span>Interior design, remodel</span></li><li><a href="/#study/neiman-marcus">Neiman Marcus</a> <span>Editorial direction, design</span></li><li><a href="/#study/branding-graphics">Various design</a> <span>Branding, art, apparel</span></li><li><a href="/#study/big-bend">West Texas</a> <span>Landscape photography</span></li><li><a href="/#study/sally-os">Sally Marketing OS</a> <span>Product design, engineering</span></li><li><a href="/#study/fairview-bedroom">The Fairview Suite</a> <span>Interior design, bedroom</span></li></ul><p><a href="/daybook">The daybook</a> · <a href="/signal">Signal</a> · <a href="/book">Book 30 minutes</a> · <a href="mailto:hello@reckon.house">hello@reckon.house</a></p></aside>
+<div id="strip">
+<a id="mark" class="mark" href="/">Reckon<i>*</i>House</a>
+<div id="field"></div>
+<section id="focus" aria-live="polite"></section>
+<nav id="idx" aria-label="Index"></nav>
+<div id="stage" aria-live="polite"></div>
+<svg id="wiresBack" aria-hidden="true"></svg>
+<svg id="wires" aria-hidden="true"></svg>
+</div>
+<script src="/lab/density/fragments.js"></script>
+<script src="/lab/density/density.js"></script>
+<script src="/lab/vendor/lenis.min.js" onerror="this.remove()"></script>
+<script src="/lab/density/study-panel.js"></script>
+<script src="/lab/dsc-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/arc-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/sally-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/sizzle-reel.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-stack.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-grid.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-spread.js" onerror="this.remove()"></script>
+<script src="/lab/density/curtain.js" onerror="this.remove()"></script>
+<script src="/lab/density/entry-lines.js" onerror="this.remove()"></script>
+<script src="/lab/density/entry-reach.js" onerror="this.remove()"></script>
+<script src="/lab/density/credits.js" onerror="this.remove()"></script>
+<script src="/lab/density/features.js" onerror="this.remove()"></script>
+<script src="/lab/density/chapters.js" onerror="this.remove()"></script>
+<script src="/lab/density/edits.js" onerror="this.remove()"></script>
+<script src="/lab/density/signal.js" onerror="this.remove()"></script>
+<!-- the cover's sizzles (16 Oct 2026): six ?cvx= options beside Mix, and their picker -->
+<script src="/lab/density/cover-reel.js" onerror="this.remove()"></script>
+<!-- Signal's drafts, for his read only (6 Oct 2026): /?drafts#study/signal-drafts.
+     The file is built by npm run signal and ignored by git, so it never ships -->
+<script>if (/[?&]drafts\b/.test(location.search)) document.write('<script src="/lab/density/signal-drafts.js" onerror="this.remove()"><\/script>');</script>
+<!-- the homepage's code with its phone changes marked TAB -->
+<script src="/lab/phone/h-xref.js"></script>
+<script src="/lab/density/front-desk.js"></script>
+<script src="/lab/phone/h-tab.js"></script>
+<script>if ("lab" in document.documentElement.dataset) { const s = document.createElement("script"); s.src = "/lab/density/tweaks.js"; document.body.appendChild(s); }</script>
+</body>
+</html>

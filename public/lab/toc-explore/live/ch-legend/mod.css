@@ -1,0 +1,35 @@
+/* ch-legend: the 6×31 legend at the foot of What I Make. Rows are the six
+   lines in the site's order, columns the 31 studies in the site's own
+   numbering; a 2×7 bar where a study belongs to a line, a 2×2 dot where
+   it does not. Lit cells are ink; the rest lose ink as the index does. */
+html[data-mod="ch-legend"] #idx .grp[data-g="lines"] .chl {
+  position: relative; margin: -2px 0 0; padding: 0; --p: 4px; --n: 31; --lab: 18px;
+  font-variant-numeric: tabular-nums; line-height: 10px; }
+html[data-mod="ch-legend"] .chl-head, html[data-mod="ch-legend"] .chl-row { display: flex; align-items: flex-end; height: 10px; }
+html[data-mod="ch-legend"] .chl-head { position: relative; margin: 0 0 3px var(--lab); width: calc(var(--p) * var(--n)); }
+html[data-mod="ch-legend"] .chl-head i, html[data-mod="ch-legend"] .chl-rd, html[data-mod="ch-legend"] .chl-row b, html[data-mod="ch-legend"] .chl-row em {
+  font-size: 8px; line-height: 10px; font-weight: 600; letter-spacing: 0.06em; font-style: normal; color: var(--grey); transition: color 0.2s ease, opacity 0.2s ease; }
+html[data-mod="ch-legend"] .chl-head i { position: absolute; top: 0; left: 0; }
+html[data-mod="ch-legend"] .chl-head i + i { left: auto; right: 0; }
+html[data-mod="ch-legend"] .chl-rd { position: absolute; top: 0; left: calc(var(--p) * var(--c, 0) + 1px); color: var(--ink); opacity: 0; transform: translateX(-50%); white-space: nowrap; }
+html[data-mod="ch-legend"] .chl.rd .chl-rd { opacity: 1; }
+html[data-mod="ch-legend"] .chl.rd .chl-head i { opacity: 0; }
+html[data-mod="ch-legend"] .chl-row b { width: var(--lab); }
+html[data-mod="ch-legend"] .chl-row em { margin-left: auto; text-align: right; }
+html[data-mod="ch-legend"] .chl-row b.lit { color: var(--ink); }
+html[data-mod="ch-legend"] .chl-f { display: grid; grid-template-columns: repeat(var(--n), var(--p)); align-items: end; height: 10px; }
+html[data-mod="ch-legend"] .chl-f i { display: block; width: 2px; height: 2px; background: rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease; }
+html[data-mod="ch-legend"] .chl-f i.on { height: 7px; background: rgba(0, 0, 0, 0.3); }
+/* under a hover the index loses ink; so does the legend, and the touched
+   studies' bars come back in ink, left to right over a quarter second */
+html[data-mod="ch-legend"] .chl.x .chl-f i.on { background: rgba(0, 0, 0, 0.11); }
+html[data-mod="ch-legend"] .chl.x .chl-f i.on.lit { background: var(--ink); transition-delay: calc(var(--c) * 7ms); }
+html[data-mod="ch-legend"] .chl.x .chl-f i:not(.on).lit { background: rgba(0, 0, 0, 0.2); }
+/* the columns as rest targets: crossref2's own hover reads the data-i */
+html[data-mod="ch-legend"] .chl-cols { position: absolute; left: var(--lab); top: 13px; height: 60px; display: grid; grid-template-columns: repeat(var(--n), var(--p)); }
+html[data-mod="ch-legend"] #idx .chl-cols .e.chl-c { display: block; position: static; height: 100%; margin: 0; padding: 0; background: none; box-shadow: none; }
+html[data-mod="ch-legend"] #idx .chl-cols .e.chl-c::before, html[data-mod="ch-legend"] #idx .chl-cols .e.chl-c::after { content: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="ch-legend"] .chl * { transition: none !important; }
+}

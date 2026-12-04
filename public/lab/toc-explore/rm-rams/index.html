@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rm-rams · the index as a specification table</title>
+<!--
+rm-rams: Dieter Rams the editor. The index as the back page of a Braun
+manual: a specification table, honest to the last digit.
+
+What the index is for. A visitor comes to find a piece of work and to see
+how the work connects. So the index is a finding aid and its mechanism is
+the cross-reference, and everything is stripped to that: one table of the
+31 studies, numbered 01 to 31 in the order they were made (No. 01 is 2008,
+No. 31 is 2026), because a number should mean something and the table
+should run the way the scale runs; every other entry is an index term that
+refers back to those numbers, the way a printed index refers to pages
+("eight years: 03 06 08 10 · About"). Six photographs stand above the
+table as a catalogue shows its range: small, equal, the same 111x72 frame,
+numbered; each is the lead study's picture that crops least into the frame
+(pic2 for A.R.C. and Robert Rodriguez, pic for the rest).
+
+One grid. One sheet, an 8px baseline: every row is 16px or a multiple,
+every section is a table in the same grammar (a 12px margin cell for the
+mark, data cells, a count or a year right-aligned in its own column), so
+rows align across the whole half and the index is 2688px tall at 1512,
+336 units exactly. No masonry. Two sizes: 11px data and 12px labels, one
+more (14px) for the mark; weights 400 and 600; ink #111, grey #666 for the
+secondary column (kind, sentence, reference), hairlines rgba(0,0,0,.18),
+white. Tabular figures throughout. Nothing at rest that is not a row of
+information: no boxes, pips, superscripts, leaders, radii, plates or bars
+(the tool bars are gone; the count column says it). The years are a
+scale, 2008 to 2026, a 1px tick per study at its year and a label at the
+years with work, because a scale carries the distribution of the work in
+time, which a list of years does not. Capabilities, tools and credits run
+A to Z with their counts, three columns across.
+
+The hover is a readout. A fixed two-line display in the sheet's head reads
+the rested entry: its label, its count and the numbers of the studies it
+touches (line one), then their titles (line two); for a study, its number,
+title, kind and year, then the lines and about pages it belongs to and how
+many capabilities, tools, figures and credits index it. The related rows
+take a 5px square in the margin cell, the rested row's square is the one
+colour on the page (a Braun signal orange, #E8501B, state only) and its
+label goes to 600; the rest step back to opacity .7, the lane's "barely".
+At rest the readout holds the sheet's contents (the eight sections with
+their counts, each a link that lands its table under the fixed head). No
+lines are drawn across the table: the marks and the numbers do the
+connecting, so the curved-wires rule is not broken, it is set aside: there
+are no wires at all. Rules bent, and why: the one colour on a state, which
+the lane allows; "Worked With, Spotted by & Featured In" abbreviated to
+"Credits" (the data's own name for the group), because a 37-character
+head does not fit a column of the grid; and the study table uses each
+study's own title and kind ("Hill Country home" / "Interior design,
+kitchen") rather than the index's longer labels, so a title is never
+repeated in its kind.
+
+What got calmer. From about ten sizes and four weights to two sizes and
+two weights; from six section grammars to one; the six discipline
+paragraphs and the card paragraphs become single table cells; the masonry
+becomes one sheet where every rule runs the full width; the picture cards
+become a strip of six equal frames; the figure, capability and tool clouds
+become ruled columns with counts.
+
+How density was kept. All 233 entries are on the sheet, each a hover
+target: 6 lines, 31 studies (the six again as the catalogue strip and all
+31 again as ticks on the scale), 14 years, 5 about, 60 figures, 63
+capabilities, 41 tools, 13 credits. Every sentence the index carries today
+is still here, as a table cell: the six line sentences, the five about
+ledes, the four lead figures' sentences, the two capability notes and the
+Claude Code note. The first screen at 1512x945 holds the strip, the six
+lines, the scale and the whole table of 31; the sheet is 2.84 screens.
+
+Rough. The readout's second line (the titles) is cut with an ellipsis for
+the long terms (Photoshop 18, Art Direction 18); the numbers on line one
+are complete. Auto-hyphenation breaks "in-side" and "engineer-ing" in the
+narrow sentence cells, correct but visible. "Interior Design, foyer" keeps
+the data's capital D. Entries are not keyboard-focusable yet.
+
+Next. Try a thumbnail column in the Work table at 1920 (a 24px product
+frame per row); try the readout's second line as titles with their
+numbers so a cut list still reads; try the 56 figures in three columns
+with numbers only to pull the sheet under 2.5 screens; try keyboard focus
+driving the readout, which the pointer does now.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="rams.css">
+</head>
+<body>
+<nav class="toc" id="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="rams.js"></script>
+</body>
+</html>

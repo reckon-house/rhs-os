@@ -1,0 +1,65 @@
+/* The opened Work card (28 Nov 2026), his "when the work card is open can we look at removing the black cards? they
+   look a little heavy - maybe something more subtle or none at all? and then the secondary projects are SO tiny it's
+   hard to get a visual...maybe there's a little more hierarchy?". work-open.js sets html[data-wkc]:
+   none  the six featured sit straight on the card, no inner card; the rest become a picture grid, four across
+   tint  the same, with the six on a faint tint of the card instead of nothing
+   old   black inner cards and the two-column list of small rows, as before */
+
+/* the six featured, without the black card */
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wf { gap: 22px 16px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wc { padding: 0; background: none; color: var(--fg); border-radius: 0; }
+html[data-wkc="tint"] .td-bw .td-wc { padding: 8px 8px 12px; border-radius: 15px; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wc .td-wp { height: auto; aspect-ratio: 3 / 2; border-radius: 12px; margin-bottom: 10px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wc em { color: var(--tone); }
+html:is([data-wkc="none"], [data-wkc="tint"])[data-look="td"] .td-bw .td-bs .bu.yr { background: var(--chip); color: var(--fg); }
+html:is([data-wkc="none"], [data-wkc="tint"]) .xr .td-bw .td-wc .en.t.xr-hit { background: var(--chip); box-shadow: 0 0 0 3px var(--chip); }
+html:is([data-wkc="none"], [data-wkc="tint"]) .xr .td-bw .td-wc .en.t.xr-self { background: var(--fg); color: var(--bg); box-shadow: 0 0 0 3px var(--fg); }
+
+/* the other twenty-five: a grid of pictures, smaller than the six, so there are two steps instead of a cliff */
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 14px; margin-top: 30px;
+  padding-top: 18px; border-top: 1px solid var(--line); }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "pic pic" "n y" "tx tx";
+  align-items: center; row-gap: 6px; padding: 0; border-top: 0; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-wt { grid-area: pic; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; margin-bottom: 2px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-wn { grid-area: n; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-wy { grid-area: y; color: var(--tone); font-weight: 600; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-wx { grid-area: tx; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-arw { display: none; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr .td-wx .t { font-size: 14px; }
+
+/* narrower cards: three across, then two */
+@container (max-width: 560px) { html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 400px) { html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* each project is one target (28 Nov 2026, his "can we make all attributes within each project have the hover and
+   click state? right now only the project title is hover/clickable"): the item carries the project's key, so its
+   picture, number, year and kind hover and click like the title. The homepage sets every entry to display: block,
+   so the items keep their own layout here, and the dimming of the rest lands on the item, not on its title too. */
+#toc .td-bw .td-wc.e, #bx .td-bw .td-wc.en { display: flex; cursor: pointer; }
+#toc .td-bw .td-wr.e, #bx .td-bw .td-wr.en { display: grid; cursor: pointer; }
+#bx .td-bw :is(.td-wc, .td-wr) .td-wp, #bx .td-bw :is(.td-wc, .td-wr) .td-wt { transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s; }
+#bx .td-bw :is(.td-wc, .td-wr):is(:hover, .xr-self) :is(.td-wp, .td-wt) { transform: scale(1.025); }
+#bx .td-bw :is(.td-wc, .td-wr):is(:hover, .xr-self) .t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+#bx .td-bw :is(.td-wc, .td-wr) .en.t { opacity: 1 !important; }
+
+/* more air between rows, and the smaller grid's dot under the copy as an arrow button like the six (3 Dec 2026, his
+   "can we add a little more spacing between each row? and then on the smaller one let's move the smaller color dot
+   below the copy like the top ones and add an arrow in it like the top ones") */
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wf { row-gap: 36px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wl { row-gap: 34px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) .td-bw .td-wr { grid-template-areas: "pic pic" "tx tx" "n y"; row-gap: 8px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn { font-size: 0; margin-top: 2px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn::before { width: 26px; height: 26px; font-size: 0;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr:is(:hover, .xr-self) .td-wn::before { transform: translate(1px, -1px) scale(1.08); }
+/* the arrow over the dot, dark on a light dot and light on a dark one (work-open.js sets --ac from the dot's colour) */
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn { position: relative; }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn::after { content: ''; position: absolute; left: 7px; top: 7px; width: 12px; height: 12px; background: var(--ac, #0A0A0A);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M8.5 6H18v9.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 18L18 6M8.5 6H18v9.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr:is(:hover, .xr-self) .td-wn::after { transform: translate(1px, -1px); }
+/* smaller cards, smaller buttons (3 Dec 2026, his "we can make the smaller cards have smaller circles/arrows") */
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn::before { width: 20px; height: 20px; }
+html:is([data-wkc="none"], [data-wkc="tint"]) #bx .td-bw .td-wr .td-wn::after { left: 5.5px; top: 5.5px; width: 9px; height: 9px; }

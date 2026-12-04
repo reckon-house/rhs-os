@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rm-room · One Room</title>
+<!--
+rm-room, "One Room" (8 Nov 2026, BRIEF-10, the Rooms lane).
+
+The idea. The index is built as one long case-study room, in the rooms'
+own grammar (public/lab/density/study-panel.css, values copied, not
+re-derived): a full-bleed cover plate with a credit line under it, the
+site's name huge (Avenir Next 600, fitted to the measure, -0.055em,
+leading 0.86), the byline, then the two-tone statement at the statement
+size (500, -0.045em, 1.12) with four small pictures set inline in the
+line on "discipline", "capability", "figure" and "tool" (each scrolls to
+its section). After that, thirteen numbered sections, each a room
+section: a small label, a two-tone statement line (the discipline's own
+sentence in ink, its lead study's second sentence in grey after an
+inline thumbnail of it), the 13px body, pictures as pairs at one height
+and full-bleed plates inset 20px from the outer edge. A running head
+(40px, paper, hairline) carries the mark and the section numbers once
+the name has gone, and lights the one you are in; a number is a button
+that takes you there. Figures lead on the rooms' black band of four big
+readouts; Capabilities and Tools on the rooms' hairline cards; About as
+five titled entries; Years and Worked With as body-size runs.
+
+Where the right side becomes a reader's focus it is set in the same
+type: label, name in ink with the sentence in grey, a count line, the
+pictures as a pair and a row (kit/stage.js restyled in room.css).
+
+References: the room shots in ref-10 (the grammar), 1-magazine-bleed-
+pages (full-bleed plates with a numeral on them: the section numbers
+sit on the cover and the plates), 4-mecha-tags-rows (the numbered rows
+"01 TOMORROW RECYCLING / WASTE MANAGEMENT" under a serif statement:
+the study rows), 8-services-list (a label, a statement, a picture, then
+a big plain list: the discipline sections), 6-filter-grid-list (the
+Grid / List toggle on Selected work).
+
+Controls (real buttons, keyboard-reachable): the running head's section
+numbers; Grid / List on Selected work (List sets the six features as
+rows). Nothing starts hidden: the six List rows are display: none while
+Grid is on, but those six keys are the features on the page either way,
+so every key has a visible target at rest. One-word labels added: Grid,
+List. Nothing else beyond the site's words, counts,
+years and section numbers.
+
+Motion: plates grow from a thumbnail at the measure's edge to their full
+size as they arrive (scroll-driven, animation-timeline: view()); full-
+bleed plates and the cover drift a tenth of their height against the
+scroll (the rooms' parallax); a row's hairline draws in as it arrives;
+a section's count counts up once when it first enters; the running
+head's numbers light as sections pass, the open one unfolding its name;
+rows take the index's grey swipe under the pointer; inline thumbnails
+lift on hover. prefers-reduced-motion stops all of it (plates stand at
+full size, rules drawn, counts set).
+
+Faces: Avenir Next 400, 500, 600 (frame.css). Bodoni Moda 400 (kit/
+fonts.css, OFL) only as the big highlight: the four figure readouts on
+the black band and the count on the right side. No system faces.
+
+Every entry is here: all 233 keys carry data-key and are hover targets
+(6 disciplines as their section heads, 31 studies as rows under their
+disciplines (a study under every discipline it is tagged with, so some
+keys repeat, as the cross-reference does) and as plates and features,
+14 years, 5 About, 60 figures, 63 capabilities, 41 tools, 13 credits).
+Work labels, never study titles. Pictures: the largest file that exists
+for each picture (pics.js, measured), full-bleed only where the file is
+1400px or wider, pairs on the 768 cut.
+
+Flip (?flip=1): the running head mirrors (mark right, numbers left),
+labels, statements and the name set right, rows reverse (year first,
+number last) so the wires still leave from the words' near edge, plates
+inset 20px on the left (the outer edge) and bleed to the gutter on the
+right, pairs reverse, the grow starts at the near corner.
+
+Next. Let a row open in place into its study's first two sections (the
+room inside the room), and let the cover plate cut through the six
+features on a timer the way the site's reel does.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="pics.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="room.js"></script>
+</body>
+</html>

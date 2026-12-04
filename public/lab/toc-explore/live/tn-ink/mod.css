@@ -1,0 +1,87 @@
+/* tn-ink (Hierarchy lane, 31 Oct 2026): INK.
+
+   THE IDEA. Sizes close (18 / 13 / 11), weights close (DemiBold for
+   every name, Medium for everything else) and ink carries the hierarchy:
+   three greys placed deliberately, every name in ink, the sentences and
+   the section heads in a mid grey, the kickers, kind lines and counts in
+   a light grey, and every hairline a shade lighter. The index read as
+   tone rather than scale. Gutters, section gaps, pictures, the box
+   highlight, hover and wires are the live page's.
+
+   PARAMETERS (live -> tune)
+   greys ......................... one grey, 42% ink   -> ink 100% (names), mid 47% (sentences, heads), light 30% (kickers, kind lines, counts, list years)
+   hairlines ..................... --hair 13% (tool bar track) -> 10%; leaders 32% -> 22%; separators 30% -> 22%;
+                                   year pips 20% -> 16%; column rules 7.5% -> 6%; cell rules 7.5% -> 6%
+   six words .e.el .t ............ 26px 600 -0.05em    -> 18px 600 -0.03em
+     count .e.el .cnt ............ 9px 600 grey        -> 11px 500 light (lift follows --cn)
+     word to sentence .dk ........ margin-top 10px     -> 6px
+     row air .e.el ............... padding-bottom 19px -> 20px
+   lead titles .e.ef .t .......... 22px 600 -0.04em lh 0.98 -> 18px 600 -0.03em lh 1.1
+   years .e.ey .t ................ 21px 600 -0.045em lh 1.08 -> 18px 600 -0.03em lh 1.2
+   figures .e.efig .fn ........... 34px 600 -0.05em lh 1 -> 18px 600 -0.03em lh 1.2
+     units .fu ................... 12.5px 600          -> 13px 600
+   capabilities .e.ecap .......... 15px 600 -0.025em   -> 18px 600 -0.03em
+     count .cnt .................. 9px 600 grey top -0.55em -> 11px 500 light top -0.4em
+   reels .e.ereel .t ............. 17px 700 -0.035em lh 1.05 -> 18px 600 -0.03em lh 1.1
+   sentences .e .dk .............. 12px 400 grey lh 1.45 -> 13px 500 mid lh 1.45
+   About names .e.ea .t .......... 12.5px 600          -> 13px 600
+     row air / name to sentence .. 13px / 3px          -> 10px / 2px
+   tool leads .e.etool .er ....... 11px 600            -> 13px 600
+     count .cnt .................. 10px 600 grey       -> 11px 500 light
+   section heads h2.eh ........... 11px 600 ink        -> 11px 600 mid; count .n 600 grey -> 500 light
+   kickers .kk.caps .............. 11px 600 grey       -> 11px 500 light
+   kind lines .cr.caps ........... 11px 500 grey       -> 11px 500 light
+   work list .e.ew ............... names 11px 400 -> 500; years 500 grey -> 500 light; kind .cr 9.5px 400 grey -> 11px 500 light
+   credits .e.ecrd ............... 11px 400            -> 11px 500; rows 0.55em/0.6em -> 0.6em/0.65em
+   runs .erun .................... 11px 500 (as live)
+   (mark, --eg 20px, .ecol gap 50px, pictures, --hl: unchanged)
+
+   NEXT. The runs (160 small names) in a fourth grey, 70%, so the four
+   big blocks of small type recede under the lead names; the section
+   heads light rather than mid; sentences back to 400 if Medium reads
+   heavy on his glass (then mid at 52%); the mark at the names' 18px.
+   mod.js only refits the index once the stylesheet and fonts are in, so
+   the masonry packs on the tune's heights (it packs as the live page at
+   1512). crossref2's lock state sets a held entry's labels to --grey,
+   which is the mid here, not the light. */
+html[data-mod="tn-ink"][data-ix="e"] #idx { --mid: rgba(0, 0, 0, 0.47); --light: rgba(0, 0, 0, 0.3); --grey: var(--mid); --hair: rgba(0, 0, 0, 0.1); }
+
+/* L 18, all DemiBold: the six words, lead titles, years, figures, capabilities, reels */
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.el .nr { --fl: 18px; --cn: 11px; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.el .t { font-size: 18px !important; font-weight: 600; letter-spacing: -0.03em; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.el .nr .cnt { font-size: 11px; font-weight: 500; color: var(--light); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.el .dk { margin-top: 6px; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.el { padding-bottom: 20px; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ef .t { font-size: 18px !important; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ey .t { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.efig .fn { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.efig .fu { font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ecap .cnt { font-size: 11px; font-weight: 500; color: var(--light); top: -0.4em; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ereel .t { font-size: 18px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+
+/* M 13: sentences Medium in the mid grey; About names, figure units, tool leads DemiBold in ink */
+html[data-mod="tn-ink"][data-ix="e"] #idx .e .dk { font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--mid); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 13px; font-weight: 600; letter-spacing: -0.015em; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 10px; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.etool .er { font-size: 13px; font-weight: 600; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.etool .cnt { font-size: 11px; font-weight: 500; color: var(--light); }
+
+/* S 11: section heads DemiBold in the mid grey; kickers, kind lines and counts Medium in the light grey; lists Medium in ink */
+html[data-mod="tn-ink"][data-ix="e"] #idx .grp h2.eh { color: var(--mid); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .grp h2.eh .n { font-weight: 500; color: var(--light); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e .kk.caps { font-weight: 500; color: var(--light); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e .cr, html[data-mod="tn-ink"][data-ix="e"] #idx .e .cr.caps { font-size: 11px; font-weight: 500; color: var(--light); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ew .t { font-weight: 500; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ew .y { font-weight: 500; color: var(--light); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ew .cr { line-height: 1.3; }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ecap.ecrd { font-weight: 500; padding: 0.6em 0 0.65em; }
+
+/* the hairlines a shade lighter: leaders, separators, pips, bar tracks, column and cell rules */
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ew .ld { border-bottom-color: rgba(0, 0, 0, 0.22); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .erun .sep { color: rgba(0, 0, 0, 0.22); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.ey .pips i { background: rgba(0, 0, 0, 0.16); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .e.etool .bar { background: rgba(0, 0, 0, 0.1); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .vr { background: rgba(0, 0, 0, 0.06); }
+html[data-mod="tn-ink"][data-ix="e"] #idx .egrid i { background: rgba(0, 0, 0, 0.06); }

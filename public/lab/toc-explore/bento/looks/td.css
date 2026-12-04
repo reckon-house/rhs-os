@@ -1,0 +1,371 @@
+/* Transit x Dots (round sixteen): see td.js. Transit's paper and type, the
+   Dots boards; the cards it borrows from Dots keep dots.css and are tuned here. */
+html[data-look="td"] { --ground: #E6E6E4; --mark: #000; --g: 10px;
+  --b1: #F6CF1D; --b2: #B7A6F4; --b3: #F2509E; --b4: #2BB04B; --b5: #F26B1D; --b6: #D9D3C7;
+  --t1: #0A0A0A; --t2: #0A0A0A; --t3: #0A0A0A; --t4: #0A0A0A; --t5: #0A0A0A; --t6: #0A0A0A; }
+.tile[data-lk="td"] { --rad: 18px; --bg: #F6F6F4; --fg: #0A0A0A; --tone: #A9A9A6; --on: #0A0A0A; --faint: rgba(0,0,0,.13); }
+.tile[data-lk="td"][data-g="lines"] { --c: 2; --h: 226px; }
+.tile[data-lk="td"][data-g="years"] { --c: 1; --h: 226px; --bg: #F4512C; --fg: #120A08; --tone: #A9260F; --on: #120A08; --faint: rgba(18,10,8,.17); }
+.tile[data-lk="td"][data-g="credits"] { --c: 1; --h: 226px; }
+html[data-look="td"] .tile[data-lk="dots"][data-g="work"], html[data-look="td"] .tile[data-lk="dots"][data-g="capabilities"] { --bg: #F6F6F4; }
+html[data-look="td"] .dt-huge { color: #F2361C; }
+
+/* heads: a plain bold label and its count, a small round button */
+.tile[data-lk="td"] .pill { border: 0; padding: 0; height: auto; font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em; }
+.tile[data-lk="td"] .tg { width: 26px; height: 26px; top: -1px; right: -4px; border: 0; background: color-mix(in srgb, var(--fg) 11%, transparent); }
+.tile[data-lk="td"] .tg:hover { background: var(--fg); color: var(--bg); }
+.tile[data-lk="td"] .tg svg { width: 12px; height: 12px; }
+.tile[data-lk="td"].open .num { font-weight: 400; }
+html[data-look="td"] .tile .bu { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--b); color: var(--bt, #0A0A0A);
+  font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: -0.02em; }
+html[data-look="td"] .tile .bu .td-arw { width: 54%; height: 54%; }
+.td-arw { display: block; width: 16px; height: 16px; }
+.td-arw.dn { transform: rotate(90deg); }
+.tile[data-lk="td"] sup, html[data-look="td"] .td-b sup { font-size: max(9px, .42em); }
+
+/* What I Make: the headline beside the equalizer */
+.td-lines { position: absolute; inset: 0; padding: 48px 16px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: end; }
+.td-lines .td-2t { align-self: start; font-size: 25px; }
+.td-eq { display: flex; gap: 4px; align-items: flex-end; }
+.td-c { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.td-col { --p: 6px; position: relative; display: block; width: calc(2 * var(--p)); height: calc(16 * var(--p)); background: radial-gradient(circle, rgba(0,0,0,.08) 0 2.1px, transparent 2.6px) 0 100% / var(--p) var(--p); }
+.td-col b { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--k) * var(--p)); background: radial-gradient(circle, #BCBCB8 0 2.1px, transparent 2.6px) 0 100% / var(--p) var(--p);
+  animation: dt-eq calc(1.5s + var(--d) * .19s) steps(1, end) infinite; animation-delay: calc(var(--d) * -.43s); transition: filter .5s; }
+.td-c.k .td-col b { background-image: radial-gradient(circle, #0A0A0A 0 2.3px, transparent 2.8px); }
+.td-c .bu { width: 22px; height: 22px; font-size: 10.5px; opacity: .35; filter: saturate(.2); transition: opacity .5s, filter .5s; }
+.td-c.k .bu { opacity: 1; filter: none; }
+
+/* Years: Transit's red card around the Dots board */
+.tile[data-lk="td"][data-g="years"]:not(.open) .pill { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+.tile[data-lk="td"][data-g="years"]:not(.open) .num { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 999px;
+  background: #F8A8C8; color: #120A08; font-size: 12px; font-weight: 700; }
+.td-years { position: absolute; inset: 0; padding: 44px 12px 10px; display: flex; flex-direction: column; }
+.td-yr { position: relative; height: 46px; }
+.td-yr .stk-i { position: absolute; left: 0; top: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; white-space: nowrap; }
+.td-yr .bu { --b: #F6CF1D; width: 22px; height: 22px; margin-left: 5px; vertical-align: 13px; font-size: 11px; letter-spacing: 0; }
+.td-yg { margin-top: auto; display: flex; justify-content: space-between; height: 80px; }
+.tile[data-lk="td"] .yc.cur i { background-image: radial-gradient(circle, #fff 0 3.4px, transparent 4px); }
+.td-ya { display: flex; justify-content: space-between; margin-top: 7px; font-size: 10px; font-weight: 700; color: var(--tone); }
+.xr .tile[data-lk="td"] .en.yc.xr-hit, .xr .tile[data-lk="td"] .en.yc.xr-self { box-shadow: 0 0 0 2px var(--fg); }
+.xr .tile[data-lk="td"] .en.yc.xr-self { background-color: rgba(255,255,255,.35); }
+
+/* Worked With: the watch face */
+.td-watch { position: absolute; inset: 0; padding: 38px 0 11px; display: flex; flex-direction: column; overflow: hidden; border-radius: inherit; }
+.td-watch > .td-bg { position: absolute; z-index: 0; }
+.td-watch > .td-hx, .td-watch > .td-cn { z-index: 1; }
+.td-hx { position: relative; flex: 1; overflow: hidden; margin-bottom: 4px; }
+.td-hc { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.td-hx .av { display: block; width: 60px; height: 60px; border-radius: 50%; }
+.td-hx .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.td-hx .av.cur { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--fg); }
+.td-hd { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--faint); animation: dt-tw 3.3s ease-in-out infinite; animation-delay: calc(var(--d) * -1); }
+.td-cn { position: relative; height: 16px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; }
+.td-cn .stk-i { position: absolute; left: 8px; right: 8px; top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xr .tile[data-lk="td"] .td-hx .en.av.xr-hit, .xr .tile[data-lk="td"] .td-hx .en.av.xr-self { background: none; box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px #F2361C; }
+
+/* the hint, of a maker: the ground is a cutting mat (pop only, html.mat), an opened card lies on it with a rule along its top */
+html.mat[data-look="td"] body, html.mat[data-look="td"] .toc {
+  background-image: linear-gradient(rgba(0,0,0,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.075) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.03) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px; background-attachment: fixed; }
+html.mat[data-look="td"] .tile.open { background-image: linear-gradient(color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px),
+  linear-gradient(90deg, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
+html[data-look="td"] .tile.open .body::before { content: ''; display: none; height: 11px; margin: -10px 0 14px; color: color-mix(in srgb, var(--fg) 34%, transparent);
+  background: linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 60px 11px repeat-x, linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 12px 5px repeat-x; }
+html.hint[data-look="td"] .tile.open .body::before { display: block; }
+.mo .td-hint.on { background: #FF5B1F; color: #000; }
+
+/* ── the opened cards ─────────────────────────────────── */
+html[data-look="td"] .td-b .sen { font-size: 12.5px; line-height: 1.4; color: var(--mute); }
+
+/* What I Make: six panels, each a bullet, a big word, a dot meter, its sentence and its studies */
+.td-bl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.td-l { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: color-mix(in srgb, var(--fg) 4.5%, var(--bg)); }
+.td-lh { display: flex; align-items: center; gap: 10px; }
+html[data-look="td"] .td-lh .bu { width: 40px; height: 40px; font-size: 18px; }
+.td-lh .w { font-size: 30px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.td-dm { --p: 7px; position: relative; display: block; width: calc(16 * var(--p)); height: var(--p); background: radial-gradient(circle, var(--faint) 0 2.4px, transparent 2.9px) 0 0 / var(--p) var(--p); }
+.td-dm b { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--k) * var(--p)); background: radial-gradient(circle, var(--b, var(--fg)) 0 2.4px, transparent 2.9px) 0 0 / var(--p) var(--p); }
+.td-l .td-dm b { background-image: radial-gradient(circle, var(--fg) 0 2.4px, transparent 2.9px); }
+.td-th { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.td-th .td-av { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+/* Figures: the four leads on dot boards, the rest as a wall of readouts */
+.td-fl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.td-fb { display: flex; flex-direction: column; gap: 8px; }
+.td-bd { height: 76px; border-radius: 6px; overflow: hidden; background: radial-gradient(circle, var(--faint) 0 1.45px, transparent 1.9px) 0 0 / 4px 4px; }
+.td-cv { display: block; }
+.td-fv { align-self: flex-start; font-size: 15px; letter-spacing: -0.02em; }
+.td-fv b { font-weight: 700; }
+.td-fv em { font-style: normal; font-weight: 600; color: var(--tone); }
+.td-fb .sen { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.td-fc { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 20px; }
+.td-ch { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 60px; padding: 8px 9px; box-sizing: border-box; border-radius: 10px;
+  background: color-mix(in srgb, var(--fg) 8%, var(--bg)); }
+.td-ch.wd { grid-column: span 2; }
+.td-ch b { font-size: 19px; font-weight: 700; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 14px; }
+.td-ch em { margin-top: 3px; font-style: normal; font-size: 10.5px; font-weight: 600; line-height: 1.2; color: var(--tone);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.td-ch .td-n { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px;
+  background: #F6CF1D; color: #0A0A0A; font-style: normal; font-size: 10px; font-weight: 700; }
+.xr .td-ch.en.xr-hit { box-shadow: inset 0 0 0 2px var(--fg); background: color-mix(in srgb, var(--fg) 8%, var(--bg)); }
+
+/* Work: the six as black cards, the rest as a numbered list */
+.td-wf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.td-wc { display: flex; flex-direction: column; padding: 9px 9px 12px; border-radius: 15px; background: #0D0D0D; color: #F2F2F0; }
+.td-wc .td-wp { display: block; width: 100%; height: 132px; object-fit: cover; border-radius: 10px; margin-bottom: 9px; }
+.td-wc .t { align-self: flex-start; font-size: 16px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.td-wc em { margin-top: 2px; font-style: normal; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; color: #7B7B78; }
+.td-bs { display: flex; gap: 4px; margin-top: 10px; }
+html[data-look="td"] .td-bs .bu { width: 26px; height: 26px; }
+html[data-look="td"] .td-bs .bu.yr { width: auto; padding: 0 9px; border-radius: 999px; background: #2A2A2A; color: #F2F2F0; }
+.xr .td-wc .en.t.xr-hit { background: rgba(255,255,255,.16); box-shadow: 0 0 0 3px rgba(255,255,255,.16); }
+.xr .td-wc .en.t.xr-self { background: #F2F2F0; color: #0D0D0D; box-shadow: 0 0 0 3px #F2F2F0; }
+.td-wl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; margin-top: 16px; }
+.td-wr { display: grid; grid-template-columns: 46px 34px minmax(0, 1fr) auto 16px; align-items: center; column-gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.td-wn { display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 11px; font-weight: 700; color: var(--tone); font-variant-numeric: tabular-nums; }
+.td-wn::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.td-wr .td-wt { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+.td-wx { min-width: 0; display: flex; flex-direction: column; }
+.td-wx .t { align-self: flex-start; max-width: 100%; font-size: 14px; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-wx em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-wy { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Years: the board across the card, then the years in Transit's list with their arrows */
+.td-yb { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; padding-bottom: 12px; border-bottom: 2px solid var(--fg); }
+.td-yx { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.td-yk { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 3px; border-radius: 8px; }
+.td-yd { --p: 12px; display: block; width: calc(2 * var(--p)); height: calc(var(--k) * var(--p)); background: radial-gradient(circle, var(--fg) 0 4px, transparent 4.6px) 0 100% / var(--p) var(--p); }
+.td-yk b { font-size: 13.5px; font-weight: 700; letter-spacing: -0.04em; }
+.td-yl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 26px; margin-top: 6px; }
+.td-yr2 { display: grid; grid-template-columns: 74px minmax(0, 1fr) 16px; align-items: center; column-gap: 10px; padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
+.td-yr2 b { font-size: 26px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.td-yr2 .ys { font-size: 12.5px; font-weight: 600; line-height: 1.35; color: color-mix(in srgb, var(--fg) 72%, transparent); }
+.td-yr2 .ys span + span::before { content: ', '; }
+.td-yr2 .ys span.st-on { background: var(--lit); box-shadow: 0 0 0 2px var(--lit); }
+
+/* Capabilities: the two lead cards in black, every capability as a dot meter */
+.td-cc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.td-cd { position: relative; padding: 16px 16px 18px; border-radius: 15px; background: #0D0D0D; color: #F2F2F0; }
+html[data-look="td"] .td-cd .bu { width: 30px; height: 30px; font-size: 12px; }
+.td-ct { margin: 12px 56px 8px 0; }
+.td-ct .w { font-size: 30px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+html[data-look="td"] .td-cd .sen { color: #8A8A87; }
+.td-cd .td-arw { position: absolute; right: 16px; top: 16px; width: 38px; height: 38px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: #F2F2F0; color: #0D0D0D; }
+.xr .td-cd .en.xr-hit { background: rgba(255,255,255,.16); box-shadow: 0 0 0 3px rgba(255,255,255,.16); }
+.xr .td-cd .en.xr-self { background: #F2F2F0; color: #0D0D0D; box-shadow: 0 0 0 3px #F2F2F0; }
+.td-cm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; margin-top: 14px; }
+.td-mr { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: center; column-gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
+.td-mr .r { justify-self: start; max-width: 100%; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-mr.ld .r { font-weight: 700; }
+.td-mr .td-dm { --p: 4px; width: calc(18 * var(--p)); }
+.td-mr .td-dm, .td-mr .td-dm b { background-size: var(--p) var(--p); }
+.td-mr .td-dm { background-image: radial-gradient(circle, var(--faint) 0 1.4px, transparent 1.8px); }
+.td-mr .td-dm b { background-image: radial-gradient(circle, var(--b) 0 1.4px, transparent 1.8px); }
+.td-mr.ld .td-dm { --p: 4px; }
+.td-mr.ld .td-dm b { background-image: radial-gradient(circle, var(--b) 0 1.75px, transparent 2.1px); }
+.td-mr .ct { font-size: 11px; font-weight: 600; color: var(--tone); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tools: Claude Code on its ticker, the four on dot meters, the rest as keys */
+.td-tl { display: grid; grid-template-columns: 230px minmax(0, 1fr) 200px; gap: 20px; align-items: start; }
+.td-tk.dt-tk { height: 64px; }
+.td-tt .w { font-size: 30px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.td-tt .sen { margin-top: 8px; }
+.td-tb { display: grid; gap: 9px; padding-top: 4px; }
+.td-tb .dt-b .r { font-size: 12.5px; }
+.td-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 22px; }
+.td-key { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 58px; padding: 7px 9px 8px; box-sizing: border-box; border-radius: 9px;
+  background: linear-gradient(#2E2E2E, #242424); color: #F2F2F0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.5), 0 1px 0 rgba(0,0,0,.45); }
+.td-key .kn { align-self: flex-end; font-size: 11px; font-weight: 700; color: #FF5B1F; font-variant-numeric: tabular-nums; }
+.td-key .kl { font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+.td-key:nth-child(9n + 4) { background: linear-gradient(#ECECEA, #DEDEDB); color: #0A0A0A; }
+.td-key:nth-child(9n + 4) .kn { color: #0A0A0A; }
+.td-key:nth-child(13n + 8) { background: linear-gradient(#FF6A30, #F2541A); color: #0A0A0A; }
+.td-key:nth-child(13n + 8) .kn { color: #0A0A0A; }
+.xr .td-key.en.xr-hit { box-shadow: inset 0 0 0 2px #F2F2F0, 0 1px 0 rgba(0,0,0,.45); background: linear-gradient(#3A3A3A, #2E2E2E); color: #F2F2F0; }
+.xr .td-key.en.xr-hit .kn { color: #FF5B1F; }
+
+/* Worked With: the partners on a honeycomb of dots */
+.td-bk { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); row-gap: 4px; padding: 4px 0 8px;
+  background: radial-gradient(circle, var(--faint) 0 2.4px, transparent 2.9px) 0 0 / 14px 14px; }
+.td-k { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 4px; text-align: center; }
+.td-k .td-ka { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--bg); }
+.td-k .w { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
+.td-k .meta { max-width: 140px; padding: 0 4px; border-radius: 4px; background: var(--bg); font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--tone);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* About: each section set big, numbered, its lede under it; the first with the caret */
+.td-ba { display: grid; }
+.td-a { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; padding: 10px 0 14px; border-top: 1px solid var(--line); }
+.td-an { padding-top: 6px; font-size: 12px; font-weight: 700; color: var(--tone); font-variant-numeric: tabular-nums; }
+.td-aw { white-space: nowrap; font-size: 56px; line-height: .95; }
+.td-a .w { font-weight: 800; letter-spacing: -0.065em; }
+.td-a .sen { grid-column: 2; margin-top: 8px; max-width: 64ch; font-size: 13.5px; }
+
+/* ── round seventeen: the Rams tone (html[data-tone="rams"]) ─────────────
+   From his Dieter Rams palette cards: knobs in brick AF2E1B, burnt orange
+   CC6324, slate 3B4B59, tan BFA07A, olive 736B1E and bone D9C3B0, with a
+   little light on top and a shadow under them; off-white EFEEE9 and sage
+   DDDDD0 cards on a sage ground; warm charcoal 2D2A26 for the dark cards;
+   cream dots. No textures behind the cards. */
+html[data-look="td"][data-tone="rams"] { --ground: #C9CABD;
+  --b1: #BFA07A; --b2: #3B4B59; --b3: #AF2E1B; --b4: #736B1E; --b5: #CC6324; --b6: #D9C3B0;
+  --t1: #1F1C19; --t2: #EFE9DF; --t3: #F3EDE4; --t4: #F1ECDF; --t5: #1F1C19; --t6: #1F1C19;
+  --d1: #BFA07A; --d2: #736B1E; --d3: #CC6324; --d4: #3B4B59; --d5: #AF2E1B; --d6: #D9C3B0;
+  --e1: #1F1C19; --e2: #F1ECDF; --e3: #1F1C19; --e4: #EFE9DF; --e5: #F3EDE4; --e6: #1F1C19;
+  --ink: #1F1C19; --cream: #ECE6DA; --char: #2D2A26; --inner: #24211E; --brick: #AF2E1B; --burnt: #CC6324; }
+html[data-tone="rams"] .tile[data-lk="td"] { --bg: #EFEEE9; --fg: var(--ink); --tone: #A3A097; --on: var(--ink); --faint: rgba(31,28,25,.12); }
+html[data-tone="rams"] .tile[data-lk="td"][data-g="years"] { --bg: var(--brick); --fg: #F3EDE4; --tone: rgba(243,237,228,.62); --on: #F3EDE4; --faint: rgba(243,237,228,.2); }
+html[data-tone="rams"] .tile:is([data-lk="dots"], [data-lk="td"]):is([data-g="work"], [data-g="capabilities"]) {
+  --bg: #DDDDD0; --fg: var(--ink); --on: var(--ink); --faint: rgba(31,28,25,.13); --tone: #8E8B80; }
+html[data-tone="rams"] .tile[data-lk="dots"][data-g="figures"], html[data-tone="rams"] .tile[data-lk="dots"][data-g="tools"], html[data-tone="rams"] .tile[data-lk="dots"][data-g="about"] {
+  --bg: var(--char); --fg: var(--cream); --on: var(--cream); --faint: rgba(236,230,218,.13); --tone: #918B80; }
+html[data-tone="rams"][data-look="td"] .cover { background: var(--char); color: var(--cream); }
+
+/* knobs: shaded (a light on top, a shadow under) until 15 Nov 2026, flat since his "let's drop the beveled look for now - maybe we come back to it"; the shading is in td.r17c.css in the backups */
+html[data-tone="rams"] .dt-cb .bu.k { box-shadow: 0 0 0 2px var(--inner), 0 0 0 3.5px var(--cream); }
+
+/* the cards it borrows from Dots, and the bits that were black, white or bright */
+html[data-tone="rams"] .dt-huge { color: var(--brick); }
+html[data-tone="rams"] .dt-ph, html[data-tone="rams"] .dt-in, html[data-tone="rams"] .td-wc, html[data-tone="rams"] .td-cd { background: var(--inner); color: var(--cream); }
+html[data-tone="rams"] .tile[data-lk="dots"][data-g="work"]:not(.open) .tg { color: var(--cream); }
+html[data-tone="rams"] .dt-2t { color: #6F6A62; }
+html[data-tone="rams"] .dt-2t .tw.k { color: var(--cream); }
+html[data-tone="rams"] .dt-mx { background-image: radial-gradient(circle, #3B3733 0 2px, transparent 2.6px); }
+html[data-tone="rams"] .dt-mx i { background-image: radial-gradient(circle, var(--cream) 0 2px, transparent 2.6px); }
+html[data-tone="rams"] .dt-mt { background-image: radial-gradient(circle, #3B3733 0 2.2px, transparent 2.8px); }
+html[data-tone="rams"] .dt-mt::before { background-image: radial-gradient(circle, var(--cream) 0 2.2px, transparent 2.8px); }
+html[data-tone="rams"] .dt-bl .bu.yr, html[data-tone="rams"][data-look="td"] .td-bs .bu.yr { background: #3B3733; color: var(--cream); }
+html[data-tone="rams"] .dt-pp .pic::after { background: radial-gradient(circle, transparent 0 1.3px, var(--inner) 1.9px) 0 0 / 5px 5px; }
+html[data-tone="rams"] .dt-big .stk-i { color: var(--cream); }
+html.hint[data-tone="rams"] .dt-cr { background: var(--burnt); }
+html[data-tone="rams"] .mo .td-hint.on { background: var(--burnt); color: #fff; }
+html[data-tone="rams"] .td-c.k .td-col b { background-image: radial-gradient(circle, var(--ink) 0 2.3px, transparent 2.8px); }
+html[data-tone="rams"] .td-col b { background-image: radial-gradient(circle, rgba(31,28,25,.22) 0 2.1px, transparent 2.6px); }
+html[data-tone="rams"] .td-yr .bu { --b: #D9C3B0; --bt: var(--ink); }
+html[data-tone="rams"] .tile[data-lk="td"][data-g="years"]:not(.open) .num { background: #D9C3B0; color: var(--ink); }
+html[data-tone="rams"] .tile[data-lk="td"] .yc.cur i { background-image: radial-gradient(circle, #E4CFA6 0 3.4px, transparent 4px); }
+html[data-tone="rams"] .xr .tile[data-lk="td"] .td-hx .en.av.xr-hit, html[data-tone="rams"] .xr .tile[data-lk="td"] .td-hx .en.av.xr-self { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--brick); }
+
+/* the opened cards */
+html[data-tone="rams"] .td-wc em, html[data-tone="rams"] .td-cd .sen { color: #8F897E; }
+html[data-tone="rams"] .td-cd .td-arw { background: var(--cream); color: var(--inner); }
+html[data-tone="rams"] .xr .td-wc .en.t.xr-self, html[data-tone="rams"] .xr .td-cd .en.xr-self { background: var(--cream); color: var(--inner); box-shadow: 0 0 0 3px var(--cream); }
+html[data-tone="rams"] .td-ch .td-n { background: #BFA07A; color: var(--ink); }
+html[data-tone="rams"] .td-key { background: linear-gradient(#3A3632, #322F2B); color: var(--cream); }
+html[data-tone="rams"] .td-key .kn { color: #D9A06A; }
+html[data-tone="rams"] .td-key:nth-child(9n + 4) { background: linear-gradient(#ECE6DA, #DDD5C6); color: var(--ink); }
+html[data-tone="rams"] .td-key:nth-child(9n + 4) .kn, html[data-tone="rams"] .td-key:nth-child(13n + 8) .kn { color: var(--ink); }
+html[data-tone="rams"] .td-key:nth-child(13n + 8) { background: linear-gradient(#D06C30, #BF5C22); color: #1F1C19; }
+html[data-tone="rams"] .xr .td-key.en.xr-hit { box-shadow: inset 0 0 0 2px var(--cream), 0 1px 0 rgba(0,0,0,.45); background: linear-gradient(#46413C, #3A3632); color: var(--cream); }
+html[data-tone="rams"] .xr .td-key.en.xr-hit .kn { color: #D9A06A; }
+
+/* ── round seventeen, second take (15 Nov 2026), his comment on the page: "let's take the new accent colors we use on
+   this version but apply to the pop version". ?tone=accents (Accents on the deck): pop's light ground, white cards,
+   black boards and black cover, with the Rams accents: the knobs, the brick Years and Work, the burnt caret, bone
+   counts, tan chips, burnt keys. No textures behind the cards, as he asked of the Rams version. ── */
+html[data-look="td"][data-tone="accents"] {
+  --b1: #BFA07A; --b2: #3B4B59; --b3: #AF2E1B; --b4: #736B1E; --b5: #CC6324; --b6: #D9C3B0;
+  --t1: #0A0A0A; --t2: #EFE9DF; --t3: #F3EDE4; --t4: #F1ECDF; --t5: #0A0A0A; --t6: #0A0A0A;
+  --d1: #BFA07A; --d2: #736B1E; --d3: #CC6324; --d4: #3B4B59; --d5: #AF2E1B; --d6: #D9C3B0;
+  --e1: #0A0A0A; --e2: #F1ECDF; --e3: #0A0A0A; --e4: #EFE9DF; --e5: #F3EDE4; --e6: #0A0A0A;
+  --brick: #AF2E1B; --burnt: #CC6324; --cream: #F3EDE4; }
+html[data-tone="accents"] .tile[data-lk="td"][data-g="years"] { --bg: var(--brick); --fg: var(--cream); --tone: rgba(243,237,228,.62); --on: var(--cream); --faint: rgba(243,237,228,.2); }
+html[data-tone="accents"] .dt-huge { color: var(--brick); }
+html.hint[data-tone="accents"] .dt-cr { background: var(--burnt); }
+html[data-tone="accents"] .mo .td-hint.on { background: var(--burnt); color: #fff; }
+html[data-tone="accents"] .td-yr .bu { --b: #D9C3B0; --bt: #0A0A0A; }
+html[data-tone="accents"] .tile[data-lk="td"][data-g="years"]:not(.open) .num { background: #D9C3B0; color: #0A0A0A; }
+html[data-tone="accents"] .tile[data-lk="td"] .yc.cur i { background-image: radial-gradient(circle, #E4CFA6 0 3.4px, transparent 4px); }
+html[data-tone="accents"] .xr .tile[data-lk="td"] .td-hx .en.av.xr-hit, html[data-tone="accents"] .xr .tile[data-lk="td"] .td-hx .en.av.xr-self { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--brick); }
+html[data-tone="accents"] .td-ch .td-n { background: #BFA07A; color: #0A0A0A; }
+html[data-tone="accents"] .td-key .kn, html[data-tone="accents"] .xr .td-key.en.xr-hit .kn { color: #D9A06A; }
+html[data-tone="accents"] .td-key:nth-child(13n + 8) { background: linear-gradient(#D06C30, #BF5C22); color: #0A0A0A; }
+html[data-tone="accents"] .td-key:nth-child(13n + 8) .kn, html[data-tone="accents"] .td-key:nth-child(9n + 4) .kn { color: #0A0A0A; }
+
+/* Worked With: Transit's sunburst behind the middle circle, subtle (his note, 15 Nov 2026) */
+.td-sun { position: absolute; left: 50%; top: 50%; width: 236px; height: 236px; margin: -118px 0 0 -118px; pointer-events: none;
+  fill: var(--sun, #D9D3C7); -webkit-mask-image: radial-gradient(circle, #000 28%, rgba(0,0,0,.55) 46%, transparent 70%); mask-image: radial-gradient(circle, #000 28%, rgba(0,0,0,.55) 46%, transparent 70%);
+  animation: tr-spin 90s linear infinite; }
+html[data-tone="rams"] .td-sun, html[data-tone="accents"] .td-sun { --sun: #D9C3B0; }
+
+/* What I Make, opened: the bullet small in each panel's top right corner instead of large before the word (his comment, 15 Nov 2026) */
+.td-l { position: relative; }
+html[data-look="td"] .td-lh .bu { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; font-size: 10px; }
+
+/* ── Work and Capabilities, one layer each (15 Nov 2026, his "these two cards have cards within cards - can we simplify
+   them maybe? ... the image could be bigger in the work card ... the capabilities card also has a lot of overlap within
+   it"). They are Transit x Dots' own now (were borrowed from Dots, each with a black card inside) ── */
+html[data-look="td"] .tile[data-g="work"], html[data-look="td"] .tile[data-g="capabilities"] { --h: 226px; }
+html[data-look="td"] .tile[data-g="work"] { --c: 3; }
+html[data-look="td"] .tile[data-g="capabilities"] { --c: 2; }
+/* Work: the picture to the card's edges on the right, the words on the card on the left, the huge word under both */
+.td-wk { position: absolute; inset: 0; overflow: hidden; }
+.td-wk .td-wh { z-index: 0; }
+.td-wkn { position: absolute; left: 16px; top: 44px; width: 90px; height: 18px; overflow: hidden; font-size: 13px; font-weight: 600; color: var(--tone); font-variant-numeric: tabular-nums; }
+.td-wkn .stk-i { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.td-wkn b { color: var(--fg); font-weight: 700; }
+.td-wtx { position: absolute; left: 16px; top: 70px; width: calc(42% - 30px); height: 86px; z-index: 1; }
+.td-wtx .stk-i { position: absolute; left: 0; right: 0; top: 0; }
+.td-wtx b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+.td-wtx em { display: block; margin-top: 2px; font-size: 12.5px; font-style: normal; font-weight: 600; letter-spacing: -0.015em; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-wtx .td-bs { margin-top: 8px; }
+html[data-look="td"] .td-wtx .td-bs .bu { height: 24px; }
+html[data-look="td"] .td-wtx .td-bs .bu:not(.yr) { width: 24px; }
+.td-wpp { position: absolute; top: 8px; right: 8px; bottom: 8px; width: 58%; z-index: 2; border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--fg) 6%, var(--bg)); }
+.td-wpp .pic { position: absolute; inset: 0; overflow: hidden; }
+.td-wpp .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.td-wpp .pic::after { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle, transparent 0 1.3px, var(--bg) 1.9px) 0 0 / 5px 5px; }
+.xr .tile[data-lk="td"] .td-wpp .en.pic.xr-self, .xr .tile[data-lk="td"] .td-wpp .en.pic.xr-hit { outline: 3px solid var(--bg); outline-offset: -3px; }
+.tile[data-lk="td"][data-g="work"]:not(.open) .tg { z-index: 3; background: color-mix(in srgb, var(--bg) 90%, transparent); }
+/* Capabilities: five rows, a bullet, the lead, and its row of the board; the lit column is a study where leads meet */
+.td-caps { position: absolute; left: 16px; right: 16px; top: 50px; bottom: 14px; display: grid; grid-template-columns: 22px auto minmax(0, 1fr);
+  grid-auto-rows: 22px; column-gap: 9px; row-gap: 4px; align-items: center; }
+.td-cr { display: contents; }
+.td-cr .bu { width: 22px; height: 22px; font-size: 10.5px; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+.td-cr.k .bu { transform: scale(1.12); }
+.td-cr .tw { font-size: 14px; font-weight: 700; letter-spacing: -0.025em; line-height: 1; white-space: nowrap; color: var(--tone); transition: color .3s; }
+.td-cr.k .tw { color: var(--fg); }
+.td-cmx { display: flex; justify-content: space-between; align-items: center; min-width: 0; height: 100%; padding: 0 2px; }
+.td-cmx i { flex: none; }
+.td-cmx i { width: 4px; height: 4px; border-radius: 50%; background: var(--faint); transition: transform .35s cubic-bezier(.3,1.5,.5,1), background-color .3s; }
+.td-cmx i.y { background: color-mix(in srgb, var(--fg) 50%, transparent); }
+.td-cmx i.c { background: color-mix(in srgb, var(--fg) 24%, transparent); }
+.td-cmx i.y.c { background: var(--b); transform: scale(2.2); }
+.td-crd { grid-column: 1 / -1; align-self: end; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Worked With's element (15 Nov 2026, his "on the worked with card with the starbust - i like the idea but maybe we use
+   another element? ... also when the card is a single column can whatever element we land on fill the entire screen?").
+   His pick (same day): ripple, the default, its rings 2.25px and running under the title and the name to the card's
+   edges ("make the stroke a little thicker ... fill the card and not have the top and bottom blocked").
+   ?wf= or the deck's Ripple button (it steps through them): grille (a speaker's perforated face across the
+   whole card, the holes larger round the middle partner), bezel (a watch's minute track, ring after ring to the
+   corners, turning slowly), ripple (rings going out from the middle partner) and sun (the sunburst as it was). Each is
+   drawn out to the card's corners, and the honeycomb's dots grow out to them too. ── */
+.td-bg { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.td-bg .td-sun { animation: tr-spin 90s linear infinite; }
+.td-bz { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke: var(--sun, #D9D3C7); stroke-width: 1.1; stroke-linecap: round; opacity: var(--o);
+  animation: tr-spin 120s linear infinite; }
+html[data-tone="rams"] .td-bz, html[data-tone="accents"] .td-bz, html[data-tone="rams"] .td-rp, html[data-tone="accents"] .td-rp { --sun: #D9C3B0; }
+.td-rp { position: absolute; left: 0; top: 0; box-sizing: border-box; border-radius: 50%; border: 2.25px solid var(--sun, #D9D3C7); opacity: 0;
+  animation: td-rip 10s cubic-bezier(.25,.5,.4,1) infinite; }
+.td-rpx { animation: none; border-width: 3px; }
+@keyframes td-rip { 0% { transform: scale(.1); opacity: 0; } 8% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.td-hx { --grc: #E1DCD2; }
+html[data-tone="rams"] .td-hx, html[data-tone="accents"] .td-hx { --grc: #E3D3C5; }
+.td-gr { position: absolute; left: 0; top: 0; -webkit-mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(transparent, #000 16px, #000 calc(100% - 10px), transparent); }
+
+/* About at rest (15 Nov 2026, his "let's also look at the overlap with the big text and list here"): the list sat over
+   the card on its own and the big word at a fixed 40px, so whenever the list ran to more than one line it ran into the
+   word. Now the list takes the card's width less the + button, a little smaller on a narrow card so it stays on one line
+   where it can, and the big word always starts under it. */
+html[data-look="td"] .tile[data-g="about"] .dt-about { display: flex; flex-direction: column; }
+html[data-look="td"] .tile[data-g="about"] .dt-ab { order: -1; position: relative; left: auto; top: auto; flex: none; padding: 13px 64px 0 36px;
+  font-size: clamp(12px, calc((100cqw - 100px) / 27.6), 15px); }
+html[data-look="td"] .tile[data-g="about"] .dt-big { position: relative; left: auto; right: auto; top: auto; flex: none; margin: 10px 0 0 10px; }
+
+/* no rulers and no dots behind the open Worked With (15 Nov 2026, his "when 'worked with' is open...can we remove the dots
+   pattern? i think globally let's remove the ruler pattern on these cards - i dont think we need it") */
+html.hint[data-look="td"] .tile.open .body::before { display: none; }
+html[data-look="td"] .td-bk { background: none; }

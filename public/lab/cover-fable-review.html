@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cover reel · review</title>
+<!-- ── THE REVIEW ROOM (16 Oct 2026) ───────────────────────────────────
+     His ask: "can we build an editor that i can scrub through and leave
+     notes? it's difficult doing it live!"
+
+     Each take is a recording of one run, 30 fps, in cover-fable/takes/.
+     Since 17 Oct they are rendered frame by frame (render.mjs in the lab
+     scratch: the page on a fake clock, its animations and clips set from
+     it, a screenshot every thirtieth of a second), so each cut sits on
+     the frame the code puts it on. The older ones are screencasts of
+     headless Chromium (record.mjs), where a cut could show anywhere up
+     to half a second late. The player steps a
+     frame at a time, runs at quarter speed, and carries the run's
+     scene marks on the timeline. A note is pinned to a timecode; the
+     notes live in this browser (localStorage) and go out as text with
+     Copy notes, to paste into the thread, or as a file.
+
+     Keys: space play/pause · ← → a frame · shift ← → ten · J L a second
+     · K pause · N a note here · 1 2 3 4 speed · [ ] the previous or
+     next mark · ↑ ↓ the previous or next take. -->
+<link rel="stylesheet" href="/lab/density/density.css">
+<style>
+  :root { --m: 20px; --idxw: min(46vw, 760px); --gut: 64px; --top: 22px; --pr: 4px; --stl: calc(var(--m) + var(--idxw) + var(--gut) / 2); --bar: 148px; }
+  html, body { height: 100%; }
+  body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; font-size: 12px; line-height: 1.45; }
+  a { color: inherit; text-decoration: none; }
+  button { all: unset; cursor: pointer; font: inherit; }
+  .k { font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  #mark { position: fixed; left: var(--m); top: var(--top); z-index: 3; font-size: 17px; font-weight: 600; }
+  #mark i { font-style: normal; font-weight: 400; }
+  #mark span { margin-left: 14px; font-size: 12px; font-weight: 400; color: var(--grey); }
+
+  /* ── the left: takes, then the notes ── */
+  #idx { position: fixed; left: var(--m); top: 72px; bottom: var(--m); width: var(--idxw); display: flex; flex-direction: column; gap: 26px; }
+  #takes { flex: none; }
+  .eh { margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; }
+  .eh b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--grey); }
+  .eh .r { margin-left: auto; color: var(--grey); font-weight: 600; letter-spacing: 0.05em; }
+  .tk { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; max-width: 660px; }
+  .tk button { display: flex; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--hair); color: var(--grey); }
+  .tk button:hover { color: var(--ink); }
+  .tk button.on { color: var(--ink); border-bottom-color: var(--ink); }
+  .tk button .n { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; width: 14px; }
+  .tk button .t { font-weight: 600; }
+  .tk button .d { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 11px; }
+  #notes { flex: 1; min-height: 0; display: flex; flex-direction: column; max-width: 660px; }
+  #list { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; border-top: 1px solid var(--hair); }
+  #list::-webkit-scrollbar { display: none; }
+  .nt { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--hair); }
+  .nt .tc { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); text-align: left; }
+  .nt .tc small { display: block; font-weight: 400; color: var(--grey); font-size: 10px; }
+  .nt .tx { white-space: pre-wrap; }
+  .nt .x { color: var(--grey); padding: 0 2px; }
+  .nt .x:hover { color: var(--ink); }
+  .nt.on .tc { text-decoration: underline; text-underline-offset: 0.2em; }
+  .empty { padding: 14px 0; color: var(--grey); }
+  #add { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 12px 0 0; }
+  #add .tc { font-variant-numeric: tabular-nums; font-weight: 600; }
+  #add input { all: unset; width: 100%; box-sizing: border-box; padding: 7px 0; border-bottom: 1px solid var(--ink); font: inherit; }
+  #add input::placeholder { color: var(--grey); }
+  #add button, .acts button { color: var(--grey); border-bottom: 1px solid var(--hair); }
+  #add button:hover, .acts button:hover { color: var(--ink); }
+  .acts { display: flex; gap: 20px; padding: 14px 0 0; align-items: baseline; }
+  .acts .ok { color: var(--ink); }
+  .keys { color: var(--grey); padding-top: 10px; }
+  .keys b { font-weight: 600; color: var(--ink); }
+
+  /* ── the right: the field, then the transport under it ── */
+  #field { position: fixed; top: var(--m); right: var(--m); bottom: var(--bar); left: var(--stl); z-index: 1; background: #000; border-radius: var(--pr); overflow: hidden; clip-path: inset(0 round var(--pr)); }
+  /* the field takes the take's own shape (fitField below), so the take fills it edge to edge */
+  #field video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  #field .big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: rgba(255, 255, 255, 0.5); font-size: 12px; text-align: center; max-width: 24em; }
+  #bar { position: fixed; right: var(--m); bottom: var(--m); left: var(--stl); height: calc(var(--bar) - var(--m) - 14px); z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+  #tl { position: relative; height: 46px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+  #tl .rail { position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--hair); }
+  #tl .done { position: absolute; left: 0; top: 16px; height: 2px; background: var(--ink); width: 0; }
+  #tl .mk { position: absolute; top: 11px; width: 1px; height: 12px; background: var(--grey); }
+  #tl .mk i { position: absolute; left: 3px; top: 12px; font-style: normal; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+  #tl .mk i.r2 { top: 24px; }
+  #tl .pin { position: absolute; top: 4px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--ink); cursor: pointer; }
+  #tl .pin:hover { transform: scale(1.4); }
+  #tl .head { position: absolute; top: 8px; width: 2px; height: 18px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+  #tr { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  #tr .tc { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; min-width: 6.2em; }
+  #tr .tc small { font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--grey); margin-left: 8px; }
+  #tr button { color: var(--grey); }
+  #tr button:hover, #tr button.on { color: var(--ink); }
+  #tr button.on { text-decoration: underline; text-underline-offset: 0.2em; }
+  #tr .sp { width: 10px; }
+  #tr .note { color: var(--ink); border-bottom: 1px solid var(--ink); }
+  #scene { color: var(--grey); }
+  #scene b { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<a id="mark" class="mark" href="/lab/cover-fable.html">Reckon<i>*</i>House <span>Cover reel · review</span></a>
+<nav id="idx">
+  <div id="takes">
+    <h2 class="eh k">Takes <b id="cnt"></b><span class="r" id="rec"></span></h2>
+    <div class="tk" id="tk"></div>
+  </div>
+  <div id="notes">
+    <h2 class="eh k">Notes <b id="ncnt"></b><span class="r" id="ntake"></span></h2>
+    <div id="list"></div>
+    <form id="add"><span class="tc" id="attc">00:00.00</span><input id="txt" type="text" placeholder="A note at this frame, Enter to keep it" autocomplete="off"><button type="submit">Keep</button></form>
+    <div class="acts"><button id="copy">Copy all notes</button><button id="save">Save as a file</button><button id="clearn">Clear this take's</button><span id="said"></span></div>
+    <div class="keys">Space plays · <b>← →</b> a frame · <b>shift</b> ten · <b>J L</b> a second · <b>N</b> a note here · <b>1 2 3 4</b> quarter, half, full, double speed · <b>[ ]</b> the marks · <b>↑ ↓</b> the takes</div>
+  </div>
+</nav>
+<div id="field"><video id="v" preload="auto" playsinline muted></video><div class="big" id="big" hidden></div></div>
+<div id="bar">
+  <div id="scene"></div>
+  <div id="tl"><div class="rail"></div><div class="done" id="done"></div><div id="mks"></div><div id="pins"></div><div class="head" id="head"></div></div>
+  <div id="tr">
+    <span class="tc"><span id="tc">00:00.00</span><small id="dur"></small></span>
+    <button id="play">Play</button>
+    <button data-step="-1">‹ frame</button><button data-step="1">frame ›</button>
+    <span class="sp"></span>
+    <span class="k">Speed</span><button data-rate="0.25">¼</button><button data-rate="0.5">½</button><button data-rate="1" class="on">1</button><button data-rate="2">2</button>
+    <span class="sp"></span>
+    <button class="note" id="noteb">Note here</button>
+  </div>
+</div>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const FPS = 30, BASE = "/lab/cover-fable/takes/";
+  const V = $("#v"), TL = $("#tl"), TXT = $("#txt");
+  let takes = [], take = null, notes = {}, rate = 1;
+  try { notes = JSON.parse(localStorage.getItem("cfr-notes") || "{}"); } catch (e) { notes = {}; }
+  const keep = () => { try { localStorage.setItem("cfr-notes", JSON.stringify(notes)); } catch (e) {} };
+
+  /* time as the editor reads it: minutes, seconds, frames */
+  const tc = (t) => { t = Math.max(0, t || 0); const f = Math.round(t * FPS), m = Math.floor(f / (FPS * 60)), s = Math.floor(f / FPS) % 60, fr = f % FPS; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s + "." + (fr < 10 ? "0" : "") + fr; };
+  const sceneAt = (t) => { if (!take) return ""; let name = ""; for (const m of take.marks || []) { if (m.t <= t + 0.001 && m.name !== "start" && m.name !== "end") name = m.name; } return name; };
+  const dur = () => (V.duration && isFinite(V.duration) ? V.duration : take ? take.duration : 0);
+
+  /* ── the takes ── */
+  const drawTakes = () => {
+    $("#cnt").textContent = takes.length;
+    $("#tk").replaceChildren(...takes.map((t, i) => {
+      const b = el("button", t === take ? "on" : "", '<span class="n">' + (i + 1) + '</span><span class="t">' + esc(t.title) + '</span><span class="d">' + tc(t.duration) + "</span>");
+      b.onclick = () => load(t); return b;
+    }));
+    const r = take && take.recorded ? new Date(take.recorded) : null;
+    $("#rec").textContent = r ? (take.rendered ? "rendered frame by frame " : "recorded live ") + r.toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "";
+  };
+  const load = (t) => {
+    take = t; location.hash = t.id; V.pause(); V.src = BASE + t.file; V.load(); V.playbackRate = rate;
+    $("#big").hidden = true; fitField(); drawTakes(); drawMarks(); drawNotes(); tick();
+  };
+
+  /* ── the field, the take's shape (17 Oct, his "black bars on the far
+     left and right"): a take is the cover field at 1920 by 1080, and the
+     room's field, shorter for the transport under it, was wider than the
+     take, so the take sat in it with black either side. Now the field is
+     the largest box of the take's proportions in that space, set to the
+     right as the cover's is, and the transport lines up under it ── */
+  const FIELD = $("#field"), BAR = $("#bar");
+  const fitField = () => {
+    const vw = V.videoWidth || (take && take.width), vh = V.videoHeight || (take && take.height); if (!vw || !vh) return;
+    const m = 20, x0 = m + Math.min(innerWidth * 0.46, 760) + 32, x1 = innerWidth - m, y0 = m, y1 = innerHeight - 148;
+    const a = vw / vh, w = Math.round(Math.min(x1 - x0, (y1 - y0) * a)), h = Math.round(w / a);
+    Object.assign(FIELD.style, { left: x1 - w + "px", width: w + "px", top: y0 + "px", height: h + "px", right: "auto", bottom: "auto" });
+    BAR.style.left = x1 - w + "px";
+  };
+
+  /* ── the timeline ── */
+  const px = (t) => Math.max(0, Math.min(1, t / Math.max(0.001, dur()))) * 100 + "%";
+  const drawMarks = () => {
+    const w = TL.getBoundingClientRect().width || 800, ends = [-1e9, -1e9];
+    $("#mks").replaceChildren(...(take.marks || []).filter((m) => m.name !== "start" && m.name !== "end").map((m) => {
+      const x = (m.t / Math.max(0.001, dur())) * w, need = m.name.length * 7.2 + 10;
+      const row = x > ends[0] ? 0 : x > ends[1] ? 1 : -1; if (row >= 0) ends[row] = x + need;
+      const d = el("div", "mk", row >= 0 ? "<i" + (row ? ' class="r2"' : "") + ">" + esc(m.name) + "</i>" : ""); d.style.left = px(m.t); return d;
+    }));
+    $("#dur").textContent = tc(dur()) + " · " + Math.round(dur() * FPS) + " frames";
+  };
+  const drawPins = () => {
+    $("#pins").replaceChildren(...(notes[take.id] || []).map((n) => { const d = el("div", "pin"); d.style.left = px(n.t); d.title = tc(n.t) + " " + n.text; d.onclick = (e) => { e.stopPropagation(); seek(n.t); }; return d; }));
+  };
+  const seek = (t) => { V.pause(); V.currentTime = Math.max(0, Math.min(dur() - 0.001, t)); tick(); };
+  const step = (fr) => seek(Math.round(V.currentTime * FPS + fr) / FPS + 0.0005);
+  const tick = () => {
+    const t = V.currentTime || 0;
+    $("#tc").textContent = tc(t); $("#attc").textContent = tc(t);
+    $("#head").style.left = px(t); $("#done").style.width = px(t);
+    const sc = sceneAt(t); $("#scene").innerHTML = (sc ? "<b>" + esc(sc) + "</b> · " : "") + esc(take ? take.title : "");
+    $("#play").textContent = V.paused ? "Play" : "Pause";
+    document.querySelectorAll(".nt").forEach((d) => d.classList.toggle("on", Math.abs(+d.dataset.t - t) < 0.5 / FPS));
+  };
+  let drag = false;
+  const at = (e) => { const r = TL.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur(); };
+  TL.addEventListener("pointerdown", (e) => { if (e.target.classList.contains("pin")) return; drag = true; TL.setPointerCapture(e.pointerId); seek(at(e)); });
+  TL.addEventListener("pointermove", (e) => { if (drag) seek(at(e)); });
+  TL.addEventListener("pointerup", () => { drag = false; });
+  V.addEventListener("timeupdate", tick); V.addEventListener("loadedmetadata", () => { fitField(); drawMarks(); drawPins(); tick(); });
+  addEventListener("resize", () => { fitField(); if (take) drawMarks(); });
+  V.addEventListener("play", tick); V.addEventListener("pause", tick); V.addEventListener("ended", tick);
+  V.addEventListener("error", () => { $("#big").hidden = false; $("#big").textContent = "This take did not load: " + (take ? take.file : ""); });
+  const raf = () => { if (!V.paused) tick(); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  V.addEventListener("click", () => (V.paused ? V.play() : V.pause()));
+
+  /* ── the transport ── */
+  $("#play").onclick = () => (V.paused ? V.play() : V.pause());
+  document.querySelectorAll("[data-step]").forEach((b) => (b.onclick = () => step(+b.dataset.step)));
+  const setRate = (r) => { rate = r; V.playbackRate = r; document.querySelectorAll("[data-rate]").forEach((b) => b.classList.toggle("on", +b.dataset.rate === r)); };
+  document.querySelectorAll("[data-rate]").forEach((b) => (b.onclick = () => setRate(+b.dataset.rate)));
+  const markJump = (dir) => { const ms = (take.marks || []).map((m) => m.t).filter((t) => t > 0.01), t = V.currentTime; const next = dir > 0 ? ms.find((x) => x > t + 0.02) : ms.slice().reverse().find((x) => x < t - 0.02); if (next != null) seek(next); };
+
+  /* ── the notes ── */
+  const drawNotes = () => {
+    const ns = (notes[take.id] || []).slice().sort((a, b) => a.t - b.t);
+    $("#ncnt").textContent = ns.length; $("#ntake").textContent = take.title;
+    $("#list").replaceChildren(...(ns.length ? ns.map((n) => {
+      const d = el("div", "nt"); d.dataset.t = n.t;
+      const b = el("button", "tc", esc(tc(n.t)) + (sceneAt(n.t) ? "<small>" + esc(sceneAt(n.t)) + "</small>" : "")); b.onclick = () => seek(n.t);
+      const x = el("button", "x", "×"); x.title = "Remove"; x.onclick = () => { notes[take.id] = (notes[take.id] || []).filter((m) => m !== n); keep(); drawNotes(); drawPins(); };
+      d.append(b, el("span", "tx", esc(n.text)), x); return d;
+    }) : [el("div", "empty", "No notes on this take yet. Stop on a frame, press N, say what you see.")]));
+    drawPins();
+  };
+  const noteHere = () => { V.pause(); tick(); TXT.focus(); };
+  $("#noteb").onclick = noteHere;
+  $("#add").onsubmit = (e) => { e.preventDefault(); const text = TXT.value.trim(); if (!text) return; (notes[take.id] = notes[take.id] || []).push({ t: +V.currentTime.toFixed(3), text, at: Date.now() }); keep(); TXT.value = ""; drawNotes(); };
+  const dump = () => {
+    const out = ["Cover reel notes · " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), ""];
+    for (const t of takes) { const ns = (notes[t.id] || []).slice().sort((a, b) => a.t - b.t); if (!ns.length) continue; out.push("## " + t.title + " (" + t.id + ")"); for (const n of ns) { const sc = (t.marks || []).filter((m) => m.t <= n.t + 0.001 && m.name !== "start" && m.name !== "end").pop(); out.push("- " + tc(n.t) + (sc ? " (" + sc.name + ")" : "") + " " + n.text); } out.push(""); }
+    return out.join("\n");
+  };
+  const say = (m) => { $("#said").textContent = m; $("#said").className = "ok"; setTimeout(() => ($("#said").textContent = ""), 2400); };
+  $("#copy").onclick = async () => { const s = dump(); try { await navigator.clipboard.writeText(s); say("Copied, paste it into the thread"); } catch (e) { say("Could not copy"); } };
+  $("#save").onclick = () => { const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ notes, at: new Date().toISOString(), text: dump() }, null, 2)], { type: "application/json" })); a.download = "cover-fable-notes.json"; a.click(); say("Saved to your downloads"); };
+  $("#clearn").onclick = () => { if (!(notes[take.id] || []).length) return; delete notes[take.id]; keep(); drawNotes(); };
+
+  /* ── the keys ── */
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const typing = document.activeElement === TXT;
+    if (typing) { if (e.key === "Escape") { TXT.blur(); e.preventDefault(); } return; }
+    const k = e.key; let used = true;
+    if (k === " ") V.paused ? V.play() : V.pause();
+    else if (k === "ArrowLeft") step(e.shiftKey ? -10 : -1);
+    else if (k === "ArrowRight") step(e.shiftKey ? 10 : 1);
+    else if (k === "," ) step(-1); else if (k === ".") step(1);
+    else if (k === "j" || k === "J") seek(V.currentTime - 1);
+    else if (k === "l" || k === "L") seek(V.currentTime + 1);
+    else if (k === "k" || k === "K") V.pause();
+    else if (k === "n" || k === "N") noteHere();
+    else if (k === "1") setRate(0.25); else if (k === "2") setRate(0.5); else if (k === "3") setRate(1); else if (k === "4") setRate(2);
+    else if (k === "[") markJump(-1); else if (k === "]") markJump(1);
+    else if (k === "ArrowUp" || k === "ArrowDown") { const i = takes.indexOf(take); const j = (i + (k === "ArrowDown" ? 1 : takes.length - 1)) % takes.length; load(takes[j]); }
+    else if (k === "Home") seek(0); else if (k === "End") seek(dur() - 0.001);
+    else used = false;
+    if (used) e.preventDefault();
+  });
+
+  /* ── go ── */
+  fetch(BASE + "takes.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((m) => {
+    takes = m.takes || []; if (!takes.length) throw 0;
+    const want = location.hash.slice(1); load(takes.find((t) => t.id === want) || takes[0]);
+  }).catch(() => { $("#big").hidden = false; $("#big").textContent = "No takes yet. Record them with the lab's record script, then reload."; $("#cnt").textContent = 0; });
+})();
+</script>
+</body>
+</html>

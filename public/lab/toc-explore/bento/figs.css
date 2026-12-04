@@ -1,0 +1,41 @@
+/* Figures, reframed (28 Nov 2026): the styles for figs.js's three faces. The boards and captions keep the lead
+   figures' classes (.dt-bd, .dt-cap, .fv), so the Depth pass and the dot screen treat them the same. */
+
+/* Roles: Product, AI and Design side by side */
+.fg-roles { flex-direction: row; gap: 10px; padding-bottom: 12px; }
+.fg-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fg-role { height: 15px; margin-bottom: 6px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: var(--tone); }
+.fg-col .dt-bd { margin-bottom: 7px; }
+.fg-cap { position: relative; display: block; height: 30px; font-size: 11.5px; line-height: 1.3; }
+.fg-cap .fv { position: absolute; left: 0; right: 0; top: 0; white-space: normal; }
+.fg-cap b { font-weight: 700; letter-spacing: -0.01em; }
+.fg-cap em { font-style: normal; font-weight: 600; color: var(--tone); }
+
+/* Mediums: one figure for each of What I Make's six, the lit knob naming it */
+.fg-mrow { display: flex; align-items: center; gap: 10px; height: 34px; }
+.fg-knobs { display: flex; gap: 3px; flex: none; }
+.tile[data-g="figures"] .fg-knobs .bu { width: 17px; height: 17px; font-size: 9px; font-weight: 700; opacity: .28; filter: saturate(.15);
+  transition: opacity .4s, filter .4s, scale .4s cubic-bezier(.3, 1.6, .5, 1); }
+.tile[data-g="figures"] .fg-knobs .bu.k { opacity: 1; filter: none; scale: 1.18; }
+.fg-mcap, .fg-pcap { position: relative; flex: 1; min-width: 0; height: 34px; }
+.fg-mcap .fv, .fg-pcap .fv { position: absolute; inset: 0; flex-direction: column; justify-content: center; gap: 2px; white-space: nowrap; }
+.fg-mcap .fv:is(.on, .was), .fg-pcap .fv:is(.on, .was) { display: flex; }
+.fg-mcap .l1, .fg-pcap .l1 { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+.fg-mcap .l1 b, .fg-pcap .l1 b { font-weight: 700; letter-spacing: -0.01em; }
+.fg-mcap .l1 em { font-style: normal; font-weight: 600; color: var(--tone); }
+.fg-mcap .l2, .fg-pcap .l2 { font-size: 10.5px; font-weight: 600; color: var(--tone); overflow: hidden; text-overflow: ellipsis; }
+.fg-mcap .l2 i { font-style: normal; color: var(--fg); }
+
+/* Pairs: the problem's number dim, then the answer's lit */
+.fg-prow { display: flex; align-items: center; gap: 10px; height: 34px; }
+.fg-pcap s { text-decoration: none; font-weight: 600; color: var(--tone); }
+.fg-pcap .ar { font-style: normal; color: var(--tone); }
+.fg-pcap .l1 b, .fg-pcap .ar { opacity: .25; transition: opacity .5s; }
+.fg-pcap .fv.lit .l1 b, .fg-pcap .fv.lit .ar { opacity: 1; }
+
+/* Names: the general lines run to two lines rather than cut off */
+.fg-names .fg-prow, .fg-names .fg-pcap { height: 46px; }
+.fg-names .fg-pcap .l1 { white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* marquee bulbs on the Names board (figs.js): the sweeping highlight gives way to the bulbs' own chase */
+.tile.fg-bulbs .fg-names .dt-scan { display: none; }

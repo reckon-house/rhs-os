@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-keyed · Keyed</title>
+<!--
+cr-keyed, "Keyed" (8 Nov 2026, BRIEF-9, Credits pushed: the treatments
+carry the data).
+
+The idea. Credits' runs stay (one block where every entry takes a
+different treatment, the disciplines as big stacked heads between them),
+but the treatment is no longer a cycle: it is read off each entry's own
+data, so the runs read as a chart once you know the key. Size is how much
+work the entry touches (1, 2 to 3, 4 to 7, 8 to 12, 13 and up; in the
+Work run, how many figures, capabilities, tools and credits touch the
+study, 3 to 55). Weight is its latest year (to 2017, 2018 to 2022, 2023
+to 2025, 2026). The family is what that work is made of: Bodoni Moda when
+more of it is Campaigns, Branding or Interiors, Avenir when more is
+Digital, Apps or Systems. Italic means it touches an app. The six heads
+are keyed the same way, so Digital stands at 198px and Apps at 102px. A
+key sits fixed at the foot of the index with each step set as itself;
+rest on any entry and the key lights the steps it sits on, and the focus
+on the right prints the numbers behind its treatment (work touched,
+latest year, the face). From Chamberí: the serif inside the runs. From
+Numeral: the count as a readout, not decoration.
+
+Faces. Avenir Next (frame.css 400 to 800, the BoldItalic and HeavyItalic
+woff2 from /fonts) and Bodoni Moda (kit/fonts.css, OFL, 400 to 900 with
+italic). Plus the macOS system cuts Credits already used, declared under
+my own family name, which would need a web licence to ship: Avenir Next
+Italic and Medium Italic ("AN Italic"). No condensed cut this time: the
+key has four variables and the condensed was a fifth with no meaning.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+the 6 disciplines as heads, 31 studies in the Work run (the six leads
+also under their heads), 14 years, 5 About with ledes, 60 figures (the
+four leads' sentences as footnotes), 63 capabilities (two cards as
+footnotes), 41 tools (Claude Code's card as footnote), 13 credits. Work
+labels are printed, never a study's title. No words were added: the key
+is set in the site's own counts, years and section names, and its row
+labels (Size, Weight, Face, Italic) are marks. Wires run through
+kit/stage.js; the focus is restyled in the same grammar with the readout
+beside the count. Under ?flip=1 the key moves to the right half with the
+index, the heads and pictures mirror.
+
+Next. Let the hover re-deal a run on the hovered entry's variable only
+(rest on a 2026 entry and every 2026 entry in the run steps up a weight
+for a moment), and give the key a second reading as a bar chart of the
+whole index.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="keyed.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="keyed.js"></script>
+</body>
+</html>

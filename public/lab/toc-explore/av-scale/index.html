@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>av-scale · Display</title>
+<!--
+av-scale, "Display" (7 Nov 2026, BRIEF-8, the one-family lane).
+
+The idea. Every section of the index is its own magazine spread, and each
+spread has exactly one thing set enormous, with everything else set small
+and exact and the white space shaped around that one thing. Eight spreads,
+each composed differently: WHAT I MAKE flush right over a numbered column
+of the six disciplines with their lead studies tucked in (reference 1, the
+Personajes 01/02 column); the numeral 31 bleeding off the left edge with
+the 31 studies listed flush right (reference 2, the Vogue 30); the fourteen
+years as a single column of ultra-light numerals with the section's name
+turned up the gutter; a pull quote from About under an oversized quote mark,
+centred (reference 1's quote, reference 3's centred page); $3M flush left
+over the other 59 figures in four tiny columns; CREATIVE DIRECTION broken
+mid-word and running off the right edge, the capability cards set hard
+against it (the Personajes UN CLUB DE GATOS page); TOOLS as one tall word
+turned up the left edge with the 41 tools hung from it; and a single
+ultra-light ampersand, from the credits section's own name, to close.
+
+Faces. Avenir Next only: the site's 400 to 800 uprights from frame.css,
+and these macOS system cuts declared under my own family names, which
+would need a web licence to ship: Avenir Next Ultra Light (200, as
+"AN Light", the years and the ampersand) and Avenir Next Italic (as
+"AN Italic", used for the kinds in the Work list). No condensed cuts.
+Scale runs from 10px to 470px, weights 200 to 800.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+6 disciplines (plus their 6 lead studies, which also sit in Work), 31
+studies, 14 years, 5 About entries (one set as the quote), 60 figures (one
+giant, three as leads with their sentences, 56 in columns), 63 capabilities
+(one giant, two as cards, 60 in columns), 41 tools (Claude Code as the
+card, 40 hung from the word), 13 credits. No words were added: the giant
+lines are the section names and the entries' own labels; the quote is the
+About entry's own lede; the ampersand is the credits section's own.
+Wires run through kit/stage.js to a node beside the focus, and the focus
+is restyled in the same grammar: one word enormous, the sentence small.
+
+Next. Try the years as one tall "2008" hanger instead of a column, and
+let the Work numeral crop through the top of the page like the Vogue 30.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="display.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="display.js"></script>
+</body>
+</html>

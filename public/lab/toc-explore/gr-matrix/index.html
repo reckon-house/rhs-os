@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gr-matrix · the index as a perforated panel</title>
+<!--
+gr-matrix (Grille lane, 29 Oct 2026). MATRIX.
+
+The idea. The whole index is one perforated panel: 31 columns, one per
+study, and a row for every one of the 233 entries. A hole is punched (ink)
+where the entry touches that study and left blank (faint) where it does
+not, so the cross-reference is drawn once, as the grille itself, instead
+of being described in grey sentences. The six disciplines sit above the
+panel as six equal picture tiles with their counts drawn as dots; in the
+panel the 31 studies read as a diagonal, which is how you learn the columns.
+
+What got calmer: one row grammar for every entry (label left, 31 holes
+right), two type sizes in the body, no cards, no paragraphs except the six
+discipline sentences, no leader dots, meter bars, pips or boxes. The first
+screen is the tiles, the six discipline rows (the legend) and the 31 studies.
+
+How density was kept: nothing is dropped. The four long runs (177 entries)
+are the same panel at a finer mesh, 7px holes in two columns, so they take
+about a screen. Resting on anything keeps its row and every row that shares
+a study in ink, fades the rest, and lights the columns of those studies
+down the whole panel. Hairlines curve only from an entry to its studies in
+the Work list (and from a study back to the disciplines, years and about),
+so the wires stay a fan, never a hairball; the lit columns do the rest.
+Height 2.7 screens at 1512x945, the same as today.
+
+Accent: none. Ink, two greys and the pictures' own colour.
+
+Rough: the Work rows carry title and year only (the kind lines are
+folded away); the About ledes are folded away too.
+
+Next: the sticky column head could carry the 31 pictures at 14px as a
+contact strip that pops on hover; try the mesh at 6px in three columns;
+try showing only the diagonal at rest and punching the rest on hover.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --p: 14px; --fw: 434px; --hole: #dedede; --hole-col: #c9c9c9; --dim: #c4c4c4; }
+  .toc { padding: 0 20px 90px; font-size: 10.5px; line-height: 1.3; --xr-wire: rgba(0,0,0,.28); }
+  .mark { display: block; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; padding: 24px 0 28px; }
+  .mark i { font-style: normal; }
+
+  .sh { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; font-weight: 600;
+    padding: 26px 0 6px; border-bottom: 1px solid var(--ink); margin-bottom: 7px; }
+  .sh span { font-weight: 500; color: var(--grey); }
+  .sh:first-of-type { padding-top: 0; }
+
+  /* the six disciplines as equal tiles, counts as dots */
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 2px 0 16px; }
+  .tile { display: block; }
+  .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+  .tile .w { display: block; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; margin: 8px 0 4px; }
+  .tile .d { display: flex; gap: 2px; height: 4px; margin-bottom: 7px; }
+  .tile .d i { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); flex: none; }
+  .tile .s { display: block; font-size: 9.5px; line-height: 1.3; color: var(--grey); }
+
+  /* the panel */
+  .mx { position: relative; }
+  .hd { position: sticky; top: 0; z-index: 3; background: var(--paper); display: flex; align-items: flex-end; height: 34px; }
+  .hd .l { flex: 1; }
+  .hd .f { display: grid; grid-template-columns: repeat(31, var(--p)); width: var(--fw); flex: none; }
+  .hd .f b { display: block; height: 30px; font-size: 7.5px; font-weight: 500; color: var(--grey); letter-spacing: 0.02em;
+    writing-mode: vertical-rl; transform: rotate(180deg); line-height: var(--p); text-align: left; padding-top: 2px; }
+  .hd .f b { cursor: default; }
+  .xr .hd .f b.on { color: var(--ink); font-weight: 600; }
+  .mx .sh { position: relative; z-index: 2; }
+
+  .row { display: flex; align-items: center; height: var(--p); }
+  .row .l { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; padding-right: 28px; white-space: nowrap; }
+  .row .l .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .row .l .n { font-size: 8.5px; color: var(--grey); width: 16px; flex: none; }
+  .row .l .y { font-size: 9px; color: var(--grey); flex: none; }
+  .row .l .k { color: var(--grey); flex: none; font-size: 9.5px; }
+  .row .f { display: grid; grid-template-columns: repeat(31, var(--p)); width: var(--fw); height: var(--p); flex: none; }
+  .row .f i { display: block; position: relative; }
+  .row .f i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%; background: var(--hole); transition: background .15s ease, transform .15s ease; }
+  .row .f i.on::after { background: var(--ink); }
+  .row.lines .l .t { font-size: 11px; font-weight: 600; }
+  .row.years .l .t { font-weight: 600; }
+
+  /* the finer mesh for the runs */
+  .mx2 { column-count: 2; column-gap: 6px; --p: 7px; --fw: 217px; }
+  .mx2 .row { height: 11px; break-inside: avoid; }
+  .mx2 .row .l { font-size: 8.5px; padding-right: 8px; }
+  .mx2 .row .f { grid-template-columns: repeat(31, 7px); height: 11px; }
+  .mx2 .row .f i::after { width: 2.5px; height: 2.5px; margin: -1.25px 0 0 -1.25px; }
+
+  /* resting on an entry */
+  .xr .row:not(.xr-hit):not(.xr-self) .l { color: var(--dim); }
+  .xr .row:not(.xr-hit):not(.xr-self) .l .n, .xr .row:not(.xr-hit):not(.xr-self) .l .y, .xr .row:not(.xr-hit):not(.xr-self) .l .k { color: var(--dim); }
+  .xr .row:not(.xr-hit):not(.xr-self) .f i.on::after { background: var(--dim); }
+  .xr .row .f i.col::after { background: var(--hole-col); }
+  .xr .row.xr-hit .f i.on.col::after, .xr .row.xr-self .f i.on::after { background: var(--ink); }
+  .xr .row.xr-self .f i.on::after { transform: scale(1.5); }
+  .xr .row.xr-self .l { font-weight: 600; }
+  .xr .tile:not(.xr-hit):not(.xr-self) { opacity: .28; }
+  .tile { transition: opacity .18s ease; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="xref.js"></script>
+<script>
+(function () {
+  const T = TOC, toc = document.querySelector('.toc');
+  const order = T.work.map((w) => w.k);                 // the 31 columns, in Work order
+  const colOf = new Map(order.map((k, i) => [k, i]));
+  const num = (i) => String(i + 1).padStart(2, '0');
+  const field = (studies) => {
+    const on = new Set(studies);
+    let h = '<span class="f">';
+    for (let i = 0; i < 31; i++) h += `<i class="${on.has(order[i]) ? 'on' : ''}" data-c="${i}"></i>`;
+    return h + '</span>';
+  };
+  const row = (e, cls, label) => `<div class="row ${cls}" data-key="${e.key}"><span class="l">${label}</span>${field(e.studies)}</div>`;
+  const head = (name, count) => `<div class="sh">${name}<span>${count}</span></div>`;
+
+  let h = `<a class="mark" href="/">Reckon<i>*</i>House</a>`;
+
+  // What I Make: tiles, then the six rows that read the panel
+  h += head('What I Make', 6);
+  h += '<div class="tiles">' + T.lines.map((l) => {
+    const s = T.studies[l.lead];
+    return `<a class="tile" data-key="${l.key}"><img src="${s.pic}" alt=""><span class="w">${l.label}</span>` +
+      `<span class="d">${'<i></i>'.repeat(l.count)}</span><span class="s">${l.sentence}</span></a>`;
+  }).join('') + '</div>';
+
+  h += '<div class="mx">';
+  h += '<div class="hd"><span class="l"></span><span class="f">' + order.map((k, i) => `<b data-col="${i}" data-s="${k}">${num(i)}</b>`).join('') + '</span></div>';
+  h += T.lines.map((l) => row(l, 'lines', `<span class="t">${l.label}</span>`)).join('');
+
+  h += head('Work', 31);
+  h += T.work.map((w, i) => {
+    const s = T.studies[w.k];
+    return row(w, 'work', `<span class="n">${num(i)}</span><span class="t">${w.label}</span><span class="y">${s.year}</span>`);
+  }).join('');
+
+  h += head('Years', 14);
+  h += T.years.map((y) => row(y, 'years', `<span class="t">${y.label}</span>`)).join('');
+
+  h += head('About', 5);
+  h += T.about.map((a) => row(a, 'about', `<span class="t">${a.label}</span>`)).join('');
+  h += '</div>';
+
+  const run = (name, list, cls) => head(name, list.length) + '<div class="mx2">' +
+    list.map((e) => row(e, cls, `<span class="t">${e.label}</span>`)).join('') + '</div>';
+  h += run('Figures', T.figures, 'fig');
+  h += run('Capabilities', T.capabilities, 'cap');
+  h += run('Tools', T.tools, 'tool');
+  h += run('Worked With, Spotted by & Featured In', T.credits, 'credit');
+
+  toc.innerHTML = h;
+
+  // the columns, for lighting
+  const cols = [];
+  for (let i = 0; i < 31; i++) cols.push([...toc.querySelectorAll(`i[data-c="${i}"]`)]);
+  let lit = [];
+  const heads = [...toc.querySelectorAll('.hd b')];
+  heads.forEach((b) => b.addEventListener('pointerover', () => XR.show('study/' + b.dataset.s)));
+  const coarse = (e) => ['lines', 'years', 'about', 'tile'].some((c) => e.classList.contains(c));
+  XR.init({
+    root: toc, wires: true, dimDefault: false, side: 'right', mid: true,
+    wireBox: (el) => {
+      if (el.classList.contains('tile')) { const r = el.getBoundingClientRect(); return { left: r.left, right: r.left + 28, top: r.bottom, bottom: r.bottom, width: 28, height: 0 }; }
+      return (el.querySelector('.l') || el).getBoundingClientRect();
+    },
+    // wires run from an entry to its studies; from a study, back to the disciplines, years and about
+    wireSkip: (h, el) => el.classList.contains('work') ? !coarse(h) : !h.classList.contains('work'),
+    onShow: (key, el, hits, studies) => {
+      lit.forEach((c) => c.classList.remove('col')); lit = [];
+      heads.forEach((b) => b.classList.remove('on'));
+      studies.forEach((k) => { const i = colOf.get(k); if (i == null) return; heads[i].classList.add('on'); cols[i].forEach((c) => { c.classList.add('col'); lit.push(c); }); });
+    },
+    onClear: () => { lit.forEach((c) => c.classList.remove('col')); lit = []; heads.forEach((b) => b.classList.remove('on')); }
+  });
+})();
+</script>
+</body>
+</html>

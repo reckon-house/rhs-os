@@ -1,0 +1,35 @@
+/* hv-recount: every count re-tallies to what you rest on (see mod.js) */
+/* the heads' count is redrawn as a counter; the site's own .n keeps being
+   written by crossref2.js and is read from, not shown */
+html[data-mod="hv-recount"] #idx h2.eh .n { display: none; }
+html[data-mod="hv-recount"] .hv-n { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: var(--grey); white-space: nowrap; font-variant-numeric: tabular-nums; }
+html[data-mod="hv-recount"] .hv-n.x .hv-odo { color: var(--ink); }
+/* the counter: one wheel per digit, ten digits and a blank on each */
+html[data-mod="hv-recount"] .hv-odo { display: inline-block; white-space: nowrap; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+html[data-mod="hv-recount"] .hv-d { display: inline-block; width: 1ch; height: 1em; overflow: hidden; vertical-align: -0.13em;
+  transition: width 480ms cubic-bezier(0.4, 0, 0.2, 1) var(--wd, 0ms); }
+html[data-mod="hv-recount"] .hv-d.blank { width: 0; }
+html[data-mod="hv-recount"] .hv-s { display: block; transform: translateY(calc(var(--v, 0) * -1em));
+  transition: transform 480ms cubic-bezier(0.4, 0, 0.2, 1) var(--wd, 0ms); }
+html[data-mod="hv-recount"] .hv-s i { display: block; height: 1em; line-height: 1em; font-style: normal; }
+/* the total steps aside as the denominator while a share is shown */
+html[data-mod="hv-recount"] .hv-of { display: inline-block; max-width: 0; opacity: 0; clip-path: inset(0 100% 0 0); vertical-align: baseline;
+  transition: max-width 480ms cubic-bezier(0.4, 0, 0.2, 1) var(--wd, 0ms), clip-path 480ms cubic-bezier(0.4, 0, 0.2, 1) var(--wd, 0ms), opacity 300ms ease var(--wd, 0ms); }
+html[data-mod="hv-recount"] .x > .hv-of { max-width: 3.2ch; opacity: 1; clip-path: inset(0 0 0 0); }
+html[data-mod="hv-recount"] .hv-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* an entry's count keeps its place and colour; only its digits turn */
+html[data-mod="hv-recount"] #idx .e sup.cnt, html[data-mod="hv-recount"] #idx .e .cnt { white-space: nowrap; }
+html[data-mod="hv-recount"] #idx .e .cnt .hv-odo { transition: color 300ms ease var(--wd, 0ms); }
+html[data-mod="hv-recount"] #idx .e .cnt.x .hv-odo { color: var(--ink); }
+html[data-mod="hv-recount"] #idx .e .cnt .hv-of { color: inherit; opacity: 0; }
+html[data-mod="hv-recount"] #idx .e .cnt.x .hv-of { opacity: 0.7; }
+/* a tool's bar is its meter: the total goes light, the share stays ink */
+html[data-mod="hv-recount"] #idx .e.etool .bar > i { transition: background-color 300ms ease var(--wd, 0ms); }
+html[data-mod="hv-recount"] body.x #idx .e.etool.on .bar > i:not(.hv-sh) { background: rgba(0, 0, 0, 0.16); }
+html[data-mod="hv-recount"] #idx .e.etool .bar > i.hv-sh { position: absolute; left: 0; top: -1px; height: 3px; background: var(--ink);
+  transition: width 480ms cubic-bezier(0.4, 0, 0.2, 1) var(--wd, 0ms); }
+/* a year's pips light one per shared study, not all at once */
+html[data-mod="hv-recount"][data-ix="e"] body.x #idx .e.ey.on .pips i:not(.hv-hit) { background: rgba(0, 0, 0, 0.2); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-mod="hv-recount"] :is(.hv-d, .hv-s, .hv-of, .hv-sh, #idx .e.etool .bar > i) { transition: none !important; }
+}

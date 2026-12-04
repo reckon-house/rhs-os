@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rm-chapters · Chapters</title>
+<!--
+rm-chapters, "Chapters" (8 Nov 2026, BRIEF-10, the Rooms lane).
+
+The idea. The index is a room's contents page you open. It starts as
+One Room does (a full-bleed cover plate with its credit line, the site's
+name huge, the byline, the two-tone statement with four small pictures
+inline), then thirteen chapter rows under hairlines: the number small,
+the chapter's name huge (Avenir Next 600, one size for all thirteen,
+fitted so the longest fills the measure beside its count), its count as
+a Bodoni Moda numeral in light grey (the one highlight face, as he sets
+big numerals), a discipline's own sentence at 13px, and a plus drawn at
+one stroke. A row is a button: press it and the chapter unfolds (grid
+rows 0fr to 1fr, 0.55s on the headline curve) into its room section,
+the plus turning to a cross: a grey statement line opening with a
+thumbnail of the chapter's lead, the study rows, pairs and full-bleed
+plates; Figures on the rooms' black band of four readouts, Capabilities
+and Tools on hairline cards, About as five entries, Years and Worked
+With as body-size runs. Several can stand open at once. Selected work is
+open when you arrive. A running head of chapter numbers (once the name
+has gone) lights the chapter you are in; a number opens its chapter and
+takes you there; All opens every chapter, Close shuts them all.
+
+The cross-reference reaches into closed chapters: rest on any entry and
+each closed row's numeral becomes the count of its entries that light
+(a Bodoni readout, as Count II's), its name staying in ink, while a
+chapter with nothing lit steps back. Open it and the lit rows are there.
+
+References: 7-big-event-rows (very large grotesque rows, the row as
+the unit), 4-mecha-tags-rows (numbered rows with a MORE at the end:
+here the plus), 8-services-list (label, statement, picture, then the
+big list), 9-swdl-app-editorial (square-bullet labels, bold heads over
+result rows, back and close controls as text), the room shots in
+ref-10 (every chapter's inside is set in the rooms' grammar: statement
+500 / -0.045em / 1.12, 13px body, 11px demi labels, plates edge to
+edge with the 4px corner, pairs at one height, the black band).
+
+Controls (real buttons, keyboard-reachable, aria-expanded on each row):
+the chapter rows; the running head's numbers; All and Close. One-word
+labels added: All, Close. Entries that start hidden: everything inside
+chapters 02 to 13 (the 6 discipline names on the rows stay visible and
+are targets; the 6 Selected work features are open). A reader reaches
+them by pressing the row, its number in the running head, a word in the
+statement (discipline, capability, figure, tool open their chapter), or
+All. A closed chapter's inside is display: none and inert once its
+close has run, so no wire is drawn to a tucked entry.
+
+Motion: the unfold and fold; the plus turning; plates grow from a
+thumbnail at the near corner as they arrive (scroll-driven); the cover
+and full-bleed plates drift a tenth against the scroll; row hairlines
+draw in; the running head's numbers light, the open one unfolding its
+name; the grey swipe under the pointer on rows; inline thumbnails lift
+on hover; a closed chapter's numeral swaps to the lit count.
+prefers-reduced-motion: the fold is a cut, nothing grows or drifts.
+
+Faces: Avenir Next 400, 500, 600 (frame.css). Bodoni Moda 400 (kit/
+fonts.css, OFL) only as the big highlight: the chapter counts, the four
+figure readouts on the black band and the count on the right side. No
+system faces.
+
+Every entry is here: all 233 keys carry data-key (6 disciplines as the
+chapter names, 31 studies as rows under their disciplines and as plates
+and features, 14 years, 5 About, 60 figures, 63 capabilities, 41 tools,
+13 credits). Work labels, never study titles. Pictures as One Room's:
+the largest file that exists (pics.js), full-bleed only at 1400px or
+wider, pairs on the 768 cut.
+
+Flip (?flip=1): the running head mirrors (mark right, numbers and All /
+Close left), the chapter rows mirror (plus and count at the left, number
+and name set right), labels, statements and the name set right, study
+rows reverse, plates inset 20px on the left and bleed to the gutter,
+pairs reverse, the grow starts at the near corner.
+
+Next. Let a study row inside a chapter open the same way into its own
+first section, so the contents page goes two levels deep; and let the
+count numeral on a row count up from the lit number to the whole when
+the pointer leaves.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="chapters.css">
+<link rel="stylesheet" href="chapters2.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="pics.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="chapters.js"></script>
+</body>
+</html>

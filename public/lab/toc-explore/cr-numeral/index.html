@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cr-numeral · Count</title>
+<!--
+cr-numeral, "Count" (8 Nov 2026, BRIEF-9, the Serif into Credits lane).
+A copy of av-mixed ("Credits") with Numeral's big serif figures as its
+architecture.
+
+The idea. Avenir says the words and Bodoni counts them. The six
+discipline heads stay Credits' stacked Heavy words with their sentence
+set as a Bodoni italic deck, but every block's count (31, 14, 5, 60, 63,
+41, 13) becomes a Bodoni Moda numeral taller than the screen, pinned
+while Credits' run of changing weights scrolls over it; where the run
+crosses the black it turns white (difference), so the list is set into
+the figure, not beside it. Two-digit counts are wider than the half and
+travel sideways with the scroll, the first digit whole at the top of the
+block, the second whole by its end (Numeral's move). The three long lists
+(Figures, Capabilities, Tools) sit over a numeral drawn in outline so the
+run stays readable at rest; rest on any entry and the figure inks in and
+becomes that entry's count of work (a study shows its year, fitted to
+the half), so the numeral is a readout, not a decoration. About is the
+one still spread: its five ledes wrap around a solid 5 whose shape is cut
+from the glyph itself (shape-outside from a canvas of the same cut), and
+the credits close on an italic 13.
+
+Faces. Avenir Next 400 to 800 (frame.css) with its BoldItalic and
+HeavyItalic woff2 from /fonts; Bodoni Moda roman and italic (kit/fonts.css,
+OFL) for every numeral and deck. macOS system cuts that would need a web
+licence to ship: Avenir Next Italic and Medium Italic (as "AN Italic")
+and Avenir Next Condensed Demi Bold (as "AN Cond"), carried over from
+av-mixed.
+
+Every entry is still here. All 233 carry data-key and are hover targets:
+6 disciplines as heads (their lead pictures are targets for their
+studies), 31 studies in the Work run (Work labels, never study titles),
+14 years, 5 About, 60 figures, 63 capabilities, 41 tools, 13 credits.
+No words added: the only marks are counts, years and section numbers.
+Wires run through kit/stage.js; the focus on the right carries the count
+as a Bodoni numeral too. Under ?flip=1 the heads pull the other way, the
+5 floats right and bleeds off the right edge, the labels, lists and
+captions change sides; the travelling numerals keep their direction on
+purpose, so a spread still opens on a whole first digit (the 3 of 31)
+rather than the bar of a 1. prefers-reduced-motion stops the travel and
+the fades.
+
+Next. Let the numeral's weight follow the count (a 1 as a hairline, an 18
+as a fat Didone), and try the year readout on every spread.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="count.css">
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script src="count.js"></script>
+</body>
+</html>

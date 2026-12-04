@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sc-ruler · the index as a ruler</title>
+<!--
+sc-ruler: the index as a ruler (Scale lane, from board 1).
+
+The idea. The years are a vertical ruler and the 31 studies are its ticks.
+One ink edge runs down the left of the half; the fourteen year numerals are
+set big and turned 90 degrees along it, the way a scale is engraved, and
+every study is a tick that protrudes from the edge, its length drawn from
+how many entries of the index touch that study (the more wired, the longer
+the tick). The six lead pictures sit inset at their own ticks. Everything
+else (disciplines, about, figures, capabilities, tools, credits) hangs in
+one column beside the ruler, and every count is drawn as a band of ticks
+with the number as a small readout, never a superscript.
+
+What got calmer. Four type sizes (28 / 17 / 12 / 11) and two weights (400,
+500) instead of about six and three; one rule weight; no cards, boxes,
+pips, leader dots or meter bars; the masonry is gone, there are two
+columns and the ruler is one unbroken instrument from 2026 to 2008; the
+grey sentences are cut to the six discipline lines and the five about
+ledes; no colour at all, ink and grey only, and no accent (the rested-on
+tick simply thickens).
+
+How density was kept. All 233 entries are here and wired: 31 studies on
+the ruler with kind and year, the 14 years as the numerals themselves
+(hover targets), 6 disciplines, 5 about, 60 figures, 63 capabilities, 41
+tools and 13 credits set as runs at 11.5px with his lead items in the
+heavier weight; six pictures at 200px.
+
+Next. Try the ruler on the right edge against the cover, numerals reading
+up, as board 1 has it; try the long sets as their own small rulers (a tick
+per entry, label beside) so the whole half is one scale; try a second,
+smaller picture (pic2) at the four biggest studies.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root { --xr-wire: rgba(0, 0, 0, 0.4); }
+  .toc { padding: 22px 20px 90px; font-size: 12px; line-height: 1.4; }
+  .mark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: block; margin-bottom: 34px; }
+  .body { display: grid; grid-template-columns: 372px 1fr; gap: 0 36px; align-items: start; }
+
+  /* section heads: label, the count as a band of ticks, the number as a readout */
+  .sh { display: flex; align-items: flex-end; gap: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em;
+    text-transform: uppercase; min-height: 20px; padding-bottom: 5px; border-bottom: 1px solid #000; margin-bottom: 10px; line-height: 1.2;
+    flex-wrap: wrap; row-gap: 4px; }
+  .sh .l { flex: 0 0 auto; white-space: nowrap; }
+  .sh .g { display: inline-flex; align-items: flex-end; gap: 10px; flex: 0 0 auto; }
+  .sh .band { margin-bottom: 1px; }
+  .sh b { font-weight: 500; color: var(--grey); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  .sh .gap { flex: 1; }
+  .band { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 8px; }
+  .band i { width: 1px; height: 100%; background: #000; }
+
+  /* the ruler */
+  .yr { display: grid; grid-template-columns: 48px 1fr; min-height: 74px; }
+  .yr .num { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: start; align-self: start;
+    font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; padding-inline-start: 14px;
+    font-variant-numeric: tabular-nums; margin-top: 5px; }
+  .yr .ticks { border-left: 1px solid #000; padding-bottom: 6px; }
+  .yr .ytk { display: block; width: 44px; height: 2px; background: #000; margin: 6px 0 1px; }
+  .st { display: grid; grid-template-columns: 44px 1fr; align-items: start; padding: 3.5px 0; }
+  .st .tk { height: 1.5px; background: #000; margin-top: 9px; width: calc(5px + var(--n) * 0.85px); transition: height 0.12s; }
+  .st .t { font-size: 12.5px; font-weight: 500; }
+  .st .k { font-size: 11px; color: var(--grey); margin-left: 6px; }
+  .st figure { grid-column: 2; margin: 6px 0 3px; width: 168px; aspect-ratio: 3 / 2; overflow: hidden; background: #eee; }
+  .st figure img { width: 100%; height: 100%; object-fit: cover; }
+  .st.xr-self .tk, .st:hover .tk { height: 3px; margin-top: 8px; }
+
+  /* the side column */
+  .side section { margin-bottom: 22px; }
+  .line { display: block; padding: 6px 0 7px; border-bottom: 1px solid var(--hair); }
+  .line .w { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .line .w .band { height: 10px; gap: 2px; } .line .w .band i { width: 1.5px; }
+  .line .w b { font-size: 11px; font-weight: 500; color: var(--grey); font-variant-numeric: tabular-nums; }
+  .line .s { font-size: 11px; color: var(--grey); line-height: 1.4; margin-top: 2px; }
+  .ab { display: block; padding: 6px 0 7px; border-bottom: 1px solid var(--hair); }
+  .ab .l { font-size: 12px; font-weight: 500; }
+  .ab .s { font-size: 11px; color: var(--grey); line-height: 1.4; }
+  .leads { margin: 0 0 10px; }
+  .leads a { display: block; padding: 5px 0 6px; border-bottom: 1px solid var(--hair); }
+  .leads a .f { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; margin-right: 8px; }
+  .leads a .s { font-size: 11px; color: var(--grey); line-height: 1.4; }
+  .run { font-size: 11px; line-height: 1.55; }
+  .run a { margin-right: 8px; white-space: nowrap; }
+  .run a.ld { font-weight: 500; }
+  .run a b { font-weight: 400; color: var(--grey); font-size: 10px; margin-left: 2px; }
+</style>
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, toc = document.querySelector('.toc');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const band = (n, cap) => `<span class="band">${'<i></i>'.repeat(Math.min(n, cap || 99))}</span>`;
+  const head = (name, n, extra) => `<div class="sh"><span class="l">${esc(name)}</span><span class="g">${band(n)}<b>${n}</b></span>${extra || ''}</div>`;
+
+  // how wired each study is: the number of index entries that touch it
+  const deg = {}; Object.keys(T.studies).forEach((k) => (deg[k] = 0));
+  ['lines', 'about', 'figures', 'capabilities', 'tools', 'credits', 'years'].forEach((g) =>
+    T[g].forEach((e) => e.studies.forEach((k) => { if (k in deg) deg[k]++; })));
+
+  // the ruler: years descending, each year's studies in the homepage's work order
+  const leads = new Set(T.featuredStudies.map((f) => f.k));
+  const yearOf = {}; T.years.forEach((y) => (yearOf[y.year] = y));
+  const byYear = new Map();
+  T.work.slice().sort((a, b) => T.studies[b.k].year - T.studies[a.k].year)
+    .forEach((w) => { const y = T.studies[w.k].year; if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(w); });
+
+  let r = head('Work', 31, `<span class="gap"></span><span class="l">Years</span><span class="g">${band(14)}<b>14</b></span>`);
+  byYear.forEach((list, y) => {
+    const ye = yearOf[y];
+    r += `<div class="yr"><a class="num" data-key="${ye.key}">${y}</a><div class="ticks"><i class="ytk"></i>`;
+    list.forEach((w) => {
+      const s = T.studies[w.k];
+      r += `<a class="st" data-key="${w.key}" style="--n:${deg[w.k]}"><i class="tk"></i><span><span class="t">${esc(s.title)}</span><span class="k">${esc(s.kind)}</span></span>`;
+      if (leads.has(w.k)) r += `<figure><img src="${s.pic}" alt="${esc(s.title)}"></figure>`;
+      r += `</a>`;
+    });
+    r += `</div></div>`;
+  });
+
+  // the side column
+  let s = `<section>${head('What I Make', 6)}`;
+  T.lines.forEach((l) => {
+    s += `<a class="line" data-key="${l.key}"><span class="w">${esc(l.label)} ${band(l.count)} <b>${l.count}</b></span><span class="s">${esc(l.sentence)}</span></a>`;
+  });
+  s += `</section><section>${head('About', 5)}`;
+  T.about.forEach((a) => { s += `<a class="ab" data-key="${a.key}"><span class="l">${esc(a.label)}</span> <span class="s">${esc(a.lede)}</span></a>`; });
+  s += `</section>`;
+
+  const run = (name, list, lead, opts) => {
+    const L = new Set(lead || []);
+    let h = `<section>${head(name, list.length)}`;
+    if (opts && opts.leads) {
+      h += `<div class="leads">`;
+      opts.leads.forEach((k) => { const e = list.find((x) => x.key === k), f = T.figureLeads.find((x) => x.key === k);
+        if (e) h += `<a data-key="${e.key}"><span class="f">${esc(e.label)}</span><span class="s">${esc(f ? f.text : '')}</span></a>`; });
+      h += `</div>`;
+    }
+    h += `<div class="run">`;
+    list.forEach((e) => { if (opts && opts.leads && opts.leads.includes(e.key)) return;
+      h += `<a data-key="${e.key}" class="${L.has(e.key) ? 'ld' : ''}">${esc(e.label)}</a> `; });
+    return h + `</div></section>`;
+  };
+  s += run('Figures', T.figures, [], { leads: T.figureLeads.map((f) => f.key) });
+  s += run('Capabilities', T.capabilities, T.capabilityLeads.list.concat(T.capabilityLeads.cards.map((c) => c.key)));
+  s += run('Tools', T.tools, T.toolLeads.cards.map((c) => c.key).concat(T.toolLeads.bars));
+  s += run('Worked With, Spotted by & Featured In', T.credits, []);
+
+  toc.innerHTML = `<a class="mark" href="/">Reckon<i>*</i>House</a><div class="body"><div class="ruler">${r}</div><div class="side">${s}</div></div>`;
+  XR.init({ root: toc, wires: true });
+})();
+</script>
+</body>
+</html>

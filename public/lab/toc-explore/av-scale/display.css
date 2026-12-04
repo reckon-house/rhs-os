@@ -1,0 +1,121 @@
+/* av-scale "Display": one enormous thing per spread, everything else small.
+   Avenir Next only. The system cuts below would need a web licence. */
+@font-face { font-family: 'AN Light'; src: local('Avenir Next Ultra Light'), local('AvenirNext-UltraLight'); font-weight: 200; font-style: normal; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Demi Bold Italic'), local('AvenirNext-DemiBoldItalic'); font-weight: 600; font-style: italic; }
+
+:root { --grey: rgba(0, 0, 0, 0.5); --hair: rgba(0, 0, 0, 0.14); --stg-wire: rgba(0, 0, 0, 0.42); }
+.toc { padding: 0; font-feature-settings: "tnum", "kern"; }
+.e { cursor: default; }
+.e sup { font-size: 9px; font-weight: 500; vertical-align: top; position: relative; top: 1px; margin-left: 3px; letter-spacing: 0; color: var(--grey); font-family: var(--sans); font-style: normal; text-transform: none; }
+
+/* a spread: at least one screen, its folio across the top */
+.sp { position: relative; min-height: min(100vh, 1000px); padding: 26px 28px 64px; overflow: hidden; }
+.folio { display: flex; justify-content: flex-end; align-items: baseline; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; position: relative; z-index: 2; }
+.sp-make .folio { justify-content: space-between; }
+.folio .mark { font-size: 13px; letter-spacing: 0; }
+.folio .n { font-weight: 400; color: var(--grey); margin-left: 6px; }
+.folio .pg { font-weight: 400; color: var(--grey); margin-right: 18px; }
+.giant { font-weight: 800; letter-spacing: -0.045em; line-height: 0.82; margin: 0; text-transform: uppercase; }
+
+/* 1 · What I Make: the section's name flush right, the six numbered below */
+.g-make { position: absolute; right: -12px; top: 58px; font-size: 164px; text-align: right; }
+.leads { list-style: none; margin: 440px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; position: relative; }
+.leads li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 10px; line-height: 1.45; }
+.leads .num { font-weight: 600; padding-top: 4px; border-top: 1px solid #000; height: 100%; }
+.leads .line { font-size: 15px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.1; }
+.leads .sent { margin: 4px 0 12px; color: var(--grey); max-width: 24em; }
+.leads figure { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; }
+.leads figure img { width: 84px; height: auto; }
+.leads figcaption .e { font-weight: 600; }
+.leads figcaption .kind { display: block; color: var(--grey); }
+.leads figcaption p { margin: 4px 0 0; color: var(--grey); max-width: 22em; }
+
+/* 2 · Work: the numeral off the left edge, the list flush right */
+.g-work { position: absolute; left: -24px; top: -36px; font-size: 470px; letter-spacing: -0.075em; line-height: 1; }
+.worklist { margin: 374px 0 0 212px; columns: 2; column-gap: 32px; font-size: 11px; line-height: 1.35; }
+.wrow { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; break-inside: avoid; padding: 5px 0 6px; border-top: 1px solid var(--hair); }
+.wrow .e { font-weight: 600; letter-spacing: -0.005em; }
+.wrow .yr { font-size: 10px; color: var(--grey); padding-top: 1px; }
+.wrow .kind { grid-column: 1 / -1; font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 400; font-size: 10px; color: var(--grey); }
+
+/* 3 · Years: one column of ultra-light numerals, the name up the gutter */
+.rot { position: absolute; left: 28px; top: 70px; transform: rotate(90deg); transform-origin: left top; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+.years { list-style: none; margin: 36px 0 0; padding: 0; }
+.years li { display: flex; justify-content: flex-end; align-items: baseline; gap: 20px; }
+.years .cnt { font-size: 10px; font-weight: 600; min-width: 2em; text-align: right; color: var(--grey); }
+.years .e { font-family: 'AN Light', var(--sans); font-weight: 200; font-size: 88px; line-height: 0.96; letter-spacing: -0.03em; }
+
+/* 4 · About: the pull quote, centred, under an oversized quote mark */
+.sp-about { text-align: center; }
+.qm { display: block; font-size: 260px; font-weight: 800; line-height: 0.3; height: 0.3em; margin: 96px auto 0; letter-spacing: -0.05em; }
+.quote { display: block; font-size: 56px; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; max-width: 10.4em; margin: 0 auto; }
+.quote .lab { display: block; margin-top: 22px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.quote .lab sup { vertical-align: baseline; top: 0; }
+.abouts { margin: 128px auto 0; max-width: 360px; text-align: left; font-size: 11px; line-height: 1.45; }
+.abouts .e { font-weight: 600; font-size: 13px; }
+.abouts p { margin: 3px 0 20px; color: var(--grey); }
+
+/* 5 · Figures: $3M flush left, the rest in four columns */
+.g-fig { font-size: 296px; margin: 44px 0 0 -10px; line-height: 0.84; letter-spacing: -0.06em; }
+.figsay { font-size: 11px; line-height: 1.45; color: var(--grey); max-width: 30em; margin: 24px 0 0; }
+.figlead { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 64px; }
+.figlead .e { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.figlead p { font-size: 10px; color: var(--grey); margin: 8px 0 0; line-height: 1.45; }
+.figs { margin-top: 64px; columns: 4; column-gap: 24px; font-size: 10px; line-height: 1.65; }
+.figs .e { display: block; }
+
+/* 6 · Capabilities: one entry enormous, broken, off the right edge */
+.g-cap { position: absolute; right: -10px; top: 52px; text-align: right; font-size: 160px; }
+.g-cap .e { display: block; }
+.capcards { position: absolute; left: 28px; top: 130px; width: 206px; font-size: 10px; line-height: 1.45; }
+.capcards .e { font-size: 12px; font-weight: 600; display: block; line-height: 1.2; }
+.capcards p { color: var(--grey); margin: 4px 0 24px; }
+.caplist { margin-top: 600px; columns: 3; column-gap: 24px; font-size: 10px; line-height: 1.65; }
+.caplist .e { display: block; }
+.caplist .lead { font-weight: 600; }
+
+/* 7 · Tools: the section's name tall up the left edge, the tools hung from it */
+.g-tools { position: absolute; left: 24px; top: 68px; font-size: 190px; writing-mode: vertical-rl; transform: rotate(180deg); line-height: 0.78; }
+.hang { margin: 48px 0 0 206px; }
+.card { display: block; }
+.card .e { font-size: 40px; font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
+.card p { font-size: 11px; color: var(--grey); max-width: 30em; margin: 14px 0 0; line-height: 1.45; }
+.tools { margin-top: 64px; columns: 2; column-gap: 28px; font-size: 11px; line-height: 1.7; }
+.tools .e { display: block; }
+.tools .bar { font-weight: 600; }
+
+/* 8 · Credits: the ampersand from the section's own name, the names beside it */
+.amp { position: absolute; left: 30px; top: 150px; font-family: 'AN Light', var(--sans); font-weight: 200; font-size: 440px; line-height: 0.8; }
+.creds { position: absolute; right: 28px; top: 318px; width: 236px; font-size: 12px; line-height: 1.95; }
+.creds .e { display: block; }
+.credlab { position: absolute; left: 28px; bottom: 64px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; max-width: 160px; line-height: 1.6; }
+
+/* the cross-reference: the rest steps back (entries, their sentences and
+   pictures, the giant labels and folios), the lit entries keep their ink */
+.xr [data-key], .c { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr .c { opacity: 0.16; }
+.xr :is(.leads li, .leads figure, .wrow, .years li, .figtop, .figlead > div, .abouts > div, .capcards, .card, .quote):has(.xr-hit, .xr-self) .c { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+.xr .giant.xr-self, .xr .g-cap .xr-self, .xr .years .xr-self, .xr .g-fig .xr-self { text-decoration: none; }
+
+/* the right side, in the same grammar: one word enormous, the sentence small */
+.cover .stg { padding: 26px 28px 28px; display: flex; flex-direction: column; }
+.stg-k { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 0; }
+.stg-hd { display: block; margin: 96px 0 0; padding-right: 0; }
+.stg-t { font-size: 13px; font-weight: 400; max-width: none; line-height: 1.45; letter-spacing: 0; }
+.stg-n { display: block; font-size: clamp(56px, 6.1vw, 96px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.86; margin-bottom: 26px; text-transform: uppercase; }
+.stg-s { display: block; max-width: 30em; color: rgba(0, 0, 0, 0.55); }
+.stg-c { font-size: 10px; font-weight: 600; padding: 0; margin-top: 18px; }
+.stg-c b { font-weight: 400; color: var(--grey); }
+.stg-pics { margin-top: auto; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 10px; margin-top: 7px; gap: 6px; }
+
+/* the focus name steps down with its length (set by display.js) */
+.stg-n.l2 { font-size: clamp(48px, 5.2vw, 80px); }
+.stg-n.l3 { font-size: clamp(40px, 4.4vw, 66px); }
+.stg-n.l4 { font-size: clamp(34px, 3.6vw, 54px); }

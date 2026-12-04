@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A.R.C. reel</title>
+<!-- The A.R.C. case study's reel in the homepage film's grammar, with the
+     app walked through in phones (27 Oct 2026). The field is the study's
+     cover box at a 1512 by 982 window, 764 by 884; ?w= and ?h= set another.
+     ?t= stops on a sixteenth (0 to the reel's length), ?render leaves only
+     the field for the frame-by-frame renderer, which calls REEL.seek(q).
+     ?cut=1 plays cut one (reel-1.js). Space plays and pauses, arrows step
+     a sixteenth. -->
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<div class="wrap">
+  <div id="field"></div>
+  <div id="bar"><button id="pp">Pause</button><input id="scrub" type="range" min="0" max="240" step="0.01" value="0"><output id="tc">0.00</output></div>
+  <div id="marks"></div>
+</div>
+<script>document.write('<script src="' + (new URLSearchParams(location.search).get("cut") === "1" ? "reel-1.js" : "reel.js") + '"><\/script>');</script>
+<script>
+  (async () => {
+    const u = new URLSearchParams(location.search), w = +u.get("w") || 764, h = +u.get("h") || 884, render = u.has("render");
+    const field = document.getElementById("field"), pp = document.getElementById("pp"), scrub = document.getElementById("scrub"), tc = document.getElementById("tc");
+    field.style.width = w + "px"; field.style.height = h + "px"; document.documentElement.style.setProperty("--fw", w + "px");
+    if (render) { document.body.classList.add("render"); document.querySelector("#bar").remove(); document.querySelector("#marks").remove(); }
+    const R = await ARCREEL.mount(field, { w, h, render, q: u.has("t") ? +u.get("t") : 0 });
+    window.REEL = R; scrub.max = R.len;
+    if (render) { window.REEL_READY = true; return; }
+    const mk = document.getElementById("marks");
+    for (const m of R.marks) { const s = document.createElement("span"); s.textContent = m.name; s.style.left = (m.q / R.len) * 100 + "%"; s.onclick = () => { R.pause(); R.seek(m.q); }; mk.appendChild(s); }
+    const show = () => { scrub.value = R.q.toFixed(2); tc.textContent = "q " + R.q.toFixed(2) + " · " + ((R.q * R.S) / 1000).toFixed(2) + " s"; pp.textContent = R.playing ? "Pause" : "Play"; requestAnimationFrame(show); };
+    show();
+    pp.onclick = () => (R.playing ? R.pause() : R.play());
+    scrub.oninput = () => { R.pause(); R.seek(+scrub.value); };
+    addEventListener("keydown", (e) => {
+      if (e.key === " ") { e.preventDefault(); R.playing ? R.pause() : R.play(); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); R.pause(); R.seek(Math.max(0, Math.min(R.len - 0.01, R.q + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 8 : 1)))); }
+    });
+    if (!u.has("t")) R.play();
+  })();
+</script>
+</body>
+</html>

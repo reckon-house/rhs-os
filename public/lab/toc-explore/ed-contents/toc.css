@@ -1,0 +1,73 @@
+/* ed-contents: the contents spread. Three sizes, two weights, one rule. */
+.toc {
+  --L: 28px; --M: 13px; --S: 11px;
+  --ink2: rgba(0, 0, 0, 0.58);
+  --mcol: 108px; --gut: 12px;
+  --xr-wire: rgba(0, 0, 0, 0.32);
+  padding: 22px var(--edge) 72px;
+  font-size: var(--M); line-height: 1.35; font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* masthead */
+.mast { display: grid; grid-template-columns: var(--mcol) 1fr; gap: 0 var(--gut); align-items: baseline; margin-bottom: 30px; }
+.mark { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; grid-column: 1 / -1; }
+.mark i { font-style: normal; }
+
+/* a department: head in the margin column, body on the five-column grid */
+.dept { display: grid; grid-template-columns: var(--mcol) 1fr; gap: 0 var(--gut);
+  border-top: 1px solid var(--hair); padding: 10px 0 24px; }
+.dh { font-size: var(--S); line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; }
+.dh .dn { display: block; margin-bottom: 2px; }
+.dh .dname { display: block; text-transform: uppercase; letter-spacing: 0.09em; font-size: 10px; }
+.dh .dc { display: block; font-weight: 500; color: var(--grey); margin-top: 3px; letter-spacing: 0; }
+.db { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 var(--gut); align-content: start; }
+
+/* 01 what i make: six rows, name then sentence, the tall picture beside them */
+.lines { grid-column: 1 / 4; display: block; }
+.line { display: block; padding: 5px 0 9px; }
+.line .ln { display: block; font-size: var(--L); line-height: 1.02; font-weight: 600; letter-spacing: -0.022em; }
+.line .ln small { font-size: var(--S); color: var(--grey); font-weight: 500; letter-spacing: 0; margin-left: 7px; vertical-align: baseline; }
+.line .ls { display: block; font-size: var(--S); line-height: 1.32; color: var(--ink2); margin-top: 5px; }
+.lead { grid-column: 4 / 6; margin-top: 6px; display: block; }
+.lead img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: #eee; }
+.cap { display: block; font-size: var(--S); line-height: 1.3; margin-top: 7px; color: var(--ink2); }
+.cap b { font-weight: 600; color: var(--ink); margin-right: 5px; }
+
+/* 02 work: the folio table in two columns; the five other lead plates hang in the margin */
+.strip { margin-top: 18px; }
+.plate { display: block; margin-bottom: 8px; }
+.plate .cap { margin-top: 5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.strip img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #eee; }
+.wlist { grid-column: 1 / -1; columns: 2; column-gap: 24px; }
+.w { display: grid; grid-template-columns: 24px 1fr auto; column-gap: 8px; align-items: baseline;
+  break-inside: avoid; padding: 2px 0 4px; line-height: 1.22; }
+.w .fo { font-size: var(--S); font-weight: 600; }
+.w .wt { font-weight: 500; letter-spacing: -0.005em; }
+.w .wy { font-size: var(--S); color: var(--grey); font-weight: 500; }
+.w .wk { grid-column: 2 / 4; font-size: var(--S); color: var(--grey); line-height: 1.2; }
+
+/* runs: years, figures, capabilities, tools, credits */
+.run { grid-column: 1 / -1; line-height: 1.46; }
+.run a { display: inline; margin-right: 14px; white-space: nowrap; }
+.run a.is-lead { font-weight: 600; }
+.run a small { font-size: var(--S); color: var(--grey); font-weight: 500; margin-left: 4px; }
+
+/* 04 about: label then lede, two columns; a picture carries the right */
+.about { grid-column: 1 / 4; }
+.ab { display: block; padding: 0 0 11px; max-width: 30em; }
+.ab b { font-weight: 600; margin-right: 8px; }
+.ab span { color: var(--ink2); }
+.about-pic { grid-column: 4 / 6; margin-top: 4px; display: block; }
+.about-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eee; }
+
+/* 05 figures: four set at the big size with their sentences, the rest run on */
+.figleads { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gut); margin: 2px 0 18px; }
+.fig { display: block; }
+.fig .fn { font-size: var(--L); line-height: 1.02; font-weight: 600; letter-spacing: -0.022em; display: block; }
+.fig .ft { display: block; color: var(--ink2); font-size: var(--S); line-height: 1.35; margin-top: 8px; }
+
+/* the cross-reference: xref dims what is not lit; self gets a rule beneath */
+.toc.xr [data-key] { transition: opacity 0.18s ease; }
+.toc.xr .xr-self .ln, .toc.xr .xr-self .wt, .toc.xr .xr-self .fn, .toc.xr .run .xr-self, .toc.xr .ab.xr-self b,
+.toc.xr .xr-self .cap b { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }

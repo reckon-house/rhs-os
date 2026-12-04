@@ -146,13 +146,13 @@
    }
   },
   "index": {
-   "note": "Flow opens the room: what the Marketing OS is, then six chapters that are also the six section titles; each opens to what it does, three specifics and a proof. The problem head is his (6 Oct): production was slow and could not scale to personalization goals; the study itself does not say it.",
+   "note": "Flow opens the room: what the Marketing OS is, then six chapters that are also the six section titles; each opens to what it does, three specifics and a proof. The problem head is his (6 Oct): production was slow and could not scale to personalization goals; the study itself does not say it. Trim pass 9 Nov 2026 (his \"color\" rule): tacked-on payoffs, invented detail and the morning-to-evening closing line cut; stand, abstract and chapter 06 are his picks.",
    "rest": "more",
    "lines": {
     "Retail marketing runs on cycles": "drop",
     "Four months in, the Marketing OS": "drop",
     "It now reads the market and the customers": "drop",
-    "Competitive intel sat in someone's browser tabs": "Competitive intel sat in someone's browser tabs, brand guidelines in a PDF nobody opened, campaign briefs in email threads, and assets on shared drives with names that drifted every quarter.",
+    "Competitive intel sat in someone's browser tabs": "Competitive intel sat in browser tabs, brand guidelines in a PDF, campaign briefs in email threads, and assets on shared drives.",
     "Sally carries thousands of SKUs": "drop",
     "It has 2,000+ stores": "drop",
     "Tracking competitors was all manual": "drop",
@@ -173,15 +173,13 @@
     "It takes in the brand guidelines, performance history": "drop",
     "Brand Brain works out the strategy": "The AI works out the strategy and writes the brief, then the team approves it",
     "The newest app in the portal": "more",
-    "The Approve button writes": {
-     "more": "The Approve button writes production requests into the same queue the team uses, so a play they like becomes work in one click."
-    },
+    "The Approve button writes": "drop",
     "I built the whole Marketing OS": "drop",
     "The team needed two things from the old library": "more",
     "AI tags every image on upload": "drop",
     "The right asset comes up in search": "drop",
     "Every tool in the Utilities Marketplace": {
-     "more": "Click a card and the tool loads inline, without onboarding, a separate login or an IT ticket. The marketplace grows every month as the team finds the next thing worth automating."
+     "more": "Click a card and the tool loads inline, without onboarding, a separate login or an IT ticket."
     },
     "Each tool is hosted separately": "drop",
     "Exec Deck Builder": "drop",
@@ -194,7 +192,7 @@
     "I designed, engineered, and deployed all six": "drop",
     "The Marketing OS uses five AI providers": "drop",
     "Nothing sits between the code": "drop",
-    "Every app in the Marketing OS shares data": "A market signal caught in the morning can be a proposed campaign by the afternoon and a production request by the end of the day.",
+    "Every app in the Marketing OS shares data": "drop",
     "The people at Sally call": "keep"
    },
    "moreTitle": {
@@ -204,7 +202,7 @@
     "Jim now proposes campaigns": "Pass, the second model, and the first live scan",
     "Sally's old asset library": "Tagging, studio photography, search, vendors, workflow, files",
     "Ten tools each handle a job": "How a tool gets added, and what the tools do",
-    "The team that needed the Marketing OS": "Inside the team, Claude Code, the stack"
+    "The team that needed the Marketing OS": "My workflows, Claude Code, the stack"
    },
    "facts": [
     "Field",
@@ -212,7 +210,8 @@
     "Built"
    ],
    "factSet": {
-    "Field": "Marketing Technology, Enterprise Tools"
+    "Field": "Marketing Technology, Enterprise Tools",
+    "Built": "Six deployed applications: a portal with eight apps, an AI strategist with 21 tools, an asset hub, a store-associate site, a Figma plugin, and a scoreboard"
    },
    "moreTo": "chapters",
    "did": [
@@ -236,16 +235,16 @@
    },
    "decks": {
     "Three AI models watch": "Every signal gets an AI-written read that checks it against the brand and says whether it's worth acting on.",
-    "Jim answers with the context": "It writes the copy and makes the homepage card, and a Figma plugin builds the emails in one press.",
-    "Jim now proposes campaigns": "A play the team likes becomes work in one click, with a request for each channel.",
-    "Sally's old asset library": "AI tags every image on upload, so nobody catalogs anything by hand.",
-    "Ten tools each handle a job": "Every tool was built inside the marketing team and opens in place, with no separate login or IT ticket.",
-    "The team that needed the Marketing OS": "All six are in daily use, and Sally's IT team is now moving them onto the company's own cloud."
+    "Jim answers with the context": "It writes the copy and makes the homepage card, and a Figma plugin builds the emails.",
+    "Jim now proposes campaigns": "Approving a play writes a production request for each channel into the team's queue.",
+    "Sally's old asset library": "AI tags every image when it's uploaded.",
+    "Ten tools each handle a job": "Each tool opens inside the portal, with no separate login.",
+    "The team that needed the Marketing OS": "All six apps are in daily use, and Sally's IT team is now moving them onto the company's own cloud."
    },
-   "stand": "I design, build, and maintain the Sally Beauty Marketing OS from inside the team that uses it. | It's six apps sharing one brain that knows the brand and reads the market, the customers, and the results.",
+   "stand": "I set the AI direction for Sally Beauty's marketing team and built the agent at the center of it. | It holds the brand and the voice, and it does a lot of the thinking and the work across the company.",
    "abs": [
     "Sally ships thousands of assets per month across digital, email, social, and physical stores.",
-    "I rebuilt each of the tools behind that work with AI and connected them into a single pipeline. Competitive intelligence feeds strategy, strategy produces briefs, briefs connect to assets, assets flow to stores, and purchase data feeds back into the next cycle."
+    "The agent works with the team as a partner: it reads the market, plans campaigns, writes the copy, builds the digital assets and the store signs, and checks the work before a person signs off."
    ],
    "chapters": {
     "Three AI models watch": {
@@ -261,15 +260,12 @@
     "Jim answers with the context": {
      "t": "AI trained on Sally's brand writes, designs and codes campaigns,",
      "g": "saving 40 hours a week across teams",
-     "p": [
-      "It answers with the context a new hire takes months to pick up."
-     ],
      "li": [
       "What it knows | the voice guidelines, visual standards, competitive positioning, campaign history and performance data, and a rule set for how it thinks before it answers.",
-      "Claude, the writer | the strategy memos and competitive analyses that go to leadership, written to ship without heavy editing.",
+      "Claude, the writer | writes the strategy memos and competitive analyses that go to leadership.",
       "Gemini, the visual layer | sorts social content, clusters competitor trends and picks up when a rival changes how it merchandises."
      ],
-     "proof": "In the brief builder it flags the gaps in a brief, and one reply from the strategist closes them."
+     "proof": "In the brief builder it flags the gaps in a brief."
     },
     "Jim now proposes campaigns": {
      "t": "AI proposes campaigns on its own,",
@@ -279,16 +275,15 @@
      ],
      "li": [
       "Three to five plays | each names the signal behind it, argues its case and arrives drafted: billboard, email and SMS, with real photography and SKUs.",
-      "A second opinion | a second model critiques every play before anyone sees it, and its verdict rides along so a person decides.",
-      "It learns | Pass dismisses a play with a reason, and the AI learns from that too."
+      "A second opinion | a second model critiques every play before anyone sees it, and a person still decides.",
+      "It learns | when the team passes on a play, they give a reason, and the AI learns from it."
      ],
      "proof": "The first live scan proposed a competitive intercept, a seasonal demand play built on real search volume and a play built around a customer's own words."
     },
     "Sally's old asset library": {
-     "t": "AI finds any asset by what's in it,",
-     "g": "in seconds",
+     "t": "AI finds any asset by what's in it",
      "li": [
-      "What it sees | Claude describes every upload with tags, product category, dominant colors and campaign suggestions, and each correction improves the next round.",
+      "What it sees | Claude describes every upload with tags, product category, dominant colors and campaign suggestions, and learns from each correction.",
       "Studio shots | two AI passes strip a product photo to white and light it like a studio shot, for product pages and social.",
       "Text and pictures | one search runs across documents, product photography and video scenes at once."
      ],
@@ -300,18 +295,18 @@
      "li": [
       "Product page copy | paste a product URL and it audits the page, finds the space in the category no competitor owns and rewrites the copy, then Gemini and Perplexity grade the rewrite.",
       "Social copy | one brief becomes posts for Instagram, TikTok, Facebook and X in about a minute.",
-      "Compliance | creative is checked against the brand guidelines before it ships, catching what used to turn up in legal review weeks after production."
+      "Compliance | creative is checked against the brand guidelines before it ships."
      ]
     },
     "The team that needed the Marketing OS": {
-     "t": "I built the entire system on my own in about four months,",
-     "g": "with AI as the engineering partner",
+     "t": "I set the strategy for the agent and build it,",
+     "g": "and now I'm planning how agents like this one could work for the rest of the company",
      "li": [
-      "From inside the team | I use these workflows every day, so there was no requirements document, and fixes went from months to days.",
+      "My own workflows | I use them every day, so there was no requirements document.",
       "Claude Code | I describe what a tool should do, read the code it writes, test it against the team's real workflows and deploy.",
-      "Five AI providers | Claude for reasoning and copy, Gemini for research, Perplexity for live search, GPT-Image-2 for photography and a vision model for video, each routed to what it does best."
+      "Five AI providers | Claude for reasoning and copy, Gemini for research, Perplexity for live search, GPT-Image-2 for photography and a vision model for video."
      ],
-     "proof": "The judgment calls are still mine; the AI handles the part that used to be slow, turning a clear description into working code."
+     "proof": "The judgment calls are still mine, and the AI writes the code."
     }
    },
    "captions": {

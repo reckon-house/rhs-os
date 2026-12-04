@@ -1,0 +1,73 @@
+/* TN-LOUD (31 Oct 2026, the Size lane): the live page with more scale
+   difference, so it reads at two distances: the few big things (the six
+   words, the four lead figures, the years, the lead names) a size up and
+   in bold, and everything you read up close (sentences, lists, labels,
+   counts) a step smaller and quieter.
+
+   Knob: live → tune
+   six words .e.el .t ............ 26px (fitE's cap) → fitted to the column with the cap at 34 (28px at 1512, 31.25 at 1920; "Campaigns" binds); 600 → 700
+   six words' count .cnt ......... 9px → 8.5px (its lift follows the new size)
+   .e.el padding-bottom .......... 19px → 22px (its lit box --bb 14 → 17, the same 5px under the sentence)
+   .e.el .dk margin-top .......... 10px → 9px
+   sentences .e .dk .............. 12px / 1.45 → 11px / 1.4
+   lead names .e.ef .t ........... 22px (fitFeat, bound by "personalization") → 22px; 600 → 700
+   lead cards .kk.caps ........... 11px 600 → 10px 600; margin-bottom 9 → 8
+   lead cards .cr.caps ........... 11px 500 → 10px 500; margin-top 7 → 6
+   lead cards .dk margin-top ..... 8px → 7px
+   the list size #idx ............ 11px → 10.5px (work rows, credits, runs, tool rows)
+   work rows .wn ................. 9.5px → 9px;  .cr kind lines 9.5px → 9px; .e.ew padding-bottom 7 → 8 (--bb 5 → 6)
+   years .e.ey .t ................ 21px 600 / 1.08 → 24px 700 / 1.0; gap to the pips 9 → 10
+   about titles .e.ea .t ......... 12.5px → 12px; .e.ea padding-bottom 13 → 14 (--bb 10 → 11)
+   reel titles .e.ereel .t ....... 17px → 18px (700 stays)
+   figures .e.efig .fn ........... 34px 600 → 42px 700 ("minutes" fits to 44.9 at 700)
+   figures' unit .fu ............. 12.5px → 12px
+   figure to figure .............. 24px (unchanged)
+   lead capabilities .e.ecap ..... 15px → 14px (600 stays); .cnt 9px → 8.5px
+   tool counts .etool .cnt ....... 10px → 9.5px; .e.etool padding-bottom 10 → 8 (--bb 7 → 5)
+   credits .ecrd ................. 11px → 10.5px (the list size); padding 0.55em 0 0.6em → 0.5em 0 0.55em
+   section labels h2.eh .......... 11px → 10px (600 stays)
+   runs .erun .................... 11px 500 / 1.5 → 10.5px 500 / 1.5
+   mark #mark, gutters, section gap, pictures: unchanged
+
+   Next: the six words fitted one by one (Apps would reach 60px) if he wants
+   the far layer louder still; the near layer another half step down
+   (lists 10, sentences 10.5) once it is seen on his glass; the lead names
+   free of fitFeat's word-fit so they could step to 24 and wrap. */
+
+/* ── the far layer: bigger and bold ── */
+html[data-mod="tn-loud"] #idx .e.el .nr,
+html[data-mod="tn-loud"] #idx .e.el .t { font-size: var(--tn-fl, 28px); }
+html[data-mod="tn-loud"] #idx .e.el .t { font-weight: 700; }
+html[data-mod="tn-loud"] #idx .e.el .nr .cnt { --cn: 8.5px; top: calc((var(--tn-fl, 28px) - var(--cn)) * -0.7); }
+html[data-mod="tn-loud"] #idx .e.el { padding-bottom: 22px; --bb: 17px; }
+html[data-mod="tn-loud"] #idx .e.el .dk { margin-top: 9px; }
+
+html[data-mod="tn-loud"] #idx .e.ef .t { font-weight: 700; }
+html[data-mod="tn-loud"] #idx .e.ef .kk { margin-bottom: 8px; }
+html[data-mod="tn-loud"] #idx .e.ef .nr + .dk { margin-top: 7px; }
+html[data-mod="tn-loud"] #idx .e.ef .cr { margin-top: 6px; }
+
+html[data-mod="tn-loud"] #idx .e.ey { gap: 10px; }
+html[data-mod="tn-loud"] #idx .e.ey .t { font-size: 24px; font-weight: 700; line-height: 1; }
+
+html[data-mod="tn-loud"] #idx .e.efig .fn { font-size: 42px; font-weight: 700; }
+html[data-mod="tn-loud"] #idx .e.efig .fu { font-size: 12px; }
+
+html[data-mod="tn-loud"] #idx .e.ereel .t { font-size: 18px; }
+
+/* ── the near layer: a step smaller and quieter ── */
+html[data-mod="tn-loud"] #idx { font-size: 10.5px; }
+html[data-mod="tn-loud"] #idx .e .dk { font-size: 11px; line-height: 1.4; }
+html[data-mod="tn-loud"] #idx .grp h2.eh,
+html[data-mod="tn-loud"] #idx .e .kk.caps,
+html[data-mod="tn-loud"] #idx .e .cr.caps { font-size: 10px; }
+html[data-mod="tn-loud"] #idx .e .wn { font-size: 9px; }
+html[data-mod="tn-loud"] #idx .e.ew .cr { font-size: 9px; }
+html[data-mod="tn-loud"] #idx .e.ew { padding-bottom: 8px; --bb: 6px; }
+html[data-mod="tn-loud"] #idx .e.ecap.ecrd { padding: 0.5em 0 0.55em; }
+html[data-mod="tn-loud"] #idx .e.ea:not(.ereel) .t { font-size: 12px; }
+html[data-mod="tn-loud"] #idx .e.ea { padding-bottom: 14px; --bb: 11px; }
+html[data-mod="tn-loud"] #idx .e.ecap:not(.ecrd) { font-size: 14px; }
+html[data-mod="tn-loud"] #idx .e.ecap .cnt { font-size: 8.5px; }
+html[data-mod="tn-loud"] #idx .e.etool .cnt { font-size: 9.5px; }
+html[data-mod="tn-loud"] #idx .e.etool { padding-bottom: 8px; --bb: 5px; }

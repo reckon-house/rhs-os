@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-text="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cover concepts · Fable's set</title>
+<!-- ── THE COVER'S REEL, SIX MORE WAYS (16 Oct 2026) ────────────────────
+     His ask, after the first reel ran (cuts, wipes, rises, slides and a
+     burn, crossref2.js CVR): "something about it still isnt QUITE right
+     ... i do think it's a nice surprise and delight to use the space ...
+     a bit more of a sizzle maybe?" and "can we have Fable do some options
+     as well? i want to see how far and something interesting we can do".
+
+     The other set works the transitions between pictures. This set works
+     the picture's own shape in the field: what is on the black while the
+     pictures run, and how the black comes back. Six, each a different
+     idea rather than a different cut:
+
+       Tunnel        each picture opens inside the last and grows to fill
+                     the field, the camera moving forward through the work
+       Contact sheet the field fills tile by tile, one tile opens to full
+                     size, the sheet goes dark again
+       Columns       four columns on their own beats, then all four land
+                     on slices of one picture
+       The word      the line's name set large, the pictures cutting
+                     inside its letters, then the letters open
+       Press         a picture arrives as three ink plates out of register
+                     and snaps into register; the last comes apart
+       Drum          the pictures as a strip that spins, blurs and brakes
+                     onto one, twice, then spins into black
+       Inset         from his reel reference (Massive Assembly): small
+                     pictures in the black with their names between, four
+                     a second, one opens to the field, a burst, a stutter
+
+       Uber reel     his "mix it all" ask: scenes in the reel's rhythm,
+                     the concepts on a few pictures each, with app clips,
+                     numbers, a logo, a pattern, a project's own face,
+                     colour floods and a stutter, from the whole index
+
+       The window     his "common thread" question: one rectangle in the
+                     black that everything comes through, and the
+                     statement's brand, product, place as three acts
+
+     Two tempos, after that reference: even, each concept's own beats as
+     first built, and the reel's, burst and hold (three pictures at
+     170 ms, one held two seconds, two more, the last held, out). Inset
+     is the reel's tempo whatever the switch says.
+
+     The black field at the right stands exactly where crossref2 sets it
+     (the site's margin, the 4px corner, his line and the statement over
+     it), with the same pictures the reel uses: a line's studies' top
+     pictures, opaque and 2400px or wider, read from fragments.js. The
+     left half is the list: a concept, a line, the hold, the text on or
+     off, the tempo, replay. Keys: 1 to 9, space, the arrows, t, r. The
+     address keeps the choice (?c=press&line=interiors&tempo=reel&hold=1).
+
+     Cut thirteen, the issue (11 Nov 2026, ?c=uber13&line=all&tempo=reel):
+     an open test of the film's editorial look. Cut twelve's chapters and
+     its way over the index, the pages between set as a magazine's: its
+     own contents, a numeral for each chapter's count, plates with
+     captions on the page's margin, a sheet with a wire, the line's
+     projects as a run of names, a proof, the apps' marks on paper. The
+     statement's ground at the foot is kept clear. Its take is uber13-1
+     in the review room (cover-fable-review.html#uber13-1). Cuts one to
+     twelve are as they were.
+
+     Nothing here touches crossref2.js. The concept he picks is ported
+     there by hand, into CVR, as a ?cvx= mode or in place of them. -->
+<link rel="stylesheet" href="/lab/density/density.css">
+<link rel="stylesheet" href="/lab/cover-fable/fable.css">
+</head>
+<body>
+<a id="mark" class="mark" href="/">Reckon<i>*</i>House</a>
+<nav id="idx" aria-label="The concepts">
+  <div class="grp">
+    <h2 class="eh">Cover concepts <b id="cnt"></b></h2>
+    <div class="cs" id="cs"></div>
+  </div>
+  <div class="grp ctl" id="lines"></div>
+  <div class="grp ctl" id="ctl"></div>
+  <div class="now" id="now"></div>
+</nav>
+<div id="field">
+  <div class="cvr" id="cvr"></div>
+  <div class="cvr-n" id="cvr-n"></div>
+</div>
+<div id="say"></div>
+<!-- the filters the press and the drum use: one channel of a picture at
+     a time, and a blur along one axis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="fR" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="fG" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="fB" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="mbl" x="0" y="-20%" width="100%" height="140%"><feGaussianBlur id="mblur" stdDeviation="0 0"/></filter>
+  </defs>
+</svg>
+<script src="/lab/density/fragments.js"></script>
+<script src="/lab/cover-fable/fable.js"></script>
+</body>
+</html>

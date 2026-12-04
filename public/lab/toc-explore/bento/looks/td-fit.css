@@ -1,0 +1,26 @@
+/* Transit x Dots on narrower desks (15 Nov 2026, his "let's try it! if we need to stack things in the same card we
+   can...and equalizer could flip to the bottom below the words and maybe point down vs up?"). The 1512 and wider
+   desk is unchanged. Type that has to fit its card is sized from the card's own width (container units); the grid
+   and the card heights change at two window widths. */
+html[data-look="td"] .tile { container-type: inline-size; }
+html[data-look="td"] .dt-huge { font-size: min(122px, 22.5cqw); }
+html[data-look="td"] .td-yr .stk-i { font-size: min(40px, 23cqw); }
+html[data-look="td"] .dt-tools .tl { font-size: min(22px, 12.6cqw); }
+
+/* 1200 to 1439: What I Make stacks, the equalizer under the words, hanging down from its bullets; the cards on the
+   third row widen (Capabilities takes the row, Tools and Worked With share the next) */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  html[data-look="td"] .tile[data-g="lines"], html[data-look="td"] .tile[data-g="figures"] { --h: 336px; }
+  html[data-look="td"] .tile[data-g="capabilities"] { --c: 4; }
+  html[data-look="td"] .tile[data-g="tools"], html[data-look="td"] .tile[data-g="credits"] { --c: 2; }
+  .td-lines { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 14px; align-items: start; }
+  .td-eq { align-items: flex-start; justify-content: space-between; padding: 0 2px; }
+  .td-c .bu { order: -1; }
+  .td-col { background-position: 0 0; }
+  .td-col b { top: 0; bottom: auto; background-position: 0 0; }
+}
+/* under 1200: two columns; the wide cards take the row, Years sits beside Tools, Worked With takes a row */
+@media (max-width: 1199px) {
+  html[data-look="td"] .bx { --cols: 2; }
+  html[data-look="td"] .tile[data-g="credits"] { --c: 2; }
+}

@@ -1,0 +1,151 @@
+/* mo-bleed "Bleeds": six plates on the studies' colours, the discipline word
+   across the picture, the lists in the rooms' statement type. Avenir Next
+   only for words; Bodoni Moda only for the big counts. */
+:root { --grey: rgba(0, 0, 0, 0.42); --hair: rgba(0, 0, 0, 0.13); --stg-wire: rgba(0, 0, 0, 0.42);
+  --didone: 'Bodoni Moda', serif; --m: 34px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+.toc { padding: 0 0 160px; background: #fff; font-feature-settings: "kern"; }
+.e { cursor: default; }
+sup { font-size: 10px; font-weight: 500; vertical-align: top; position: relative; top: 0.25em; margin-left: 0.18em; color: var(--grey); line-height: 1; letter-spacing: 0; }
+.mark { padding: 22px var(--m) 0; font-size: 13px; font-weight: 600; }
+
+/* the opening: the byline, then the statement in ink and grey (the rooms' two tones) */
+.lead { padding: 96px var(--m) 0; }
+.lead .by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: 36px; font-size: 12px; font-weight: 600; }
+.lead .by .b0 { color: var(--grey); }
+.lead .by .b1, .lead .by .b2 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lead .say { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; text-wrap: pretty; }
+.lead .say .gr { color: var(--grey); }
+
+/* a section of the list: label, the count as a light Bodoni numeral, the list */
+.ls { padding: 120px var(--m) 0; }
+.lh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 40px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.lh .no { font-weight: 500; letter-spacing: 0.04em; color: var(--grey); }
+.lh .ct { font-family: var(--didone); font-weight: 400; font-size: 120px; line-height: 0.75; letter-spacing: -0.03em; color: rgba(0, 0, 0, 0.18); margin-left: auto; transform: translateY(0.1em); }
+
+/* Selected work: six rows, the picture at one height, the words beside it */
+.sel { padding-top: 90px; }
+.sel .lh { margin-bottom: 26px; }
+.feats { border-top: 1px solid var(--ink); }
+.ft { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 28px; padding: 18px 0 20px; border-bottom: 1px solid var(--hair); cursor: pointer; }
+.fp { margin: 0; height: 100px; overflow: hidden; }
+.fp img { width: 100%; height: 100%; object-fit: cover; }
+.fk { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); margin-bottom: 6px; }
+.ft-t { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+.ft-s { margin: 6px 0 6px; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--grey); max-width: 34em; }
+.fc { font-size: 11px; font-weight: 600; }
+
+/* a plate: the stage holds the half for a screen while the section runs on
+   past it, so the picture (slow) and the word (fast) part company */
+.plate { position: relative; height: 140vh; background: var(--fill); color: #000; view-timeline-name: --pl; }
+.plate.dark { color: #fff; }
+.plate .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.plate .pn { position: absolute; left: var(--m); top: 24px; z-index: 2; pointer-events: none; display: flex; flex-direction: column; gap: 10px; }
+.plate .pn .no { font-size: 12px; font-weight: 600; }
+.plate .pn .ct { font-family: var(--didone); font-weight: 400; font-size: 150px; line-height: 0.75; letter-spacing: -0.04em; opacity: 0.4; }
+.plate .pic { position: absolute; left: 0; right: 0; top: 50%; margin: 0; aspect-ratio: var(--ar); translate: 0 -50%;
+  animation: drift linear both; animation-timeline: --pl; animation-range: entry 0% exit 100%; }
+.plate .pic img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes drift { from { transform: translateY(8vh); } to { transform: translateY(-8vh); } }
+/* the lead's name and kind in black highlight bars over the picture */
+.bars { position: absolute; left: var(--m); top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.bar { display: inline-block; padding: 5px 9px 6px; background: #000; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; line-height: 1.1; }
+.bar.k { font-weight: 500; }
+/* the discipline word: huge, fitted to the measure, crossing the picture's foot */
+.plate .word { position: absolute; left: var(--m); bottom: 16vh; z-index: 2; margin-left: -0.04em; font-size: var(--hw, 120px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.86; white-space: nowrap;
+  animation: rise linear both; animation-timeline: --pl; animation-range: entry 0% exit 100%; }
+@keyframes rise { from { transform: translateY(34vh); } to { transform: translateY(-34vh); } }
+.plate .sent { position: absolute; right: var(--m); bottom: 28px; z-index: 2; margin: 0; max-width: 17em; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: right; }
+/* the plate lands: its bars and sentence settle in */
+.plate .bars, .plate .sent, .plate .pn { opacity: 0; transition: opacity 0.6s ease, translate 0.9s var(--ease); translate: 0 14px; }
+.plate.in .bars, .plate.in .sent, .plate.in .pn { opacity: 1; translate: 0 0; }
+.plate.in .bars { transition-delay: 0.15s; }
+.plate.in .sent { transition-delay: 0.3s; }
+
+/* the lists, in the rooms' statement type */
+.rows { border-top: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 20px; align-items: baseline; padding: 11px 0 13px; border-bottom: 1px solid var(--hair); }
+.row .ri { grid-column: 1; font-size: 10.5px; font-weight: 600; color: var(--grey); }
+.row .rt { grid-column: 2; font-size: 34px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.row .rk { grid-column: 2; font-size: 13px; font-weight: 500; color: var(--grey); margin-top: 3px; }
+.row .ry { grid-column: 3; grid-row: 1 / span 2; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.run { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.22; text-wrap: pretty; }
+.run .e { display: inline-block; white-space: nowrap; margin-right: 0.5em; }
+.r-figs, .r-caps, .r-tools { font-size: 24px; }
+.r-caps { max-width: 24em; }
+.r-years { font-size: 72px; letter-spacing: -0.05em; line-height: 1; }
+.r-years .e { margin-right: 0.45em; }
+.r-years b { font-weight: 600; }
+.r-years sup { font-size: 11px; top: 0.3em; }
+.r-cred { font-size: 34px; letter-spacing: -0.035em; }
+.fn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 44px; max-width: 600px; font-size: 13px; line-height: 1.45; }
+.fn .e { display: block; font-weight: 600; margin-bottom: 3px; }
+.fn p { margin: 0; color: var(--grey); font-weight: 500; }
+.abouts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 32px; }
+.abouts > div:first-child { grid-column: 1 / -1; max-width: 26em; }
+.abouts .e { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+.abouts p { margin: 8px 0 0; font-size: 13px; font-weight: 500; line-height: 1.45; color: var(--grey); max-width: 30em; }
+/* a list lands: the rule draws across and the rows follow */
+.ls .rows, .ls .feats { transform-origin: 0 0; transition: none; }
+.ls:not(.in) .lh .ct { opacity: 0; }
+.ls .lh .ct { transition: opacity 0.9s ease 0.1s; }
+
+/* the cursor preview over Work */
+.peek { position: fixed; left: 0; top: 0; z-index: 30; width: 200px; aspect-ratio: var(--ar, 3 / 2); pointer-events: none; opacity: 0; transition: opacity 0.2s ease; will-change: transform; }
+.peek.on { opacity: 1; }
+.peek img { width: 100%; height: 100%; object-fit: cover; background: #eee; }
+.work { position: relative; }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink */
+.xr [data-key], .xr .fn p, .xr .abouts p, .xr .row .rk, .xr .row .ry, .xr .ft-s, .xr .fc, .xr .fk { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self), .xr .fn p, .xr .abouts p, .xr .row .rk, .xr .row .ry, .xr .ft-s, .xr .fc, .xr .fk { opacity: 0.18; }
+.xr :is(.fn > div, .abouts > div, .row, .ft):has(.xr-hit, .xr-self) > :not([data-key]), .xr .ft:has(.xr-hit, .xr-self) .ftx > * { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.1em; }
+.xr .plate .pic.xr-self, .xr .fp.xr-self { text-decoration: none; }
+.xr .plate .word.xr-self, .xr .plate .word.xr-hit { text-decoration: none; }
+.xr .plate .bar.xr-self { text-decoration: underline; }
+.xr .plate .pic, .xr .fp { transition: opacity 0.22s ease; }
+.xr .plate .pic:not(:has(.xr-self, .xr-hit)), .xr .fp:not(.xr-self):not(.xr-hit) { opacity: 0.18; }
+
+/* the right side: the rooms' huge name, the two-tone sentence, the count in Bodoni */
+.cover .stg { padding: 26px 32px 30px; display: flex; flex-direction: column; }
+.stg-k { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0; }
+.stg-hd { display: block; margin: 140px 0 0; padding: 0; }
+.stg-t { font-size: clamp(22px, 2vw, 30px); font-weight: 600; max-width: 22em; line-height: 1.18; letter-spacing: -0.03em; }
+.stg-n { display: block; font-size: clamp(48px, 5vw, 76px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.9; margin-bottom: 24px; margin-left: -0.04em; }
+.stg-s { display: block; color: var(--grey); font-weight: 600; }
+.stg-c { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0; margin-top: 28px; display: flex; align-items: baseline; gap: 12px; }
+.stg-c b { font-family: var(--didone); font-weight: 400; font-size: clamp(60px, 6vw, 96px); line-height: 0.8; letter-spacing: -0.03em; color: rgba(0, 0, 0, 0.3); }
+.stg-pics { margin-top: auto; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 11px; margin-top: 7px; gap: 6px; }
+
+/* the flip: the index on the right, the gutter at its left; plates mirror */
+html[data-flip] .mark, html[data-flip] .lead, html[data-flip] .lh, html[data-flip] .run, html[data-flip] .abouts { text-align: right; }
+html[data-flip] .lead .by { justify-content: flex-end; }
+html[data-flip] .lead .say { margin-left: auto; }
+html[data-flip] .lh { flex-direction: row-reverse; }
+html[data-flip] .lh .ct { margin-left: 0; margin-right: auto; }
+html[data-flip] .plate .pn { left: auto; right: var(--m); align-items: flex-end; }
+html[data-flip] .bars { left: auto; right: var(--m); align-items: flex-end; }
+html[data-flip] .plate .word { left: auto; right: var(--m); margin-left: 0; margin-right: -0.04em; }
+html[data-flip] .plate .sent { right: auto; left: var(--m); text-align: left; }
+html[data-flip] .ft { grid-template-columns: minmax(0, 1fr) 150px; }
+html[data-flip] .ft .fp { grid-column: 2; grid-row: 1; }
+html[data-flip] .ft .ftx { grid-column: 1; grid-row: 1; text-align: right; }
+html[data-flip] .ft-s { margin-left: auto; }
+html[data-flip] .row { direction: rtl; }
+html[data-flip] .row > * { direction: ltr; text-align: right; }
+html[data-flip] .r-caps, html[data-flip] .fn, html[data-flip] .abouts > div:first-child { margin-left: auto; }
+html[data-flip] .fn { text-align: right; }
+html[data-flip] .abouts p { margin-left: auto; }
+html[data-flip] .run .e { margin-right: 0; margin-left: 0.5em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plate .pic, .plate .word { animation: none; }
+  .plate .bars, .plate .sent, .plate .pn, .ls .lh .ct { opacity: 1; translate: none; transition: none; }
+  .peek, .xr [data-key], .cover .stg { transition: none; }
+}
+
+/* the cover keeps only its black: its words open the index (Count II, 8 Nov 2026) */
+.cover > .cv-head, .cover > .cv-foot { display: none; }

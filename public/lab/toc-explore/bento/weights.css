@@ -1,0 +1,8 @@
+/* One step lighter, across the board (15 Nov 2026, his "let's move the heavy/bold weights to bold/semi bold. can we do
+   that across the board on these super heavy fonts?"). Avenir Next's faces are re-pointed: what the styles ask for at
+   700 (Bold) draws in DemiBold, and 800 and 900 (Heavy) draw in Bold. Regular, Medium and DemiBold stay as they are.
+   Loaded after frame.css (the bento) or density.css (the homepage), so these rules win; ?weight=full, or Lighter on
+   the deck, leaves it out. */
+@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-DemiBold.woff2') format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Bold.woff2') format('woff2'); font-weight: 800; font-display: block; }
+@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Bold.woff2') format('woff2'); font-weight: 900; font-display: block; }

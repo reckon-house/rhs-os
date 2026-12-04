@@ -1,0 +1,12 @@
+# Kept off Vercel (4 Dec 2026, the bento homepage deploy). Vercel's own defaults
+# (node_modules, .git, .next, .env.local ...) still apply on top of these.
+# every env file, whatever its name; Vercel's env vars live in the dashboard
+.env*
+# the front desk (Ask + booking) is unfinished: its API stays off the live site
+src/app/api/desk
+src/lib/front-desk.ts
+# the cover review room's takes (1.2 GB of lab renders; the homepage film is public/lab/density/cover)
+public/lab/cover-fable/takes
+# macOS AppleDouble files the exFAT drive writes beside everything
+**/._*
+undefined

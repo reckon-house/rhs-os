@@ -1,0 +1,106 @@
+/* TN-PULL (31 Oct 2026, the Rhythm lane, second tune): push-pull between
+   pictures and words, pulled the pictures' way. Every lead study's frame
+   and every reel fills its column as a square, so the six pictures and
+   the four reels are half again as tall as today and carry the page; the
+   words step down a size everywhere and close up around the pictures,
+   so the type reads as the caption to the picture rather than the other
+   way round. The six discipline words a size smaller, the lead titles
+   two sizes smaller, sentences and lists a half-size smaller on tighter
+   leading, labels a size smaller. Same words, same order, same hover.
+
+   Why this way and not the reverse: the six words cannot get bigger
+   (fitE already sets them as large as "Campaigns" lets them in the
+   column, 26px), so words-larger would only be a point or two; pictures
+   taller is a move that reads from across the room.
+
+   knob                                      live             → tune
+   ──────────────────────────────────────────────────────────────────────
+   lead picture ratio (.th.fth)              own, 0.78 to 1.5 → 1:1 (106 to 204px tall → 159)
+   the A.R.C. phone's crop (object-position) 50% 50%          → 50% 22% (the one portrait picture; it is the one that gets smaller)
+   lead picture margin                       2 / 11px         → 0 / 8px
+   reel ratio (sizzle-reel)                  1.4              → 1:1 (113 → 159px)
+   reel picture below (.rl)                  10px             → 8px
+   six words (.e.el .t)                      26px (--fl)      → 22px
+   six words' count lift                     by --fl          → by 22
+   line sentence above / padding-bottom      10 / 19px        → 6 / 14px
+   lead title (.e.ef .t)                     22px (fitted)    → 17px, 1.05, -0.03em
+   lead title above the sentence (.nr + .dk) 8px              → 5px
+   card kicker below (.e.ef .kk)             9px              → 6px
+   card kind line above (.e.ef .cr)          7px              → 5px
+   reel name (.ereel .t)                     17px             → 15px
+   reel margins                              16 / 18px        → 12 / 14px
+   reel sentence above                       6px              → 4px
+   sentences (.e .dk)                        12px / 1.45      → 11px / 1.36
+   index base size (--fs: lists, runs,
+     tools, credits)                         11px             → 10.5px
+   work kind line (.e.ew .cr)                9.5px            → 9px
+   work row padding-bottom                   7px              → 5px
+   runs (.erun) leading                      1.5              → 1.45
+   section labels, kickers, kind lines       11px             → 10px
+   section label below (h2.eh)               14px             → 10px
+   years (.e.ey .t)                          21px             → 18px; pips 6 → 5px
+   figures (.efig .fn / .fu)                 34 / 12.5px      → 30 / 11.5px
+   figure sentence / source above            7 / 7px          → 5 / 5px
+   big figures apart / to the run            24 / 24px        → 20 / 20px
+   lead capabilities (.e.ecap)               15px             → 13.5px; padding 5 → 4px
+   about names (.e.ea .t)                    12.5px           → 11.5px; padding 13 → 10px
+   tools row padding-bottom                  10px             → 8px
+   section gap (.ecol)                       50px             → 44px
+   mark to index (.ixtop)                    26px             → 22px
+
+   Tried and set aside: "at least a square" (a portrait frame keeps its
+   own height, so the phone stays 204px): truer to "pictures larger" for
+   that one card, but it breaks the strip of three equal squares across
+   the top, which is what makes the tune read.
+
+   Next: the pictures a touch wider than the words by letting each frame
+   bleed a quarter-gutter either side (the box highlight already does);
+   lists back to 11 if 10.5 reads too fine on his glass; and the reverse
+   tune for comparison, squarer pictures at 3:2 with the titles at 26. */
+
+/* the pictures: squares that fill the column */
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .th.fth { aspect-ratio: 1 / 1; margin: 0 0 8px; }
+/* the one portrait picture (the A.R.C. phone, 0.78) is cut from nearer its top, so the phone keeps its head */
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .th.fth[data-k="arc"] img { object-position: 50% 22%; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ereel .rl { margin-bottom: 8px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ereel .rl sizzle-reel { aspect-ratio: 1 / 1 !important; }
+
+/* 01 the six words a size down, their sentence closer */
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.el { --fl: 22px; padding-bottom: 14px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.el .dk { margin-top: 6px; }
+
+/* the lead studies: a small bold name under a big picture */
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .kk { margin-bottom: 6px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .t { font-size: 17px !important; line-height: 1.05; letter-spacing: -0.03em; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ef .cr { margin-top: 5px; }
+
+/* the reels the same way */
+html[data-mod="tn-pull"][data-ix="e"] #idx .grp.ec .e.ereel { margin: 12px 0 14px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ereel .t { font-size: 15px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ereel .dk { margin-top: 4px; }
+
+/* the words: sentences, lists, labels a step smaller and tighter */
+html[data-mod="tn-pull"][data-ix="e"] #idx { font-size: 10.5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e .dk { font-size: 11px; line-height: 1.36; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .grp h2.eh, html[data-mod="tn-pull"][data-ix="e"] #idx .e .kk.caps, html[data-mod="tn-pull"][data-ix="e"] #idx .e .cr.caps { font-size: 10px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .grp h2.eh { margin-bottom: 10px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ew { padding-bottom: 5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ew .cr { font-size: 9px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .erun { line-height: 1.45; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ey .t { font-size: 18px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ey .pips i { width: 5px; height: 5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.efig .fn { font-size: 30px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.efig .fu { font-size: 11.5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.efig .dk { margin-top: 5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.efig .cr { margin-top: 5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.efig + .e.efig { margin-top: 20px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .ebig { margin-bottom: 20px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 13.5px; padding-bottom: 4px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 10px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 11.5px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .e.etool { padding-bottom: 8px; }
+
+/* the air between sections and under the mark, a step closer */
+html[data-mod="tn-pull"][data-ix="e"] #idx .ecol { gap: 44px; }
+html[data-mod="tn-pull"][data-ix="e"] #idx .ixtop { margin-bottom: 22px; }

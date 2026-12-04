@@ -1,0 +1,9 @@
+/* Extra faces for round four (29 Oct 2026, BRIEF-5.md): a Didone for the fashion house,
+   a warm serif for the Anthropic designer, two condensed grotesques for Nike. Google Fonts, OFL,
+   latin subsets. Lab only. Load after frame.css: <link rel="stylesheet" href="../kit/fonts.css"> */
+@font-face { font-family: 'Bodoni Moda'; src: url('fonts/bodoni-moda-italic.woff2') format('woff2'); font-weight: 400 900; font-style: italic; font-display: block; }
+@font-face { font-family: 'Bodoni Moda'; src: url('fonts/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Newsreader'; src: url('fonts/newsreader-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: block; }
+@font-face { font-family: 'Newsreader'; src: url('fonts/newsreader.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: block; }
+@font-face { font-family: 'Anton'; src: url('fonts/anton.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Oswald'; src: url('fonts/oswald.woff2') format('woff2'); font-weight: 200 700; font-style: normal; font-display: block; }

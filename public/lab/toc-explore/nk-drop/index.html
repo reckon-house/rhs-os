@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOC · nk-drop · the wall</title>
+<!--
+  nk-drop, "The wall": what a designer at Nike would make of the index (29 Oct 2026, BRIEF-5.md).
+
+  The idea. Pick a hero and make the rest support it. The statement cut to its shortest and set as big
+  as the half allows (DESIGN ACROSS BRAND, PRODUCT AND PLACE. on two lines that fill the measure), then
+  his numbers as an athlete's stat line (18 years, 31 projects, 63 capabilities, 41 tools, 2,000+
+  stores, $3M saved, ~8 hours), then the newest work as the drop: 2026, Sally design system and Faux
+  Reel, big on Nike grey. The six disciplines are the sports, each a full-bleed lead picture with the
+  word and its count on it and the lead study named under it; Work is a product wall, five across, the
+  other 23 newest first, a picture near 3:2 filling its tile and any other shape sitting on the grey as a
+  product does, title and year under each, with the 14 years as a rail of chips over it; the long sets
+  (about, capabilities, tools, credits, figures) are the black block at the foot, as Nike's footer is.
+  Motion on everything, quietly engineered: the shout slides up on load, the four counts run up like a
+  scoreboard (600ms), every tile reveals on scroll (12px and a fade, 300ms, once, a 40ms stagger across
+  the row), and the hover is a punch: the related go full black and scale 1.02, everything else drops to
+  30% in 150ms, the rested picture swaps to its second picture. No wires. prefers-reduced-motion: nothing
+  moves, everything still lights.
+
+  What got calmer. One shout and one grammar for pictures replace six type sizes and five section
+  grammars; the grey sentences are gone from the disciplines and the cards (the about sentences stay,
+  one of them as the manifesto); no superscripts, pips, leaders, meters, boxes or hairlines; the long
+  runs sit in one black block instead of being sprinkled through four columns; the masonry is gone, so
+  every row lines up across the half.
+
+  How density was kept. All 233 entries are here and every one is a hover target: 6 disciplines as the
+  sports, 31 studies (2 in the drop, 6 as the sports' leads, 23 on the wall), 14 years as the rail,
+  5 about, 60 figures, 63 capabilities, 41 tools, 13 credits in the black block, and the stat line adds
+  seven targets on top (the four counts are synthetic keys that rest on the whole wall). Pictures: all 31
+  studies' lead pictures, their second pictures on rest.
+
+  What I broke and why the house would. Avenir Next only: Anton and Oswald 700 in uppercase for the shout,
+  the numerals, the heads, the chips and the sports' words, because Nike speaks in condensed caps and a
+  wall needs a voice that carries (his "looks like nike/futura" is the point of this lane); Avenir Next
+  keeps every small word. Curved wires: none; Nike never draws hairlines, the relation is shown by what
+  stays black and what drops away. Grey box highlight: the hover is a punch instead, and one accent,
+  volt #CDFF00, sits only on the entry you are resting on (a highlight behind its name, a volt chip, a
+  volt word on a sport tile). No colour per discipline: kept; black, white and #F5F5F5 carry the wall.
+  Calm: traded for energy, on purpose. Copy: the site's words only; "saved" under $3M is from its own
+  sentence, "projects" from the statement.
+
+  What I'd try next. Video on rest for the drop (the real site has the Faux Reel sizzle component and
+  the reels; here the rest swaps pic for pic2). The sports as a horizontal rail at 1920 so the wall
+  starts higher. A volt progress bar in the head that fills as the wall scrolls. A dark mode of the wall.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<link rel="stylesheet" href="nk.css">
+</head>
+<body>
+<nav class="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="nk.js"></script>
+</body>
+</html>

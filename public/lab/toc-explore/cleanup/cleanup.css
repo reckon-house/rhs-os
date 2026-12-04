@@ -1,0 +1,107 @@
+/* ════════════════════════════════════════════════════════════════════
+   THE TOC, CLEANED UP (29 Oct 2026, his "what would it look like if we
+   just did a clean up of the design that's there? same approach just
+   maybe a cleaner version?"). Not a new idea: E as it stands, with the
+   same sections, cards, reels, counts, box highlight and wires, set more
+   quietly. Loaded after crossref2.css by the lab copy of the homepage
+   (lab/toc-explore/cleanup/index.html), which sets html[data-clean]:
+
+     1, tidy:  one type scale and one rhythm. Ten sizes become four
+               (26 for the six lines and the figures, 16 for every name
+               under a picture and the years, 12 for sentences, 11 for
+               labels and lists), one weight for every big word, every
+               picture at one shape, the air between things on one step.
+     2, clean: tidy, plus fewer marks: the cell grid's rules off (the
+               column rules stay), the work list without its leaders,
+               the tools' bars as hairlines, the years' dots smaller,
+               the highlight a shade lighter.
+
+   His standing calls are kept: title-case labels, no number labels,
+   counts locked up with their names, no rules under section labels, the
+   box highlight, the reels, Avenir Next.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. one scale ── */
+/* figures at the lines' size, so the index has one display size */
+html[data-clean][data-ix="e"] #idx .e.efig .fn { font-size: 26px; letter-spacing: -0.045em; }
+html[data-clean][data-ix="e"] #idx .e.efig .fu { font-size: 12px; font-weight: 600; }
+/* every name under a picture at one size and weight: the lead studies
+   (fitted 22 to 26px today, each line a different size) and the reels */
+html[data-clean][data-ix="e"] #idx .e.ef .t,
+html[data-clean][data-ix="e"] #idx .e.ereel .t { font-size: 16px !important; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+/* the years a step down from the lines, so they read as a list and not
+   as a second set of headlines */
+html[data-clean][data-ix="e"] #idx .e.ey .t { font-size: 16px; letter-spacing: -0.025em; line-height: 1.25; }
+/* the five lead capabilities at the names' size */
+html[data-clean][data-ix="e"] #idx .e.ecap:not(.ecrd) { font-size: 16px; letter-spacing: -0.025em; line-height: 1.25; }
+/* About's names at the sentence size, demi */
+html[data-clean][data-ix="e"] #idx .e.ea:not(.ereel) .t { font-size: 12px; letter-spacing: -0.01em; }
+/* the work list at the label size throughout, its kind line a half step
+   under, both on one leading */
+html[data-clean][data-ix="e"] #idx .e.ew .er { font-size: 11px; }
+html[data-clean][data-ix="e"] #idx .e.ew .cr { font-size: 10px; line-height: 1.3; margin-top: 1px; margin-left: 0; }
+/* sentences: one size, one grey, one leading */
+html[data-clean][data-ix="e"] #idx .e .dk { font-size: 12px; line-height: 1.42; }
+/* a source under a figure as its credit, in the label grey */
+html[data-clean][data-ix="e"] #idx .e.efig .cr { font-size: 11px; font-weight: 500; }
+
+/* ── 2. one shape for every picture ── */
+/* the lead studies' pictures came in five shapes (0.78 to 1.5), which is
+   most of why the four columns never line up; all at 3:2 now, cropped
+   from the middle, the phone's screen kept */
+html[data-clean][data-ix="e"] #idx .e.ef .th.fth { aspect-ratio: 3 / 2 !important; }
+html[data-clean][data-ix="e"] #idx .e.ef .th.fth[data-k="arc"] img { object-position: 50% 42%; }
+html[data-clean][data-ix="e"] #idx .e.ereel sizzle-reel { aspect-ratio: 3 / 2 !important; }
+
+/* ── 3. one rhythm (8px steps) ── */
+html[data-clean][data-ix="e"] .ecol { gap: 48px; }
+html[data-clean][data-ix="e"] .ecol > .c-feat + .c-feat { margin-top: 0; }
+html[data-clean][data-ix="e"] .grp h2.eh { margin-bottom: 16px; }
+/* a line: its name, then its sentence, then air */
+html[data-clean][data-ix="e"] #idx .e.el { padding-bottom: 16px; }
+html[data-clean][data-ix="e"] #idx .e.el .dk { margin-top: 6px; max-width: 17em; }
+/* a lead study: label, picture, name, sentence, kind, each a step apart */
+html[data-clean][data-ix="e"] #idx .e.ef .kk { margin-bottom: 8px; }
+html[data-clean][data-ix="e"] #idx .e.ef .th.fth { margin: 0 0 12px; }
+html[data-clean][data-ix="e"] #idx .e.ef .nr + .dk { margin-top: 6px; }
+html[data-clean][data-ix="e"] #idx .e.ef .cr { margin-top: 8px; }
+/* a reel the same way */
+html[data-clean][data-ix="e"] #idx .grp.ec .e.ereel { margin: 24px 0; }
+html[data-clean][data-ix="e"] #idx .grp.ec h2.eh + .e.ereel { margin-top: 0; }
+html[data-clean][data-ix="e"] #idx .e.ereel .kk { margin-bottom: 8px; }
+html[data-clean][data-ix="e"] #idx .e.ereel .rl { margin-bottom: 12px; }
+html[data-clean][data-ix="e"] #idx .e.ereel .dk { margin-top: 6px; }
+/* the lists */
+html[data-clean][data-ix="e"] #idx .e.ew { padding-bottom: 8px; }
+html[data-clean][data-ix="e"] #idx .e.ea:not(.ereel) { padding-bottom: 12px; }
+html[data-clean][data-ix="e"] #idx .e.ea:not(.ereel) .dk { margin-top: 2px; }
+html[data-clean][data-ix="e"] #idx .e.ecap:not(.ecrd) { padding-bottom: 4px; }
+html[data-clean][data-ix="e"] #idx .ecaps, html[data-clean][data-ix="e"] #idx .etools { margin-bottom: 16px; }
+html[data-clean][data-ix="e"] #idx .e.etool { padding-bottom: 8px; }
+html[data-clean][data-ix="e"] #idx .e.ey { gap: 8px; padding-bottom: 2px; }
+html[data-clean][data-ix="e"] #idx .ebig { margin-bottom: 24px; }
+html[data-clean][data-ix="e"] #idx .e.efig + .e.efig { margin-top: 24px; }
+html[data-clean][data-ix="e"] #idx .e.efig .dk { margin-top: 6px; }
+html[data-clean][data-ix="e"] #idx .e.efig .cr { margin-top: 6px; }
+html[data-clean][data-ix="e"] #idx .erun { line-height: 1.55; }
+/* counts beside a name: the capabilities' 9px count at the lines' lift */
+html[data-clean][data-ix="e"] #idx .e.ecap .cnt { top: -0.6em; margin-left: 2px; }
+
+/* ════ 2, CLEAN: fewer marks ════ */
+/* the cell grid's rules off (?grid=off in the address does the drawing;
+   this keeps any that were drawn from showing). The column rules stay */
+html[data-clean="2"] #idx .egrid { display: none; }
+/* the work list without its dotted leaders: the year stands at the right
+   edge on its own */
+html[data-clean="2"][data-ix="e"] #idx .e.ew .ld { border-bottom-color: transparent !important; }
+/* the tools' bars as hairlines, the value a 1px rule of ink */
+html[data-clean="2"][data-ix="e"] #idx .e.etool .bar { height: 1px; margin-top: 5px; background: rgba(0, 0, 0, 0.08); }
+html[data-clean="2"][data-ix="e"] #idx .e.etool .bar i { top: 0; height: 1px; }
+/* the years' dots smaller and closer */
+html[data-clean="2"][data-ix="e"] #idx .e.ey .pips { gap: 2px; }
+html[data-clean="2"][data-ix="e"] #idx .e.ey .pips i { width: 4px; height: 4px; }
+/* the box a shade lighter, so a broad hover doesn't grey half the page */
+html[data-clean="2"] { --hl: #F1F1F0; }
+/* the line labels on the lead cards are the lines' own words: in grey,
+   not demi, so they stop reading as a second set of section heads */
+html[data-clean="2"][data-ix="e"] #idx .e:is(.ef, .ereel) .kk.caps { font-weight: 500; }

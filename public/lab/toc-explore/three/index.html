@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reckon House · Design &amp; Build</title>
+<!-- THE HOMEPAGE (1 Oct 2026, his "let's make it the main site at
+     reckon.house now!"): reckon.house/ serves this file by the rewrite in
+     next.config.ts, so it carries the site's head itself, lifted from the
+     board's (which mirrors src/app/layout.tsx): title, description,
+     canonical, card, icons, analytics. The fonts are hosted in
+     density.css. -->
+<meta name="description" content="The portfolio of Jeremy Prasatik, an independent designer and developer in Texas. Apps, ecommerce, campaigns, brand systems, interiors, and AI tools, with case studies for each.">
+<link rel="canonical" href="https://reckon.house/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reckon House">
+<meta property="og:url" content="https://reckon.house/">
+<meta property="og:title" content="Reckon House · Design & Build">
+<meta property="og:description" content="The portfolio of Jeremy Prasatik, an independent designer and developer in Texas. Apps, ecommerce, campaigns, brand systems, interiors, and AI tools, with case studies for each.">
+<!-- no picture in the link preview here (5 Oct 2026, his "is there a way
+     to remove this image when i paste a link into an email client...wish
+     i could remove it when i wanted and on the off chance i did want to
+     include it i could"): reckon.house pastes small. reckon.house/card
+     (src/app/card/route.ts) serves this page with the picture's tags in
+     place of the marker below -->
+<!--card-->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reckon House · Design & Build">
+<meta name="twitter:description" content="The portfolio of Jeremy Prasatik, an independent designer and developer in Texas. Apps, ecommerce, campaigns, brand systems, interiors, and AI tools, with case studies for each.">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<meta name="theme-color" content="#ffffff">
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+  /* the index for a fetcher: present for one, off the glass for a reader */
+  #index { position: absolute; left: -10000px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+</style>
+<!-- ── CROSS-REFERENCE TWO (27 Sept 2026) ───────────────────────────────
+     He picked the Cross-reference (crossref.html, left untouched so the
+     two can be compared) and asked for two things. On the look: "push the
+     editorial feel there - more images". On the reach: "on a category what
+     if it's a grid of those projects a user could select - let's say it's
+     ARC - user clicks and the options unload/animate out and ARC
+     animates/loads in. maybe we never have to actually leave this one
+     page if the right side loads all the case studies."
+
+     So the right half is now a stage with three depths, and the index on
+     the left never moves.
+
+     Hover, as before: rest on an entry and what shares a study stays in
+     ink, hairlines run from each related entry to the focus. What changed
+     is the focus. Where an entry holds pictures it sets a cluster, not a
+     single picture: one large at its honest size and two or three smaller
+     ones set with air, each captioned with its study and year. A study
+     leads with its board picture and three of its own; a line sets four of
+     its studies on its own colour with its name under them; a year its
+     rooms over the numeral; a capability the pictures whose own
+     description names it; a tool the sentence that names it under the
+     studies that use it. The wheel, the arrow keys or a swipe still step
+     through the rest of what the entry holds, four pictures at a time.
+     Figures and sentences stay type.
+
+     Click, and the stage opens. A line, a year, a capability, a tool, a
+     figure or an About section opens a shelf: the studies it touches, each
+     as the picture the board uses for it, set as an editorial page rather
+     than a card grid. The first is large with its two-tone lead (the
+     board's own sentence in ink, the rest in grey), then pairs at one
+     height, uneven pairs, a row of three, a picture set to one side with
+     its lead beside it. A line's shelf sits on the line's colour, a
+     figure's on black. Hover a picture and the index lights what that
+     study holds, with a hairline from each entry to the picture; hover an
+     entry and the shelf keeps only the studies it touches, wired to it.
+
+     Click a picture (or a study in Work, or a picture in the focus) and
+     the study opens in place. The other pictures drop away, the chosen one
+     flies into the room's cover, and the room is composed there by
+     study-panel.js from the study's own fragments, so all thirty exist
+     without anyone making them. The room scrolls on its own. While it is
+     open the index is its spec sheet: what the study holds stays in ink,
+     the rest goes grey, and its name in Work is set solid. Rest on an
+     entry the room holds (a figure, a tool, a service, a year, a line)
+     and the room scrolls to where that fragment sits, underlines it, and
+     a hairline runs from the entry to it. Next, at the foot, flies the
+     next study's small cover up into the next room, in the shelf's order.
+
+     Close, at the top of the stage, or Escape, goes back one depth: a
+     room to its shelf, the cover flying back into its place as the other
+     pictures rise again; a shelf to rest. Each depth has an address
+     (#line/digital, #year/2024, #cap/..., #tool/..., #fig/...,
+     #about/..., #study/arc), so the back button steps through them and a
+     link opens straight onto one.
+
+     Type: Avenir Next only, his call for this round. Everything the first
+     version set in Ogg (figures, sentences, line names, years, his
+     statement) is set the way the board sets big type: 700, 800 for the
+     largest figures, tracking tightened as it grows.
+
+     On a phone the index and its band behave as before (a tap is the
+     hover); a second tap, or a tap on a picture in the band, raises the
+     stage as a sheet over the page, with Close at the top.
+
+     The index in three hierarchies (27 Sept 2026). He looked at the index
+     as one size of type everywhere and asked for "some visual hierarchy",
+     the lines large and leading, sizes stepping down, "maybe there are
+     some thumbnails worked in for projects too". Three answers, chosen by
+     the address (?index=a, b, c) or by the letters at the foot of the
+     index, A by default. A is three sizes: the lines large with a strip
+     of their studies' pictures at the height of their capitals, Work as a
+     contact sheet, the figures bold, the rest as fine print. B is his
+     idea as he said it, each section a step smaller than the one before,
+     with Work running on as a paragraph and each study's picture set in
+     the line like a word. C lets the pictures lead: the lines as large
+     words in their own colours, every study's picture in one grid, fine
+     print under it. The index now scrolls in its own half while the
+     stage stays put. The lists are cleaner in all three: a capability or
+     tool spelled two ways is one entry, and a figure with no unit and no
+     noun ("0", "1.0x") leaves the index for its study.
+
+     Index D, and no category colour (27 Sept 2026, later). He looked at
+     A, B and C and went back to the first one: "can we look at one that's
+     more columns like the original? i loved the dense editorial/magazine
+     look it had just maybe with some type scale and images mixed in". And:
+     "i dont think maybe we color coordinate the categories, let's try
+     without it."
+
+     D is now the default (?index=d, or the D at the top of the index). It
+     is crossref.html's index again: four columns of small type across the
+     left half, Work, Lines and About as lists, the rest run on with middle
+     dots, and the type fitted by measuring until the whole index sits on
+     one screen with nothing past the fourth column. On his MacBook
+     (1512x770) that is 10.6px, a little under the first version's 11.25px,
+     because the scale takes room. What the scale is: the six lines lead
+     the first column as the largest words, each with how many studies it
+     holds, sized so the longest fills the column; in Work, each line's
+     lead study is a feature, a size up with its board picture butted to
+     its name; in Figures, four numbers ($3M, 2,000+ stores, $49,630, 95%)
+     are set large, any noun after them at the run's size. Four sizes in
+     all, so it reads as a system. The mark and the switch head the first
+     column only, as the first version's mark did, so the other three run
+     to the top. On a shorter glass (1280x720) the columns balance and the
+     index scrolls in its half; on a phone it reads down in one column,
+     the lines two abreast, Work as one list, the runs full width. Hover,
+     click, shelves and rooms do in D exactly what they do in A, B and C.
+
+     No colour codes a category any more, in any version or depth. The
+     lines' squares and coloured words are gone, a line's hover sets its
+     studies and name on paper, and every shelf is paper (a figure's no
+     longer sits on black). In a room the line names lose their squares
+     too; the study's own palette and fill stay, since they are the
+     study's and not a category's. The mark now sits on one line with the
+     switch in A, B and C as well, which was always meant.
+
+     The shelf as an edge-to-edge grid (27 Sept 2026, later; its name
+     over the cover and its Next cover were taken off the pictures in
+     "The shelf, pluggable" below, and the grid itself moved to
+     shelf-grid.js). He looked at the Digital shelf, framed pictures with air between them on the
+     line's colour, and asked: "what if it's an edge to edge grid - no
+     color or background showing? and maybe we mix some hero images in
+     that are so large you have to scroll left/right inside the column to
+     view it? like it's cropped...really give it a magazine/grid look as
+     well".
+
+     So a shelf is now pictures butted together from the stage's left edge
+     to the window's right and down to its foot, with nothing between
+     them. A thin running head on paper stays at the top on the index's
+     first line: the kind of entry, how many studies, the entry's name once
+     the cover has gone by, and Close. Under it the grid is blocks, each
+     exactly the stage wide. The cover is the first study cropped to the
+     stage, with the entry's name set large over it and its lead under the
+     name (a line opens on its own lead study). The name goes to the head
+     or the foot of the cover, whichever end of the picture holds its ink
+     better. Then rows of two, three and four at one height, as tall as
+     the pictures' shapes make them, their widths summing to the stage; a
+     tall picture beside a stack of two, either way round; one picture
+     cropped to a band. At the foot, the next entry of the same kind is a
+     last cover, and clicking it flies its picture up into that shelf's
+     cover.
+
+     One or two rows on each shelf are heroes: one picture set at nearly
+     the stage's height, so wide it runs past the edge (1.3 to 2 times the
+     stage on his MacBook), in a row that scrolls sideways. A trackpad
+     swipe moves it, a mouse drags it with a grab cursor and a little
+     glide on letting go, and a finger moves it on a phone; the page never
+     scrolls sideways. It opens centred, so both edges are cut, and a thin
+     rule under it shows the window onto the whole. Heroes are chosen
+     first, so the cover and the rows cannot spend the one picture large
+     enough: the study whose picture runs furthest past the edge, at most
+     half its pixels, so a small picture is never stretched into one.
+
+     A study shows its board lead when the slot is the lead's shape, and
+     otherwise one of its own pictures nearer the slot's shape, so a row
+     is not three of the same 3:2. Every slot is checked before it is used:
+     the width the picture is drawn at under its crop is at most half its
+     pixels (every shelf was measured at 1512x770, 1280x720, 1920x1080 and
+     390x844). A shelf of few studies brings them back with their other
+     pictures so it still fills. Two cases keep paper: a study whose only
+     picture is too small to fill the stage (Faux Reel) sits at its honest
+     size at the right edge with the name on paper beside it, and a figure
+     only About holds has no picture, so its name and sentence sit on
+     paper.
+
+     Captions sit on the pictures, bottom left, small: the study and its
+     year, in paper or ink by what the picture is under the words, read
+     from its thumbnail on a 16 by 16 canvas. Where neither holds enough
+     contrast a soft veil the size of the words goes under them. Pictures
+     load as they come within half a screen, the rung below the honest one
+     first (384 for a small tile, 768 for a middling one, the full file for
+     the cover, large tiles and heroes). A shelf held behind a room loads
+     nothing until Close brings it back.
+
+     Hover, click, Close and the addresses work as before. A tile flies
+     from exactly the part of it on screen (a hero scrolled halfway leaves
+     from the half you see) into the room's cover, so the study opens at
+     its top; a tile showing another of the study's pictures gives way to
+     the board's lead as it lands. Close flies it back to its place, a hero
+     to where it was scrolled. On a phone the grid is one column with the
+     same rhythm scaled down, and heroes move sideways under a finger.
+
+     A review of both (27 Sept 2026). Every shelf was opened at 1512x770,
+     1280x720, 1920x1080 and 390x844, and the grid painted magenta under
+     its pictures to look for a seam: none shows, and no picture is drawn
+     past half its pixels. What was wrong, and is mended:
+     - In D, a feature's year sat on the first line of its name and cut
+       it short, so "Hill Country home, kitchen" broke in three, and on a
+       wide glass a third line ran under the picture. The year now sits
+       at the column's edge on the name's last line, and the name keeps to
+       its own block beside the picture.
+     - "Campaigns" at the foot of Systems was set in ink over a dark shop
+       front because the average under it was light. A name that large
+       crosses light and dark at once, so it now takes whichever of paper
+       or ink holds over more of it, and the Next cover picks head or foot
+       the way the cover does.
+     - A short shelf brings its studies back, and could set one beside
+       itself (2024 had Robert Rodriguez twice in a row, one caption after
+       the other). The studies are now dealt so one never follows itself
+       while another can go between, and two touching pictures of one
+       study are captioned once.
+     - A shelf of one study named it on every picture. Now only the cover
+       names it.
+     - A caption clamped to two lines let the top of a third show through
+       its padding on a narrow tile at 1280; it clamps at three now, so the
+       year stays.
+     - A hairline to a tile ended just left of it, which edge to edge is
+       the picture next door. It ends inside the tile.
+     - Tab reached a hero but the arrows did not move it. They do.
+
+     The shelf, pluggable, and the grid calmed (27 Sept 2026, latest). He
+     looked at the Systems shelf ("Systems" set huge in black over a busy
+     Sally OS screenshot, the line's sentence running across the
+     interface) and said it needs "some finesse work so it doesnt feel so
+     chaotic"; of the categories, "it's closer but not quite there
+     yet...do we do some options?"
+
+     So how a shelf sets its studies is now a file of its own, and several
+     can be compared on one page. Each registers on window.XREF_SHELVES
+     with a word for the switch; the contract (what the page hands a
+     layout, what it hands back) is at the top of crossref2.js. The page
+     keeps what every layout shares: the running head, the addresses,
+     Close and Escape, the flights into a room and home again, the
+     hairlines to the index, and the next entry at the foot. The running
+     head reads: the kind of entry, the entry's name once the layout's own
+     head has gone under it, the layouts by their words with the current
+     one underlined, and Close. The choice is kept in the address
+     (?shelf=grid) and in the browser, so it holds while he browses and a
+     link opens on it. The page asks for shelf-grid and shelf-spread,
+     each a .js and a .css (Sheet was half-built when the round was
+     stopped on 27 Sept for hands-on work, and Reel never started; add
+     their tags back when they exist); one that is not
+     there is left out of the switch and costs a 404 (which the browser
+     notes in its console; nothing of the page's own complains). A layout
+     that throws gives way to the grid. A shelf held behind a room is not
+     laid out until Close brings it back, so it still loads nothing.
+
+     The edge-to-edge grid above is shelf-grid.js, "Grid" in the switch.
+     How it picks and sizes pictures is unchanged; what is calmed:
+     - Nothing large sits on a picture. The shelf opens on a head on
+       paper at the running head's 20px margin: the entry's name at 64px
+       (40px on a phone), how many studies in the label voice at the edge
+       ("Work 6", as index D heads a group), and its sentence in grey
+       under it, with a figure's own figure or a tool's own name in ink
+       inside it. The only words on the pictures are the captions.
+     - The grid starts under the head, and its first picture is sized so
+       the head, it and the top of the next row show on the first screen.
+     - The next entry at the foot is on paper at the head's size, its
+       name where that shelf will put it.
+     - Faux Reel, whose only picture is too small to fill the stage, sits
+       at its honest size at the left edge under the head.
+     - An entry under the pointer in the index no longer dims the shelf:
+       the captions of the studies it touches are set solid, ink with
+       paper words, and nothing else changes.
+     Every shelf was opened at 1512x770, 1280x720, 1920x1080 and 390x844:
+     no picture is drawn past half its pixels, no name runs past the
+     edge, no em dash, and the page never scrolls sideways.
+
+     The markup is only the frame; crossref2.js reads everything from
+     fragments.js, and crossref2.css holds the look. -->
+<link rel="stylesheet" href="/lab/density/density.css">
+<link rel="stylesheet" href="/lab/density/study-panel.css">
+<link rel="stylesheet" href="/lab/density/crossref2.css">
+<link rel="stylesheet" href="/lab/density/curtain.css">
+<link rel="stylesheet" href="/lab/density/shelf-stack.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/shelf-grid.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/shelf-spread.css" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/phone-tab.css">
+<!-- the index's tune and the burn bar across the top (31 Oct 2026, his
+     "push this bar and all the type/sizing changes we've made live!"):
+     desks only, last so they win where they won in the lab -->
+<link rel="stylesheet" href="/lab/density/index-tune.css">
+<link rel="stylesheet" href="/lab/density/burn.css">
+<!-- THREE (8 Nov 2026): the live homepage with the index in three columns, a size up -->
+<link rel="stylesheet" href="three.css">
+<meta name="robots" content="noindex">
+<script>/* a phone (19 Oct 2026, his "norgram has a split desktop like mine and
+   they do a toggle/tab in mobile at the bottom"): at 760px and under, or
+   on a phone held sideways, the page is the strip (html.tab), the desk's
+   two halves side by side with a tab at the foot, where it had stacked
+   them. ?at=index opens it on the index */
+if (innerWidth <= 760 || (matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) <= 500)) document.documentElement.classList.add("tab");
+if (/[?&]at=index\b/.test(location.search)) document.documentElement.classList.add("at-index");
+/* the lab's own tools (the Type panel, the sizzle's versions, the shelf
+   layouts' switch) only with ?lab in the address (1 Oct 2026, when this
+   became the homepage, his "let's make sure to remove the type option and
+   any other tweaks that might be left") */
+if (/[?&]lab\b/.test(location.search)) document.documentElement.dataset.lab = "";
+document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.search) || [0, "d"])[1]).toLowerCase();</script>
+</head>
+<body>
+<!-- THE PLAIN INDEX, the board's: the index is drawn by script, so a fetcher
+     that runs none gets the words and every study's door here -->
+<aside id="index" aria-label="Every study"><p>Reckon House. Jeremy Prasatik makes things across brand, product, and place: apps and ecommerce, campaigns and brand systems, photography and art direction, custom interiors, AI tools. Every study, in its own words, at the links below.</p><ul><li><a href="/#study/ivy-park">Ivy Park by Beyoncé</a> <span>Ecommerce, brand launch</span></li><li><a href="/#study/arc">A.R.C. - AI Home Inventory</a> <span>App &amp; brand development</span></li><li><a href="/#study/hill-country-kitchen">Hill Country home</a> <span>Interior design, kitchen</span></li><li><a href="/#study/robert-rodriguez">Robert Rodriguez x Neiman’s</a> <span>Creative direction, design</span></li><li><a href="/#study/nordstrom-personalization">Nordstrom personalization</a> <span>Design system, direction</span></li><li><a href="/#study/dsc">Dallas Sport Collective</a> <span>Website, custom app</span></li><li><a href="/#study/capitan-boot-co">Capitan Boot Co.</a> <span>Branding, design</span></li><li><a href="/#study/sizzle">Faux Reel</a> <span>Product design, motion</span></li><li><a href="/#study/nordstrom-framework">Nordstrom framework</a> <span>Content direction, design</span></li><li><a href="/#study/hill-country-bath">Hill Country home</a> <span>Interior design, primary bath</span></li><li><a href="/#study/nordstrom-beauty">Nordstrom beauty</a> <span>Digital design, personalized</span></li><li><a href="/#study/hill-country-oak">Hill Country Oakworks</a> <span>Campaign direction, branding</span></li><li><a href="/#study/cosmo-prof">Cosmo Prof</a> <span>Digital design, creative direction</span></li><li><a href="/#study/jeffrey-ecommerce">Jeffrey NYC</a> <span>Ecommerce, web design</span></li><li><a href="/#study/black-white-type">Black &amp; white type</a> <span>Custom typography, patterns</span></li><li><a href="/#study/hill-country-living">Hill Country home</a> <span>Interior design, living room</span></li><li><a href="/#study/j-christianson">J. Christianson</a> <span>Brand development, design</span></li><li><a href="/#study/amber-shockey-co">Amber Shockey &amp; Co.</a> <span>Tableware design, branding</span></li><li><a href="/#study/you-by-sally">You By Sally</a> <span>Brand campaign</span></li><li><a href="/#study/fairview-sitting">The Fairview</a> <span>Interior design, sitting room</span></li><li><a href="/#study/floor-and-decor">Floor &amp; Decor</a> <span>Interiors feature</span></li><li><a href="/#study/fairview-entry">The Fairview</a> <span>Interior Design, foyer</span></li><li><a href="/#study/jeffrey-spring">Jeffrey Spring Campaign</a> <span>Creative direction, design</span></li><li><a href="/#study/loved-by-nordstrom">Loved by Nordstrom</a> <span>Brand campaign, design</span></li><li><a href="/#study/chalet">Mountain View</a> <span>Interior design, remodel</span></li><li><a href="/#study/neiman-marcus">Neiman Marcus</a> <span>Editorial direction, design</span></li><li><a href="/#study/branding-graphics">Various design</a> <span>Branding, art, apparel</span></li><li><a href="/#study/big-bend">West Texas</a> <span>Landscape photography</span></li><li><a href="/#study/sally-os">Sally Marketing OS</a> <span>Product design, engineering</span></li><li><a href="/#study/fairview-bedroom">The Fairview Suite</a> <span>Interior design, bedroom</span></li></ul><p><a href="/daybook">The daybook</a> · <a href="/signal">Signal</a> · <a href="/book">Book 30 minutes</a> · <a href="mailto:hello@reckon.house">hello@reckon.house</a></p></aside>
+<noscript><div style="padding:40px;font:16px/1.5 sans-serif"><ul><li><a href="/#study/ivy-park">Ivy Park by Beyoncé</a> <span>Ecommerce, brand launch</span></li><li><a href="/#study/arc">A.R.C. - AI Home Inventory</a> <span>App &amp; brand development</span></li><li><a href="/#study/hill-country-kitchen">Hill Country home</a> <span>Interior design, kitchen</span></li><li><a href="/#study/robert-rodriguez">Robert Rodriguez x Neiman’s</a> <span>Creative direction, design</span></li><li><a href="/#study/nordstrom-personalization">Nordstrom personalization</a> <span>Design system, direction</span></li><li><a href="/#study/dsc">Dallas Sport Collective</a> <span>Website, custom app</span></li><li><a href="/#study/capitan-boot-co">Capitan Boot Co.</a> <span>Branding, design</span></li><li><a href="/#study/sizzle">Faux Reel</a> <span>Product design, motion</span></li><li><a href="/#study/nordstrom-framework">Nordstrom framework</a> <span>Content direction, design</span></li><li><a href="/#study/hill-country-bath">Hill Country home</a> <span>Interior design, primary bath</span></li><li><a href="/#study/nordstrom-beauty">Nordstrom beauty</a> <span>Digital design, personalized</span></li><li><a href="/#study/hill-country-oak">Hill Country Oakworks</a> <span>Campaign direction, branding</span></li><li><a href="/#study/cosmo-prof">Cosmo Prof</a> <span>Digital design, creative direction</span></li><li><a href="/#study/jeffrey-ecommerce">Jeffrey NYC</a> <span>Ecommerce, web design</span></li><li><a href="/#study/black-white-type">Black &amp; white type</a> <span>Custom typography, patterns</span></li><li><a href="/#study/hill-country-living">Hill Country home</a> <span>Interior design, living room</span></li><li><a href="/#study/j-christianson">J. Christianson</a> <span>Brand development, design</span></li><li><a href="/#study/amber-shockey-co">Amber Shockey &amp; Co.</a> <span>Tableware design, branding</span></li><li><a href="/#study/you-by-sally">You By Sally</a> <span>Brand campaign</span></li><li><a href="/#study/fairview-sitting">The Fairview</a> <span>Interior design, sitting room</span></li><li><a href="/#study/floor-and-decor">Floor &amp; Decor</a> <span>Interiors feature</span></li><li><a href="/#study/fairview-entry">The Fairview</a> <span>Interior Design, foyer</span></li><li><a href="/#study/jeffrey-spring">Jeffrey Spring Campaign</a> <span>Creative direction, design</span></li><li><a href="/#study/loved-by-nordstrom">Loved by Nordstrom</a> <span>Brand campaign, design</span></li><li><a href="/#study/chalet">Mountain View</a> <span>Interior design, remodel</span></li><li><a href="/#study/neiman-marcus">Neiman Marcus</a> <span>Editorial direction, design</span></li><li><a href="/#study/branding-graphics">Various design</a> <span>Branding, art, apparel</span></li><li><a href="/#study/big-bend">West Texas</a> <span>Landscape photography</span></li><li><a href="/#study/sally-os">Sally Marketing OS</a> <span>Product design, engineering</span></li><li><a href="/#study/fairview-bedroom">The Fairview Suite</a> <span>Interior design, bedroom</span></li><li><a href="/#study/signal">Signal</a> <span>AI news, with my notes</span></li></ul></div></noscript>
+<!-- the page's layers, on one strip (19 Oct 2026): nothing on a desk
+     (display: contents); on a phone the index and the glass side by side,
+     which the tab at the foot slides between (phone-tab.css and .js) -->
+<div id="strip">
+<a id="mark" class="mark" href="/">Reckon<i>*</i>House</a>
+<div id="field"></div>
+<section id="focus" aria-live="polite"></section>
+<nav id="idx" aria-label="Index"></nav>
+<div id="stage" aria-live="polite"></div>
+<svg id="wiresBack" aria-hidden="true"></svg>
+<svg id="wires" aria-hidden="true"></svg>
+</div>
+<script src="/lab/density/fragments.js"></script>
+<script src="/lab/density/density.js"></script>
+<script src="/lab/vendor/lenis.min.js" onerror="this.remove()"></script>
+<script src="/lab/density/study-panel.js"></script>
+<script src="/lab/dsc-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/arc-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/sally-sizzle/sizzle.js" onerror="this.remove()"></script>
+<script src="/lab/sizzle-reel.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-stack.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-grid.js" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-spread.js" onerror="this.remove()"></script>
+<script src="/lab/density/curtain.js" onerror="this.remove()"></script>
+<script src="/lab/density/entry-lines.js" onerror="this.remove()"></script>
+<script src="/lab/density/entry-reach.js" onerror="this.remove()"></script>
+<script src="/lab/density/credits.js" onerror="this.remove()"></script>
+<script src="/lab/density/features.js" onerror="this.remove()"></script>
+<script src="/lab/density/chapters.js" onerror="this.remove()"></script>
+<script src="/lab/density/edits.js" onerror="this.remove()"></script>
+<script src="/lab/density/signal.js" onerror="this.remove()"></script>
+<!-- the cover's sizzles (16 Oct 2026): six ?cvx= options beside Mix, and their picker -->
+<script src="/lab/density/cover-reel.js" onerror="this.remove()"></script>
+<!-- Signal's drafts, for his read only (6 Oct 2026): /?drafts#study/signal-drafts.
+     The file is built by npm run signal and ignored by git, so it never ships -->
+<script>if (/[?&]drafts\b/.test(location.search)) document.write('<script src="/lab/density/signal-drafts.js" onerror="this.remove()"><\/script>');</script>
+<script src="crossref2.js"></script>
+<!-- a phone's tab and swipe (19 Oct 2026): slide the strip between the
+     index and the glass -->
+<script src="/lab/density/phone-tab.js"></script>
+<script src="/lab/density/burn.js"></script>
+<!-- the type tweaks panel (27 Sept): a lab tool, the "Type" button at the foot;
+     loaded only with the lab flag, so a visitor never sees it -->
+<script>if ("lab" in document.documentElement.dataset) { const s = document.createElement("script"); s.src = "/lab/density/tweaks.js"; document.body.appendChild(s); }</script>
+</body>
+</html>

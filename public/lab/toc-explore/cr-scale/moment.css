@@ -1,0 +1,197 @@
+/* cr-scale "Moment": one enormous thing per spread, Credits' runs set small
+   against it. Avenir Next + Bodoni Moda. The system cuts below would need a
+   web licence. */
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Italic'), local('AvenirNext-Italic'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: local('Avenir Next Medium Italic'), local('AvenirNext-MediumItalic'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-BoldItalic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+@font-face { font-family: 'AN Italic'; src: url('/fonts/AvenirNext-HeavyItalic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'AN Cond'; src: local('Avenir Next Condensed Demi Bold'), local('AvenirNextCondensed-DemiBold'); font-weight: 600; font-style: normal; }
+
+:root { --grey: rgba(0, 0, 0, 0.5); --hair: rgba(0, 0, 0, 0.14); --stg-wire: rgba(0, 0, 0, 0.42); --m: 28px;
+  --bo: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif; }
+.toc { padding: 0; font-feature-settings: "tnum", "kern"; }
+.e { cursor: default; }
+sup { font-size: 9px; font-weight: 500; font-family: var(--sans); font-style: normal; text-transform: none; letter-spacing: 0; vertical-align: text-top; position: relative; top: 0.3em; margin-left: 0.14em; color: var(--grey); line-height: 1; }
+
+/* the nine treatments a run cycles through: Credits' six, and three from Chamberí */
+.t-r { font-weight: 400; }
+.t-c { font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.8em; }
+.t-h { font-weight: 800; letter-spacing: -0.02em; }
+.t-i { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 500; }
+.t-hi { font-family: 'AN Italic', var(--sans); font-style: italic; font-weight: 800; letter-spacing: -0.02em; }
+.t-n { font-family: 'AN Cond', var(--sans); font-weight: 600; font-size: 1.1em; letter-spacing: 0; }
+.t-b { font-family: var(--bo); font-weight: 500; font-size: 1.12em; letter-spacing: 0; }
+.t-bi { font-family: var(--bo); font-style: italic; font-weight: 500; font-size: 1.12em; letter-spacing: 0; }
+.t-bc { font-family: var(--bo); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.98em; }
+
+/* a spread: one screen, a hairline for the page edge, folios in two corners */
+.sp { position: relative; height: 100vh; overflow: clip; }
+.sp + .sp { border-top: 1px solid var(--hair); }
+.fo { position: absolute; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; z-index: 2; }
+.fo sup { top: 0; vertical-align: baseline; margin-left: 0.5em; }
+.fo-in { top: 22px; right: var(--m); }
+.fo-out { bottom: 20px; left: var(--m); font-weight: 400; color: var(--grey); }
+.mark { position: absolute; top: 20px; left: var(--m); font-size: 13px; font-weight: 600; z-index: 2; }
+html[data-flip] .fo-in { right: auto; left: var(--m); }
+html[data-flip] .fo-out { left: auto; right: var(--m); }
+html[data-flip] .mark { left: auto; right: var(--m); }
+
+/* the giants: flush to the gutter (.in), the outer edge (.out) or centred (.mid).
+   A giant wider than the page bleeds off the outer edge on either side. */
+.g { position: absolute; margin: 0; line-height: 0.84; white-space: nowrap; width: max-content; z-index: 1; }
+.g.in { right: var(--m); text-align: right; }
+.g.out { left: var(--m); text-align: left; }
+.g.mid { left: 0; right: 0; width: auto; text-align: center; }
+.g.wrap { white-space: normal; width: calc(100% - 2 * var(--m)); text-wrap: balance; }
+html[data-flip] .g.in { right: auto; left: var(--m); text-align: left; }
+html[data-flip] .g.out { left: auto; right: var(--m); text-align: right; }
+.g.sans { font-weight: 800; letter-spacing: -0.045em; }
+.g.bo9 { font-family: var(--bo); font-weight: 900; letter-spacing: -0.015em; }
+.g.bo7 { font-family: var(--bo); font-weight: 700; letter-spacing: -0.01em; }
+.g.bo4 { font-family: var(--bo); font-weight: 400; letter-spacing: 0; }
+.g.boi { font-family: var(--bo); font-weight: 900; font-style: italic; letter-spacing: -0.01em; }
+.g sup { font-size: 11px; vertical-align: baseline; top: -0.5em; margin-left: 0.25em; }
+.g .cnt { font-size: 11px; font-weight: 500; font-family: var(--sans); font-style: normal; color: var(--grey); vertical-align: top; position: relative; top: 0.12em; margin-left: 0.1em; letter-spacing: 0; }
+
+/* the giants drift a little against the runs as the page scrolls */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .g.drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes drift { from { translate: 0 44px; } to { translate: 0 -44px; } }
+  }
+}
+
+/* a run: Credits' list, set small */
+.run { margin: 0; font-size: 13.5px; line-height: 1.32; letter-spacing: 0; position: absolute; z-index: 1; }
+.run.j { text-align: justify; text-align-last: left; }
+.run.ctr { text-align: center; }
+.run .e { display: inline-block; white-space: nowrap; }
+.run .e.wrap { display: inline; white-space: normal; }
+.lab { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.lab sup { top: 0; vertical-align: baseline; margin-left: 0.5em; }
+
+/* a lead study's caption: a small picture and tiny words */
+.lead { position: absolute; display: grid; grid-template-columns: 140px 1fr; gap: 0 14px; width: 360px; font-size: 10px; line-height: 1.45; z-index: 1; }
+.lead figure { margin: 0; }
+.lead img { width: 100%; height: auto; }
+.lead .e { font-weight: 600; font-size: 11px; display: block; }
+.lead .kind { display: block; color: var(--grey); }
+.lead p { margin: 3px 0 0; color: var(--grey); }
+.lead .sent { grid-column: 1 / -1; margin: 0 0 12px; color: var(--grey); font-size: 10.5px; }
+.lead.stack { display: block; width: 180px; }
+.lead.stack figure { margin-bottom: 10px; }
+.lead.stack .sent { margin: 10px 0 0; }
+
+/* footnotes: the leads' sentences */
+.fn { position: absolute; display: grid; gap: 16px 28px; font-size: 10px; line-height: 1.45; z-index: 1; }
+.fn.two { grid-template-columns: 1fr 1fr; }
+.fn .e { font-weight: 600; font-size: 11px; display: block; margin-bottom: 2px; }
+.fn p { margin: 0; color: var(--grey); }
+
+/* placement helpers mirrored under the flip */
+.at-in { right: var(--m); } html[data-flip] .at-in { right: auto; left: var(--m); }
+.at-out { left: var(--m); } html[data-flip] .at-out { left: auto; right: var(--m); }
+.at-in.tr, .lead.tr { text-align: right; } html[data-flip] .at-in.tr, html[data-flip] .lead.tr { text-align: left; }
+.run.at-in.j { text-align-last: right; } html[data-flip] .run.at-in.j { text-align-last: left; }
+
+/* 01 Digital: the word in Bodoni from the outer margin, cut by the spine, the lead at the foot */
+.sp-1 .g { top: 112px; font-size: 236px; }
+.sp-1 .lead { bottom: 70px; grid-template-columns: 170px 1fr; width: 400px; }
+
+/* 02 Work: 31 cut by the top of the page and the spine, the run in a narrow column at the foot */
+.sp-2 .g { top: -0.09em; font-size: 640px; letter-spacing: -0.05em; }
+.sp-2 .run { bottom: 62px; width: 330px; }
+
+/* 03 Apps: one numeral, centred, a small picture under it */
+.sp-3 .g { top: 56px; font-size: 640px; }
+.sp-3 .g .w { display: block; margin-top: 0.03em; font-family: var(--bo); font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1; }
+.sp-3 .lead { left: 0; right: 0; margin: 0 auto; bottom: 60px; width: 250px; text-align: center; }
+.sp-3 .lead figure { width: 120px; margin: 0 auto 10px; }
+
+/* 04 Years: the fullest year enormous, the other thirteen as a tiny column at the head */
+.sp-4 .run { top: 96px; width: 300px; font-size: 14px; line-height: 1.5; }
+.sp-4 .run .e { display: block; }
+.sp-4 .g { bottom: 84px; font-size: 272px; letter-spacing: -0.06em; }
+
+/* 05 About: the lede as a Didone pull quote, the five entries as a book page under it */
+.sp-5 .q { position: absolute; left: var(--m); right: var(--m); top: 128px; margin: 0; text-align: center; font-family: var(--bo); font-style: italic; font-weight: 600; font-size: 50px; line-height: 1.04; letter-spacing: -0.005em; }
+.sp-5 .q .lab { display: block; margin-top: 26px; font-family: var(--sans); font-style: normal; }
+.sp-5 .abouts { position: absolute; left: 0; right: 0; bottom: 70px; margin: 0 auto; width: 380px; text-align: center; }
+.sp-5 .abouts > div { margin-bottom: 18px; }
+.sp-5 .abouts .e { font-size: 15px; line-height: 1.1; }
+.sp-5 .abouts p { margin: 5px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--grey); }
+
+/* 06 Systems: the two lines pull apart, the two leads tucked into the gaps */
+.sp-6 .g { top: 150px; font-size: 236px; line-height: 0.8; }
+.sp-6 .g .l1, .sp-6 .g .l2 { display: block; }
+.sp-6 .g .l2 { text-align: right; }
+html[data-flip] .sp-6 .g .l2 { text-align: left; }
+.sp-6 .g.wrap { text-wrap: initial; }
+.sp-6 figure { position: absolute; margin: 0; width: 150px; z-index: 1; }
+.sp-6 figure img { width: 100%; height: auto; }
+.sp-6 .p1 { top: 150px; right: var(--m); } html[data-flip] .sp-6 .p1 { right: auto; left: var(--m); }
+.sp-6 .p2 { top: 342px; left: var(--m); width: 128px; } html[data-flip] .sp-6 .p2 { left: auto; right: var(--m); }
+.sp-6 .fn { bottom: 64px; width: 440px; }
+.sp-6 .fn .sent { grid-column: 1 / -1; margin: 0; color: var(--grey); font-size: 10.5px; }
+
+/* 07 Figures: $3M from the outer margin into the spine, 59 figures in a thin column at the gutter, the leads as footnotes */
+.sp-7 .run { top: 88px; width: 290px; font-size: 12px; line-height: 1.4; }
+.sp-7 .g { bottom: 230px; font-size: 290px; }
+.sp-7 .fn { bottom: 52px; width: 460px; }
+
+/* 08 Campaigns: Bodoni italic from the outer margin, running into the spine */
+.sp-8 .g { top: 190px; font-size: 180px; }
+.sp-8 .lead { width: 330px; }
+.sp-8 .lead .sent { margin-bottom: 0; }
+.sp-8 .lead2 { bottom: 70px; }
+
+/* 09 Capabilities: the capability as the giant, the run justified across the foot */
+.sp-9 .g { top: 86px; font-size: 136px; line-height: 0.9; }
+.sp-9 .fn { bottom: 300px; width: 440px; }
+.sp-9 .run { bottom: 60px; left: var(--m); right: var(--m); font-size: 11.5px; line-height: 1.5; }
+
+/* 10 Branding: the word in two heavy lines hung from the foot, the lead at the head */
+.sp-10 .g { bottom: 44px; font-size: 226px; line-height: 0.8; text-transform: uppercase; }
+.sp-10 .g .l1, .sp-10 .g .l2 { display: block; }
+.sp-10 .lead { top: 92px; }
+
+/* 11 Tools: the tool as the giant, its sentence beside, the run at the foot */
+.sp-11 .g { top: 96px; font-size: 150px; line-height: 0.86; width: 560px; }
+.sp-11 .card { position: absolute; top: 440px; width: 300px; font-size: 10px; line-height: 1.45; }
+.sp-11 .card p { margin: 0; color: var(--grey); }
+.sp-11 .run { bottom: 62px; left: var(--m); right: var(--m); max-width: 520px; margin: 0 auto; }
+
+/* 12 Interiors: a light Didone word centred over one small picture, the book page */
+.sp-12 .g { top: 110px; font-size: 168px; }
+.sp-12 .lead { left: 0; right: 0; margin: 0 auto; top: 330px; width: 270px; text-align: center; }
+.sp-12 .lead figure { width: 220px; margin: 0 auto 10px; }
+
+/* 13 Worked With: the ampersand from the section's own name, the names under it */
+.sp-13 .g { top: 30px; font-size: 640px; }
+.sp-13 .run { bottom: 110px; left: var(--m); right: var(--m); font-size: 17px; line-height: 1.3; }
+.sp-13 .credlab { position: absolute; bottom: 60px; left: 0; right: 0; text-align: center; }
+
+/* the cross-reference: the rest steps back, the lit entries keep their ink */
+.xr [data-key], .c { transition: opacity 0.22s ease; }
+.xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: 0.16; }
+.xr .c { opacity: 0.16; }
+.xr :is(.lead, .fn > div, .abouts > div, .sp-6 .fn):has(.xr-hit, .xr-self) .c { opacity: 1; }
+.xr .xr-self { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+.xr .g.xr-self { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .xr [data-key], .c { transition: none; } }
+
+/* the right side in the same grammar: the name heavy, the sentence in Bodoni
+   italic, the count as the focus's own enormous moment at the outer corner */
+.cover .stg { padding: 26px 28px 28px; display: flex; flex-direction: column; }
+.stg-k { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0; }
+.stg-hd { display: block; margin: 120px 0 0; padding: 0; }
+.stg-t { font-size: 20px; font-weight: 400; max-width: 24em; line-height: 1.25; letter-spacing: 0; }
+.stg-n { display: block; font-size: clamp(44px, 4.6vw, 72px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.92; margin-bottom: 22px; }
+.stg-s { display: block; font-family: var(--bo); font-style: italic; font-weight: 500; font-size: 20px; color: rgba(0, 0, 0, 0.6); }
+.stg-c { position: absolute; right: 28px; bottom: 206px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0; margin: 0; text-align: right; }
+html[data-flip] .stg-c { right: auto; left: 28px; text-align: left; }
+.stg-c b { display: block; font-family: var(--bo); font-weight: 900; font-size: 190px; line-height: 0.8; letter-spacing: -0.02em; color: #000; margin: 4px 0 0; }
+.stg-pics { margin-top: auto; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stg-pic:first-child { grid-column: auto; }
+.stg-pic .im, .stg-pic:first-child .im { aspect-ratio: 3 / 2; }
+.stg-cap { font-size: 10px; margin-top: 7px; gap: 6px; }

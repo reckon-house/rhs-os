@@ -1,0 +1,25 @@
+/* Depth (28 Nov 2026), his "is there a way we subtly give it some depth/3D look kinda like how the sizzle reel has
+   moments/transitions with 3d and depth. just subtle hints to make them feel even more like worlds": the styles that
+   go with depth.js. html.dp is on in Depth and Deep; Flat is the bento as it was. */
+
+/* the cards sit a hair off the ground, and the one under the pointer lifts, the way cut ten lifts the cards off the
+   pages and leaves their shadows on them */
+html.dp #bx .tile { transition: background-color .3s, color .3s, box-shadow .5s cubic-bezier(.2, .8, .2, 1);
+  box-shadow: 0 12px 22px -20px rgb(28 22 16 / .28); }
+html.dp #bx .tile.dp-lift:not(.open):not(.ghost):not(.mini) {
+  box-shadow: 0 26px 38px -24px rgb(28 22 16 / .38), 0 8px 14px -10px rgb(28 22 16 / .14); }
+
+/* the near things cast soft shadows on their card: the Work picture over the big word, the partners over their
+   rings, the knobs on What I Make and Range */
+html.dp .tile .face .td-wpp { box-shadow: 0 20px 30px -16px rgb(28 22 16 / .42), 0 4px 10px -6px rgb(28 22 16 / .18); }
+html.dp .tile .face .td-hx { filter: drop-shadow(0 7px 7px rgb(28 22 16 / .22)); }
+html.dp .tile .face .td-cr .bu,
+html.dp .tile .face .td-c.k .bu { box-shadow: 0 4px 7px -3px rgb(28 22 16 / .36); }
+
+/* the dot boards sit set into their cards, lit from above */
+html.dp .tile .face .dt-bd::after,
+html.dp .tile .face .dt-tk::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 3px 6px -1px rgb(0 0 0 / .7), inset 0 -1px 0 rgb(255 255 255 / .05); }
+/* and the Tools ticker turns on a drum: the strip darkens toward its edges as it rolls away */
+html.dp .tile .face .dt-tk::after {
+  background: linear-gradient(90deg, rgb(0 0 0 / .62), rgb(0 0 0 / .18) 16%, transparent 34%, transparent 66%, rgb(0 0 0 / .18) 84%, rgb(0 0 0 / .62)); }

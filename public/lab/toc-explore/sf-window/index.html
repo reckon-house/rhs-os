@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sf-window · one window, and the index reads through it</title>
+<!--
+sf-window (Soft, from board 2's picture tile and its two-button pill): one
+pressed window instead of six picture cards, and the index reads through it.
+
+The idea. The left half is a warm putty slab with one picture window pressed
+into it, a readout (07 /31) and a two-button pill that steps the 31 studies.
+Rest on anything in the index (a discipline, a year, a figure, a tool, a
+credit) and the window shows the first study it touches, with that entry's
+own sentence in the caption. The six disciplines are six raised keys beside
+the window; everything else runs below in one size: a register of 31, a
+keypad of 14 years, five about lines, four figure keys and a run of 56, five
+capability pills, two tile keys and a run of 56, the Claude Code key, four
+meters and a run of 36, and 13 credits in a well under the keypad of years.
+
+What got calmer. One picture on the first screen instead of six, and no
+paragraphs on the page except the six discipline sentences and the five
+about ledes: the figure sentences, the two capability sentences and the
+Claude Code sentence fold into the window's caption when you rest on them.
+Small type at one step (10 to 13) for everything, 15 for the six discipline
+words, 20 for the four figure keys, and one big light readout numeral at 34.
+No rules, no boxes: raised keys and pressed wells on one material. No colour
+accent; pressed is the state, and the stepped study's row stays pressed.
+
+How density was kept. All 233 entries are here and hover, and the register,
+the long runs and the credits sit on the first two screens. Pictures: the
+window (any of 31), the six lead tiles inside the discipline keys, tiles on
+the two capability keys and the Claude Code key.
+
+Next. Try the window as two (the entry's first and second study, pic and
+pic2); try the readout counting the hits (16 of 31) while you rest on an
+entry; try the keypad of years as the stepper's second control.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<style>
+  :root {
+    --slab: #dfdcd6;
+    --hi: rgba(255, 255, 255, 0.85);
+    --lo: rgba(70, 62, 50, 0.16);
+    --lo2: rgba(70, 62, 50, 0.10);
+    --ink: #17150f;
+    --grey: rgba(23, 21, 15, 0.52);
+    --dim: rgba(23, 21, 15, 0.20);
+    --dim2: rgba(23, 21, 15, 0.14);
+  }
+  html, body { background: var(--slab); color: var(--ink); }
+  .cover { box-shadow: 10px 10px 24px var(--lo), -6px -6px 18px var(--hi); border-radius: 6px; }
+
+  .toc { padding: 22px 24px 60px; font-size: 11.5px; line-height: 1.4; --xr-wire: rgba(23, 21, 15, 0.42); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; height: 22px; margin-bottom: 22px; }
+  .mark { font-size: 14px; font-weight: 600; letter-spacing: -0.005em; }
+  .mark i { font-style: normal; }
+
+  [data-key] { --c: var(--ink); --g: var(--grey); color: var(--c); cursor: default; }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) { --c: var(--dim); --g: var(--dim2); }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) img { opacity: 0.22; }
+  [data-key], [data-key] img { transition: color 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease; }
+
+  .up { background: var(--slab); border-radius: 14px; box-shadow: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi); }
+  .in { background: var(--slab); border-radius: 14px; box-shadow: inset 5px 5px 12px var(--lo2), inset -5px -5px 12px var(--hi); }
+  .up.xr-self { box-shadow: inset 5px 5px 12px var(--lo), inset -5px -5px 12px var(--hi); }
+  .xr .up:not(.xr-hit):not(.xr-self) { box-shadow: 2px 2px 5px var(--lo2), -2px -2px 5px var(--hi); }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) .tile { box-shadow: none; }
+  .self { box-shadow: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi); background: rgba(70, 62, 50, 0.04); }
+
+  .h { display: flex; align-items: center; gap: 10px; margin: 0 6px 10px; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); }
+  .h b { font-weight: 500; letter-spacing: 0; font-size: 11px; padding: 1px 8px; border-radius: 999px; box-shadow: inset 2px 2px 5px var(--lo2), inset -2px -2px 5px var(--hi); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .h i { flex: 1; }
+  .s { margin-bottom: 22px; }
+
+  /* the device: window at left, six keys at right */
+  .device { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
+  .window { position: relative; height: 320px; border-radius: 16px; overflow: hidden; background: #cfcbc3; }
+  .window img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.15s ease; }
+  .window::after { content: ''; position: absolute; inset: 0; border-radius: 16px; pointer-events: none; box-shadow: inset 6px 6px 14px rgba(40, 34, 26, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.25); }
+  .cap { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: start; padding: 12px 4px 0; }
+  .readout { font-size: 34px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .readout small { font-size: 10px; letter-spacing: 0; color: var(--grey); margin-left: 2px; vertical-align: top; }
+  .cap .t { font-size: 13px; font-weight: 500; }
+  .cap .t span { font-weight: 400; color: var(--grey); margin-left: 6px; }
+  .cap .say { margin: 2px 0 0; color: var(--grey); font-size: 11px; line-height: 1.4; min-height: 3em; }
+  .step { display: flex; border-radius: 999px; overflow: hidden; }
+  .step button { all: unset; width: 44px; height: 34px; display: grid; place-items: center; cursor: pointer; font-size: 10px; }
+  .step button:active { box-shadow: inset 3px 3px 6px var(--lo), inset -3px -3px 6px var(--hi); }
+  .step svg { width: 11px; height: 11px; fill: var(--ink); }
+
+  .keys { display: flex; flex-direction: column; gap: 8px; }
+  .key { display: grid; grid-template-columns: 1fr 44px; gap: 10px; align-items: center; padding: 8px 10px 8px 12px; border-radius: 12px; }
+  .key .word { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; display: flex; align-items: baseline; gap: 7px; }
+  .key .word b { font-size: 10px; font-weight: 500; letter-spacing: 0; padding: 0 7px; border-radius: 999px; box-shadow: inset 2px 2px 4px var(--lo2), inset -2px -2px 4px var(--hi); font-variant-numeric: tabular-nums; position: relative; top: -2px; }
+  .key .say { margin: 2px 0 0; color: var(--g); font-size: 10.5px; line-height: 1.35; }
+  .key .tile { width: 44px; height: 44px; border-radius: 10px; overflow: hidden; box-shadow: 3px 3px 8px var(--lo), -3px -3px 7px var(--hi); }
+  .key .tile img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* the register */
+  .well { padding: 14px 18px; }
+  .reg { column-count: 2; column-gap: 22px; }
+  .row { display: grid; grid-template-columns: 18px 1fr 30px; gap: 0 7px; align-items: baseline; padding: 1px 8px; margin: 0 -8px; border-radius: 8px; line-height: 1.38; font-size: 11px; break-inside: avoid; }
+  .row i { font-style: normal; color: var(--g); font-size: 9px; font-variant-numeric: tabular-nums; }
+  .row b { font-weight: 500; }
+  .row span { color: var(--g); font-size: 10px; }
+  .row em { font-style: normal; text-align: right; color: var(--g); font-variant-numeric: tabular-nums; font-size: 10px; }
+  .row.xr-self, .row.cur, .run a.xr-self, .ab.xr-self, .yr.xr-self, .meter.xr-self { box-shadow: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi); background: rgba(70, 62, 50, 0.045); }
+
+  /* years keypad, about beside */
+  .pair { display: grid; grid-template-columns: 420px 1fr; gap: 24px; align-items: start; }
+  .pad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 22px; }
+  .yr { padding: 5px 0; text-align: center; border-radius: 999px; font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .yr small { font-size: 8px; font-weight: 400; color: var(--g); margin-left: 3px; vertical-align: top; }
+  .abouts { display: flex; flex-direction: column; gap: 1px; }
+  .ab { padding: 2px 8px; margin: 0 -8px; border-radius: 8px; line-height: 1.4; }
+  .ab b { font-weight: 500; margin-right: 6px; }
+  .ab span { color: var(--g); }
+
+  /* a run */
+  .run { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0 -7px; }
+  .run a { padding: 1px 7px; border-radius: 999px; line-height: 1.4; }
+  .run a small { font-size: 9px; color: var(--g); margin-left: 3px; vertical-align: top; }
+
+  /* figure keys, capability pills, tile keys, meters */
+  .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .fig { padding: 10px 14px; font-size: 20px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; text-align: center; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .pill { padding: 5px 13px; border-radius: 999px; font-weight: 500; display: inline-flex; align-items: baseline; gap: 7px; }
+  .pill b { font-weight: 400; font-size: 10px; color: var(--g); }
+  .tkey { display: inline-grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 6px 14px 6px 6px; border-radius: 12px; font-weight: 500; }
+  .tkey .tile { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; box-shadow: 3px 3px 7px var(--lo), -3px -3px 6px var(--hi); }
+  .tkey .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .tkey b { font-weight: 400; font-size: 10px; color: var(--g); margin-left: 6px; }
+  .toolrow { display: grid; grid-template-columns: auto 1fr 1fr 1fr 1.3fr; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .toolrow .tkey { white-space: nowrap; margin-right: 8px; }
+  .meter { display: grid; grid-template-columns: 1fr 40px; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 999px; font-weight: 500; font-size: 10.5px; white-space: nowrap; }
+  .meter .groove { height: 8px; border-radius: 999px; box-shadow: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi); position: relative; }
+  .meter .groove i { position: absolute; left: 1px; top: 1px; bottom: 1px; border-radius: 999px; background: var(--c); opacity: 0.55; }
+</style>
+</head>
+<body>
+<nav class="toc" id="toc"></nav>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script>
+(function () {
+  const T = window.TOC, S = T.studies;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const pad = (n) => String(n).padStart(2, '0');
+  const head = (name, n) => `<div class="h"><span>${esc(name)}</span><i></i><b>${n}</b></div>`;
+  const run = (list, skip) => `<div class="run">` + list.filter((e) => !skip || !skip.has(e.key)).map((e) =>
+    `<a data-key="${e.key}">${esc(e.label)}${e.count > 1 ? `<small>${e.count}</small>` : ''}</a>`).join('') + `</div>`;
+
+  // the sentence each entry carries, read in the window's caption when you rest on it
+  const TEXT = {};
+  T.lines.forEach((l) => (TEXT[l.key] = l.sentence));
+  T.about.forEach((a) => (TEXT[a.key] = a.lede));
+  T.figureLeads.forEach((f) => (TEXT[f.key] = f.text));
+  T.capabilityLeads.cards.forEach((c) => (TEXT[c.key] = c.text));
+  T.toolLeads.cards.forEach((c) => (TEXT[c.key] = c.text));
+  const idx = {}; T.work.forEach((w, i) => (idx[w.k] = i));
+
+  let h = `<div class="top"><a class="mark" href="/">Reckon<i>*</i>House</a></div>`;
+
+  // the device
+  h += `<section class="s device"><div>
+    <div class="window" id="win"><img id="wimg" src="${S[T.work[0].k].pic}" alt=""></div>
+    <div class="cap"><div class="readout"><span id="rn">01</span><small>/31</small></div>
+      <div><div class="t"><span id="rt"></span></div><p class="say" id="rs"></p></div>
+      <div class="step up"><button id="prev" aria-label="previous"><svg viewBox="0 0 10 10"><path d="M8 1 2 5l6 4z"/></svg></button><button id="next" aria-label="next"><svg viewBox="0 0 10 10"><path d="M2 1l6 4-6 4z"/></svg></button></div>
+    </div></div>
+    <div>${head('What I Make', 6)}<div class="keys">`;
+  T.lines.forEach((l) => { const st = S[l.lead];
+    h += `<div class="key up" data-key="${l.key}"><div><div class="word">${esc(l.label)}<b>${l.count}</b></div><p class="say">${esc(l.sentence)}</p></div><div class="tile" data-key="study/${st.k}"><img src="${st.pic}" alt=""></div></div>`;
+  });
+  h += `</div></div></section>`;
+
+  // the register
+  h += `<section class="s">${head('Work', 31)}<div class="well in"><div class="reg">` + T.work.map((w, i) => { const st = S[w.k];
+    return `<a class="row" data-key="${w.key}" data-i="${i}"><i>${pad(i + 1)}</i><div><b>${esc(w.label)}</b> <span>${esc(st.kind)}</span></div><em>${st.year}</em></a>`; }).join('') + `</div></div></section>`;
+
+  // years keypad, about beside
+  h += `<section class="s pair"><div>${head('Years', 14)}<div class="pad">` + T.years.map((y) =>
+    `<a class="yr in" data-key="${y.key}">${y.label}<small>${y.count}</small></a>`).join('') + `</div>` +
+    head('Worked With, Spotted by & Featured In', 13) + `<div class="well in">` + run(T.credits) + `</div></div>`;
+  h += `<div>${head('About', 5)}<div class="abouts">` + T.about.map((a) =>
+    `<a class="ab" data-key="${a.key}"><b>${esc(a.label)}</b><span>${esc(a.lede)}</span></a>`).join('') + `</div></div></section>`;
+
+  // figures: four keys, the run
+  const figLead = new Set(T.figureLeads.map((f) => f.key));
+  h += `<section class="s">${head('Figures', 60)}<div class="figs">` + T.figureLeads.map((f) =>
+    `<a class="fig up" data-key="${f.key}">${esc(f.label)}</a>`).join('') + `</div><div class="well in">` + run(T.figures, figLead) + `</div></section>`;
+
+  // capabilities: five pills, two tile keys, the run
+  const capSkip = new Set(T.capabilityLeads.list.concat(T.capabilityLeads.cards.map((c) => c.key)));
+  const capPic = { 'cap/engineering-ai-assisted': S.arc.pic, 'cap/ecommerce-design': S['jeffrey-ecommerce'].pic };
+  h += `<section class="s">${head('Capabilities', 63)}<div class="pills">` + T.capabilityLeads.list.map((k) => { const e = XR.entry(k);
+    return `<a class="pill up" data-key="${k}">${esc(e.label)}<b>${e.count}</b></a>`; }).join('') +
+    T.capabilityLeads.cards.map((c) => `<a class="tkey up" data-key="${c.key}"><div class="tile"><img src="${capPic[c.key]}" alt=""></div><span>${esc(c.label)}<b>${XR.entry(c.key).count}</b></span></a>`).join('') +
+    `</div><div class="well in">` + run(T.capabilities, capSkip) + `</div></section>`;
+
+  // tools: the Claude Code key, four meters, the run
+  const toolSkip = new Set(T.toolLeads.bars.concat(T.toolLeads.cards.map((c) => c.key)));
+  const cc = T.toolLeads.cards[0];
+  h += `<section class="s">${head('Tools', 41)}<div class="toolrow">` +
+    `<a class="tkey up" data-key="${cc.key}"><div class="tile"><img src="${S['sally-os'].pic}" alt=""></div><span>${esc(cc.label)}<b>${XR.entry(cc.key).count}</b></span></a>` +
+    T.toolLeads.bars.map((k) => { const e = XR.entry(k);
+      return `<a class="meter" data-key="${k}"><span>${esc(e.label)}</span><span class="groove"><i style="width:${Math.round(e.count / 4 * 100)}%"></i></span></a>`; }).join('') +
+    `</div><div class="well in">` + run(T.tools, toolSkip) + `</div></section>`;
+
+
+  const toc = document.getElementById('toc');
+  toc.innerHTML = h;
+  XR.init({ root: toc, wires: true, dimDefault: false });
+
+  // the window: shows the stepped study, or the first study of whatever you rest on
+  const img = document.getElementById('wimg'), rn = document.getElementById('rn'), rt = document.getElementById('rt'), rs = document.getElementById('rs');
+  let cur = 0;
+  const show = (k, text) => {
+    const st = S[k];
+    if (st) { if (img.getAttribute('src') !== st.pic) img.src = st.pic; rn.textContent = pad(idx[k] + 1);
+      rt.innerHTML = `${esc(st.title)}<span>${esc(st.kind)}, ${st.year}</span>`; }
+    rs.textContent = text || (st ? st.fact : '');
+  };
+  const rest = () => { show(T.work[cur].k); toc.querySelectorAll('.row.cur').forEach((r) => r.classList.remove('cur')); const r = toc.querySelector(`.row[data-i="${cur}"]`); if (r) r.classList.add('cur'); };
+  rest();
+  document.getElementById('prev').onclick = () => { cur = (cur + 30) % 31; rest(); };
+  document.getElementById('next').onclick = () => { cur = (cur + 1) % 31; rest(); };
+  toc.addEventListener('pointerover', (ev) => {
+    const el = ev.target.closest && ev.target.closest('[data-key]'); if (!el) return;
+    const key = el.dataset.key, sts = XR.studiesOf(key).filter((k) => S[k]);
+    show(sts[0] || T.work[cur].k, TEXT[key]);
+  });
+  toc.addEventListener('pointerleave', rest);
+  // warm the window
+  T.work.forEach((w) => { const i = new Image(); i.src = S[w.k].pic; });
+})();
+</script>
+</body>
+</html>

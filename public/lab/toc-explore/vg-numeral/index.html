@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numeral: each section opens on its count, taller than the screen</title>
+<!--
+  NUMERAL (vg-numeral, 7 Nov 2026): the Didone lane, after reference 2.
+
+  The idea: every section of the index opens on its count set as one Didone
+  numeral taller than the screen, the way "30 / 30" fills the Vogue page, and
+  the numeral stays pinned as a running head while the section's entries
+  scroll over it in small sans. Where the small type crosses the black it
+  turns white (difference blend), so the list is set into the numeral, not
+  beside it. Two-digit counts are wider than the half, so they travel
+  sideways with the scroll: the first digit is whole at the top of the
+  section, the second is whole by its end. Rest on an entry and the numeral
+  becomes that entry's count of work and the small label beside it becomes
+  the entry's name and its sentence: the numeral is a readout, not a
+  decoration. Each spread is composed on its own: the list sits right, left
+  or low, in a column, a run or a stack, and the pictures are tucked small
+  into the gaps.
+
+  Faces: Bodoni Moda (kit/fonts.css, OFL) for every numeral and every large
+  line, optical size on; Avenir Next 400/500/600 (frame.css) for all small
+  type. No system faces.
+
+  Every entry is here, 233 of them, each a data-key hover target: the six
+  lines and the six lead studies on the opener, 31 studies under 31, 14 years
+  as a run, 5 about with their ledes, 60 figures (four leads with their
+  sentences, the rest as a run), 63 capabilities (five leads, two cards, the
+  rest in a column), 41 tools (the Claude Code card, four bars, the rest as a
+  run) and 13 credits. The six lead studies appear twice, once on the opener
+  with their picture and once in the Work list. Only the site's words.
+
+  Next: a study's year as the readout on the Work spread (four digits need a
+  smaller cut), and the numeral's stroke thinning as it travels.
+-->
+<link rel="stylesheet" href="../kit/frame.css">
+<link rel="stylesheet" href="../kit/fonts.css">
+<style>
+  :root { --stg-wire: rgba(0,0,0,.45); --didone: 'Bodoni Moda', 'Didot', 'Bodoni 72', serif; --num: 138vh; }
+  .toc { background: #fff; container-type: inline-size; }
+  .toc > * { }
+
+  /* a spread: a pinned stage (the numeral, the label) and a list that scrolls over it */
+  .sp { position: relative; isolation: isolate; background: #fff; view-timeline-name: --sp; padding-bottom: 18vh; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
+  /* a rested numeral that would not fit the half cuts to a size that does; the readout must be read */
+  .num.fit { left: var(--edge) !important; right: auto !important; top: calc(7vh - 0.1125em) !important; animation: none !important; transform: none !important; }
+  .sp.far .num.fit { left: auto !important; right: var(--edge) !important; }
+  .num { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--didone); font-weight: 400; font-optical-sizing: auto;
+    font-size: var(--num); line-height: 1; white-space: nowrap; letter-spacing: -0.03em; color: #000; will-change: transform;
+    font-variant-numeric: lining-nums; transition: opacity .16s ease; }
+  .num.swap { opacity: 0; transition: none; }
+  /* the glyph's cap top sits .1125em below the line box top: put it near the top edge, the rest runs off the foot */
+  .sp.one .num { top: calc(4vh - 0.1125em); animation: rise linear both; animation-timeline: --sp; animation-range: contain 0% contain 100%; }
+  .sp.two .num { top: calc(4vh - 0.1125em); animation: slide linear both; animation-timeline: --sp; animation-range: contain 0% contain 100%; }
+  .sp.one.far .num { left: auto; right: -2cqw; }
+  @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-8vh); } }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 100%)); } }
+
+  /* the small label beside the numeral: section number, name, count, and a lede when there is one */
+  .head { position: absolute; z-index: 2; width: 36cqw; font-size: 11px; line-height: 1.5; transition: opacity .14s ease; }
+  .head.swap { opacity: 0; transition: none; }
+  .head .k { display: block; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; }
+  .head .k i { font-style: normal; font-weight: 400; color: var(--grey); letter-spacing: .06em; margin-left: 8px; }
+  .head .n { display: block; margin-top: 14px; font-family: var(--didone); font-size: 20px; line-height: 1.12; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .head .s { display: block; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--grey); max-width: 28em; }
+  .head .c { display: inline-block; margin-top: 10px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; }
+  .head .c b { font-family: var(--didone); font-size: 14px; font-weight: 400; letter-spacing: 0; margin-left: 5px; vertical-align: -1px; }
+  .mark { position: absolute; left: var(--edge); top: 22px; z-index: 2; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .folio { position: absolute; z-index: 2; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; color: var(--grey); }
+  .folio i { font-style: normal; margin-left: 10px; }
+  .folio { left: var(--edge); bottom: 18px; }
+  .sp.lefty .folio { left: auto; right: var(--edge); }
+  /* the head mixes with the numeral too: white where it crosses the black */
+  .head, .mark, .folio { mix-blend-mode: difference; color: #fff; }
+  .head .s, .folio, .head .k i { color: rgba(255,255,255,.58); }
+
+  /* the list: later than the stage, so it paints over it; every text entry blends, pictures do not */
+  .list { position: relative; }
+  [data-key], .lh { mix-blend-mode: difference; color: #fff; cursor: default; }
+  [data-key] { transition: opacity .18s ease; }
+  .xr [data-key]:not(.xr-hit):not(.xr-self) { opacity: .26; }
+  .xr .xr-self { font-style: italic; }
+  .xr .sans.xr-self, .xr .sans .xr-self { font-style: normal; font-weight: 600; }
+  .lh { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; margin: 0 0 14px; }
+  .grey { color: rgba(255,255,255,.58); }
+  .sup { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .02em; vertical-align: super; margin-left: 4px; line-height: 0; }
+  .pic { margin: 0; } .pic img { display: block; width: 100%; height: auto; }
+
+  /* 01 What I Make: the 6 at the left, the six lines in a column at the right, lead pictures under them */
+  #s-lines .num { left: -3cqw; }
+  #s-lines .head { left: 56cqw; top: 84px; width: calc(44cqw - var(--edge)); animation: fade linear both; animation-timeline: --sp; animation-range: contain 0% contain 14%; }
+  @keyframes fade { from { opacity: 1; } to { opacity: 0; } }
+  #s-lines .list { margin: -50vh 0 0 56cqw; width: calc(44cqw - var(--edge)); }
+  .line { display: block; margin: 0 0 22px; }
+  .line .t { font-family: var(--didone); font-size: 40px; line-height: .95; letter-spacing: -0.01em; }
+  .line .s { display: block; font-size: 12px; line-height: 1.45; margin-top: 7px; max-width: 24em; }
+  .leads { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; margin-top: 10vh; }
+  .lead { display: block; }
+  .lead .pic { margin-bottom: 8px; } .lead .pic img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .lead .t { font-size: 12px; font-weight: 500; line-height: 1.35; }
+  .lead .y { font-size: 10px; margin-left: 6px; }
+  .lead .s { display: block; font-size: 11px; line-height: 1.45; margin-top: 3px; }
+
+  /* 02 Work: 31 travels; titles in Didone down the right, pictures tucked between */
+  #s-work .head { left: var(--edge); top: 22px; width: 40cqw; }
+  #s-work .list { margin: -46vh 0 0 50cqw; width: calc(50cqw - var(--edge)); }
+  .work { display: block; margin: 0 0 11px; font-family: var(--didone); font-size: 24px; line-height: 1.05; letter-spacing: -0.005em; }
+  .work .y { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .04em; margin-left: 9px; vertical-align: 3px; }
+  .work .kd { display: block; font-family: var(--sans); font-size: 10.5px; line-height: 1.4; margin-top: 3px; letter-spacing: .01em; }
+  .tuck { width: 46%; margin: 8px 0 22px auto; } .tuck img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .tuck.l { margin-left: 0; margin-right: auto; width: 38%; }
+
+  /* 03 Years: 14 travels; the years as one run low in the left, newest first */
+  #s-years .head { left: 60cqw; top: 22px; width: calc(40cqw - var(--edge)); }
+  #s-years .list { margin: -40vh 0 0 var(--edge); width: 58cqw; }
+  .run { font-family: var(--didone); font-size: 34px; line-height: 1.25; letter-spacing: 0; }
+  .run [data-key] { white-space: nowrap; margin-right: .5em; }
+  .run .sup { font-size: 11px; }
+  #s-years .run { font-size: 44px; line-height: 1.15; }
+  #s-years .run [data-key] { margin-right: .6em; }
+
+  /* 04 About: the 5 at the right; label and lede at the left in Didone italic */
+  #s-about .num { left: auto; right: -4cqw; }
+  #s-about .head { left: 58cqw; top: 22px; width: calc(42cqw - var(--edge)); }
+  #s-about .list { margin: -56vh 0 0 var(--edge); width: 50cqw; }
+  .ab { display: block; margin: 0 0 30px; }
+  .ab .t { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+  .ab .t .sup { vertical-align: baseline; margin-left: 6px; font-weight: 400; }
+  .ab .s { display: block; font-family: var(--didone); font-style: italic; font-size: 21px; line-height: 1.22; margin-top: 6px; max-width: 22em; }
+
+  /* 05 Figures: 60 travels; four leads with their sentences, then 56 as a run */
+  #s-figures .head { left: var(--edge); top: 22px; width: 40cqw; }
+  #s-figures .list { margin: -44vh 0 0 48cqw; width: calc(52cqw - var(--edge)); }
+  .figl { display: block; margin: 0 0 24px; }
+  .figl .t { font-family: var(--didone); font-size: 36px; line-height: 1; letter-spacing: -0.01em; }
+  .figl .s { display: block; font-size: 12px; line-height: 1.45; margin-top: 7px; max-width: 26em; }
+  #s-figures .run { font-size: 22px; line-height: 1.5; margin-top: 8vh; }
+  #s-figures .run [data-key] { margin-right: .55em; }
+
+  /* 06 Capabilities: 63 travels; five leads, two cards, then the column */
+  #s-caps .head { left: var(--edge); top: 22px; width: 40cqw; }
+  #s-caps .list { margin: -40vh 0 0 54cqw; width: calc(46cqw - var(--edge)); }
+  .capl { display: block; font-family: var(--didone); font-size: 30px; line-height: 1.05; margin: 0 0 8px; }
+  .card { display: block; margin: 26px 0 0; }
+  .card .t { font-family: var(--didone); font-size: 22px; line-height: 1.05; }
+  .card .s { display: block; font-size: 12px; line-height: 1.5; margin-top: 7px; }
+  .card .pic { width: 54%; margin: 10px 0 0; } .card .pic img { aspect-ratio: 3 / 2; object-fit: cover; }
+  .col { margin-top: 9vh; }
+  .col [data-key] { display: block; font-size: 12px; line-height: 1.75; }
+  .col .sup { font-size: 9px; }
+
+  /* 07 Tools: 41 travels; the card, four bars and the run sit at the left over the digits */
+  #s-tools .head { left: 60cqw; top: 22px; width: calc(40cqw - var(--edge)); }
+  #s-tools .list { margin: -48vh 0 0 var(--edge); width: 52cqw; }
+  .bar { display: block; font-family: var(--didone); font-size: 30px; line-height: 1.1; margin: 0 0 6px; }
+  #s-tools .run { font-size: 18px; line-height: 1.55; margin-top: 7vh; font-family: var(--sans); font-weight: 500; }
+  #s-tools .run [data-key] { margin-right: .7em; }
+
+  /* 08 Credits: the 13 and the thirteen names centred low at the right */
+  #s-credits .head { left: var(--edge); top: 22px; width: 40cqw; }
+  #s-credits .list { margin: -46vh 0 0 50cqw; width: calc(50cqw - var(--edge)); text-align: center; }
+  .cr { display: block; font-family: var(--didone); font-size: 24px; line-height: 1.35; font-variant-caps: small-caps; letter-spacing: .02em; }
+  .cr .sup { font-variant-caps: normal; }
+  .foot { height: 46vh; position: relative; }
+  .foot .mark { top: auto; bottom: 24px; }
+  .foot .folio { bottom: 26px; }
+
+  /* the right side in this concept's type */
+  .cover .stg { padding: 26px 28px 0 28px; }
+  .stg-k { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 30px; }
+  .stg-hd { gap: 20px; margin-bottom: 26px; }
+  .stg-t { font-family: var(--didone); font-weight: 400; letter-spacing: 0; font-size: clamp(30px, 3.1vw, 50px); line-height: 1.02; max-width: 14em; }
+  .stg-s { font-style: italic; color: rgba(0,0,0,.5); }
+  .stg-c { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding-top: 1.1em; }
+  .stg-c b { font-family: var(--didone); font-size: 15px; font-weight: 400; letter-spacing: 0; }
+  .stg-cap { font-size: 11px; }
+  .stg-pics { gap: 16px 14px; }
+</style>
+</head>
+<body>
+<main class="toc" id="toc"></main>
+<div class="cover"></div>
+<script src="../kit/toc-data.js"></script>
+<script src="../kit/frame.js"></script>
+<script src="../kit/xref.js"></script>
+<script src="../kit/stage.js"></script>
+<script>
+  const T = window.TOC, toc = document.getElementById('toc');
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const S = T.studies, byKey = (g) => Object.fromEntries(T[g].map((e) => [e.key, e]));
+  const sup = (n) => `<span class="sup">${n}</span>`;
+  const pic = (k, which, cls) => { const s = S[k], src = (which === 2 && s.pic2) || s.pic; return `<figure class="pic ${cls || ''}"><img alt="" src="${esc(src)}" loading="lazy"></figure>`; };
+
+  // a spread: number, label, lede, which column the head sits in, the numeral's class (one digit or two)
+  const spread = (id, no, name, count, cls, headExtra, list) =>
+    `<section class="sp ${cls}" id="s-${id}" data-count="${count}" data-no="${no}" data-name="${esc(name)}">
+       <div class="stage">${id === 'lines' ? `<div class="mark">${esc(T.mark)}</div>` : ''}
+         <div class="num" aria-hidden="true">${count}</div>
+         <div class="head"><span class="k">${no} <i>${esc(name)}</i></span>${headExtra || ''}<span class="c"><b>/ ${count}</b></span></div>
+         <div class="folio">${no} / 08 <i>${esc(name)}</i></div>
+       </div>
+       <div class="list">${list}</div>
+     </section>`;
+
+  let h = '';
+  // 01 What I Make
+  const featured = Object.fromEntries(T.featuredStudies.map((f) => [f.k, f]));
+  h += spread('lines', '01', 'What I Make', 6, 'one',
+    `<span class="n">${esc(T.statement.ink)}</span><span class="s">${esc(T.statement.grey)}</span>`,
+    T.lines.map((e) => `<a class="line" data-key="${e.key}"><span class="t">${esc(e.label)}</span>${sup(e.count)}<span class="s grey">${esc(e.sentence)}</span></a>`).join('') +
+    `<div class="leads">` + T.lines.map((e) => { const k = e.lead, s = S[k], f = featured[k];
+      return `<a class="lead sans" data-key="study/${k}">${pic(k, 1)}<span class="t">${esc(s.title)}<span class="y grey">${s.year}</span></span><span class="s grey">${esc(f ? f.text : s.fact)}</span></a>`; }).join('') + `</div>`);
+
+  // 02 Work: newest first as the site lists it, four pictures tucked between
+  const tuckAt = { 'sally-design-system': ['dsc', 'l'], 'fairview-sitting': ['fairview-entry', ''], 'you-by-sally': ['capitan-boot-co', 'l'], 'jeffrey-spring': ['amber-shockey-co', ''] };
+  h += spread('work', '02', 'Work', 31, 'two', '',
+    T.work.map((e) => { const s = S[e.k]; let o = `<a class="work" data-key="${e.key}"><span class="t">${esc(e.label)}</span><span class="y grey">${s.year}</span><span class="kd grey">${esc(s.kind)}</span></a>`;
+      const t = tuckAt[e.k]; if (t) o += pic(t[0], 2, 'tuck ' + t[1]); return o; }).join(''));
+
+  // 03 Years as one run
+  h += spread('years', '03', 'Years', 14, 'two lefty', '',
+    `<p class="lh">Newest first</p><p class="run">` + T.years.map((e) => `<a data-key="${e.key}">${e.label}${sup(e.count)}</a>`).join('') + `</p>`);
+
+  // 04 About, each with its lede
+  h += spread('about', '04', 'About', 5, 'one far lefty', '',
+    T.about.map((e) => `<a class="ab" data-key="${e.key}"><span class="t">${esc(e.label)}${sup(e.count)}</span><span class="s">${esc(e.lede)}</span></a>`).join(''));
+
+  // 05 Figures: the four leads with their sentences, the rest as a run
+  const figLead = Object.fromEntries(T.figureLeads.map((f) => [f.key, f]));
+  h += spread('figures', '05', 'Figures', 60, 'two', '',
+    T.figureLeads.map((f) => `<a class="figl" data-key="${f.key}"><span class="t">${esc(f.label)}</span>${sup(byKey('figures')[f.key].count)}<span class="s grey">${esc(f.text)}</span></a>`).join('') +
+    `<p class="run">` + T.figures.filter((e) => !figLead[e.key]).map((e) => `<a data-key="${e.key}">${esc(e.label)}${sup(e.count)}</a>`).join('') + `</p>`);
+
+  // 06 Capabilities: five leads, two cards, the column
+  const capL = T.capabilityLeads, capMap = byKey('capabilities'), capPicked = new Set(capL.list.concat(capL.cards.map((c) => c.key)));
+  const cardPic = { 'cap/engineering-ai-assisted': 'arc', 'cap/ecommerce-design': 'jeffrey-ecommerce' };
+  h += spread('caps', '06', 'Capabilities', 63, 'two', '',
+    capL.list.map((k) => `<a class="capl" data-key="${k}">${esc(capMap[k].label)}${sup(capMap[k].count)}</a>`).join('') +
+    capL.cards.map((c) => `<a class="card" data-key="${c.key}"><span class="t">${esc(c.label)}</span>${sup(capMap[c.key].count)}<span class="s grey">${esc(c.text)}</span>${pic(cardPic[c.key], 1)}</a>`).join('') +
+    `<div class="col sans">` + T.capabilities.filter((e) => !capPicked.has(e.key)).map((e) => `<a data-key="${e.key}">${esc(e.label)}${sup(e.count)}</a>`).join('') + `</div>`);
+
+  // 07 Tools: the Claude Code card, four bars, the run
+  const toolMap = byKey('tools'), tl = T.toolLeads, toolPicked = new Set(tl.bars.concat(tl.cards.map((c) => c.key)));
+  h += spread('tools', '07', 'Tools', 41, 'two lefty', '',
+    tl.cards.map((c) => `<a class="card" data-key="${c.key}"><span class="t">${esc(c.label)}</span>${sup(toolMap[c.key].count)}<span class="s grey">${esc(c.text)}</span></a>`).join('') +
+    `<div style="margin-top:5vh">` + tl.bars.map((k) => `<a class="bar" data-key="${k}">${esc(toolMap[k].label)}${sup(toolMap[k].count)}</a>`).join('') + `</div>` +
+    `<p class="run sans">` + T.tools.filter((e) => !toolPicked.has(e.key)).map((e) => `<a data-key="${e.key}">${esc(e.label)}${sup(e.count)}</a>`).join('') + `</p>`);
+
+  // 08 Worked With, Spotted by & Featured In
+  h += spread('credits', '08', 'Worked With, Spotted by & Featured In', 13, 'two', '',
+    T.credits.map((e) => `<a class="cr" data-key="${e.key}">${esc(e.label)}${sup(e.count)}</a>`).join(''));
+
+  h += `<div class="foot"><div class="mark">${esc(T.mark)}</div><div class="folio lefty" style="left:auto;right:var(--edge)">/ 233</div></div>`;
+  toc.innerHTML = h;
+
+  XR.init({ root: toc, wires: false, dimDefault: false });
+  STAGE.init({ toc, cover: document.querySelector('.cover') });
+
+  // the numeral is a readout: rest on an entry and its section's numeral becomes that entry's count of work,
+  // the label its name and sentence; a study keeps the section's count and lends only its name
+  const lead = [].concat(T.figureLeads, T.capabilityLeads.cards, T.toolLeads.cards);
+  const sentenceOf = (e, key) => e.sentence || e.lede || (lead.find((x) => x.key === key) || {}).text || '';
+  const swap = (el, html, fit) => { el.classList.add('swap'); el.innerHTML = html;
+    if (el.classList.contains('num')) { const em = fitEm(html); el.classList.toggle('fit', !!fit && em > 0.6); el.style.fontSize = fit && em > 0.6 ? `min(var(--num), calc((100cqw - 2 * var(--edge)) / ${em.toFixed(3)}))` : ''; }
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('swap'))); };
+  // Bodoni Moda's digit advances in em, with the numeral's -0.03em tracking
+  const DW = [0.6195, 0.4345, 0.5495, 0.5205, 0.5945, 0.5, 0.5595, 0.5045, 0.5495, 0.5595];
+  const fitEm = (n) => [...String(n)].reduce((a, c) => a + (DW[+c] || 0.55) - 0.03, 0);
+  const restore = (sp) => {
+    const num = sp.querySelector('.num'), head = sp.querySelector('.head');
+    if (num.textContent !== sp.dataset.count || num.classList.contains('fit')) swap(num, sp.dataset.count, false);
+    if (head.dataset.rest) { swap(head, head.dataset.rest); delete head.dataset.rest; }
+  };
+  let curSp = null;
+  toc.addEventListener('xr:show', (ev) => {
+    const { key, el } = ev.detail, sp = el.closest('.sp'); if (!sp) return;
+    if (curSp && curSp !== sp) restore(curSp); curSp = sp;
+    const num = sp.querySelector('.num'), head = sp.querySelector('.head');
+    const e = XR.entry(key), isStudy = key.startsWith('study/');
+    const n = isStudy ? sp.dataset.count : String(XR.studiesOf(key).filter((k) => S[k]).length);
+    if (num.textContent !== n || (!isStudy && !num.classList.contains('fit'))) swap(num, n, !isStudy);
+    if (!head.dataset.rest) head.dataset.rest = head.innerHTML;
+    const name = isStudy ? S[key.slice(6)].title : e.label, say = isStudy ? S[key.slice(6)].fact : sentenceOf(e, key);
+    swap(head, `<span class="k">${sp.dataset.no} <i>${esc(sp.dataset.name)}</i></span><span class="n">${esc(name)}</span>` +
+      (say ? `<span class="s">${esc(say)}</span>` : '') + `<span class="c">Work<b>${isStudy ? S[key.slice(6)].year : n}</b></span>`);
+  });
+  toc.addEventListener('xr:clear', () => { if (curSp) restore(curSp); curSp = null; });
+</script>
+</body>
+</html>
