@@ -40,7 +40,10 @@
     box.insertAdjacentHTML('beforeend', `<span class="sh-foot-see"><span class="caps">See Also</span>${list.map((e) => `<i>${esc(nameOf(e))}</i>`).join('')}</span>`);
   };
   const scan = () => document.querySelectorAll(':is(.shelf > a.sh-foot, a.hm-foot)[data-key]:not([data-see])').forEach(dress);
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  /* only an element arriving outside the bento can be a foot; a card's counters and stacks change text inside #bx
+     every frame while one opens, and each change ran both of these over the whole page (5 Dec 2026) */
+  const foot = (rs) => rs.some((r) => !(r.target.closest && r.target.closest('#bx, #fx')) && [...r.addedNodes].some((n) => n.nodeType === 1));
+  new MutationObserver((rs) => { if (foot(rs)) scan(); }).observe(document.documentElement, { childList: true, subtree: true });
   scan();
 
   /* the Next panel lands where the head will be (3 Dec 2026, his "some of it still looks off and jumpy"): the stack
@@ -73,7 +76,7 @@
     go();
   };
   const scanAlign = () => document.querySelectorAll(':is(.shelf > a.sh-foot, a.hm-foot)').forEach(watch);
-  new MutationObserver(scanAlign).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver((rs) => { if (foot(rs)) scanAlign(); }).observe(document.documentElement, { childList: true, subtree: true });
   scanAlign();
 })();
 

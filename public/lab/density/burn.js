@@ -43,6 +43,9 @@
   const tick = () => {
     requestAnimationFrame(tick);
     if (document.hidden) return;
+    /* a phone or a tablet draws no band (every rule in burn.css is for html:not(.stack, .tab)), so it writes no heat:
+       each write restyles the whole page, and an opening card's scroll on a phone heated it every frame (5 Dec 2026) */
+    if (H.classList.contains("tab") || H.classList.contains("stack")) return;
     if (reduced.matches) heat = 0;
     else {
       const since = Date.now() - last;

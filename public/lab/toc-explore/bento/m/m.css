@@ -239,3 +239,8 @@ html.tab.bento-m .tile.open > .hd::before { content: ''; position: absolute; z-i
 /* Tools open: Say hi takes its row across, a short band, rather than sit beside an empty half-row (its face is a
    label, an address and two buttons, which read as well across) */
 html.tab.bento-m #bx:has(> .tile.open[data-g="tools"]):not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="years"] { --c: 2 !important; --h: 150px !important; }
+
+/* A card off screen holds its loops where they are (m.js marks it .m-off 200px before it leaves the window and takes
+   the mark off 200px before it comes back), so what scrolls into view is already moving. Only CSS loops stop here; a
+   card's own timed steps wait in looks.js. */
+html.tab.bento-m #bx > .tile.m-off *, html.tab.bento-m #bx > .tile.m-off *::before, html.tab.bento-m #bx > .tile.m-off *::after { animation-play-state: paused !important; }

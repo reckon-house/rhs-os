@@ -19,6 +19,23 @@
     if (!wait) { wait = 1; done(); }
   } else window.BX_MV_READY = true;
 
+  /* Off-screen cards hold still (5 Dec 2026, his "the homepage transitions are a little jumpy ... I'm on a way older
+     phone (iPhone 13) so I don't want to over correct"). The cards' loops kept running below the fold: Worked With's
+     114 twinkling dots alone restyled every frame, and a card opening paid for it (at 6x slowdown the open ran near
+     30fps; with them held it runs near 60). A card more than 200px off screen takes .m-off: m.css holds its CSS loops
+     where they are and looks.js skips its timed steps, so it picks up where it stopped when it comes back. Nothing
+     on screen changes. ?mv=awake keeps every loop running, to compare. */
+  const IDX = document.getElementById('idx');
+  if (!/(^| )awake( |$)/.test(H.dataset.mv || '') && IDX && window.IntersectionObserver) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('m-off', !e.isIntersecting)), { root: IDX, rootMargin: '200px 0px' });
+    document.querySelectorAll('#bx > .tile').forEach((t) => io.observe(t));
+    /* while a card opens or closes, html.m-moving: figs.js holds the boards' glow for those 0.7s */
+    let raf = 0, t0 = 0;
+    const settle = () => { raf = 0; if (window.MO && MO.busy() && performance.now() - t0 < 2500) { raf = requestAnimationFrame(settle); return; } H.classList.remove('m-moving'); };
+    const moving = () => { H.classList.add('m-moving'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { raf = requestAnimationFrame(settle); }); };
+    ['toggle', 'go'].forEach((k) => { const f = BX[k]; if (typeof f === 'function') BX[k] = function () { moving(); return f.apply(this, arguments); }; });
+  }
+
   /* A phone opens on the cover, so the opened cards' thumbnails (bento.js marks them data-ml, lazy) wait. The first
      time the cards are shown they are fetched in the background, so a card opens on pictures already there. */
   let warm = false;

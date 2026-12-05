@@ -89,11 +89,16 @@
     paths.forEach((p2, lv) => { const a = 0.35 + 0.65 * (lv / (LV - 1)); x.globalAlpha = a; x.shadowColor = 'rgba(255, 196, 110, ' + (a * 0.85).toFixed(2) + ')'; x.shadowBlur = lv >= LV - 2 ? p * 1.6 : 0; x.fill(p2); });
     x.shadowBlur = 0; x.globalAlpha = 1;
   };
+  /* a phone's card off screen (m/m.js marks it m-off) skips its boards' frames, and its rect is not asked for */
+  const off = (cv) => { if (!cv._tl) cv._tl = cv.closest('.tile'); return !!(cv._tl && cv._tl.classList.contains('m-off')) || HOLD(); };
+  /* and while a card moves on a phone (about 0.7s) every board holds its glow where it is: the bulbs' breathing was
+     the heaviest thing left in an open, and the frames went to the move (?mv=awake keeps it) */
+  const HOLD = () => window.BENTO_M && document.documentElement.classList.contains('m-moving');
   if (SCRIPT) {
     LOOKS.dotkit.paint = (cv, cols, rows, p, on, lit, faint) => { cv._bulb = { cols, rows, p, on, lit, faint }; LIVE.add(cv); bulbs(cv, performance.now()); };
     let lastB = 0; const loop = (now) => {
       requestAnimationFrame(loop); if (now - lastB < 33 || document.hidden) return; lastB = now;
-      LIVE.forEach((cv) => { if (!cv.isConnected) { LIVE.delete(cv); return; } const r = cv.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return; bulbs(cv, now); });
+      LIVE.forEach((cv) => { if (!cv.isConnected) { LIVE.delete(cv); return; } if (off(cv)) return; const r = cv.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return; bulbs(cv, now); });
     };
     requestAnimationFrame(loop);
   }
@@ -239,7 +244,7 @@
     // while bulbs are on and the board isn't re-forming, it keeps glowing (about 30 frames a second)
     let last = 0; const glow = (now) => {
       requestAnimationFrame(glow);
-      if (!B.bulbs || !B.cur || B.forming || now - last < 33 || document.hidden) return;
+      if (!B.bulbs || !B.cur || B.forming || now - last < 33 || document.hidden || off(cv)) return;
       const still = document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       last = now; draw(B.cur, still ? 0 : now);
     };

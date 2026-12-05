@@ -38,7 +38,7 @@
     return a;
   };
   tag(); remap();
-  new MutationObserver(tag).observe(bx, { childList: true, subtree: true });
+  new MutationObserver((rs) => { if (rs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1))) tag(); }).observe(bx, { childList: true, subtree: true }); // text changes (a counter counting) add no entries
   // before the homepage's own listeners on #idx see the pointer
   IDX.addEventListener('pointerover', remap, true);
   IDX.addEventListener('pointermove', (ev) => { if (ev.target.closest && ev.target.closest('.bxe')) remap(); }, { capture: true, passive: true });

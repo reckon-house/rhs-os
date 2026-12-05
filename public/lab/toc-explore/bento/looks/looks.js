@@ -39,7 +39,7 @@
     const html = document.documentElement, toc = BX.toc;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || Q.get('still') === '1') html.classList.add('still');
     const quiet = (t) => html.classList.contains('still') || document.hidden || MO.scrub || MO.busy() ||
-      toc.classList.contains('xr') || (t && (BX.isOpen(t) || t.matches(':hover')));
+      toc.classList.contains('xr') || (t && (BX.isOpen(t) || t.matches(':hover') || t.classList.contains('m-off'))); // m-off: a phone's card off screen (m/m.js)
     // what each card's life is given
     const kit = (t) => ({
       H, t,

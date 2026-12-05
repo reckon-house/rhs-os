@@ -61,6 +61,7 @@
     if (++frames % 90 === 0) resolve();
     const k = 1 - Math.pow(1 - 0.085, dt / 16.7), A = AMP[mode], still = RM.matches, s = now / 1000;
     cards.forEach((c, t) => {
+      if (t.classList.contains('m-off')) return; // a phone's card off screen (m/m.js) holds its drift where it is
       const shut = t.classList.contains('open') || t.classList.contains('mini') || !t.isConnected;
       if (shut) { c.layers.forEach((l) => { if (l.x || l.y) { l.el.style.translate = ''; l.x = l.y = 0; } }); c.x = c.y = 0; return; }
       if (c !== hover) {
