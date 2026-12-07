@@ -221,14 +221,18 @@ sup { font-size: .42em; font-weight: 500; vertical-align: top; position: relativ
 .xr .en.ky.xr-self .kn, .xr .en.ky.xr-self .kl { color: var(--bg); }
 .xr .en.pic.xr-hit, .xr .en.av.xr-hit, .xr .en.yb.xr-hit, .xr .en.yl.xr-hit, .xr .en.big.xr-hit { background: none; box-shadow: none; }
 .xr .en.pic.xr-self, .xr .en.av.xr-self, .xr .en.yb.xr-self, .xr .en.yl.xr-self, .xr .en.big.xr-self { background: none; color: inherit; box-shadow: none; }
-.xr .en.pic.xr-hit img, .xr .en.av.xr-hit img { outline: 2px solid var(--fg); outline-offset: 2px; }
-.xr .en.pic.xr-self img, .xr .en.av.xr-self img { outline: 3px solid var(--fg); outline-offset: 2px; }
+/* the halo (7 Dec 2026, his "the hard/thin black outline is a bit harsh" and his pick "i love halo"): a lit picture or
+   circle gets a faint glow of ink instead of a black line, a little stronger under the pointer (lab: /lab/hover-ring/) */
+#bx img { transition: box-shadow .3s ease; }
+.xr .en.pic.xr-hit img, .xr .en.av.xr-hit img { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fg, #0A0A0A) 7%, transparent), 0 0 0 8px color-mix(in srgb, var(--fg, #0A0A0A) 4%, transparent); }
+.xr .en.pic.xr-self img, .xr .en.av.xr-self img { outline: none; box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg, #0A0A0A) 11%, transparent), 0 0 0 10px color-mix(in srgb, var(--fg, #0A0A0A) 5%, transparent); }
 .xr .en.yb.xr-hit i { width: 4px; }
 .xr .en.yb.xr-self i { width: 6px; }
 .xr .en.yl.xr-hit .yn, .xr .en.yl.xr-self .yn { background: var(--fg); color: var(--bg); border-radius: 4px; }
 .xr .en.big.xr-self b, .xr .en.big.xr-self em { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .en.yl:hover .yn, .en.yb:hover i { opacity: .7; }
 .st-on { outline: 2px solid var(--fg); outline-offset: 1px; }
+#bx img.st-on { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fg, #0A0A0A) 7%, transparent), 0 0 0 8px color-mix(in srgb, var(--fg, #0A0A0A) 4%, transparent); }
 .fw-sw i.st-on { outline-offset: 1px; }
 .yr .ys span.st-on { outline: none; background: var(--lit); box-shadow: 0 0 0 2px var(--lit); }
 .rc0 .num .n::after { opacity: .5; }
