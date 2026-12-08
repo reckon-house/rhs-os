@@ -247,7 +247,7 @@
 
     /* ── the opened cards ─────────────────────────────────── */
     bodies: {
-      lines: (H) => `<div class="td-b td-bl">${H.T.lines.map((e, i) => `<div class="td-l rw" style="--b:${BUL[i]};--k:${e.count}">
+      lines: (H) => `<div class="td-b td-bl">${H.T.lines.map((e, i) => `<div class="td-l rw en" data-key="${H.esc(e.key)}" style="--b:${BUL[i]};--k:${e.count}">
         <div class="td-lh"><i class="bu">${H.esc(e.label[0])}</i>${H.en(e, 'w', H.esc(e.label) + H.sup(e.count))}</div>
         <i class="td-dm" aria-hidden="true"><b></b></i><p class="sen">${H.esc(e.sentence)}</p>
         <div class="td-th">${e.studies.map((k) => H.th(k, 'td-av')).join('')}</div></div>`).join('')}</div>`,
@@ -278,7 +278,7 @@
       credits: (H) => { const C = H.T.credits;
         // a honeycomb: rows of four, five and four, the outer rows set half a place in
         const col = (i) => (i < 4 ? i * 2 + 2 : i < 9 ? (i - 4) * 2 + 1 : (i - 9) * 2 + 2);
-        return `<div class="td-b td-bk">${C.map((e, i) => `<div class="td-k rw" style="grid-column:${col(i)} / span 2">${H.th(e.studies[0], 'td-ka')}
+        return `<div class="td-b td-bk">${C.map((e, i) => `<div class="td-k rw en" data-key="${H.esc(e.key)}" style="grid-column:${col(i)} / span 2">${H.th(e.studies[0], 'td-ka')}
           ${H.en(e, 'w', H.esc(e.label) + (e.count > 1 ? H.sup(e.count) : ''))}<span class="meta">${e.studies.map((k) => H.esc(H.label(k))).join(', ')}</span></div>`).join('')}</div>`; },
       about: (H) => `<div class="td-b td-ba">${H.T.about.map((e, i) => `<div class="td-a rw"><span class="td-an" aria-hidden="true">${pad(i + 1)}</span><span class="td-aw">${H.en(e, 'w', H.esc(e.label) + H.sup(e.count))}${i ? '' : '<i class="dt-cr" aria-hidden="true"></i>'}</span><p class="sen">${H.esc(e.lede)}</p></div>`).join('')}</div>`,
     },
