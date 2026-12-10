@@ -1,0 +1,728 @@
+/* CARD OBJECTS, the Fable take (6 Dec 2026). See fo.css for his words.
+
+   What is different from the first take (/lab/card-object/obj.js):
+   - Eight devices of one family, one per card, each with its own back built from the card's own data (the camera's
+     film counter is the number of studies, the clock's dial runs through his years, the patch bay's jacks are his
+     capabilities, the speaker's badge counts who he worked with) and its own controls on its edges.
+   - One turn, not two. The card turns its back to you, the back grows to the opened size while the other cards move,
+     and the card comes round already open. Nothing of the bento's own open is on screen while the card is turned:
+     the turning object is a still of the card in a layer of its own, and the real card is shown again flat, so the
+     faces never fight the open for the same frame (the blinking in the first take).
+   - Every frame of a turn is computed up front and played as Web Animations inside the motion deck's group, so the
+     deck's speeds and Scrub step it frame by frame, and the bench's Notes take a note at the frame you are on.
+   - Three turns (Turn, Roll, Toss), three materials (Moulded, Aluminium, Clear), and Backs, which turns every card
+     over at once so the backs can be judged side by side.
+
+   Flags: ?fmove=turn|roll|toss|off  ?fmat=moulded|alu|clear  ?fbacks=1 (start on the backs)  ?fo=0 (off).
+   The bench (bottom left) sets the same and remembers them. Keys: B backs, N notes.
+
+   LIVE on the homepage since 10 Dec 2026 (his "i love the moulded look - let's push this live!"): crossref2.html loads
+   this file and fo.css for the desk's bento only. A visitor gets Toss, Moulded and Works and nothing to set; phones
+   (html.tab / .bento-m) and anyone who asks for less motion keep the bento's own open; ?fo=1 forces the objects on,
+   ?fo=0 turns them off. The bench, the notes and their keys show only on the lab page (crossref2-fo.html) or with
+   ?fbench=1, and only there does a setting come back from localStorage. */
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('fo') === '0') return;
+  const H0 = document.documentElement;
+  if (q.get('fo') !== '1' && (H0.classList.contains('bento-m') || H0.classList.contains('tab') || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const LAB = q.get('fbench') === '1' || /crossref2-fo\.html$/.test(location.pathname);
+  let tries = 0;
+  const boot = () => {
+    if (!window.BX || !BX.tiles || !BX.tiles.length || !document.getElementById('bx') || !window.MO) { if (++tries < 200) setTimeout(boot, 100); return; }
+    init();
+  };
+  boot();
+
+  function init() {
+    const H = document.documentElement, bx = document.getElementById('bx'), TOC = window.TOC || {};
+    const R = (el) => el.getBoundingClientRect();
+    const KEY = 'fo-bench-v1';
+    let mem = {}; if (LAB) try { mem = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    const st = Object.assign({ move: 'toss', mat: 'moulded', act: 'works' }, mem);
+    if (q.get('fact')) st.act = q.get('fact');
+    if (q.get('fmove')) st.move = q.get('fmove');
+    if (q.get('fmat')) st.mat = q.get('fmat');
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ move: st.move, mat: st.mat, act: st.act })); } catch (e) {} };
+    const fine = matchMedia('(pointer: fine)').matches || q.get('fo') === '1';
+
+    /* ── the family ─────────────────────────────────────────── */
+    const CARDS = {
+      lines: { iris: [72, 50], no: 1, kind: 'Radio', d: 30, back: 'radio', edges: { r: ['wheel'], t: ['btn', 'btn'], l: ['port'] } },
+      figures: { iris: [72, 22], no: 2, kind: 'Counter', d: 22, back: 'calc', edges: { r: ['slide'], t: ['led'] } },
+      work: { iris: [74, 50], no: 3, kind: 'Camera', d: 40, back: 'camera', edges: { t: ['shutter', 'btn'], r: ['lug'], l: ['port', 'slide'] } },
+      years: { no: 4, kind: 'Clock', d: 34, back: 'clock', edges: { r: ['crown'], t: ['btn'] } },
+      capabilities: { iris: [50, 40], no: 5, kind: 'Patch bay', d: 28, back: 'patch', edges: { l: ['jack', 'jack', 'jack', 'jack'], t: ['led', 'led'] } },
+      tools: { iris: [50, 45], no: 6, kind: 'Key unit', d: 18, back: 'keys', edges: { t: ['port', 'jack', 'led'] } },
+      credits: { iris: [50, 50], no: 7, kind: 'Speaker', d: 44, back: 'speaker', edges: { r: ['wheel'], b: ['vent'] } },
+      about: { iris: [50, 50], no: 8, kind: 'Name plate', d: 14, back: 'plate', edges: { r: ['port'] } },
+    };
+    const NAME = { lines: 'What I Make', figures: 'Figures', work: 'Work', years: 'Years', capabilities: 'Range', tools: 'Tools', credits: 'Worked With', about: 'About' };
+    const cfgOf = (t) => Object.assign({ g: t.dataset.g, name: NAME[t.dataset.g] || 'Index' }, CARDS[t.dataset.g] || { no: BX.tiles.indexOf(t) + 1, kind: 'Module', d: 24, back: 'grille', edges: { r: ['port'] } });
+    const listOf = (g) => (Array.isArray(TOC[g]) ? TOC[g] : (BX.G && BX.G[g] && BX.G[g].list) || []);
+
+    /* ── colours from the card itself ───────────────────────── */
+    const rgbOf = (s) => (s.match(/[\d.]+/g) || [239, 238, 233]).map(Number);
+    const lum = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    const mix = (a, b, k) => a.slice(0, 3).map((v, i) => Math.round(v + (b[i] - v) * k));
+    const css = (c) => `rgb(${c.join(' ')})`;
+    const W = [255, 255, 255], K = [0, 0, 0];
+    const colours = (t) => {
+      const cs = getComputedStyle(t);
+      let body = rgbOf(cs.backgroundColor);
+      if (body.length === 4 && body[3] < 0.5) body = [239, 238, 233];
+      body = body.slice(0, 3);
+      const dark = lum(body) < 0.35;
+      let side = dark ? mix(body, W, 0.1) : mix(body, K, 0.12);
+      if (st.mat === 'alu') side = [192, 194, 192];
+      const v = { '--r': cs.borderTopLeftRadius || '18px', '--body': css(body),
+        '--seam': css(mix(side, K, dark ? 0.35 : 0.24)), '--hole': css(dark ? mix(body, K, 0.55) : mix(body, K, 0.34)),
+        '--rim': css(dark ? mix(body, W, 0.1) : mix(body, K, 0.08)), '--tone': dark ? 'rgb(255 255 255 / .5)' : 'rgb(0 0 0 / .46)',
+        '--ink': dark ? '#F3EDE4' : '#141210', '--key': css(dark ? mix(body, W, 0.2) : mix(body, K, 0.07)),
+        // the realism pass: a highlight for edges that face the light, the light across the back, the shell's grain
+        '--fhi': dark ? 'rgb(255 255 255 / .11)' : 'rgb(255 255 255 / .8)', '--fgl': dark ? 'rgb(255 255 255 / .07)' : 'rgb(255 255 255 / .26)', '--fdk': dark ? 'rgb(0 0 0 / .26)' : 'rgb(0 0 0 / .08)',
+        '--grain': dark ? 'var(--gw)' : 'var(--gk)' };
+      if (st.mat === 'clear') {
+        Object.assign(v, { '--side': 'rgb(214 222 226 / .07)', '--side-t': 'rgb(235 240 242 / .5)', '--side-b': 'rgb(150 158 162 / .5)', '--side-r': 'rgb(200 208 212 / .42)',
+          '--side-l': 'rgb(220 226 230 / .42)', '--seam': 'rgb(120 128 132 / .5)' });
+      } else {
+        Object.assign(v, { '--side': css(side), '--side-t': css(mix(side, W, 0.24)), '--side-b': css(mix(side, K, 0.24)), '--side-r': css(mix(side, K, 0.08)), '--side-l': css(mix(side, W, 0.07)) });
+      }
+      return v;
+    };
+    const setVars = (el, v) => { for (const k in v) el.style.setProperty(k, v[k]); };
+
+    /* ── small makers ───────────────────────────────────────── */
+    const rnd = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const bars = (seed) => { const r = rnd(seed); let x = 0, s = []; while (x < 100) { const w = 1 + Math.floor(r() * 4), gap = 1 + Math.floor(r() * 3); s.push(`var(--ink) ${x}% ${x + w}%`, `transparent ${x + w}% ${x + w + gap}%`); x += w + gap; } return `linear-gradient(90deg, ${s.join(', ')})`; };
+    const qr = (seed) => { const r = rnd(seed), n = 11; let c = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const corner = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7); if (corner ? !(x % 2 === 1 && y % 2 === 1 && (x === 1 || x === 9) && (y === 1 || y === 9)) : r() < 0.45) c += `<rect x="${x}" y="${y}" width="1" height="1"/>`; } return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${n} ${n}' fill='%23222'>${c}</svg>`).replace(/%2523/g, '%23')}")`; };
+    const PCB = (() => { const r = rnd(7); let p = ''; for (let i = 0; i < 14; i++) { const x = Math.round(r() * 160), y = Math.round(r() * 160), dx = Math.round((r() - 0.5) * 120), dy = Math.round((r() - 0.5) * 60); p += `<path d='M${x} ${y} h${dx} l${Math.sign(dy) * 12} ${dy}'/><circle cx='${x}' cy='${y}' r='2.6'/>`; } return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='#8a9094' stroke-width='1.4' opacity='.75'>${p}</svg>`)}") 0 0 / 160px 160px`; })();
+    const scr = () => '<i class="fo-scr" style="left:10px;top:10px"></i><i class="fo-scr" style="right:10px;top:10px;--sr:-20deg"></i><i class="fo-scr" style="left:10px;bottom:10px;--sr:70deg"></i><i class="fo-scr" style="right:10px;bottom:10px;--sr:10deg"></i>';
+    const reg = (c) => `<span class="fo-reg">Input 5V ⎓ 0.5A · RH-0${c.no} · S/N 26${String(c.no * 7919 % 10000).padStart(4, '0')}<br>Designed and assembled in Celina, Texas</span>`;
+    const plate = (c, line, bg) => `<div class="fo-plate"${bg ? ' style="background:var(--body);padding:8px 10px;border-radius:8px;left:12px;bottom:12px"' : ''}><b>Reckon*House</b><span>Model RH-0${c.no} · ${esc(c.name)}</span><span>${esc(line)}</span></div>`;
+    const chips = (c) => { if (st.mat !== 'clear') return ''; const r = rnd(c.no * 31); let h = ''; for (let i = 0; i < 3; i++) h += `<i class="fo-chip" style="left:${8 + Math.round(r() * 70)}%;top:${10 + Math.round(r() * 55)}%;width:${24 + Math.round(r() * 30)}px;height:${16 + Math.round(r() * 18)}px"></i>`; return h; };
+
+    /* ── the backs ──────────────────────────────────────────── */
+    const PJC = 8, PJR = 5, PJN = PJC * PJR, PJ = (i) => ({ x: +(((i % PJC) + 0.5) / PJC * 100).toFixed(2), y: +((Math.floor(i / PJC) + 0.36) / PJR * 100).toFixed(2) });
+    const PREST = [[0, 3, '#AF2E1B'], [3, 14, '#CC6324'], [8, 19, '#3B4B59']];
+    const PPLUG = [[5, 18, '#736B1E'], [10, 23, '#BFA07A'], [21, 28, '#E8552A'], [26, 39, '#3B4B59'], [12, 35, '#AF2E1B']];
+    const BACKS = {
+      radio: (c) => { const G = 'min(70cqh, 50cqw, 320px)';
+        return `<div class="fo-ring" style="width:calc(${G} * 1.24);height:calc(${G} * 1.24);right:calc(7cqw - ${G} * .12);top:calc(50cqh - ${G} * .62)"></div>
+          <div class="fo-grill" style="width:${G};height:${G};right:7cqw;top:calc(50cqh - ${G} / 2)"></div>
+          <i class="fo-pwr" style="left:30px;top:30px"></i><span class="fo-small" style="left:66px;top:38px">Power</span>
+          <div class="fo-door" style="left:26px;top:calc(50cqh - 30px);width:min(30cqw,150px);height:46px"></div>
+          <span class="fo-small" style="left:30px;top:calc(50cqh + 22px)">${listOf('lines').length} bands</span>` + plate(c, 'Tuned in Celina, Texas'); },
+      calc: (c) => { const S = 'min(56cqw, 300px)', L = (TOC.figureLeads || []).slice(0, 4);
+        return `<div class="fo-slots" style="left:26px;top:28px;width:calc(100cqw - 78px - ${S});height:calc(100cqh - 120px)"></div>
+          <div class="fo-sticker" style="right:26px;top:26px;width:${S}"><b>Spec</b>${L.map((f, i) => `<div class="rw"><span>Figure 0${i + 1}</span><em>${esc(f.label)}</em></div>`).join('')}
+          <div class="rw"><span>Figures on file</span><em>${listOf('figures').length}</em></div></div>
+          <i style="right:26px;bottom:22px;width:80px;height:20px;background:${bars(c.no)};opacity:.7"></i>` + plate(c, 'Counts what was made'); },
+      camera: (c) => { const L = 'min(74cqh, 46cqw, 300px)', n = String(listOf('work').length).padStart(2, '0');
+        return `<div class="fo-lens" style="width:${L};height:${L};right:6cqw;top:calc(50cqh - ${L} / 2)"></div>
+          <i class="fo-vf" style="left:28px;top:28px;width:64px;height:42px"></i>
+          <span class="fo-ctr" style="left:28px;top:88px">${n}</span><span class="fo-small" style="left:30px;top:128px">Exposures</span>` + plate(c, `${listOf('work').length} studies on the roll`); },
+      clock: (c) => { const D = 'min(72cqh, 46cqw, 320px)', ys = listOf('years').map((y) => +y.year || +y.label).filter(Boolean), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        return `<div class="fo-dial" style="width:${D};height:${D};right:7cqw;top:calc(50cqh - ${D} / 2)">
+            <i class="hd" style="height:calc(${D} * .3);margin-left:-1.5px;translate:0 -100%;rotate:304deg"></i>
+            <i class="hd" style="height:calc(${D} * .4);width:2px;margin-left:-1px;translate:0 -100%;rotate:62deg;background:#E8552A"></i>
+            <span class="yr" style="translate:-50% calc(${D} * -.36)">${y1}</span><span class="yr" style="translate:-50% calc(${D} * .3)">${y0}</span></div>
+          <i class="fo-key" style="left:28px;top:28px"></i><span class="fo-small" style="left:86px;top:46px">Wind</span>
+          <span class="fo-small" style="left:30px;top:94px">2 × AA</span>` + plate(c, `${y0} to ${y1}`); },
+      /* Range as a whole patch board (his 9 Dec "feel more like an entire board", ref from the slab thread): a header, a
+         tray of 8 x 5 labelled jacks, three leads already patched. PJ gives a jack's place in the tray in percent. */
+      patch: (c) => { const all = listOf('capabilities'), L = all.slice(0, PJN);
+        const leads = PREST.map(([a, b, col]) => { const p = PJ(a), q = PJ(b), sg = 9 + Math.abs(q.x - p.x) * 0.22;
+          const d = `M${p.x} ${p.y} C${p.x} ${(p.y + sg).toFixed(1)} ${q.x} ${(q.y + sg).toFixed(1)} ${q.x} ${q.y}`;
+          return `<path vector-effect="non-scaling-stroke" d="${d}" stroke="${col}"/><path class="hl" vector-effect="non-scaling-stroke" d="${d}"/>`; }).join('');
+        const on = new Set(PREST.flatMap((x) => [x[0], x[1]]));
+        return `<b class="fo-pt">${esc(c.name)}</b><span class="fo-ps">${all.length} capabilities · patch any two</span><i class="fo-pr"></i>
+          <div class="fo-tray">${L.map((x, i) => { const p = PJ(i); return `<span class="fo-pj${on.has(i) ? ' on' : ''}" style="left:${p.x}%;top:${p.y}%"><i></i><em>${esc(x.label)}</em></span>`; }).join('')}
+            <svg class="fo-leads" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke-linecap="round">${leads}</svg></div>`; },
+      keys: (c) => `<i class="fo-rub" style="left:24px;right:24px;top:22px;height:12px"></i><i class="fo-rub" style="left:24px;right:24px;bottom:62px;height:12px"></i>
+          <i class="fo-sq" style="left:24px;right:24px;top:52px;bottom:92px"></i>
+          <span class="fo-dip" style="right:26px;bottom:20px">${[1, 0, 1, 1, 0, 1].map((u) => `<i class="${u ? 'u' : ''}"></i>`).join('')}</span>` + plate(c, `${listOf('tools').length} keys, one hand`),
+      speaker: (c) => `<i class="fo-rip"></i><div class="fo-badge" style="left:calc(50cqw - 35px);top:calc(50cqh - 35px)"><span><b>${listOf('credits').length}</b>voices</span></div>` + plate(c, 'Worked with, out loud', true),
+      plate: (c) => `<div class="fo-np" style="left:9cqw;right:9cqw;top:calc(50cqh - 62px);height:96px"><span class="fo-small">Reckon*House · Model RH-08</span><b>Jeremy Prasatik</b><span>Brand, product and place · Celina, Texas</span></div>
+          <i class="fo-qr" style="right:22px;bottom:18px;--qr:${qr(8).replace(/"/g, '&quot;')}"></i>`,
+      grille: (c) => `<i class="fo-grill" style="left:24px;right:24px;top:24px;bottom:80px;border-radius:10px"></i>` + plate(c, 'Module'),
+    };
+    /* ── the open board (his 6 Dec "screens on the front and the open circuit board in the back ... it flips around, you
+       see the board and maybe it's 'alive' somehow building 'in' then a build 'out' somehow reveals the content") ──
+       A printed shell frame with the board showing through. Its parts come from the card: a header with one pin per
+       entry, one small chip per group of entries, the main module carrying the card's name and count. Every part has
+       class b (it places itself on the way in) and every trace class tr (it draws on). */
+    const BOARD = { x: 68, y: 54, w: 30, h: 56, pad: 12, max: 416 };
+    const boardHTML = (c) => {
+      const L = listOf(c.g), n = L.length || 6, r = rnd(c.no * 97 + 5);
+      const slots = [[13, 40], [33, 40], [13, 64], [33, 64], [13, 86], [33, 86]], ics = Math.min(6, Math.max(3, Math.round(n / 8)));
+      let h = '', tr = '';
+      for (let i = 0; i < 7; i++) { const x = 12 + i * 5.2; tr += `<path class="tr" pathLength="1" d="M${BOARD.x - 10 + i * 2.2} ${BOARD.y - 20} V${20 + i * 2.4} H${x} V13"/>`; }
+      for (let i = 0; i < ics; i++) {
+        const [x, y] = slots[i], w = 9 + Math.round(r() * 6), big = r() > 0.6;
+        tr += `<path class="tr" pathLength="1" d="M${BOARD.x - 14} ${BOARD.y - 12 + i * 5} H${x + 14 + (i % 2) * 4} V${y} H${x + 6}"/>`;
+        h += `<i class="b fo-ic${big ? ' big' : ''}" style="left:${x}cqw;top:${y}cqh;width:${w}cqw"></i>`;
+      }
+      for (let i = 0; i < 5; i++) h += `<i class="b fo-smd" style="left:${(44 + r() * 8).toFixed(1)}cqw;top:${(30 + i * 13 + r() * 4).toFixed(1)}cqh"></i>`;
+      tr += `<path class="tr" pathLength="1" d="M${BOARD.x + 12} ${BOARD.y + 22} V92 H60"/><path class="tr" pathLength="1" d="M${BOARD.x + 16} ${BOARD.y - 18} V12 H90"/>`;
+      const pins = Math.min(40, Math.max(8, n));
+      return `<div class="fo-pcb"><svg class="fo-tr" viewBox="0 0 100 100" preserveAspectRatio="none">${tr.replace(/<path /g, '<path vector-effect="non-scaling-stroke" ')}</svg>
+        <i class="b fo-hdr" style="width:min(${(pins / 2 * 9 + 6)}px, 56cqw)"></i>${h}
+        <i class="b fo-ant"></i><i class="b fo-led2"></i>
+        <div class="b fo-can"><span>RH-0${c.no}</span><b>${esc(c.name)}</b><em>${n}</em><i class="fo-scr2"></i></div>
+        <span class="b fo-silk">Reckon*House · ${esc(c.kind)} · made in Texas</span>
+        <i class="fo-hole" style="left:6px;top:6px"></i><i class="fo-hole" style="right:6px;top:6px"></i><i class="fo-hole" style="left:6px;bottom:6px"></i><i class="fo-hole" style="right:6px;bottom:6px"></i></div>`;
+    };
+    // where the main module sits on a back of a given size, in the object's own pixels
+    const moduleRect = (b) => { const pw = b.width - BOARD.pad * 2, ph = Math.min(b.height - BOARD.pad * 2, BOARD.max), sz = Math.min(pw * BOARD.w / 100, ph * BOARD.h / 100);
+      const cx = BOARD.pad + pw * BOARD.x / 100, cy = BOARD.pad + ph * BOARD.y / 100; return { x0: cx - sz / 2, y0: cy - sz / 2, x1: cx + sz / 2, y1: cy + sz / 2, cx, cy }; };
+    // the device's parts keep to the top of a back that has grown tall (an opened card can be 2,000px), so they stay in view
+    const backHTML = (t, c) => st.mat === 'board' ? boardHTML(c) + scr() : chips(c) + `<div class="fo-in">${(BACKS[c.back] || BACKS.grille)(c)}</div>` + (c.back === 'plate' ? '' : scr()) + (['calc', 'speaker', 'keys', 'patch'].includes(c.back) ? '' : reg(c));
+
+    /* ── the body: slices, four edges, the back ─────────────── */
+    const bodyHTML = (t, c, axis) => {
+      const d = c.d, n = Math.max(10, Math.round(d / 1.5));
+      let h = '';
+      for (let i = 1; i <= n; i++) h += `<i class="fo-sl${i === Math.round(n / 2) ? ' pl' : ''}" style="transform:translateZ(${(-i * d / n).toFixed(2)}px)"></i>`;
+      ['t', 'r', 'b', 'l'].forEach((s) => { h += `<div class="fo-e fo-e-${s} ${s === 'l' || s === 'r' ? 'fo-v' : 'fo-h'}">${(c.edges[s] || []).map((k) => `<i class="fo-x fo-${k}"></i>`).join('')}</div>`; });
+      h += `<div class="fo-back ${st.mat}" style="transform:translateZ(${-(d + 0.6)}px) ${axis === 'x' ? 'rotateX(180deg)' : 'rotateY(180deg)'}${st.mat === 'clear' ? `;--pcb:${PCB.replace(/"/g, '&quot;')}` : ''}">${backHTML(t, c)}<i class="fo-shd" style="position:absolute;inset:0;background:#000;opacity:0"></i></div>`;
+      return h;
+    };
+
+    let layer = null;
+    const getLayer = () => { if (!layer || !layer.isConnected) { layer = document.createElement('div'); layer.className = 'fo-layer'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer); } return layer; };
+    const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+    const copyCanvas = (src, dst) => { const a = src.querySelectorAll('canvas'), b = dst.querySelectorAll('canvas'); a.forEach((cv, i) => { const d = b[i]; if (!d) return; try { d.width = cv.width; d.height = cv.height; d.getContext('2d').drawImage(cv, 0, 0); } catch (e) {} }); };
+    /* A copy outside the bento loses every style that is written against the bento (#strip #idx #toc #bx ...): text sizes,
+       hidden counts, quiet words. So a copy sits inside boxless stand-ins for those ancestors (display: contents), and
+       the same rules reach it. ctx.cjs counts the parts that differ from the real card: 0. */
+    const inCtx = (c) => { const chain = []; for (let e = bx; e && e !== document.body && e !== document.documentElement; e = e.parentElement) chain.unshift(e);
+      let top = null, par = null;
+      chain.forEach((e) => { const w = document.createElement('div'); if (e.id) w.id = e.id; w.className = e.className; w.style.cssText = e.style.cssText; w.style.setProperty('display', 'contents', 'important'); w.setAttribute('aria-hidden', 'true'); if (par) par.appendChild(w); else top = w; par = w; });
+      if (!par) return c; par.appendChild(c); return top; };
+    const MATCH = ['color', 'opacity', 'background-color', 'border-top-color', 'border-bottom-color', 'fill', 'stroke', 'filter', 'transform', 'translate', 'scale', 'rotate'];
+    const still = (t, box, match) => {
+      const c = BX.clone(t); copyCanvas(t, c);
+      c.classList.remove('fo-on', 'dp-lift');
+      c.querySelectorAll('.fo-lit').forEach((n) => n.remove());
+      ['rotate', 'translate', 'transform-origin', 'visibility', 'opacity'].forEach((p) => c.style.removeProperty(p));
+      c.style.width = box.width + 'px'; c.style.height = box.height + 'px';
+      /* out of the bento the copy loses what the bento's own state gives the card (a resting card's words are quiet and
+         its counts hidden; hovered they are not), so the look of every part is taken from the real one as it is now */
+      if (match) { const A = t.querySelectorAll('*'), B = c.querySelectorAll('*');
+        if (A.length === B.length) A.forEach((a, i) => { const b = B[i], cs = getComputedStyle(a), bs = b.style; if (a.closest('.fo-lit')) return;
+          if (cs.display === 'none') { bs.display = 'none'; return; }
+          MATCH.forEach((p) => { bs.setProperty(p, cs.getPropertyValue(p), 'important'); }); }); }
+      return inCtx(c);
+    };
+
+    /* ── easing ─────────────────────────────────────────────── */
+    const E = {
+      io: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+      out: (p) => 1 - Math.pow(1 - p, 3),
+      in: (p) => p * p * p,
+      back: (p) => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); },
+      sio: (p) => 0.5 - Math.cos(Math.PI * p) / 2,
+    };
+    const cl = (x) => Math.max(0, Math.min(1, x));
+    const seg = (p, a, b) => cl((p - a) / (b - a));
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const box = (F, L, k) => ({ left: lerp(F.left, L.left, k), top: lerp(F.top, L.top, k), width: lerp(F.width, L.width, k), height: lerp(F.height, L.height, k) });
+
+    /* ── the choreographies ──
+       Two faces, not three (his 6 Dec "the card itself has 3 screens - the front, the back then the open ... it needs
+       to spin with the back, settle into place then some sort of transition to open/display the content itself").
+       A flight takes the card from its face to its back: q (0..1) to a pose, k how far the box has grown. The card
+       lands on its back at the opened size, and then the back opens like an iris from the device's own feature (the
+       lens, the grille, the badge) onto the real content underneath. A close is the same thing backwards. */
+    const FL = 0.6; // the share of the time that is the flight; the rest is the iris
+    const arc = (q, top) => (q < 0.9 ? top * Math.sin(Math.PI * Math.pow(q / 0.9, 0.85)) : -7 * Math.sin(Math.PI * seg(q, 0.9, 1)));
+    const MOVES = {
+      turn: { dur: 1500, hold: 0.22, axis: 'y', fly: (q, h) => ({ k: E.io(seg(q, 0.2, 0.85)), z: h.z * (1 - q) + 90 * Math.sin(Math.PI * q), rx: lerp(h.ax, 0, E.io(q)), ry: lerp(h.ay, 180, E.io(q)), rz: 0 }) },
+      roll: { dur: 1500, hold: 0.22, axis: 'x', fly: (q, h) => ({ k: E.io(seg(q, 0.2, 0.85)), z: h.z * (1 - q) + 70 * Math.sin(Math.PI * q), rx: lerp(h.ax, -180, E.io(q)), ry: lerp(h.ay, 0, E.io(q)), rz: 0 }) },
+      toss: { dur: 1600, hold: 0.22, axis: 'y', fly: (q, h) => ({ k: E.io(seg(q, 0.15, 0.8)), z: h.z * (1 - q) + arc(q, 150), rx: lerp(h.ax, 0, E.io(seg(q, 0, 0.5))), ry: lerp(h.ay, 180, E.io(seg(q, 0, 0.86))), rz: 0 }) },
+    };
+    const facing = (rx, ry) => Math.cos(rx * Math.PI / 180) * Math.cos(ry * Math.PI / 180);
+
+    /* ── a turning object: a still of the card in front, its body and back behind, every frame computed ── */
+    const N = 120;
+    const makeObject = (t, c, v, axis, faces) => {
+      const L = getLayer();
+      const ground = el('div', 'fo-ground'), obj = el('div', 'fo-obj'), rig = el('div', 'fo-rig fo-body');
+      obj.style.perspective = '1800px';
+      setVars(rig, Object.assign({ '--d': c.d + 'px' }, v));
+      rig.innerHTML = bodyHTML(t, c, axis);
+      const fs = faces.map((f) => { const d = el('div', 'fo-face'); d.style.width = f.box.width + 'px'; d.style.height = f.box.height + 'px'; d.appendChild(f.still); rig.appendChild(d); return d; });
+      const shd = el('i', 'fo-glint'); shd.style.background = '#000'; rig.appendChild(shd);
+      const gl = el('i', 'fo-glint'); gl.style.backgroundSize = '300% 100%'; rig.appendChild(gl);
+      obj.appendChild(rig); L.append(ground, obj);
+      return { ground, obj, rig, fs, shd, gl, bshd: rig.querySelector('.fo-back .fo-shd'), remove: () => { ground.remove(); obj.remove(); } };
+    };
+    // play a pose function over dur as one set of Web Animations (so the deck can slow and scrub it)
+    const play = (o, at, dur, swap, opt = {}) => {
+      const kO = [], kR = [], kA = [], kB = [], kG = [], kS = [], kL = [], kBS = [];
+      for (let i = 0; i <= N; i++) {
+        const p = i / N, s = at(p), off = p;
+        const f = facing(s.rx, s.ry), front = f > 0.0005;
+        kO.push({ offset: off, left: s.b.left + 'px', top: s.b.top + 'px', width: s.b.width + 'px', height: s.b.height + 'px' });
+        kR.push({ offset: off, transform: `translateZ(${s.z.toFixed(2)}px) rotateX(${s.rx.toFixed(3)}deg) rotateY(${s.ry.toFixed(3)}deg) rotateZ(${(s.rz || 0).toFixed(3)}deg)` });
+        const useB = o.fs.length > 1 && p >= swap;
+        kA.push({ offset: off, opacity: front && !useB ? 1 : 0 });
+        if (o.fs[1]) kB.push({ offset: off, opacity: front && useB ? 1 : 0 });
+        const k = Math.max(0, Math.min(1, s.z / 60));
+        kG.push({ offset: off, left: s.b.left + 14 + 'px', top: s.b.top + 18 + 'px', width: Math.max(0, s.b.width - 28) + 'px', height: Math.max(0, s.b.height - 24) + 'px',
+          opacity: (0.55 * k).toFixed(3), transform: `translate(${(-s.ry % 360 > -1 ? 0 : 0) + Math.sin(s.ry * Math.PI / 180) * 10}px, ${(12 + Math.max(0, s.z) * 0.4).toFixed(1)}px) scale(${(1 - k * 0.05).toFixed(3)})` });
+        // light from above left: a face darkens as it turns away from it, a sheen crosses it as it turns
+        const lit = Math.abs(f);
+        kS.push({ offset: off, opacity: (front ? 0.42 * (1 - lit) : 0).toFixed(3) });
+        kBS.push({ offset: off, opacity: (!front ? 0.42 * (1 - lit) : 0).toFixed(3) });
+        kL.push({ offset: off, opacity: (front ? Math.min(1, 1.6 * Math.sin(Math.acos(Math.min(1, lit)))) : 0).toFixed(3), backgroundPosition: `${(100 - ((s.ry + s.rx) % 360 + 360) % 360 / 3.6).toFixed(1)}% 0` });
+      }
+      const o2 = { duration: dur, easing: 'linear', fill: 'both', delay: opt.delay || 0 };
+      const a = [o.obj.animate(kO, o2), o.rig.animate(kR, o2), o.fs[0].animate(kA, o2), o.ground.animate(kG, o2), o.shd.animate(kS, o2), o.gl.animate(kL, o2)];
+      if (o.fs[1]) a.push(o.fs[1].animate(kB, o2));
+      if (o.bshd) a.push(o.bshd.animate(kBS, o2));
+      return a;
+    };
+
+    /* ── hover: the real card tips, its body sits behind it ─── */
+    const TILT_X = 18, TILT_Y = 24, LIFT = 36, PERSP = 950;
+    const parts = new Map();
+    const shellOf = (t) => {
+      let p = parts.get(t); if (p && p.mat === st.mat) return p;
+      if (p) { p.sh.remove(); p.gr.remove(); }
+      const c = cfgOf(t), v = colours(t);
+      const sh = el('div', 'fo-shell fo-body'); sh.setAttribute('aria-hidden', 'true');
+      setVars(sh, Object.assign({ '--d': c.d + 'px' }, v));
+      sh.innerHTML = bodyHTML(t, c, 'y');
+      const gr = el('div', 'fo-hshadow');
+      let lit = t.querySelector(':scope > .fo-lit'); if (!lit) { lit = el('i', 'fo-lit'); t.appendChild(lit); }
+      p = { sh, gr, lit, mat: st.mat }; parts.set(t, p); return p;
+    };
+    const boxOf = (t) => {
+      const cs = getComputedStyle(t), m = new DOMMatrixReadOnly(cs.transform === 'none' ? undefined : cs.transform);
+      let x = t.offsetLeft, y = t.offsetTop;
+      if (t.offsetParent !== bx) { const a = R(t), b = R(bx); x = a.left - b.left - m.m41 + bx.scrollLeft; y = a.top - b.top - m.m42 + bx.scrollTop; }
+      return { x: x + m.m41, y: y + m.m42, w: t.offsetWidth, h: t.offsetHeight, tx: m.m41, ty: m.m42 };
+    };
+    const pose = (t, ax, ay, z, light) => {
+      const p = shellOf(t), b = boxOf(t);
+      if (!p.sh.isConnected) { bx.appendChild(p.gr); bx.appendChild(p.sh); }
+      t.classList.add('fo-on');
+      bx.style.perspective = PERSP + 'px'; bx.style.perspectiveOrigin = `${b.x + b.w / 2}px ${b.y + b.h / 2}px`;
+      t.style.transformOrigin = `${b.tx + b.w / 2}px ${b.ty + b.h / 2}px`;
+      t.style.translate = `0 0 ${z}px`;
+      const n = Math.hypot(ax, ay);
+      t.style.rotate = n < 0.01 ? 'none' : `${ax / n} ${ay / n} 0 ${n}deg`;
+      Object.assign(p.sh.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px',
+        transform: `translateZ(${z}px) rotate3d(${n < 0.01 ? '1, 0, 0' : `${ax / n}, ${ay / n}, 0`}, ${n}deg)` });
+      const k = Math.min(1, z / LIFT);
+      Object.assign(p.gr.style, { left: b.x + 14 + 'px', top: b.y + 18 + 'px', width: b.w - 28 + 'px', height: b.h - 24 + 'px',
+        opacity: (0.5 * k).toFixed(3), transform: `translate(${(-ay * 0.6).toFixed(1)}px, ${(10 + z * 0.35).toFixed(1)}px) scale(${(1 - k * 0.04).toFixed(3)})` });
+      const s = p.lit.style;
+      s.setProperty('--lo', light.toFixed(3)); s.setProperty('--lx', (50 - ay * 2.6).toFixed(1) + '%'); s.setProperty('--ly', (-10 + ax * 3).toFixed(1) + '%'); s.setProperty('--la', (180 + ay * 4).toFixed(1) + 'deg');
+    };
+    const rest = (t) => {
+      const p = parts.get(t); if (!p) return;
+      p.sh.remove(); p.gr.remove(); p.lit.style.setProperty('--lo', 0);
+      t.classList.remove('fo-on'); t.style.rotate = t.style.translate = t.style.transformOrigin = '';
+      if (!bx.querySelector('.fo-shell')) { bx.style.perspective = ''; bx.style.perspectiveOrigin = ''; }
+    };
+    const live = new Map();
+    let running = null, raf = 0, over = null, backsOn = false;
+    const can = (t) => t && !running && !backsOn && !t.classList.contains('open') && !t.classList.contains('ghost') && !t.classList.contains('mini') && !H.classList.contains('dove');
+    const tick = () => {
+      raf = 0;
+      live.forEach((s, t) => {
+        const e = 0.14;
+        s.ax += (s.tx - s.ax) * e; s.ay += (s.ty - s.ay) * e; s.z += (s.tz - s.z) * e;
+        if (s.tz === 0 && Math.abs(s.ax) + Math.abs(s.ay) < 0.05 && s.z < 0.2) { live.delete(t); rest(t); return; }
+        pose(t, s.ax, s.ay, s.z, Math.min(1, s.z / LIFT));
+      });
+      if (live.size) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    if (fine) {
+      bx.addEventListener('pointermove', (e) => {
+        const t = e.target.closest && e.target.closest('#bx > .tile');
+        if (over && over !== t) { const s = live.get(over); if (s) s.tx = s.ty = s.tz = 0; over = null; }
+        if (!can(t)) return kick();
+        over = t;
+        const r = R(t), s = live.get(t) || { ax: 0, ay: 0, z: 0 };
+        const u = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)), v = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        s.ty = u * TILT_Y; s.tx = -v * TILT_X; s.tz = LIFT;
+        live.set(t, s); kick();
+      }, { passive: true });
+      bx.addEventListener('pointerleave', () => { live.forEach((s) => { s.tx = s.ty = s.tz = 0; }); over = null; kick(); });
+    }
+
+    /* ── the devices work (his 6 Dec "the actual device/object on the backside 'works' or does something into somehow
+       transitioning into the content ... the speaker looks like it is 'thumping' music then it zooms in and fills the
+       card completely which transition like a sizzle reel into the content ... the camera/lens 'flashes' ... the wires
+       all animate in and there so many it fills the space") ──
+       After the flight the back has about a second to itself: the device does what it does (ACT). Then that fills the
+       card (FILL), the card's name holds on it for a beat the way the sizzle sets a word (HOLD), and it cuts to the
+       content (OUT). Each act draws in a layer on the back and returns the fill's colours and the kind of cut. */
+    const ACT0 = 900, FILL = 380, HOLD0 = 90, OUT = 260; // HOLD0 was 220 while a headline sat on the fill
+    // per device: how long it works, how long the fill holds, and whether the card's name sets on the fill
+    const TUNE = { radio: { act: 560, hold: 90, word: false }, calc: { hold: 90, word: false }, patch: { act: 820, hold: 60, word: false } };
+    const an = (e, kf, o) => e.animate(kf, Object.assign({ fill: 'both', easing: 'linear' }, o));
+    const mk = (parent, cls, cssText, tag) => { const e = el(tag || 'i', cls); if (cssText) e.style.cssText = cssText; parent.appendChild(e); return e; };
+    // where a device's feature sits on a back of a given size (the same sums as the backs' own css)
+    const feat = (c, W, H) => {
+      const h = Math.min(H, 440);
+      if (c.back === 'radio') { const G = Math.min(0.7 * h, 0.5 * W, 320); return { x: W * 0.93 - G / 2, y: h / 2, r: G / 2 }; }
+      if (c.back === 'camera') { const L = Math.min(0.74 * h, 0.46 * W, 300); return { x: W * 0.94 - L / 2, y: h / 2, r: L / 2 }; }
+      if (c.back === 'calc') { const S = Math.min(0.56 * W, 300); return { x: W - 26 - S / 2, y: 86, r: 50 }; }
+      if (c.back === 'plate') return { x: W / 2, y: h / 2 - 14, r: 48 };
+      if (c.back === 'patch') return { x: W / 2, y: h * 0.42, r: 0 };
+      return { x: W / 2, y: h / 2, r: 35 };
+    };
+    const PAL = ['#E8552A', '#AF2E1B', '#3B4B59', '#BFA07A', '#736B1E', '#CC6324'];
+    const ACTS = {
+      // the speaker thumps four beats, rings leave it, and you fall into the cone
+      radio: ({ A, back, f, t0, ACT }) => {
+        // his 7 Dec "spin, two beats for the animation then the fill transition"
+        const beat = [{ scale: 1 }, { scale: 1.12, offset: 0.18 }, { scale: 1, offset: 0.6 }, { scale: 1 }], B = 2;
+        ['.fo-grill', '.fo-ring'].forEach((q) => { const e = back.querySelector(q); if (e) an(e, beat, { duration: ACT / B, iterations: B, delay: t0, easing: 'ease-out', fill: 'none' }); });
+        for (let i = 0; i < B; i++) an(mk(A, 'fo-wave', `left:${f.x}px;top:${f.y}px;width:${f.r * 2}px;height:${f.r * 2}px`), [{ scale: 0.92, opacity: 0.6 }, { scale: 2.1, opacity: 0 }], { duration: 560, delay: t0 + i * ACT / B, easing: 'ease-out', fill: 'backwards' });
+        const g = back.querySelector('.fo-grill'); if (g) an(g, [{ scale: 1 }, { scale: 6 }], { duration: FILL, delay: t0 + ACT, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+        return { bg: q.get('ffill') === 'black' ? '#141210' : q.get('ffill') === 'white' ? '#FFFFFF' : 'card', fg: '#141210', out: 'split' }; // floods in the card's own paper (his 7 Dec pick); ?ffill=black|white for the tests
+      },
+      // the lens hunts for focus, the aperture stops down, two pre-flashes, then the flash takes the card
+      camera: ({ A, back, f, t0 }) => {
+        const l = back.querySelector('.fo-lens'); if (l) an(l, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: ACT0 * 0.75, delay: t0, easing: 'ease-in-out', fill: 'none' });
+        an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.3, offset: 0.35 }, { scale: 1, offset: 0.7 }, { scale: 0.45 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
+        const fl = mk(A, 'fo-fl', `background:radial-gradient(circle at ${f.x}px ${f.y}px, #fff 0, rgb(255 255 255 / .55) 30%, transparent 70%)`);
+        an(fl, [{ opacity: 0 }, { opacity: 0.9, offset: 0.08 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 0.9, offset: 0.63 }, { opacity: 0 }], { duration: 420, delay: t0 + ACT0 * 0.5, fill: 'both' });
+        return { bg: '#FFFFFF', fg: '#141210', out: 'fade', fill: 150 };
+      },
+      /* the patch bay patches itself: five more leads go in jack to jack, each jack lighting as its plug lands, and the
+         card's own paper floods out of the last jack (his 9 Dec "the animation we should probably tweak ... tighten it up") */
+      patch: ({ A, back, t0, ACT, W, H }) => {
+        const tray = back.querySelector('.fo-tray'); if (!tray) return { bg: 'card', fg: '#141210', out: 'fade', fill: 260 };
+        // the tray's box at the opened size, from the same sums as its css (the object is still small when this is set up)
+        const cq = W / 100, cla = (a, v, b) => Math.max(a, Math.min(b, v)), tx = 5 * cq, ty = cla(42, 14 * cq, 98), tw = W - 2 * tx, th = Math.min(H, 640) - ty - cla(12, 4 * cq, 28), js = tray.querySelectorAll('.fo-pj');
+        const P = (i) => { const p = PJ(i); return { x: p.x / 100 * tw, y: p.y / 100 * th }; }, step = ACT / (PPLUG.length + 0.6);
+        let h = '';
+        PPLUG.forEach(([a, b, col]) => { const p = P(a), q = P(b), sg = 30 + Math.abs(q.x - p.x) * 0.24 + Math.abs(q.y - p.y) * 0.2;
+          const d = `M${p.x.toFixed(1)} ${p.y.toFixed(1)} C${p.x.toFixed(1)} ${(p.y + sg).toFixed(1)} ${q.x.toFixed(1)} ${(q.y + sg).toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+          h += `<path class="w" pathLength="1" stroke="${col}" d="${d}"/><path class="hl" pathLength="1" d="${d}"/>`; });
+        const sv = mk(tray, 'fo-leads fo-plug'); sv.innerHTML = `<svg viewBox="0 0 ${tw} ${th}" fill="none" stroke-linecap="round">${h}</svg>`;
+        const lit = (j, at) => { if (!j) return; an(j, { '--pj': ['#9c9c96', '#AF2E1B'] }, { duration: 90, delay: at, fill: 'both' }); an(j.firstChild, [{ scale: 1 }, { scale: 1.28, offset: 0.4 }, { scale: 1 }], { duration: 200, delay: at, easing: 'ease-out', fill: 'none' });
+          const em = j.querySelector('em'); if (em) an(em, { color: ['var(--tone)', 'var(--ink)'] }, { duration: 90, delay: at, fill: 'both' }); };
+        [...sv.querySelectorAll('path.w')].forEach((e, i) => { const at = t0 + i * step, dr = Math.min(260, step * 1.5);
+          [e, e.nextElementSibling].forEach((x) => { an(x, { strokeDashoffset: [1, 0] }, { duration: dr, delay: at, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+            an(x, { opacity: [0, 1] }, { duration: 1, delay: at, fill: 'backwards' }); });
+          lit(js[PPLUG[i][0]], at); lit(js[PPLUG[i][1]], at + dr * 0.8); });
+        const last = P(PPLUG[PPLUG.length - 1][1]);
+        return { bg: 'card', fg: '#141210', out: 'fade', fill: 280, at: { x: tx + last.x, y: ty + last.y } };
+      },
+      // the counter counts up to the card's figure count and the readout takes the card
+      calc: ({ A, f, t0, n }) => {
+        const k = 14, vals = Array.from({ length: k }, (_, i) => String(Math.round(n * i / (k - 1))).padStart(2, '0'));
+        const box = mk(A, 'fo-odo', `left:${f.x}px;top:${f.y}px`, 'div'); box.innerHTML = `<span>${vals.join('<br>')}</span>`;
+        an(box, [{ scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 160, delay: t0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+        an(box.firstChild, { translate: ['0 0', `0 -${k - 1}em`] }, { duration: ACT0 * 0.8, delay: t0 + 100, easing: `steps(${k - 1}, end)` });
+        an(box, [{ scale: 1 }, { scale: 5 }], { duration: FILL, delay: t0 + ACT0, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+        return { bg: '#1F1C19', fg: '#E8552A', out: 'wipe' };
+      },
+      // the key unit types: caps light one after another until the whole board is lit
+      keys: ({ A, W, H, t0, seed }) => {
+        const cols = Math.max(4, Math.round(W / 46)), rowsN = Math.max(3, Math.min(8, Math.round(Math.min(H, 440) / 46))), n = cols * rowsN, r = rnd(seed * 7 + 3);
+        const kb = mk(A, 'fo-kb', `grid-template-columns:repeat(${cols},1fr);height:${Math.min(H, 440) - 28}px`, 'div');
+        const order = Array.from({ length: n }, (_, i) => i).sort(() => r() - 0.5);
+        an(kb, { opacity: [0, 1] }, { duration: 140, delay: t0, fill: 'backwards' });
+        order.forEach((ix, i) => { const cap = mk(kb, 'fo-cap'); cap.style.order = ix;
+          an(cap, [{ backgroundColor: 'var(--key)', translate: '0 0' }, { backgroundColor: '#E8552A', translate: '0 2px', offset: 0.4 }, { backgroundColor: '#E8552A', translate: '0 0' }], { duration: 150, delay: t0 + 120 + Math.pow(i / n, 0.7) * (ACT0 - 160), fill: 'both' }); });
+        return { bg: '#E8552A', fg: '#141210', out: 'wipe', fill: 220 };
+      },
+      // the speaker of voices: the badge thumps and its rings go out to the edges
+      speaker: ({ A, back, f, t0, far }) => {
+        const b = back.querySelector('.fo-badge'); if (b) an(b, [{ scale: 1 }, { scale: 1.16, offset: 0.2 }, { scale: 1 }], { duration: ACT0 / 4, iterations: 4, delay: t0, easing: 'ease-out', fill: 'none' });
+        for (let i = 0; i < 7; i++) an(mk(A, 'fo-wave thick', `left:${f.x}px;top:${f.y}px;width:80px;height:80px`), [{ scale: 0.8, opacity: 0.9 }, { scale: far / 36, opacity: 0.25 }], { duration: 700, delay: t0 + i * ACT0 / 7, easing: 'ease-out', fill: 'backwards' });
+        return { bg: '#AF2E1B', fg: '#F3EDE4', out: 'split' };
+      },
+      // the name plate catches the light twice and comes up to meet you
+      plate: ({ A, back, f, t0, W }) => {
+        const sh = mk(A, 'fo-sheen', `left:9%;right:9%;top:${f.y - 48}px;height:96px`, 'div'); const bar = mk(sh, '');
+        an(bar, { translate: ['-120% 0', '520% 0'] }, { duration: ACT0 / 2, iterations: 2, delay: t0, easing: 'ease-in-out' });
+        const np = back.querySelector('.fo-np'); if (np) an(np, [{ scale: 1 }, { scale: 9 }], { duration: FILL, delay: t0 + ACT0, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
+        return { bg: '#D5D6D2', fg: '#23221F', out: 'fade', fill: 200 };
+      },
+    };
+    // a hole in the object that goes from one rectangle to another (the cuts)
+    const rectCut = (o, a, b, opt) => {
+      const ms = o.obj.style, px = (n) => n.toFixed(1) + 'px', kf = (q) => ({ '--fo-x0': px(q[0]), '--fo-y0': px(q[1]), '--fo-x1': px(q[2]), '--fo-y1': px(q[3]) });
+      ms.webkitMaskImage = ms.maskImage = 'linear-gradient(#000, #000), linear-gradient(#000, #000)';
+      ms.webkitMaskRepeat = ms.maskRepeat = 'no-repeat';
+      ms.webkitMaskPosition = ms.maskPosition = '0 0, var(--fo-x0) var(--fo-y0)';
+      ms.webkitMaskSize = ms.maskSize = '100% 100%, calc(var(--fo-x1) - var(--fo-x0)) calc(var(--fo-y1) - var(--fo-y0))';
+      ms.webkitMaskComposite = 'xor'; ms.maskComposite = 'exclude';
+      o.obj.animate([kf(a), kf(b)], Object.assign({ fill: 'both' }, opt));
+    };
+
+    /* ── open and close: one turn, in the deck's group ──────── */
+    const tog = BX.toggle;
+    BX.toggle = (t, how) => {
+      const isOpen = BX.isOpen(t), opening = how == null ? !isOpen : how;
+      if (st.move === 'off' || !MOVES[st.move] || running || backsOn || !t || t.classList.contains('hi-tile') || t.classList.contains('mini') || H.classList.contains('dove') || opening === isOpen) return tog(t, how);
+      return run(t, how);
+    };
+    const run = (t, how) => {
+      const M = MOVES[st.move], c = cfgOf(t);
+      const opening = !BX.isOpen(t);
+      const h = live.get(t) || { ax: 0, ay: 0, z: 0 }; live.delete(t); rest(t); over = null;
+      const hov = { ax: h.ax, ay: h.ay, z: h.z };
+      const v = colours(t);
+      const meas = [];
+      const om = BX.measure, op = BX.place, oe = MO.end, oa = Element.prototype.animate;
+      let first = null;
+      const bd = opening && st.mat === 'board';
+      const DOTS = 420; // the dotted build takes longer than the iris did
+      const wk = opening && st.mat !== 'board' && st.act === 'works' && !!ACTS[c.back], T1 = M.dur * FL + 60;
+      const tn = TUNE[c.back] || {}, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
+      const hold = M.dur * M.hold, inDelay = bd ? (M.dur + 800) * 0.74 - 160 : wk ? T1 + ACT + FILL + HOLD - 40 : M.dur * FL + 120;
+      let dur = M.dur, rv = FL;
+      const undo = () => { Element.prototype.animate = oa; BX.measure = om; BX.place = op; MO.end = oe; };
+      BX.measure = (els) => { const m = om(els); if (m.has(t)) { meas.push(m.get(t)); if (!first) first = still(t, m.get(t), !opening); } return m; };
+      BX.place = (cl, r) => { const g = op(cl, r); if (cl.dataset && cl.dataset.g === t.dataset.g) g.style.visibility = 'hidden'; return g; };
+      // everything else the open moves waits for the card to have its back to you
+      Element.prototype.animate = function (k, o) {
+        const inside = this !== t && t.contains(this);
+        // the opened card's own entrances (rows, boards) wait for the iris, so they play as it opens
+        if (o && typeof o === 'object' && this !== t && (inside ? opening : true) && !(this.classList && this.classList.contains('ghost') && this.dataset.g === t.dataset.g)) {
+          o = Object.assign({}, o, { delay: (o.delay || 0) + (inside ? Math.max(0, inDelay) : hold) });
+          o.fill = !o.fill || o.fill === 'none' || o.fill === 'auto' ? 'backwards' : o.fill === 'forwards' ? 'both' : o.fill;
+        }
+        return oa.call(this, k, o);
+      };
+      MO.end = function () {
+        undo();
+        try {
+          const F = meas[0], L = meas[meas.length - 1];
+          if (F && L && first) {
+            running = t;
+            const big = opening ? L : F, ir = c.iris || [50, 50];
+            // the iris starts on the device's feature and only has to clear the part of the card that is on screen
+            const vh = Math.max(200, Math.min(big.height, innerHeight - Math.max(0, big.top)));
+            const cx = big.width * ir[0] / 100, cy = Math.min(big.height, 440) * ir[1] / 100;
+            const Rr = Math.ceil(Math.max(Math.hypot(cx, cy), Math.hypot(big.width - cx, cy), Math.hypot(cx, vh - cy), Math.hypot(big.width - cx, vh - cy))) + 4;
+            const none = { ax: 0, ay: 0, z: 0 }, ax = M.axis === 'x' ? 'rx' : 'ry', sg = M.axis === 'x' ? -1 : 1;
+            const board = st.mat === 'board', mr = board ? moduleRect(big) : null;
+            // the board takes longer on the way in: the flight, then it builds itself, then the module opens
+            const D = wk ? T1 + ACT + FILL + HOLD + OUT : opening ? M.dur + (board ? 800 : DOTS) : M.dur, FE = wk ? (T1 - 60) / D : opening ? (board ? 0.4 : M.dur * FL / D) : FL, RV = wk ? (D - OUT) / D : opening ? (board ? 0.74 : M.dur * FL / D) : FL;
+            dur = D; rv = RV;
+            const ez = 'cubic-bezier(.5,0,.2,1)';
+            let o, refresh = null;
+            // on its back the object's back panel is a body's depth nearer to you, which the perspective shows about 1.6% larger than the card;
+            // so it sinks by that depth as it lands, and the back is exactly the card's size (his 7 Dec "it actually expands right after i hit the close button")
+            const sink = (s, q) => { s.z -= (c.d + 0.6) * E.io(seg(q, 0.72, 1)); return s; };
+            if (opening) {
+              o = makeObject(t, c, v, M.axis, [{ still: first, box: F }]);
+              play(o, (p) => { const q = seg(p, 0, FE), s = sink(M.fly(q, hov), q); s.b = box(F, L, s.k); return s; }, D, 2);
+              t.animate({ visibility: ['hidden', 'hidden'], opacity: [0, 0] }, { duration: D * RV });
+              const ms = o.obj.style;
+              if (board) {
+                // build in: traces draw on from the module, the parts place themselves, the lamp comes on
+                const t0 = D * FE * 0.62, span = D * (RV - FE) * 0.8;
+                const trs = [...o.rig.querySelectorAll('.fo-pcb .tr')], bs = [...o.rig.querySelectorAll('.fo-pcb .b')];
+                trs.forEach((e, i) => e.animate({ strokeDashoffset: [1, 0] }, { duration: span * 0.55, delay: t0 + (i / trs.length) * span * 0.45, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' }));
+                bs.forEach((e, i) => e.animate([{ opacity: 0, scale: 1.5, filter: 'brightness(2.4)' }, { opacity: 1, scale: 1, filter: 'brightness(2.4)', offset: 0.5 }, { opacity: 1, scale: 1, filter: 'brightness(1)' }],
+                  { duration: 260, delay: t0 + span * 0.15 + (i / bs.length) * span * 0.75, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+                // build out: the module's lid lights like a screen, then that screen opens until it is the card
+                const can = o.rig.querySelector('.fo-can');
+                can.animate([{ backgroundColor: 'transparent', boxShadow: '0 0 0 0 rgb(255 255 255 / 0)' }, { backgroundColor: '#fff', boxShadow: '0 0 26px 6px rgb(255 255 255 / .7)' }],
+                  { duration: 200, delay: D * RV - 200, easing: 'ease-in', fill: 'forwards' });
+                // and the content is built the same way (his "or is the circuit build in building in the actual content
+                // somehow?"): as the screen opens, the card's own entries place themselves like the parts did
+                const rows = [...t.querySelectorAll('.body .rw, .body .long')].filter((e) => { const r = R(e); return r.top < innerHeight && r.bottom > 0; }).slice(0, 60);
+                rows.forEach((e, i) => e.animate([{ opacity: 0, scale: 1.12, filter: 'brightness(1.9)' }, { opacity: 1, scale: 1, filter: 'brightness(1.9)', offset: 0.5 }, { opacity: 1, scale: 1, filter: 'brightness(1)' }],
+                  { duration: 280, delay: D * RV + 60 + (i / Math.max(1, rows.length)) * D * (1 - RV) * 0.9, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+                ms.webkitMaskImage = ms.maskImage = 'linear-gradient(#000, #000), linear-gradient(#000, #000)';
+                ms.webkitMaskRepeat = ms.maskRepeat = 'no-repeat';
+                ms.webkitMaskPosition = ms.maskPosition = '0 0, var(--fo-x0) var(--fo-y0)';
+                ms.webkitMaskSize = ms.maskSize = '100% 100%, calc(var(--fo-x1) - var(--fo-x0)) calc(var(--fo-y1) - var(--fo-y0))';
+                ms.webkitMaskComposite = 'xor'; ms.maskComposite = 'exclude';
+                const px = (n) => n.toFixed(1) + 'px';
+                o.obj.animate([{ '--fo-x0': px(mr.cx), '--fo-y0': px(mr.cy), '--fo-x1': px(mr.cx), '--fo-y1': px(mr.cy), easing: 'steps(1, end)' },
+                  { '--fo-x0': px(mr.x0), '--fo-y0': px(mr.y0), '--fo-x1': px(mr.x1), '--fo-y1': px(mr.y1), offset: 0.04, easing: ez },
+                  { '--fo-x0': '-2px', '--fo-y0': '-2px', '--fo-x1': px(big.width + 2), '--fo-y1': px(vh + 2) }], { duration: D * (1 - RV), delay: D * RV, fill: 'both' });
+              } else if (wk) {
+                const W = big.width, H = big.height, VH = Math.min(H, innerHeight - 100), f = feat(c, W, H), back = o.rig.querySelector('.fo-back');
+                const far = Math.ceil(Math.max(Math.hypot(f.x, f.y), Math.hypot(W - f.x, f.y), Math.hypot(f.x, VH - f.y), Math.hypot(W - f.x, VH - f.y))) + 6;
+                const A = mk(back, 'fo-act', '', 'div');
+                const res = ACTS[c.back]({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT });
+                // the fill: the device's colour takes the card from its feature, and the card's name sets on it
+                if (res.at) { f.x = res.at.x; f.y = res.at.y; }
+                if (res.bg === 'card') { const cb = getComputedStyle(t).backgroundColor; res.bg = /rgba?\(.*,\s*0\)$|transparent/.test(cb) ? '#F6F6F4' : cb; window.__foFill = res.bg; }
+                const fd = res.fill || FILL, tOut = T1 + ACT + FILL + HOLD;
+                const cov = mk(A, 'fo-cov', `background:${res.bg};color:${res.fg}`, 'div');
+                /* no headline on any fill (his 9 Dec "across all the back animations we drop the 'headline/section'"); TUNE word: true brings one back */
+                cov.innerHTML = tn.word !== true ? '<b hidden></b>' : `<b style="top:${(Math.min(VH, H) / 2).toFixed(0)}px;font-size:${Math.max(40, Math.min(150, W / (c.name.length * 0.66))).toFixed(0)}px">${esc(c.name)}</b>`;
+                an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
+                an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                // the cut
+                if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUT, delay: tOut, easing: 'ease-out' });
+                else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                const rows = [...t.querySelectorAll('.body .rw, .body .long')].filter((e) => { const r = R(e); return r.top < innerHeight && r.bottom > 0; }).slice(0, 60);
+                rows.forEach((e, i) => e.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 300, delay: tOut + 40 + (i / Math.max(1, rows.length)) * 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+              } else {
+                /* the dotted build (his 6 Dec "something that's more of a 'build' in feel ... maybe it's the dotted pattern
+                   transition the device out and the content in"): a screen of dots opens in the device, spreading from its
+                   feature the way the site's dot boards and dot-screen pictures do; the content shows through the dots,
+                   then a second wave follows and clears what is left of the device. Three mask layers: the device stays
+                   where it is outside the first wave or between the dots, and only outside the second wave. */
+                const at = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`, G = 12;
+                ms.webkitMaskImage = ms.maskImage = `radial-gradient(circle at ${at}, transparent calc(var(--fo-w2) - 30px), #000 var(--fo-w2)), radial-gradient(circle at ${at}, transparent calc(var(--fo-w) - 90px), #000 var(--fo-w)), radial-gradient(circle, transparent calc(var(--fo-r) - .6px), #000 var(--fo-r))`;
+                ms.webkitMaskSize = ms.maskSize = `100% 100%, 100% 100%, ${G}px ${G}px`;
+                ms.webkitMaskPosition = ms.maskPosition = `0 0, 0 0, ${(cx % G - G / 2).toFixed(1)}px ${(cy % G - G / 2).toFixed(1)}px`;
+                ms.webkitMaskRepeat = ms.maskRepeat = 'no-repeat, no-repeat, repeat';
+                ms.webkitMaskComposite = 'source-in, source-over'; ms.maskComposite = 'intersect, add';
+                const far = Rr + 100;
+                o.obj.animate([{ '--fo-r': '0px', '--fo-w': '0px', '--fo-w2': '0px' }, { '--fo-r': '4.4px', '--fo-w': (far * 0.45).toFixed(0) + 'px', '--fo-w2': '0px', offset: 0.3 },
+                  { '--fo-r': '5.4px', '--fo-w': far + 'px', '--fo-w2': (far * 0.5).toFixed(0) + 'px', offset: 0.7 }, { '--fo-r': '9px', '--fo-w': far + 'px', '--fo-w2': (far + 40) + 'px' }],
+                  { duration: D * (1 - RV), delay: D * RV, easing: 'linear', fill: 'both' });
+                // the content is built as the dots clear: its entries place themselves, nearest the feature first
+                const b0 = R(t), rows = [...t.querySelectorAll('.body .rw, .body .long')].map((e) => { const r = R(e); return { e, r, d: Math.hypot(r.left + r.width / 2 - b0.left - cx, r.top + r.height / 2 - b0.top - cy) }; })
+                  .filter((x) => x.r.top < innerHeight && x.r.bottom > 0).slice(0, 80);
+                rows.forEach(({ e, d }) => e.animate([{ opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1 }],
+                  { duration: 320, delay: D * RV + D * (1 - RV) * (0.3 + 0.55 * Math.min(1, d / far)), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+              }
+            } else {
+              // the content closes back into the device (a still of it on the back), then the flight back to the face
+              o = makeObject(t, c, v, M.axis, [{ still: still(t, L), box: L }]);
+              const ov = el('div', 'fo-ov'); ov.appendChild(first); o.rig.querySelector('.fo-back').appendChild(ov);
+              const k = board ? [`inset(0px 0px ${Math.max(0, big.height - vh).toFixed(1)}px 0px)`, `inset(${mr.y0.toFixed(1)}px ${(big.width - mr.x1).toFixed(1)}px ${(big.height - mr.y1).toFixed(1)}px ${mr.x0.toFixed(1)}px)`, `inset(${mr.cy.toFixed(1)}px ${(big.width - mr.cx).toFixed(1)}px ${(big.height - mr.cy).toFixed(1)}px ${mr.cx.toFixed(1)}px)`]
+                : null;
+              if (board) ov.animate([{ clipPath: k[0] }, { clipPath: k[1], offset: 0.9 }, { clipPath: k[2] }], { duration: D * (1 - FL), easing: ez, fill: 'both' });
+              else {
+                // the dots again, the other way: the content breaks into dots from the edges in and the device is back
+                const at = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`, G = 12, far = Rr + 100, os = ov.style;
+                os.webkitMaskImage = os.maskImage = `radial-gradient(circle at ${at}, #000 calc(var(--fo-w2) - 30px), transparent var(--fo-w2)), radial-gradient(circle at ${at}, #000 calc(var(--fo-w) - 90px), transparent var(--fo-w)), radial-gradient(circle, #000 calc(var(--fo-r) - .6px), transparent var(--fo-r))`;
+                os.webkitMaskSize = os.maskSize = `100% 100%, 100% 100%, ${G}px ${G}px`;
+                os.webkitMaskPosition = os.maskPosition = `0 0, 0 0, ${(cx % G - G / 2).toFixed(1)}px ${(cy % G - G / 2).toFixed(1)}px`;
+                os.webkitMaskRepeat = os.maskRepeat = 'no-repeat, no-repeat, repeat';
+                os.webkitMaskComposite = 'source-over, source-in'; os.maskComposite = 'add, intersect';
+                ov.animate([{ '--fo-r': '9px', '--fo-w': (far + 100) + 'px', '--fo-w2': (far + 40) + 'px' }, { '--fo-r': '5px', '--fo-w': (far + 100) + 'px', '--fo-w2': (far * 0.4).toFixed(0) + 'px', offset: 0.4 },
+                  { '--fo-r': '4px', '--fo-w': (far * 0.4).toFixed(0) + 'px', '--fo-w2': '0px', offset: 0.75 }, { '--fo-r': '0px', '--fo-w': '0px', '--fo-w2': '0px' }], { duration: D * (1 - FL), easing: 'linear', fill: 'both' });
+              }
+              play(o, (p) => { const q = 1 - seg(p, 1 - FL, 1), s = sink(M.fly(q, none), q); s[ax] = sg * 360 - s[ax]; s.b = box(L, F, s.k); return s; }, D, 2);
+              /* his 7 Dec "when the cards close they blink back to the original state ... all the elements have a jump":
+                 the face was a copy of the card from the instant it was told to close, and the card settles into its
+                 resting look after that (words go quiet, counts go). So the face is copied again while it still has its
+                 back to you, and the real card comes up under the object over the last moments instead of swapping in. */
+              const XF = 160, hid = t.animate([{ visibility: 'hidden', opacity: 0 }, { visibility: 'hidden', opacity: 0, offset: 0.999 }, { visibility: 'visible', opacity: 1 }], { duration: D - XF });
+              o.obj.animate({ opacity: [1, 0] }, { duration: XF, delay: D - XF, easing: 'ease-in', fill: 'forwards' });
+              const face = o.rig.querySelector('.fo-face'); let fresh = 0;
+              refresh = () => { const ct = +hid.currentTime || 0, due = ct >= D * (1 - FL) + 120 ? 2 : ct >= 120 ? 1 : 0;
+                if (due > fresh && face) { fresh = due; face.replaceChildren(still(t, L, true)); } };
+            }
+            const top0 = R(bx).top, left0 = R(bx).left; let alive = true;
+            const follow = () => { if (!alive) return; if (refresh) refresh(); const r = R(bx); o.obj.style.translate = o.ground.style.translate = `${(r.left - left0).toFixed(2)}px ${(r.top - top0).toFixed(2)}px`; requestAnimationFrame(follow); };
+            follow(); MO.then(() => { alive = false; o.remove(); running = null; });
+            FO.last = { card: c.name, move: st.move, dur: D };
+          }
+        } catch (e) { console.error(e); running = null; }
+        return oe.apply(this, arguments);
+      };
+      try { return tog(t, how); } finally { if (MO.end !== oe) undo(); }
+    };
+
+    /* ── Backs: every card over at once ─────────────────────── */
+    let backObjs = [];
+    const backs = (on) => {
+      if (on === backsOn) return;
+      const axis = (MOVES[st.move] || MOVES.turn).axis;
+      if (on) {
+        backsOn = true; live.forEach((s, t) => rest(t)); live.clear();
+        const vis = BX.tiles.filter((t) => { const r = R(t); return r.width && r.bottom > 0 && r.top < innerHeight && !t.classList.contains('ghost') && getComputedStyle(t).display !== 'none'; });
+        vis.forEach((t, i) => {
+          const c = cfgOf(t), r = R(t), b = { left: r.left, top: r.top, width: r.width, height: r.height };
+          const o = makeObject(t, c, colours(t), axis, [{ still: still(t, b), box: b }]);
+          const k = axis === 'x' ? 'rx' : 'ry', sg = axis === 'x' ? -1 : 1;
+          play(o, (p) => ({ b, z: 40 * Math.sin(Math.PI * p), rx: 0, ry: 0, rz: 0, [k]: sg * 180 * E.io(p) }), 900, 2, { delay: i * 80 });
+          t.style.visibility = 'hidden';
+          backObjs.push({ t, o, b, k, sg });
+        });
+      } else {
+        const list = backObjs; backObjs = [];
+        let left = list.length; if (!left) backsOn = false;
+        list.forEach(({ t, o, b, k, sg }, i) => {
+          o.obj.getAnimations().concat(o.rig.getAnimations(), o.fs[0].getAnimations(), o.ground.getAnimations(), o.shd.getAnimations(), o.gl.getAnimations(), o.bshd ? o.bshd.getAnimations() : []).forEach((a) => a.cancel());
+          const a = play(o, (p) => ({ b, z: 40 * Math.sin(Math.PI * p), rx: 0, ry: 0, rz: 0, [k]: sg * (180 + 180 * E.io(p)) }), 900, 2, { delay: i * 60 });
+          Promise.all(a.map((x) => x.finished.catch(() => {}))).then(() => { t.style.visibility = ''; o.remove(); if (--left === 0) backsOn = false; });
+        });
+      }
+      sync();
+    };
+    // a click or a scroll while the backs are up turns them back first
+    addEventListener('click', (e) => { if (backsOn && !e.target.closest('.fo-bench, .fo-notes, .mo')) { e.stopPropagation(); e.preventDefault(); backs(false); } }, true);
+    const idx = document.getElementById('idx') || document.getElementById('toc');
+    if (idx) idx.addEventListener('scroll', () => { if (backsOn && backObjs.length) backs(false); }, { passive: true });
+
+    /* ── the bench (the lab page only) ───────────────────────── */
+    let sync = () => {}, setMat = (m) => { st.mat = m; };
+    if (LAB) {
+      const bench = el('div', 'fo-bench');
+      bench.innerHTML = `<b>Objects</b>
+        <button data-m="turn">Turn</button><button data-m="roll">Roll</button><button data-m="toss">Toss</button><button data-m="off">Plain</button><i class="sep"></i>
+        <button data-t="moulded">Moulded</button><button data-t="alu">Aluminium</button><button data-t="clear">Clear</button><button data-t="board">Board</button><i class="sep"></i>
+        <button data-c="works">Works</button><button data-c="dots">Dots</button><i class="sep"></i>
+        <button data-a="backs">Backs (B)</button><button data-a="notes">Notes (N)</button>`;
+      document.body.appendChild(bench);
+      const notes = el('div', 'fo-notes');
+      notes.innerHTML = `<span class="hint">Open a card, then Scrub on the motion deck (S, then , and . a frame at a time). A note takes the frame you are on.</span>
+        <span class="at"></span><textarea placeholder="What you see at this frame"></textarea>
+        <div class="row"><button data-n="add">Add note</button><button data-n="copy">Copy all</button><button data-n="clear">Clear</button></div><ol></ol>`;
+      document.body.appendChild(notes);
+      const NK = 'fo-notes-v1';
+      let NL = []; try { NL = JSON.parse(localStorage.getItem(NK) || '[]'); } catch (e) {}
+      const at = () => {
+        const l = FO.last; if (!l) return { txt: 'Nothing played yet' };
+        const ms = Math.round((MO.scrub ? MO.p * MO.T : MO.T) || 0), f = Math.round(ms / (1000 / 60));
+        return { txt: `${l.move} · ${l.card} · ${st.mat} · frame ${f} (${(ms / 1000).toFixed(2)} s of ${(l.dur / 1000).toFixed(2)})` };
+      };
+      const drawNotes = () => { notes.querySelector('ol').innerHTML = NL.map((n) => `<li><b>${esc(n.at)}</b><br>${esc(n.text)}</li>`).join(''); };
+      drawNotes();
+      setInterval(() => { if (notes.classList.contains('on')) notes.querySelector('.at').textContent = at().txt; }, 120);
+      notes.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        const ta = notes.querySelector('textarea');
+        if (b.dataset.n === 'add' && ta.value.trim()) { NL.push({ at: at().txt, text: ta.value.trim() }); ta.value = ''; }
+        if (b.dataset.n === 'copy') { const s = NL.map((n) => `- [${n.at}] ${n.text}`).join('\n'); navigator.clipboard && navigator.clipboard.writeText(s); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy all'), 1200); }
+        if (b.dataset.n === 'clear' && confirmClear(b)) NL = [];
+        localStorage.setItem(NK, JSON.stringify(NL)); drawNotes();
+      });
+      // two presses to clear (no dialogs)
+      const confirmClear = (b) => { if (b.dataset.armed) { delete b.dataset.armed; b.textContent = 'Clear'; return true; } b.dataset.armed = 1; b.textContent = 'Clear all?'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Clear'; }, 2000); return false; };
+      sync = () => {
+        bench.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === st.move)));
+        bench.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === st.act)));
+        bench.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === st.mat)));
+        bench.querySelector('[data-a=backs]').setAttribute('aria-pressed', String(backsOn));
+        bench.querySelector('[data-a=notes]').setAttribute('aria-pressed', String(notes.classList.contains('on')));
+      };
+      setMat = (m) => { const was = backsOn; if (was) { backObjs.forEach(({ t, o }) => { o.remove(); t.style.visibility = ''; }); backObjs = []; backsOn = false; } st.mat = m; save(); sync(); if (was) backs(true); };
+      bench.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.m) { st.move = b.dataset.m; save(); }
+        if (b.dataset.t) setMat(b.dataset.t);
+        if (b.dataset.c) { st.act = b.dataset.c; save(); }
+        if (b.dataset.a === 'backs') backs(!backsOn);
+        if (b.dataset.a === 'notes') notes.classList.toggle('on');
+        sync();
+      });
+      addEventListener('keydown', (e) => {
+        if (e.target.closest && e.target.closest('textarea, input')) return;
+        if (e.key === 'b' || e.key === 'B') backs(!backsOn);
+        if (e.key === 'n' || e.key === 'N') { notes.classList.toggle('on'); sync(); }
+      });
+      sync();
+    }
+    const FO = (window.FO = { st, backs, run, MOVES, last: null, set: (m, t) => { if (m) st.move = m; if (t) setMat(t); sync(); } });
+    if (LAB && q.get('fbacks') === '1') setTimeout(() => backs(true), 1200);
+  }
+})();

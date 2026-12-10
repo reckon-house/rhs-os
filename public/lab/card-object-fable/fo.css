@@ -1,0 +1,382 @@
+/* CARD OBJECTS, the Fable take (6 Dec 2026). His "what if the card itself was the 3d element ... dieter rams, braun,
+   teenage engineering ... when hovered it angled so you could see 3d sides with a bit of lighting ... on click when the
+   card 'opens' it spins around and expands", and "i also wonder if each card has a unique design on the back side".
+
+   Every card is a different device of one family: a radio, a counter, a camera, a clock, a patch bay, a key unit, a
+   speaker, a name plate. Face on they are today's cards. Tilted, their edges carry the device's ports, wheels and
+   switches. Turned over, each back is its own. Lab page: /lab/density/crossref2-fo.html. fo.js does the work. */
+
+/* ── the body: thin slices of the card's own shape (corners stay round from every side) ── */
+.fo-body, .fo-rig { transform-style: preserve-3d; }
+.fo-sl { position: absolute; inset: 0; border-radius: var(--r); background: var(--side); }
+.fo-sl.pl { background: var(--seam); }
+
+/* the edges: a plane on each straight side, where the device's ports and controls sit */
+.fo-e { position: absolute; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--side);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fo-e-r, .fo-e-l { top: var(--r); bottom: var(--r); width: var(--d); flex-direction: column; }
+.fo-e-r { left: calc(100% - var(--d) / 2 + .4px); transform: translateZ(calc(var(--d) / -2)) rotateY(90deg); background: var(--side-r); }
+.fo-e-l { left: calc(var(--d) / -2 - .4px); transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg); background: var(--side-l); }
+.fo-e-t, .fo-e-b { left: var(--r); right: var(--r); height: var(--d); }
+.fo-e-t { top: calc(var(--d) / -2 - .4px); transform: translateZ(calc(var(--d) / -2)) rotateX(90deg); background: var(--side-t); }
+.fo-e-b { top: calc(100% - var(--d) / 2 + .4px); transform: translateZ(calc(var(--d) / -2)) rotateX(-90deg); background: var(--side-b); }
+/* the parting line where the two halves of the shell meet */
+.fo-e::before { content: ''; position: absolute; background: var(--seam); opacity: .7; }
+.fo-e-r::before, .fo-e-l::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+.fo-e-t::before, .fo-e-b::before { left: 0; right: 0; top: 50%; height: 1px; }
+
+/* controls on an edge: --a runs along the edge, --c across it */
+.fo-x { position: relative; flex: none; border-radius: 3px; z-index: 1; }
+.fo-v .fo-x { width: var(--c); height: var(--a); }
+.fo-h .fo-x { width: var(--a); height: var(--c); }
+.fo-port { --a: 22px; --c: calc(var(--d) * .3); background: var(--hole); border-radius: 99px; box-shadow: inset 0 1px 2px rgb(0 0 0 / .6); }
+.fo-port::after { content: ''; position: absolute; inset: 35% 22%; border-radius: 2px; background: rgb(160 160 160 / .55); }
+.fo-jack { --a: 11px; --c: 11px; border-radius: 50%; background: radial-gradient(circle, #111 0 32%, #9a9a98 36% 58%, #c9c9c6 62%); }
+.fo-led { --a: 5px; --c: 5px; border-radius: 50%; background: #E8552A; box-shadow: 0 0 6px 1px rgb(232 85 42 / .8); }
+.fo-btn { --a: 26px; --c: calc(var(--d) * .42); background: var(--key); border-radius: 4px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .18); }
+.fo-shutter { --a: 30px; --c: calc(var(--d) * .5); background: #E8552A; border-radius: 99px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25); }
+.fo-slide { --a: 34px; --c: calc(var(--d) * .3); background: var(--hole); border-radius: 99px; }
+.fo-slide::after { content: ''; position: absolute; border-radius: 99px; background: #E8552A; }
+.fo-v .fo-slide::after { left: -2px; right: -2px; top: 2px; height: 45%; }
+.fo-h .fo-slide::after { top: -2px; bottom: -2px; left: 2px; width: 45%; }
+.fo-wheel, .fo-crown { --a: 54px; --c: calc(var(--d) * .62); border-radius: 6px; background: #E8552A;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 3px var(--hole); }
+.fo-v .fo-wheel { background: repeating-linear-gradient(180deg, #E8552A 0 2px, #b8401e 2px 3.5px); }
+.fo-h .fo-wheel { background: repeating-linear-gradient(90deg, #E8552A 0 2px, #b8401e 2px 3.5px); }
+.fo-crown { --a: 18px; --c: calc(var(--d) * .55); background: repeating-linear-gradient(180deg, #d8d8d4 0 1.5px, #8d8d89 1.5px 3px); }
+.fo-lug { --a: 14px; --c: calc(var(--d) * .5); border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 34%, #bdbdb8 40%); }
+.fo-vent { --a: 60%; --c: calc(var(--d) * .3); border-radius: 2px; background: repeating-linear-gradient(90deg, var(--hole) 0 3px, transparent 3px 6px); }
+
+/* ── the back: the device's other side, its own for every card ── */
+.fo-back { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; background: var(--body); color: var(--tone);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  font: 600 11px/1.3 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; letter-spacing: .01em;
+  box-shadow: inset 0 0 0 1px var(--rim), inset 0 2px 0 rgb(255 255 255 / .08); }
+.fo-back > *, .fo-in > * { position: absolute; }
+.fo-in { left: 0; right: 0; top: 0; height: min(100%, 440px); container-type: size; }
+.fo-back b { color: var(--ink); font-weight: 700; }
+/* a satin finish on the moulded shell */
+.fo-back.moulded { background: radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / .1), transparent 60%), var(--body); }
+/* screws */
+.fo-scr { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #d9d9d5, #8b8b86); box-shadow: 0 0 0 2px var(--rim); }
+.fo-scr::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4.5px; height: 1px; background: #4d4d49; transform: rotate(var(--sr, 30deg)); }
+/* the model plate */
+.fo-plate { left: 18px; bottom: 16px; display: grid; gap: 1px; max-width: 46cqw; }
+.fo-plate b { font-size: 13px; letter-spacing: -.005em; }
+.fo-plate span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fo-bar { right: 18px; bottom: 18px; height: 22px; width: 64px; background: var(--bars); opacity: .75; }
+.fo-feet { inset: 0; }
+.fo-feet i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #3a3836, #191817); box-shadow: 0 1px 0 rgb(255 255 255 / .1); }
+
+/* 01 radio: a round grille in a tick ring, power dot, battery door */
+.fo-ring { border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--tone) 0 .4deg, transparent .4deg 3deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 97%, transparent 98%); mask: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 97%, transparent 98%); }
+.fo-grill { border-radius: 50%; background: radial-gradient(circle, var(--hole) 0 1.6px, transparent 2px) 0 0 / 7px 7px;
+  box-shadow: inset 0 0 0 1px var(--rim), inset 0 6px 18px rgb(0 0 0 / .15); }
+.fo-pwr { width: 26px; height: 26px; border-radius: 50%; background: #E8552A; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .2), 0 0 0 3px var(--rim); }
+.fo-door { border-radius: 8px; box-shadow: inset 0 0 0 1px var(--seam); background: repeating-linear-gradient(90deg, transparent 0 7px, var(--rim) 7px 9px) 50% 50% / 40% 28% no-repeat; }
+.fo-small { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* 02 counter: vent slots and a spec sticker */
+.fo-slots { background: repeating-linear-gradient(180deg, var(--hole) 0 4px, transparent 4px 11px); border-radius: 3px;
+  -webkit-mask: linear-gradient(90deg, #000, #000); }
+.fo-sticker { background: #F4F1EA; color: #1F1C19; border-radius: 6px; padding: 10px 12px; display: grid; gap: 3px; box-shadow: 0 1px 0 rgb(0 0 0 / .1); font-size: 10.5px; }
+.fo-sticker b { color: #1F1C19; font-size: 12px; }
+.fo-sticker .rw { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgb(0 0 0 / .12); padding-top: 3px; }
+.fo-sticker .rw em { font-style: normal; color: #AF2E1B; font-variant-numeric: tabular-nums; }
+
+/* 03 camera: the lens, a viewfinder, a film counter */
+.fo-lens { border-radius: 50%; background:
+  radial-gradient(circle at 38% 34%, rgb(255 255 255 / .55) 0 3%, transparent 9%),
+  radial-gradient(circle at 60% 66%, rgb(110 140 200 / .35) 0 8%, transparent 20%),
+  radial-gradient(circle closest-side, #050608 0 34%, #1d2024 35% 44%, #0c0d0f 45% 52%, #2a2c2f 53% 55%, #121314 56% 70%, #9a9a96 71% 73%, #d6d6d2 74% 86%, #8f8f8a 87% 100%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .3); }
+.fo-vf { border-radius: 6px; background: linear-gradient(135deg, #2a2d31, #08090a); box-shadow: 0 0 0 3px var(--rim), inset 0 0 0 1px #000; }
+.fo-ctr { border-radius: 5px; background: #111; color: #E8552A; font: 700 22px/1 ui-monospace, 'SF Mono', Menlo, monospace; padding: 6px 9px; letter-spacing: .06em;
+  text-shadow: 0 0 8px rgb(232 85 42 / .6); box-shadow: 0 0 0 3px var(--rim); }
+
+/* 04 clock: a dial of years, a winding key */
+.fo-dial { border-radius: 50%; box-shadow: inset 0 0 0 1px var(--seam), 0 0 0 6px var(--rim);
+  background: radial-gradient(circle closest-side, var(--ink) 0 4px, transparent 4.5px), radial-gradient(circle closest-side, transparent 0 4.5px, var(--body) 5px 82%, transparent 82.5%), repeating-conic-gradient(var(--tone) 0 .7deg, transparent .7deg 6deg), var(--body); }
+.fo-dial::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(var(--ink) 0 1.4deg, transparent 1.4deg 30deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 76%, #000 77%); mask: radial-gradient(circle closest-side, transparent 0 76%, #000 77%); }
+.fo-dial .hd { position: absolute; left: 50%; top: 50%; width: 3px; border-radius: 2px; background: var(--ink); transform-origin: 50% 100%; }
+.fo-dial .yr { position: absolute; left: 50%; top: 50%; font-size: 9px; color: var(--tone); }
+.fo-key { width: 46px; height: 46px; border-radius: 50%; background: repeating-conic-gradient(#cfcfca 0 6deg, #9c9c97 6deg 12deg); box-shadow: 0 0 0 3px var(--hole); }
+.fo-key::after { content: ''; position: absolute; inset: 30% 12%; border-radius: 4px; background: #E8552A; }
+
+/* 05 patch bay: a field of jacks with leads between them */
+.fo-bay { display: grid; gap: 10px 14px; }
+.fo-bay span { display: grid; justify-items: center; gap: 3px; font-size: 8px; letter-spacing: .06em; text-transform: uppercase; }
+.fo-bay i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #111 0 30%, #a3a3a0 34% 56%, #d3d3cf 60%); box-shadow: 0 1px 2px rgb(0 0 0 / .3); }
+.fo-leads { inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* 06 keys: rubber feet, a vent field, ports */
+.fo-rub { border-radius: 99px; background: linear-gradient(180deg, #2a2826, #161514); }
+.fo-sq { background: conic-gradient(var(--hole) 25%, transparent 0 50%, var(--hole) 0 75%, transparent 0) 0 0 / 8px 8px; opacity: .55; border-radius: 3px; }
+
+/* 07 speaker: rings to the edge, a badge */
+.fo-rip { inset: 10px; border-radius: calc(var(--r) - 6px); background: repeating-radial-gradient(circle at 50% 50%, var(--hole) 0 1.5px, transparent 1.5px 6px); opacity: .75; }
+.fo-badge { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--body);
+  box-shadow: 0 0 0 10px var(--body), 0 0 0 11px var(--seam); font-size: 9px; line-height: 1.2; }
+.fo-badge b { display: block; font-size: 15px; }
+
+/* 08 plate: a brushed metal name plate */
+.fo-np { border-radius: 8px; padding: 14px 16px; display: grid; align-content: center; gap: 4px; color: #3b3a37;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .18) 0 1px, rgb(0 0 0 / .04) 1px 2px, transparent 2px 3px), linear-gradient(100deg, #b9bab6, #e7e7e3 40%, #a9aaa6 70%, #d5d6d2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), inset 0 -1px 0 rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .25); }
+.fo-np b { color: #23221f; font-size: 15px; text-shadow: 0 1px 0 rgb(255 255 255 / .6); }
+.fo-np span { text-shadow: 0 1px 0 rgb(255 255 255 / .5); }
+.fo-qr { width: 52px; height: 52px; background: var(--qr); background-size: 100% 100%; opacity: .8; }
+
+/* ── materials ── */
+/* aluminium: brushed backs, bright sides */
+.fo-back.alu { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .16) 0 1px, rgb(0 0 0 / .035) 1px 2px, transparent 2px 3px), linear-gradient(110deg, #aeb0ae, #e4e5e2 38%, #a5a7a5 68%, #cfd0cd); color: #4a4a47; }
+.fo-back.alu b { color: #1e1e1c; }
+/* clear: smoke plastic over the board */
+.fo-back.clear { background: linear-gradient(135deg, rgb(255 255 255 / .28), rgb(255 255 255 / .04) 40%, rgb(255 255 255 / .16)), var(--pcb), #c9ccce; color: #2e3133; }
+.fo-back.clear b { color: #111; }
+.fo-back.clear .fo-chip { position: absolute; border-radius: 3px; background: #1c1d1f; box-shadow: 0 0 0 2px #8f9396, 1px 2px 0 rgb(0 0 0 / .3); }
+.fo-back.clear .fo-chip::after { content: ''; position: absolute; inset: -4px 6px; background: repeating-linear-gradient(90deg, #b8b9b6 0 2px, transparent 2px 5px); z-index: -1; }
+
+/* ── the layer the turning objects live in ── */
+.fo-layer { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.fo-obj { position: absolute; }
+.fo-rig { position: absolute; inset: 0; }
+.fo-face { position: absolute; left: 0; top: 0; border-radius: var(--r); overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(.5px); }
+.fo-face .tile.ghost, .fo-ov .tile.ghost { position: absolute !important; left: 0 !important; top: 0 !important; margin: 0 !important; transform: none !important; translate: none !important; rotate: none !important; scale: none !important; clip-path: none !important; visibility: visible !important; opacity: 1 !important; box-shadow: none !important; }
+.fo-ground { position: absolute; border-radius: 26px; background: rgb(28 22 16 / .4); filter: blur(24px); opacity: 0; }
+.fo-glint { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; transform: translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .22) 46%, transparent 60%); opacity: 0; }
+/* no blend modes inside the turning object: one flattens the whole 3D rig and the body paints over the back */
+
+/* hover: the real card tips, its body sits behind it in #bx */
+.fo-shell { position: absolute; z-index: 2; pointer-events: none; }
+.fo-on { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+#bx .tile.fo-on { z-index: 3; box-shadow: none !important; }
+.fo-lit { position: absolute; inset: 0; z-index: 60; pointer-events: none; border-radius: inherit; opacity: var(--lo, 0); mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 0%), rgb(255 255 255 / .8), rgb(255 255 255 / 0) 58%),
+    linear-gradient(var(--la, 180deg), rgb(255 255 255 / .3), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / .2)); }
+.fo-hshadow { position: absolute; z-index: 1; pointer-events: none; border-radius: 22px; background: rgb(28 22 16 / .34); filter: blur(22px); opacity: 0; }
+
+/* ── the bench: choreography, material, backs, notes ── */
+.fo-bench { position: fixed; left: 20px; bottom: 20px; z-index: 9999; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 14px;
+  background: rgb(31 28 25 / .92); color: #EFEEE9; font: 600 11px/1 'Avenir Next', Avenir, sans-serif; box-shadow: 0 8px 30px rgb(0 0 0 / .25); }
+.fo-bench b { padding: 0 6px 0 4px; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; opacity: .6; }
+.fo-bench button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 9px; }
+.fo-bench button:hover { background: rgb(255 255 255 / .1); }
+.fo-bench button[aria-pressed=true] { background: #EFEEE9; color: #1F1C19; }
+.fo-bench i.sep { width: 1px; height: 18px; background: rgb(255 255 255 / .18); margin: 0 2px; }
+.fo-notes { position: fixed; left: 20px; bottom: 66px; z-index: 9999; width: 340px; padding: 12px; border-radius: 14px; background: rgb(31 28 25 / .95); color: #EFEEE9;
+  font: 500 12px/1.4 'Avenir Next', Avenir, sans-serif; display: none; box-shadow: 0 8px 30px rgb(0 0 0 / .25); }
+.fo-notes.on { display: grid; gap: 8px; }
+.fo-notes .at { font: 700 11px/1 ui-monospace, Menlo, monospace; color: #E8552A; }
+.fo-notes textarea { all: unset; background: rgb(255 255 255 / .08); border-radius: 8px; padding: 8px; min-height: 44px; white-space: pre-wrap; }
+.fo-notes ol { margin: 0; padding-left: 18px; max-height: 160px; overflow: auto; }
+.fo-notes .row { display: flex; gap: 6px; }
+.fo-notes button { all: unset; cursor: pointer; padding: 6px 9px; border-radius: 8px; background: rgb(255 255 255 / .1); }
+.fo-notes .hint { opacity: .6; font-size: 11px; }
+
+/* two faces (6 Dec): the back opens like an iris onto the real card; --fo-r is the iris's radius */
+@property --fo-r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.fo-ov { position: absolute; inset: 0; z-index: 5; overflow: hidden; border-radius: var(--r); }
+
+/* ── the open board (6 Dec): a printed shell frame, the board showing through ── */
+@property --fo-x0 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fo-y0 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fo-x1 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fo-y1 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.fo-back.board { background: radial-gradient(rgb(255 255 255 / .1) .6px, transparent .9px) 0 0 / 3px 3px, radial-gradient(rgb(0 0 0 / .1) .6px, transparent .9px) 1.5px 1.5px / 3px 3px, var(--body); }
+.fo-back.board > .fo-scr { z-index: 3; }
+.fo-pcb { left: 12px; right: 12px; top: 12px; height: min(calc(100% - 24px), 416px); container-type: size; border-radius: 9px; overflow: hidden;
+  background: radial-gradient(120% 100% at 20% 0%, rgb(255 255 255 / .1), transparent 55%), #1F5A40; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35), inset 0 2px 8px rgb(0 0 0 / .4), 0 0 0 1px rgb(0 0 0 / .25); }
+.fo-pcb > * { position: absolute; }
+.fo-tr { inset: 0; width: 100%; height: 100%; fill: none; stroke: #5DB98C; stroke-width: 1.4; stroke-linejoin: round; opacity: .75; }
+.fo-tr .tr { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fo-hdr { left: 8cqw; top: 9cqh; height: 19px; border-radius: 2px; background: radial-gradient(circle, #E9C55B 0 2.2px, #8a6d1c 2.6px 3px, transparent 3.4px) 3px 0 / 9px 9.5px, #141414; box-shadow: 0 1px 2px rgb(0 0 0 / .5); translate: 0 -50%; }
+.fo-ic { aspect-ratio: 1.5; border-radius: 2px; background: linear-gradient(160deg, #2b2c2e, #0f1011); translate: -50% -50%;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 -3px 0 -1px #c9c9c4, 0 3px 0 -1px #c9c9c4; }
+.fo-ic.big { aspect-ratio: 1; }
+.fo-ic::after { content: ''; position: absolute; left: 3px; top: 3px; width: 3px; height: 3px; border-radius: 50%; background: rgb(255 255 255 / .28); }
+.fo-smd { width: 9px; height: 5px; border-radius: 1px; background: linear-gradient(90deg, #cfcfca 0 22%, #B98A4A 22% 78%, #cfcfca 78%); translate: -50% -50%; }
+.fo-ant { right: 5cqw; top: 8cqh; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, #E9C55B 0 30%, #8a6d1c 34% 56%, #E9C55B 60%); }
+.fo-led2 { right: calc(5cqw + 18px); top: calc(8cqh + 2px); width: 5px; height: 5px; border-radius: 50%; background: #7CFF8E; box-shadow: 0 0 7px 2px rgb(124 255 142 / .8); animation: fo-blink 1.6s steps(1) infinite; }
+@keyframes fo-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .25; } }
+.fo-can { left: 68cqw; top: 54cqh; width: min(30cqw, 56cqh); aspect-ratio: 1; translate: -50% -50%; border-radius: 4px; display: grid; align-content: center; justify-items: center; gap: 1px; text-align: center;
+  color: #5a5b58; font: 600 9px/1.15 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .02em;
+  background: linear-gradient(135deg, #e3e4e0, #b9bab6 55%, #d5d6d2); box-shadow: 0 0 0 3px #101112, 0 0 0 4px #E9C55B, 0 3px 8px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .8); }
+.fo-can b { color: #2a2a28; font-size: clamp(9px, 4.2cqw, 15px); font-family: 'Avenir Next', Avenir, sans-serif; letter-spacing: -.01em; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-can em { font-style: normal; }
+.fo-silk { left: 8cqw; bottom: 5cqh; color: rgb(236 244 238 / .78); font: 600 8px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.fo-hole { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #0c0d0d 0 40%, #E9C55B 46% 78%, transparent 82%); }
+
+/* the dotted build (6 Dec): the two waves' radii */
+@property --fo-w { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --fo-w2 { syntax: '<length>'; inherits: false; initial-value: 0px; }
+
+/* ── the devices work (6 Dec): the act layer on the back, the fill and its word ── */
+.fo-act { inset: 0; z-index: 6; overflow: hidden; border-radius: var(--r); pointer-events: none; }
+.fo-act > * { position: absolute; }
+.fo-wave { border-radius: 50%; border: 2px solid var(--ink); translate: -50% -50%; opacity: 0; }
+.fo-wave.thick { border-width: 3px; border-color: var(--hole); }
+.fo-ap { border-radius: 50%; background: #050608; translate: -50% -50%; box-shadow: 0 0 0 2px #2a2c2f; }
+.fo-fl { inset: 0; opacity: 0; }
+.fo-wires { inset: 0; }
+.fo-wires svg { width: 100%; height: 100%; display: block; }
+.fo-wires path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fo-odo { translate: -50% -50%; height: 1em; overflow: hidden; padding: .16em .28em; border-radius: 8px; background: #111; color: #E8552A; box-shadow: 0 0 0 4px var(--rim), 0 6px 18px rgb(0 0 0 / .3);
+  font: 700 54px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .04em; text-shadow: 0 0 12px rgb(232 85 42 / .6); box-sizing: content-box; }
+.fo-odo span { display: block; }
+.fo-kb { left: 14px; right: 14px; top: 14px; display: grid; gap: 6px; grid-auto-rows: 1fr; }
+.fo-cap { position: static; border-radius: 6px; background: var(--key); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .16), 0 1px 2px rgb(0 0 0 / .2); }
+.fo-sheen { overflow: hidden; border-radius: 8px; }
+.fo-sheen > i { position: absolute; top: -20%; bottom: -20%; left: 0; width: 22%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .9), transparent); }
+.fo-cov { inset: 0; z-index: 3; }
+.fo-cov b { position: absolute; left: 0; right: 0; translate: 0 -50%; text-align: center; color: inherit; font: 800 96px/1 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+
+/* ── Range as a whole patch board (9 Dec) ── */
+@property --pj { syntax: '<color>'; inherits: true; initial-value: #9c9c96; }
+.fo-in:has(> .fo-tray) { height: min(100%, 640px); }
+.fo-pt { left: max(5cqw, 30px); top: clamp(12px, 4.2cqw, 30px); font: 700 clamp(13px, 4.4cqw, 28px)/1 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.02em; color: var(--ink); }
+.fo-ps { right: 5cqw; top: clamp(14px, 5cqw, 37px); font: 500 clamp(8px, 2cqw, 14px)/1 'Avenir Next', Avenir, sans-serif; letter-spacing: .02em; color: var(--tone); white-space: nowrap; }
+.fo-pr { left: 5cqw; right: 5cqw; top: clamp(34px, 11cqw, 78px); height: 2px; background: rgb(0 0 0 / .14); }
+.fo-tray { left: 5cqw; right: 5cqw; top: clamp(42px, 14cqw, 98px); bottom: clamp(12px, 4cqw, 28px); border-radius: clamp(5px, 1.3cqw, 9px); background: rgb(0 0 0 / .055); box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .16), inset 0 2px 5px rgb(0 0 0 / .08); }
+.fo-tray > * { position: absolute; }
+.fo-pj { translate: -50% -50%; width: clamp(11px, 4.3cqw, 30px); aspect-ratio: 1; }
+.fo-pj i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #0c0c0c 0 30%, #2a2a28 31% 36%, #d9d9d3 38% 100%); border: clamp(1px, .32cqw, 2.4px) solid var(--pj); box-shadow: 0 1px 2px rgb(0 0 0 / .28), inset 0 0 0 1px rgb(255 255 255 / .5); }
+.fo-pj.on { --pj: #AF2E1B; }
+.fo-pj em { position: absolute; left: 50%; top: calc(100% + .9cqw); translate: -50% 0; width: 11.4cqw; text-align: center; font: 600 clamp(6px, 1.5cqw, 10.5px)/1.1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .01em; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fo-pj.on em { color: var(--ink); }
+.fo-tray .fo-leads { inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 3px rgb(0 0 0 / .22)); }
+.fo-tray .fo-leads path { stroke-width: clamp(2.5px, 1cqw, 7px); }
+.fo-plug svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.fo-plug path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@container (max-width: 470px) { .fo-pj em, .fo-ps { display: none; } }
+
+/* ── the realism pass (his 9 Dec "they do appear a little flat and vector like. maybe a more realistic look might help?")
+   One light, from the upper left, for every back. The shell is moulded: a fine grain, a lip a few pixels in, a bevel
+   that catches the light on its top edge. A part that is recessed (a hole, a slot, a jack, a well) is dark along its
+   upper edge and catches light along its lower one; a part that stands off the shell (a button, the lens, a badge, a
+   sticker, the plate) is lit on top and casts a short shadow down and right. No blend modes anywhere in here. ── */
+:root {
+  --gk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* the shell */
+.fo-back.moulded { background: var(--grain, var(--gk)) 0 0 / 180px 180px, radial-gradient(150% 110% at 15% 0%, var(--fgl), transparent 55%), var(--body);
+  box-shadow: inset 0 0 0 1px var(--rim), inset 0 1.5px 0 var(--fhi), inset 0 -1.5px 0 rgb(0 0 0 / .14), inset 0 0 24px rgb(0 0 0 / .05); }
+.fo-back.alu { background: var(--gk) 0 0 / 900px 3px, var(--gw) 40px 0 / 700px 2px, linear-gradient(110deg, #aeb0ae, #e4e5e2 38%, #a5a7a5 68%, #cfd0cd); }
+.fo-e { background-image: var(--grain, var(--gk)); background-size: 180px 180px; }
+/* the lip a few pixels in, where the back cover meets the shell */
+.fo-back.moulded::before, .fo-back.alu::before { content: ''; position: absolute; inset: 4px; z-index: 0; pointer-events: none; border-radius: calc(var(--r) - 3px);
+  box-shadow: inset 0 1px 0 rgb(0 0 0 / .12), inset 0 -1px 0 var(--fhi), 0 1px 0 var(--fhi), 0 -1px 0 rgb(0 0 0 / .06); }
+/* the light across the whole back; under the act and under the close's overlay so neither changes colour beneath it */
+.fo-back::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(135deg, var(--fgl) 0%, transparent 38%, transparent 62%, var(--fdk) 100%); }
+.fo-back .fo-shd { z-index: 6; }
+
+/* screws: Phillips heads in a countersink */
+.fo-scr { width: 11px; height: 11px; z-index: 3; background: radial-gradient(circle at 36% 30%, #fbfbf8 0, #d4d4cf 30%, #8e8e88 76%, #6a6a65 100%);
+  box-shadow: 0 0 0 1.5px rgb(0 0 0 / .26), 0 0 0 3px var(--rim), 0 1px 0 3px var(--fhi), 0 1px 1.5px 3px rgb(0 0 0 / .1); }
+.fo-scr::before, .fo-scr::after { content: ''; position: absolute; left: 2px; right: 2px; top: 4.75px; height: 1.5px; border-radius: 1px; background: #3a3a36;
+  box-shadow: 0 .6px 0 rgb(255 255 255 / .65); transform: rotate(var(--sr, 30deg)); }
+.fo-scr::before { transform: rotate(calc(var(--sr, 30deg) + 90deg)); }
+
+/* printed on the shell */
+.fo-small, .fo-plate span, .fo-reg { text-shadow: 0 .5px 0 var(--fhi); }
+.fo-reg { font-size: 7.5px; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; text-align: right; opacity: .8; }
+/* it sits at the foot of the whole back, so the back is the container it asks about */
+.fo-back { container: fob / size; }
+.fo-back > .fo-reg { right: 22px; bottom: 16px; }
+@container fob (max-height: 300px) { .fo-back > .fo-reg { display: none; } }
+
+/* 01 radio: holes with depth in a domed grille, a glossy power key in its well, a cover with a finger grip */
+.fo-grill { background:
+    radial-gradient(circle, #0c0b0a 0 1.45px, transparent 1.85px) 0 0 / 7px 7px,
+    radial-gradient(circle, var(--fhi) 0 1.85px, transparent 2.25px) .55px .75px / 7px 7px,
+    radial-gradient(circle at 36% 28%, rgb(255 255 255 / .28), transparent 56%),
+    radial-gradient(circle, transparent 58%, rgb(0 0 0 / .12)), var(--body);
+  box-shadow: inset 0 3px 7px rgb(0 0 0 / .24), inset 0 -1.5px 0 var(--fhi), 0 1.5px 0 var(--fhi), 0 -1px 0 rgb(0 0 0 / .14), 0 0 0 5px rgb(0 0 0 / .025); }
+.fo-ring { filter: drop-shadow(0 .8px 0 var(--fhi)); }
+.fo-pwr { background: radial-gradient(circle at 38% 30%, #ff9b72 0, #ef6a3c 26%, #d84b1f 62%, #a3331a 100%);
+  box-shadow: 0 1.5px 2px rgb(0 0 0 / .38), 0 0 0 3px var(--body), 0 0 0 4px rgb(0 0 0 / .18), 0 1px 0 4px var(--fhi), inset 0 1px 1px rgb(255 255 255 / .5), inset 0 -2px 2px rgb(0 0 0 / .22); }
+.fo-pwr::after { content: ''; position: absolute; left: 22%; top: 13%; width: 36%; height: 22%; border-radius: 50%; background: rgb(255 255 255 / .6); filter: blur(1px); }
+.fo-door { background: repeating-linear-gradient(90deg, transparent 0 6px, rgb(0 0 0 / .2) 6px 7px, var(--fhi) 7px 8px, transparent 8px 9px) 50% 50% / 40% 30% no-repeat;
+  box-shadow: inset 1px 1px 0 rgb(0 0 0 / .16), inset -1px -1px 0 var(--fhi), 1px 1px 0 var(--fhi), -1px -1px 0 rgb(0 0 0 / .08); }
+
+/* 02 counter: deep vent slots, a paper spec sticker with its corner lifting */
+.fo-slots { background: repeating-linear-gradient(180deg, #030303 0 1.5px, var(--hole) 1.5px 4px, rgb(255 255 255 / .1) 4px 5px, transparent 5px 11px); }
+.fo-sticker { background: var(--gk) 0 0 / 120px 120px, linear-gradient(172deg, #fbf9f4, #ebe6dc); box-shadow: 0 1px 1px rgb(0 0 0 / .4), 0 4px 10px rgb(0 0 0 / .22), inset 0 0 0 .5px rgb(0 0 0 / .1); }
+.fo-sticker::before { content: ''; position: absolute; right: -1px; bottom: -1px; width: 17px; height: 17px; background: linear-gradient(315deg, var(--body) 0 50%, transparent 50%); }
+.fo-sticker::after { content: ''; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; background: linear-gradient(315deg, transparent 0 50%, #cfc8b9 50%, #f1ede4 85%);
+  filter: drop-shadow(-1px -1px 1.5px rgb(0 0 0 / .25)); }
+.fo-sticker .rw { border-top-color: rgb(0 0 0 / .1); }
+
+/* 03 camera: a lens with a knurled focus ring, a turned metal barrel, coated glass; a viewfinder and a lit counter behind glass */
+.fo-lens { background:
+    radial-gradient(ellipse 20% 11% at 37% 31%, rgb(255 255 255 / .8), transparent 70%),
+    radial-gradient(circle at 61% 67%, rgb(170 120 255 / .3) 0 3.5%, transparent 10%),
+    radial-gradient(circle at 46% 55%, rgb(90 210 160 / .2) 0 2.5%, transparent 8%),
+    radial-gradient(circle closest-side, #020304 0 19%, #0b1118 20% 29%, #131b25 30% 35%, #05070a 36% 43%, #2e3137 44% 45.5%, #090a0c 46% 53%, #3c3e42 54% 55%, #141517 56% 63%, transparent 63.5%),
+    radial-gradient(circle closest-side, transparent 0 63.5%, #0e0e0e 64%, transparent 64.8% 72%, #1a1a1a 72.4%, transparent 73%),
+    repeating-conic-gradient(from 0deg, #1d1d1d 0 1.6deg, #4a4a49 1.6deg 2.4deg, #2a2a29 2.4deg 4deg);
+  box-shadow: 0 12px 24px rgb(0 0 0 / .26), 0 2px 4px rgb(0 0 0 / .28), 0 0 0 6px rgb(0 0 0 / .05); }
+.fo-lens::before { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 200deg, #f6f6f2, #9a9a95 16%, #e8e8e4 31%, #7b7b76 50%, #dededa 67%, #8a8a85 83%, #f6f6f2);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 76%, #000 76.6% 99.4%, transparent 100%); mask: radial-gradient(circle closest-side, transparent 0 76%, #000 76.6% 99.4%, transparent 100%); }
+.fo-lens::after { content: ''; position: absolute; inset: 21%; border-radius: 50%; border-top: 2px solid rgb(255 255 255 / .28); border-left: 1px solid rgb(255 255 255 / .12); transform: rotate(-24deg); filter: blur(.6px); }
+.fo-vf { background: linear-gradient(125deg, transparent 0 34%, rgb(255 255 255 / .2) 35% 43%, transparent 44%), radial-gradient(120% 100% at 30% 20%, #3b4047, #08090b 72%);
+  box-shadow: 0 0 0 3px #1b1b1a, 0 0 0 4.5px var(--rim), 0 1px 0 4.5px var(--fhi), 0 2px 3px 4.5px rgb(0 0 0 / .12), inset 0 2px 4px rgb(0 0 0 / .6); }
+.fo-ctr { background: linear-gradient(172deg, rgb(255 255 255 / .12), transparent 42%), #0b0b0b;
+  box-shadow: 0 0 0 2px #1c1c1b, 0 0 0 3.5px var(--rim), 0 1px 0 3.5px var(--fhi), inset 0 2px 3px rgb(0 0 0 / .85); }
+
+/* 04 clock: a dial under a glass dome, hands that cast shadows, a knurled winding key */
+.fo-dial { box-shadow: inset 0 0 0 1px var(--seam), inset 0 3px 9px rgb(0 0 0 / .22), 0 0 0 6px var(--rim), 0 1px 0 6px var(--fhi), 0 3px 8px 6px rgb(0 0 0 / .12); }
+.fo-dial::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(60% 38% at 36% 20%, rgb(255 255 255 / .3), transparent 70%), radial-gradient(circle, transparent 66%, rgb(0 0 0 / .1)); }
+.fo-dial .hd { box-shadow: 2px 2px 2px rgb(0 0 0 / .28); }
+.fo-key { background: radial-gradient(circle at 36% 30%, rgb(255 255 255 / .55), transparent 55%), repeating-conic-gradient(#d4d4cf 0 6deg, #95958f 6deg 12deg);
+  box-shadow: 0 2px 3px rgb(0 0 0 / .35), 0 0 0 3px var(--hole), 0 1px 0 3px var(--fhi); }
+
+/* 05 patch board: a recessed tray, nickel jacks with a nut, plugs in the patched ones, round cables */
+.fo-tray { background: var(--grain, var(--gk)) 0 0 / 180px 180px, linear-gradient(180deg, rgb(0 0 0 / .075), rgb(0 0 0 / .035));
+  box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / .15), inset 0 3px 7px rgb(0 0 0 / .13), 0 1px 0 var(--fhi); }
+.fo-pr { height: 1.5px; background: rgb(0 0 0 / .16); box-shadow: 0 1px 0 var(--fhi); }
+.fo-pj i { background: radial-gradient(circle, #000 0 25%, #222 26% 30%, transparent 31%),
+    radial-gradient(circle at 40% 33%, #ffffff 0, #e6e6e1 20%, #a8a8a2 50%, #dcdcd6 64%, #85857f 100%);
+  box-shadow: 0 1.5px 2px rgb(0 0 0 / .38), 0 0 0 1px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(255 255 255 / .45); }
+.fo-pj.on i::after { content: ''; position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #6a6a68, #1a1a1a 62%, #0b0b0b);
+  box-shadow: 0 1px 1.5px rgb(0 0 0 / .55); }
+.fo-tray .fo-leads path.hl, .fo-plug path.hl { stroke: rgb(255 255 255 / .34); }
+.fo-tray .fo-leads path.hl { stroke-width: clamp(.7px, .28cqw, 2px); }
+.fo-plug path.hl { stroke-width: clamp(.7px, .28cqw, 2px); stroke-dasharray: 1; }
+
+/* 06 keys: matte rubber feet, a perforated grille with depth, a DIP switch bank */
+.fo-rub { background: var(--gw) 0 0 / 120px 120px, linear-gradient(180deg, #36332f, #1b1a18 60%, #121110);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), 0 2px 3px rgb(0 0 0 / .55), 0 -1px 0 rgb(0 0 0 / .3); }
+.fo-sq { opacity: 1; background: conic-gradient(from 90deg at 4px 4px, #050505 25%, transparent 0) 0 0 / 8px 8px,
+    conic-gradient(from 90deg at 4px 4px, rgb(255 255 255 / .11) 25%, transparent 0) 0 1px / 8px 8px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .06); }
+.fo-dip { display: flex; gap: 3px; padding: 4px; border-radius: 3px; background: #b33b1c; box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px rgb(0 0 0 / .5); }
+.fo-dip i { width: 7px; height: 14px; border-radius: 1.5px; background: linear-gradient(#1d1d1d 0 50%, #f2efe8 50%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4); }
+.fo-dip i.u { background: linear-gradient(#f2efe8 0 50%, #1d1d1d 50%); }
+@container (max-height: 300px) { .fo-dip { display: none; } }
+
+/* 07 speaker: grooves turned into the shell, a raised badge */
+.fo-rip { opacity: 1; background: repeating-radial-gradient(circle at 50% 50%, rgb(0 0 0 / .2) 0 1px, var(--fhi) 1px 2px, transparent 2px 6px); }
+.fo-badge { background: radial-gradient(circle at 38% 28%, rgb(255 255 255 / .6), transparent 62%), var(--body);
+  box-shadow: 0 2px 3px rgb(0 0 0 / .22), inset 0 -2px 3px rgb(0 0 0 / .08), 0 0 0 10px var(--body), 0 0 0 11px rgb(0 0 0 / .14), 0 1px 0 11px var(--fhi); }
+
+/* 08 plate: horizontally brushed, a chamfered edge, a rivet in each corner */
+.fo-np { padding: 14px 30px;
+  background:
+    radial-gradient(circle at 13px 13px, #f6f6f3 0 1px, #a4a4a0 2.4px, #5d5d59 3.6px, rgb(0 0 0 / .35) 4.2px, transparent 4.8px),
+    radial-gradient(circle at calc(100% - 13px) 13px, #f6f6f3 0 1px, #a4a4a0 2.4px, #5d5d59 3.6px, rgb(0 0 0 / .35) 4.2px, transparent 4.8px),
+    radial-gradient(circle at 13px calc(100% - 13px), #f6f6f3 0 1px, #a4a4a0 2.4px, #5d5d59 3.6px, rgb(0 0 0 / .35) 4.2px, transparent 4.8px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #f6f6f3 0 1px, #a4a4a0 2.4px, #5d5d59 3.6px, rgb(0 0 0 / .35) 4.2px, transparent 4.8px),
+    var(--gk) 0 0 / 900px 2px, var(--gw) 60px 1px / 700px 2px,
+    linear-gradient(100deg, #b4b5b1, #e9e9e5 38%, #a6a7a3 68%, #d6d7d3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .85), inset 0 -1px 0 rgb(0 0 0 / .32), inset 1px 0 0 rgb(255 255 255 / .4), inset -1px 0 0 rgb(0 0 0 / .18),
+    0 1px 1px rgb(0 0 0 / .55), 0 5px 12px rgb(0 0 0 / .35); }
+.fo-qr { opacity: .72; filter: drop-shadow(0 .6px 0 rgb(255 255 255 / .08)); }
+.fo-back.alu .fo-sticker::before { background: linear-gradient(315deg, #c4c6c3 0 50%, transparent 50%); }
