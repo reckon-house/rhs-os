@@ -16,6 +16,9 @@
    Flags: ?fmove=turn|roll|toss|off  ?fmat=moulded|alu|clear  ?fbacks=1 (start on the backs)  ?fo=0 (off).
    The bench (bottom left) sets the same and remembers them. Keys: B backs, N notes.
 
+   fo2 (13 Dec 2026, lab only, /lab/density/crossref2-fo2.html): the gadget pass, more real detail on every back. Port it by
+   copying fo2.js/fo2.css over fo.js/fo.css (the LAB test already knows both lab pages).
+
    LIVE on the homepage since 10 Dec 2026 (his "i love the moulded look - let's push this live!"): crossref2.html loads
    this file and fo.css for the desk's bento only. A visitor gets Toss, Moulded and Works and nothing to set; phones
    (html.tab / .bento-m) and anyone who asks for less motion keep the bento's own open; ?fo=1 forces the objects on,
@@ -26,7 +29,7 @@
   if (q.get('fo') === '0') return;
   const H0 = document.documentElement;
   if (q.get('fo') !== '1' && (H0.classList.contains('bento-m') || H0.classList.contains('tab') || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  const LAB = q.get('fbench') === '1' || /crossref2-fo\.html$/.test(location.pathname);
+  const LAB = q.get('fbench') === '1' || /crossref2-fo2?\.html$/.test(location.pathname);
   let tries = 0;
   const boot = () => {
     if (!window.BX || !BX.tiles || !BX.tiles.length || !document.getElementById('bx') || !window.MO) { if (++tries < 200) setTimeout(boot, 100); return; }
@@ -148,6 +151,105 @@
           <i class="fo-qr" style="right:22px;bottom:18px;--qr:${qr(8).replace(/"/g, '&quot;')}"></i>`,
       grille: (c) => `<i class="fo-grill" style="left:24px;right:24px;top:24px;bottom:80px;border-radius:10px"></i>` + plate(c, 'Module'),
     };
+    /* ── the gadget pass (his 13 Dec "could we have an agent work in even more detail to the 'back' of each card? the device.
+       i think it's more in details around the camera lens rim, the entire 'figures' and detail sections having a little more
+       to them (even more of a gadet look that's realistic)"). Each back gets the parts a real one would have: the lens is a
+       lens (aperture ring, rubber focus grip, distance scale, name ring, coated glass, a seven-blade iris), the counter has a
+       display, a selector and keys, the radio a tuning scale of its own bands. Engraved text is SVG text on a circle, so it
+       scales with the part. Gradient ids are numbered per build, so many backs on one page never share one. ── */
+    let UID = 0;
+    const F2 = (x) => x.toFixed(2);
+    const polar = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
+    // a circle path that starts on the left: 't' runs over the top (text upright, outward), 'b' under the bottom (text upright, inward)
+    const circ = (id, r, b) => `<path id="${id}" d="M${F2(100 - r)} 100 a${r} ${r} 0 1 ${b ? 0 : 1} ${F2(2 * r)} 0 a${r} ${r} 0 1 ${b ? 0 : 1} ${F2(-2 * r)} 0"/>`;
+    const lensSVG = (n) => {
+      const u = 'fol' + (++UID);
+      let ticks = '', nums = '';
+      for (let i = 0; i <= 16; i++) { const a = -60 + i * 7.5, [x1, y1] = polar(a, 78.9), [x2, y2] = polar(a, i % 2 ? 77.2 : 75.8); ticks += `<line x1="${F2(x1)}" y1="${F2(y1)}" x2="${F2(x2)}" y2="${F2(y2)}"/>`; }
+      ['∞', '10', '5', '3', '2', '1.5', '1', '.7', '.5'].forEach((d, i) => { nums += `<text${i ? '' : ' class="o"'}><textPath href="#${u}s" startOffset="${F2((-60 + i * 15 + 90) / 360 * 100)}%">${d}</textPath></text>`; });
+      const B = 7, pts = Array.from({ length: B }, (_, i) => polar(14 + i * 360 / B, 26.5));
+      let blades = ''; pts.forEach(([x, y], i) => { const [x2, y2] = polar(14 + i * 360 / B + 74, 12.5); blades += `<path d="M${F2(x)} ${F2(y)} Q${F2((x + x2) / 2 + (y2 - y) * 0.18)} ${F2((y + y2) / 2 - (x2 - x) * 0.18)} ${F2(x2)} ${F2(y2)}"/>`; });
+      return `<svg class="fo-lsv" viewBox="0 0 200 200" aria-hidden="true"><defs>
+        <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbf8"/><stop offset=".3" stop-color="#85857f"/><stop offset=".52" stop-color="#ececE8"/><stop offset=".76" stop-color="#686863"/><stop offset="1" stop-color="#d4d4d0"/></linearGradient>
+        <radialGradient id="${u}g" cx=".4" cy=".35" r=".72"><stop offset="0" stop-color="#2a4560"/><stop offset=".36" stop-color="#0e1a27"/><stop offset=".78" stop-color="#03060a"/><stop offset="1" stop-color="#010203"/></radialGradient>
+        <radialGradient id="${u}i" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#020304"/><stop offset="1" stop-color="#18202a"/></radialGradient>
+        <linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        ${circ(u + 'f', 97.2, 1)}${circ(u + 's', 71.6)}${circ(u + 't', 64.3)}${circ(u + 'b', 68.5, 1)}</defs>
+        <text class="fn"><textPath href="#${u}f" startOffset="25%">16 · 11 · 8 · 5.6 · 4 · 2.8 · 2</textPath></text>
+        <circle cx="100" cy="4.2" r="1.5" fill="#E8552A"/>
+        <circle cx="100" cy="100" r="79.6" fill="#171717" stroke="url(#${u}c)" stroke-width=".9"/>
+        <g class="tk">${ticks}</g><g class="dn">${nums}</g>
+        <circle cx="100" cy="100" r="70.5" fill="#0c0c0c" stroke="url(#${u}c)" stroke-width="1.4"/>
+        <text class="nm"><textPath href="#${u}t" startOffset="25%">RECKON*HOUSE · RH-35 · 1:2 · 35mm</textPath></text>
+        <text class="nm"><textPath href="#${u}b" startOffset="25%">Ø52 · MULTI COATED · No. 260${String(n).padStart(2, '0')}1</textPath></text>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width=".35"/><circle cx="100" cy="100" r="61.3" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width=".35"/>
+        <circle cx="100" cy="100" r="60.5" fill="url(#${u}g)"/>
+        <circle cx="100" cy="100" r="53.5" fill="none" stroke="#9cb8d4" stroke-opacity=".16" stroke-width=".7"/>
+        <circle cx="100" cy="100" r="44" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
+        <circle cx="100" cy="100" r="34" fill="url(#${u}i)" stroke="#7896b4" stroke-opacity=".18" stroke-width=".6"/>
+        <g class="ir"><polygon points="${pts.map(([x, y]) => F2(x) + ',' + F2(y)).join(' ')}"/>${blades}</g><circle cx="100" cy="100" r="13" fill="#000"/>
+        <circle cx="100" cy="100" r="40" fill="none" stroke="#50e6aa" stroke-opacity=".34" stroke-width="2.2" stroke-dasharray="34 230" stroke-linecap="round" transform="rotate(-160 100 100)"/>
+        <circle cx="100" cy="100" r="49" fill="none" stroke="#c373ff" stroke-opacity=".3" stroke-width="1.8" stroke-dasharray="26 290" stroke-linecap="round" transform="rotate(20 100 100)"/>
+        <circle cx="100" cy="100" r="29" fill="none" stroke="#ffb95a" stroke-opacity=".28" stroke-width="1.3" stroke-dasharray="16 170" stroke-linecap="round" transform="rotate(75 100 100)"/>
+        <path d="M62 71 Q73 54 96 46.5 L99 56 Q80 62 70 77 Z" fill="url(#${u}w)" opacity=".72"/>
+        <ellipse cx="86" cy="82" rx="34" ry="20" transform="rotate(-38 86 82)" fill="#fff" opacity=".05"/>
+        <circle cx="128" cy="130" r="2.2" fill="#fff" opacity=".5"/><circle cx="118.5" cy="120.5" r="1" fill="#fff" opacity=".35"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/></svg>`;
+    };
+    const knob = (cls, K, marks, at) => `<div class="fo-knob ${cls}" style="width:calc(${K} - 26px);height:calc(${K} - 26px)">${marks ? `<div class="sc">${marks.map((m, i) => { const a = -60 + i * 120 / Math.max(1, marks.length - 1); return `<span style="rotate:${a}deg"><i></i><em style="rotate:${-a}deg">${m}</em></span>`; }).join('')}</div>` : ''}<i class="cap" style="rotate:${at}deg"></i></div>`;
+    Object.assign(BACKS, {
+      camera: (c) => { const L = 'min(74cqh, 46cqw, 300px)', N = listOf('work').length, n = String(N).padStart(2, '0'), cx = `(94cqw - ${L} / 2)`, R = `(${L} / 2)`;
+        return `<div class="fo-lens g2" style="width:${L};height:${L};right:6cqw;top:calc(50cqh - ${L} / 2)">${lensSVG(N)}</div>
+          <i class="fo-rel" style="left:calc(${cx} - (${R} + 16px) * .8 - 9px);top:calc(50cqh + (${R} + 16px) * .6 - 9px)"></i>
+          <span class="fo-afmf" style="left:calc(${cx} - (${R} + 24px) * .95 - 7px);top:calc(50cqh - (${R} + 24px) * .31 - 15px)"><i></i></span>
+          <i class="fo-cup" style="left:20px;top:20px;width:80px;height:58px"></i><i class="fo-vf g2" style="left:28px;top:28px;width:64px;height:42px"></i>
+          <div class="fo-memo" style="left:118px;top:24px;width:min(178px, calc(94cqw - ${L} - 166px))"><b>RH</b><span class="iso">400</span><span>${N} exp · studies</span><em>Reckon*House film</em></div>
+          <span class="fo-ctr" style="left:28px;top:96px">${n}</span><span class="fo-small" style="left:30px;top:136px">Exposures</span>
+          <span class="fo-bc" style="left:28px;top:178px"><i></i><em>Batt</em></span><span class="fo-rw" style="left:118px;top:180px"><i></i><em>Rewind</em></span>
+          <i class="fo-door2" style="left:20px;top:222px;width:calc(94cqw - ${L} - 96px);bottom:112px"><em>◂ Open</em><b class="fw"><span>RH 400 · ${N}</span></b></i>` + plate(c, `${N} studies on the roll`); },
+      calc: (c) => { const L = (TOC.figureLeads || []).slice(0, 4), N = listOf('figures').length, s = String(N);
+        const S = 'min(46cqw, 300px)', LC = `calc(100cqw - 78px - ${S})`, DH = 'clamp(46px, 24cqh, 108px)', K = 'clamp(60px, 22cqh, 100px)';
+        return `<div class="fo-vfd" style="left:26px;top:26px;width:${LC};height:${DH}"><span class="lg">Figures</span><span class="lg r">${L.length} leads</span>
+            <b class="dg"><i>${'8'.repeat(s.length)}</i><span>${s}</span></b><span class="ann"><i>Rec</i><i>Hold</i><i class="on">Sum</i></span></div>
+          <div class="fo-cg" style="left:26px;top:calc(26px + ${DH} + 16px);width:${LC};height:${K}">${knob('', K, ['01', '02', '03', '04'], -60)}
+            <div class="fo-btns">${['Prev', 'Next', 'Hold'].map((b, i) => `<span><i${i === 2 ? ' class="led"' : ''}></i><em>${b}</em></span>`).join('')}</div></div>
+          <div class="fo-slots g2" style="left:26px;width:${LC};top:calc(26px + ${DH} + ${K} + 30px);bottom:26px"></div>
+          <div class="fo-sticker g2" style="right:26px;top:26px;width:${S}"><div class="hd"><b>Reckon*House</b><span>RH-02 · ${esc(c.name)}</span></div>
+            ${L.map((f, i) => `<div class="rw"><span>Figure 0${i + 1}</span><em>${esc(f.label)}</em></div>`).join('')}<div class="rw"><span>Figures on file</span><em>${N}</em></div>
+            <div class="ft"><i class="bc" style="--ink:#1F1C19;background:${bars(c.no)}"></i><span>S/N 26${String(c.no * 7919 % 10000).padStart(4, '0')}</span><i class="holo"></i></div><i class="qc">QC<br>Pass</i></div>
+          <i class="fo-batt" style="right:26px;width:${S};bottom:64px;height:clamp(0px, calc(100cqh - 330px), 150px)"><em>4 × AAA · 6V</em><em class="o">Open ▸</em></i>
+          <span class="fo-usb" style="right:26px;bottom:24px"><i></i><em>5V ⎓ data</em></span>`; },
+      radio: (c) => { const G = 'min(70cqh, 50cqw, 320px)', B = listOf('lines').slice(0, 6), TW = `min(44cqw, calc(93cqw - ${G} - 64px))`;
+        return `<div class="fo-ring" style="width:calc(${G} * 1.24);height:calc(${G} * 1.24);right:calc(7cqw - ${G} * .12);top:calc(50cqh - ${G} * .62)"></div>
+          <div class="fo-grill g2" style="width:${G};height:${G};right:7cqw;top:calc(50cqh - ${G} / 2)"></div>
+          <i class="fo-pwr" style="left:30px;top:30px"></i><span class="fo-small" style="left:66px;top:38px">Power</span>
+          <span class="fo-phones" style="left:calc(26px + ${TW} - 74px);top:33px"><i></i><em>Phones</em></span>
+          <div class="fo-tune" style="left:26px;top:calc(50cqh - 36px);width:${TW}"><div class="st">${B.map((b, i) => `<em style="left:${F2(9 + i * 16.4)}%;top:${i % 2 ? 13 : 0}px">${esc(b.label || '')}</em>`).join('')}</div>
+            <div class="fq">${[88, 92, 96, 100, 104, 108].map((f) => `<span>${f}</span>`).join('')}</div><i class="nd" style="left:42.2%"></i></div>
+          <span class="fo-small" style="left:30px;top:calc(50cqh + 32px)">${B.length} bands · FM</span>
+          <span class="fo-pre" style="left:26px;top:calc(50cqh + 60px);width:calc(${TW} - 62px)">${B.map((b, i) => `<i${i === 2 ? ' class="on"' : ''}><em>${i + 1}</em></i>`).join('')}</span>
+          <div class="fo-tk" style="left:calc(26px + ${TW} - 44px);top:calc(50cqh + 30px)"><i class="cap"></i></div>` + plate(c, 'Tuned in Celina, Texas'); },
+      keys: (c) => { const N = listOf('tools').length;
+        return `<i class="fo-rub" style="left:24px;right:24px;top:22px;height:12px"></i><i class="fo-rub" style="left:24px;right:24px;bottom:62px;height:12px"></i>
+          <i class="fo-sq g2" style="left:24px;top:52px;bottom:92px"></i>
+          <div class="fo-kp" style="top:52px;bottom:92px"><div class="fo-oled"><b>${N}</b><span>keys</span><em>Tools · ready</em><i class="lv"></i></div>
+            <div class="fo-xp">${['r', 'p', 's'].map((k, i) => `<span><i class="${k}"></i><em>${['Rec', 'Play', 'Stop'][i]}</em></span>`).join('')}</div>
+            <div class="fo-kr"><div class="fo-tk dk"><i class="cap"></i></div><span class="fo-usb in"><i></i><em>USB-C</em></span></div></div>
+          <span class="fo-dip" style="right:26px;bottom:20px">${[1, 0, 1, 1, 0, 1].map((u) => `<i class="${u ? 'u' : ''}"></i>`).join('')}</span>` + plate(c, `${N} keys, one hand`); },
+      speaker: (c) => `<i class="fo-rip"></i><i class="fo-port3" style="left:calc(50cqw - 30px);top:24px"></i>
+          <div class="fo-badge g2" style="left:calc(50cqw - 35px);top:calc(50cqh - 35px)"><span><b>${listOf('credits').length}</b>voices</span></div>
+          <span class="fo-small fo-ohm" style="right:28px;bottom:86px">8 Ω · 40 W</span><span class="fo-posts" style="right:26px;bottom:24px"><span><i class="r"></i><em>+</em></span><span><i></i><em>−</em></span></span>` + plate(c, 'Worked with, out loud', true),
+      plate: (c) => `<div class="fo-np" style="left:9cqw;right:9cqw;top:calc(50cqh - 62px);height:96px"><span class="fo-small">Reckon*House · Model RH-08</span><b>Jeremy Prasatik</b><span>Brand, product and place · Celina, Texas</span><em class="sn">No. 0008 · 2026</em></div>
+          <i class="fo-foot" style="left:14px;top:14px"></i><i class="fo-foot" style="right:14px;top:14px"></i><i class="fo-foot" style="left:14px;bottom:14px"></i><i class="fo-foot" style="right:14px;bottom:14px"></i>
+          <i class="fo-vnt" style="left:9cqw;right:9cqw;top:30px"></i>
+          <div class="fo-lbl" style="left:9cqw;bottom:24px"><i class="q" style="--qr:${qr(8).replace(/"/g, '&quot;')}"></i><span><b>Reckon*House · RH-08</b>Input 5V ⎓ 1A · S/N 260008<br>Designed and built in Celina, Texas<br><i class="mk"></i>reckon.house</span></div>
+          <span class="fo-dc" style="right:9cqw;bottom:34px"><em>Reset</em><i class="pin"></i><em>5V ⎓</em><i class="jk"></i></span>
+          <i class="fo-insp" style="right:9cqw;top:calc(50cqh - 74px)">OK</i>`,
+    });
+    // Range: column numbers and row letters printed round the tray, and two lamps by the name
+    const patch0 = BACKS.patch;
+    BACKS.patch = (c) => patch0(c).replace(`<b class="fo-pt">${esc(c.name)}</b>`, `<b class="fo-pt">${esc(c.name)}<i class="fo-pl g"></i><i class="fo-pl"></i></b>`)
+      .replace('<div class="fo-tray">', `<div class="fo-tray"><span class="fo-pn">${Array.from({ length: PJC }, (_, i) => `<i style="left:${PJ(i).x}%">${i + 1}</i>`).join('')}</span><span class="fo-pn r">${Array.from({ length: PJR }, (_, i) => `<i style="top:${PJ(i * PJC).y}%">${'ABCDE'[i]}</i>`).join('')}</span>`);
     /* ── the open board (his 6 Dec "screens on the front and the open circuit board in the back ... it flips around, you
        see the board and maybe it's 'alive' somehow building 'in' then a build 'out' somehow reveals the content") ──
        A printed shell frame with the board showing through. Its parts come from the card: a header with one pin per
@@ -374,7 +476,7 @@
       const h = Math.min(H, 440);
       if (c.back === 'radio') { const G = Math.min(0.7 * h, 0.5 * W, 320); return { x: W * 0.93 - G / 2, y: h / 2, r: G / 2 }; }
       if (c.back === 'camera') { const L = Math.min(0.74 * h, 0.46 * W, 300); return { x: W * 0.94 - L / 2, y: h / 2, r: L / 2 }; }
-      if (c.back === 'calc') { const S = Math.min(0.56 * W, 300); return { x: W - 26 - S / 2, y: 86, r: 50 }; }
+      if (c.back === 'calc') { const S = Math.min(0.46 * W, 300), LC = W - 78 - S, DH = Math.max(46, Math.min(0.24 * h, 108)); return { x: 26 + LC / 2, y: 26 + DH / 2, r: 50 }; } // the counter's display
       if (c.back === 'plate') return { x: W / 2, y: h / 2 - 14, r: 48 };
       if (c.back === 'patch') return { x: W / 2, y: h * 0.42, r: 0 };
       return { x: W / 2, y: h / 2, r: 35 };
@@ -420,11 +522,16 @@
         return { bg: 'card', fg: '#141210', out: 'fade', fill: 280, at: { x: tx + last.x, y: ty + last.y } };
       },
       // the counter counts up to the card's figure count and the readout takes the card
-      calc: ({ A, f, t0, n }) => {
-        const k = 14, vals = Array.from({ length: k }, (_, i) => String(Math.round(n * i / (k - 1))).padStart(2, '0'));
-        const box = mk(A, 'fo-odo', `left:${f.x}px;top:${f.y}px`, 'div'); box.innerHTML = `<span>${vals.join('<br>')}</span>`;
-        an(box, [{ scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 160, delay: t0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-        an(box.firstChild, { translate: ['0 0', `0 -${k - 1}em`] }, { duration: ACT0 * 0.8, delay: t0 + 100, easing: `steps(${k - 1}, end)` });
+      calc: ({ A, t0, n, W, H }) => {
+        const k = 14, s = String(n), vals = Array.from({ length: k }, (_, i) => String(Math.round(n * i / (k - 1))).padStart(s.length, '0'));
+        const h = Math.min(H, 440), S = Math.min(0.46 * W, 300), LC = W - 78 - S, DH = Math.max(46, Math.min(0.24 * h, 108)), nL = (TOC.figureLeads || []).slice(0, 4).length;
+        // a copy of the display laid exactly over it, so the digits roll in place
+        const box = mk(A, 'fo-vfd fo-vfd2', `left:26px;top:26px;width:${LC}px;height:${DH}px;transform-origin:${LC - 12 - 0.3 * DH * s.length}px ${DH * 0.6}px`, 'div');
+        box.innerHTML = `<span class="lg">Figures</span><span class="lg r">${nL} leads</span><b class="dg"><i>${'8'.repeat(s.length)}</i><span class="rl"><span>${vals.join('<br>')}</span></span></b><span class="ann"><i class="on">Rec</i><i>Hold</i><i class="on sm">Sum</i></span>`;
+        an(box, [{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: t0 });
+        an(box.querySelector('.rl > span'), { translate: ['0 0', `0 -${k - 1}em`] }, { duration: ACT0 * 0.7, delay: t0 + 60, easing: `steps(${k - 1}, end)` });
+        an(box.querySelector('.sm'), [{ opacity: 0.1 }, { opacity: 0.1, offset: 0.7 }, { opacity: 1, offset: 0.72 }, { opacity: 0.2, offset: 0.82 }, { opacity: 1, offset: 0.92 }, { opacity: 1 }], { duration: ACT0, delay: t0 });
+        an(box.querySelector('.dg'), [{ filter: 'brightness(1)' }, { filter: 'brightness(1)', offset: 0.72 }, { filter: 'brightness(1.7)', offset: 0.8 }, { filter: 'brightness(1.2)' }], { duration: ACT0, delay: t0 });
         an(box, [{ scale: 1 }, { scale: 5 }], { duration: FILL, delay: t0 + ACT0, easing: 'cubic-bezier(.6,0,.9,.4)', fill: 'forwards' });
         return { bg: '#1F1C19', fg: '#E8552A', out: 'wipe' };
       },
@@ -623,7 +730,7 @@
             const top0 = R(bx).top, left0 = R(bx).left; let alive = true;
             const follow = () => { if (!alive) return; if (refresh) refresh(); const r = R(bx); o.obj.style.translate = o.ground.style.translate = `${(r.left - left0).toFixed(2)}px ${(r.top - top0).toFixed(2)}px`; requestAnimationFrame(follow); };
             follow(); MO.then(() => { alive = false; o.remove(); running = null; });
-            FO.last = { card: c.name, move: st.move, dur: D };
+            FO.last = { card: c.name, move: st.move, dur: D, t1: wk ? T1 : D * FE };
           }
         } catch (e) { console.error(e); running = null; }
         return oe.apply(this, arguments);

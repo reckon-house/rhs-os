@@ -380,3 +380,238 @@
     0 1px 1px rgb(0 0 0 / .55), 0 5px 12px rgb(0 0 0 / .35); }
 .fo-qr { opacity: .72; filter: drop-shadow(0 .6px 0 rgb(255 255 255 / .08)); }
 .fo-back.alu .fo-sticker::before { background: linear-gradient(315deg, #c4c6c3 0 50%, transparent 50%); }
+
+/* ── the gadget pass (his 13 Dec "even more detail to the 'back' of each card ... around the camera lens rim, the entire
+   'figures' and detail sections having a little more to them (even more of a gadet look that's realistic)"). Same light,
+   same rules as the realism pass: recessed parts dark on top, raised parts lit on top with a short shadow down. ── */
+.fo-in { container-name: foin; }
+
+/* 03 camera: the lens as a lens. The div draws the rubber focus grip (ribs, lit upper left); ::before the chrome
+   aperture ring; the SVG everything inside the grip: scale ring, name ring, coated glass, the iris */
+.fo-lens.g2 { background:
+    radial-gradient(circle closest-side, transparent 0 79.4%, rgb(0 0 0 / .75) 80.1%, transparent 81.8% 89.4%, rgb(0 0 0 / .7) 91%, rgb(0 0 0 / .7) 92.3%, transparent 92.7%),
+    radial-gradient(circle at 33% 25%, rgb(255 255 255 / .22), transparent 46%),
+    radial-gradient(circle at 72% 80%, rgb(0 0 0 / .4), transparent 52%),
+    repeating-conic-gradient(from 0deg, #111 0 1deg, #444442 1deg 1.45deg, #262625 1.45deg 2.4deg); }
+.fo-lens.g2::before { -webkit-mask: radial-gradient(circle closest-side, transparent 0 92.5%, #000 93.1% 99.4%, transparent 100%); mask: radial-gradient(circle closest-side, transparent 0 92.5%, #000 93.1% 99.4%, transparent 100%); }
+.fo-lens.g2::after { display: none; }
+.fo-lsv { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fo-lsv text { text-anchor: middle; font-family: 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; }
+.fo-lsv .fn { font-size: 3.6px; font-weight: 700; letter-spacing: .45px; fill: #2c2c29; }
+.fo-lsv .tk line { stroke: #ece8de; stroke-width: .5; }
+.fo-lsv .dn text { font-size: 4.3px; font-weight: 600; fill: #ece8de; }
+.fo-lsv .dn text.o { fill: #E8552A; font-size: 5.4px; }
+.fo-lsv .nm { font-size: 4px; font-weight: 600; letter-spacing: .65px; fill: #d8d5cc; }
+.fo-lsv .ir polygon { fill: #080a0d; stroke: #3c4652; stroke-width: .5; }
+.fo-lsv .ir path { fill: none; stroke: #2e3640; stroke-width: .6; }
+/* the lens release and the focus switch beside the mount */
+.fo-rel { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #a2a29d 0 26%, #7c7c77 30%, transparent 34%), radial-gradient(circle at 36% 30%, #fff, #d2d2cd 35%, #8b8b86 82%);
+  box-shadow: 0 0 0 2px var(--hole), 0 1px 0 2px var(--fhi), 0 2px 3px 2px rgb(0 0 0 / .14), inset 0 -1px 1px rgb(0 0 0 / .25); }
+.fo-afmf { width: 14px; height: 30px; border-radius: 7px; background: var(--hole); box-shadow: inset 0 2px 3px rgb(0 0 0 / .5), 0 1px 0 var(--fhi); }
+.fo-afmf i { position: absolute; left: 2px; right: 2px; top: 2px; height: 13px; border-radius: 5px; background: linear-gradient(180deg, #ff8a5c, #E8552A 50%, #b8401e);
+  box-shadow: 0 1px 1.5px rgb(0 0 0 / .4), inset 0 1px 0 rgb(255 255 255 / .4); }
+.fo-afmf::before, .fo-afmf::after { position: absolute; right: calc(100% + 5px); font: 700 7px/1 'Avenir Next', Avenir, sans-serif; letter-spacing: .08em; color: var(--tone); text-shadow: 0 .5px 0 var(--fhi); }
+.fo-afmf::before { content: 'AF'; top: 4px; color: var(--ink); }
+.fo-afmf::after { content: 'MF'; bottom: 4px; }
+/* the viewfinder in a rubber eyecup, a film memo holder with the box end in it */
+.fo-cup { border-radius: 14px; background: var(--gw) 0 0 / 120px 120px, linear-gradient(180deg, #36332f, #1b1a18 70%, #121110);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), inset 0 -2px 3px rgb(0 0 0 / .5), 0 2px 4px rgb(0 0 0 / .35), 0 0 0 1px rgb(0 0 0 / .4); }
+.fo-vf.g2 { box-shadow: 0 0 0 2px #0a0a09, 0 1px 0 2px rgb(255 255 255 / .06), inset 0 2px 4px rgb(0 0 0 / .6); }
+.fo-memo { height: 50px; box-sizing: border-box; padding: 6px 8px 6px 34px; border-radius: 4px; display: grid; align-content: center; gap: 1px; overflow: hidden;
+  background: linear-gradient(90deg, #E8552A 0 26px, transparent 26px), var(--gk) 0 0 / 120px 120px, linear-gradient(175deg, #fbfaf6, #e8e4da);
+  color: #4a453e; font: 600 7px/1.2 'Avenir Next', Avenir, sans-serif; letter-spacing: .07em; text-transform: uppercase;
+  box-shadow: 0 0 0 3px #2b2a28, 0 0 0 4px rgb(0 0 0 / .35), 0 1px 0 4px var(--fhi), inset 0 1px 2px rgb(0 0 0 / .25); }
+.fo-memo > * { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fo-memo b { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; display: grid; place-items: center; color: #fff; font-size: 10px; letter-spacing: .04em; writing-mode: vertical-rl; rotate: 180deg; }
+.fo-memo .iso { font: 800 16px/1 'Avenir Next', Avenir, sans-serif; letter-spacing: -.02em; color: #1f1c19; }
+.fo-memo em { font-style: normal; color: #8f887d; }
+@container foin (max-width: 470px) { .fo-memo { display: none; } }
+
+/* 02 counter: a display behind smoked glass, a selector knob, rubber keys, a fuller label, a port */
+.fo-vfd { container-type: size; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(162deg, rgb(255 255 255 / .1) 0 16%, transparent 28%), radial-gradient(circle, rgb(255 120 60 / .06) .7px, transparent 1px) 0 0 / 3px 3px, linear-gradient(180deg, #140e0b, #070606);
+  box-shadow: 0 0 0 3px #0b0b0a, 0 0 0 4.5px rgb(255 255 255 / .07), 0 1.5px 0 4.5px rgb(255 255 255 / .05), inset 0 2px 6px rgb(0 0 0 / .8); }
+.fo-vfd > * { position: absolute; }
+.fo-vfd .lg { left: 9px; top: 8px; font: 700 clamp(6px, 9cqh, 9px)/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 122 61 / .78); text-shadow: 0 0 4px rgb(255 106 43 / .5); }
+.fo-vfd .lg.r { left: auto; right: 9px; }
+.fo-vfd .dg { right: 12px; bottom: 10%; font: 700 60cqh/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .04em; color: #ff7a3d;
+  text-shadow: 0 0 6px rgb(255 106 43 / .75), 0 0 18px rgb(255 106 43 / .35); transform: skewX(-7deg); }
+.fo-vfd .dg i { position: absolute; right: 0; top: 0; color: rgb(255 122 61 / .08); text-shadow: none; font-style: normal; }
+.fo-vfd .dg span { position: relative; }
+.fo-vfd .ann { left: 9px; bottom: 8px; display: flex; gap: 7px; font: 700 clamp(5px, 8cqh, 8px)/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.fo-vfd .ann i { font-style: normal; color: rgb(255 122 61 / .14); }
+.fo-vfd .ann i.on { color: #ff7a3d; text-shadow: 0 0 4px rgb(255 106 43 / .7); }
+.fo-cg { display: flex; align-items: center; gap: clamp(10px, 4cqw, 28px); }
+.fo-cg > * { position: relative; flex: none; }
+.fo-knob { margin: 13px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 36% 30%, rgb(255 255 255 / .75), transparent 46%), conic-gradient(from 210deg, #f2f2ee, #8f8f8a 18%, #dededa 34%, #7a7a75 52%, #e4e4e0 70%, #8c8c87 86%, #f2f2ee);
+  box-shadow: 0 0 0 3px #0b0b0a, 0 0 0 4px rgb(255 255 255 / .08), 0 5px 8px 3px rgb(0 0 0 / .45); }
+.fo-knob::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(#dcdcd7 0 3deg, #6c6c67 3deg 6deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 83%, #000 84%); mask: radial-gradient(circle closest-side, transparent 0 83%, #000 84%); }
+.fo-knob .cap { position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle at 40% 34%, #fbfbf8, #cdcdc8 60%, #a5a5a0);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .45), inset 0 -1px 1px rgb(0 0 0 / .2); }
+.fo-knob .cap::after { content: ''; position: absolute; left: 50%; top: 7%; width: 3px; height: 30%; margin-left: -1.5px; border-radius: 2px; background: #E8552A; box-shadow: 0 0 3px rgb(232 85 42 / .5); }
+.fo-knob .sc { position: absolute; inset: -11px; pointer-events: none; }
+.fo-knob .sc span { position: absolute; inset: 0; }
+.fo-knob .sc span i { position: absolute; left: 50%; top: 0; width: 1.5px; height: 5px; margin-left: -.75px; background: var(--tone); }
+.fo-knob .sc span em { position: absolute; left: 50%; top: -11px; width: 20px; margin-left: -10px; text-align: center; font: 700 7px/1 ui-monospace, Menlo, monospace; font-style: normal; color: var(--tone); }
+.fo-btns { display: flex; gap: clamp(6px, 2cqw, 14px); }
+.fo-btns span { position: relative; display: grid; justify-items: center; gap: 7px; }
+.fo-btns span i { position: relative; width: clamp(24px, 6cqw, 40px); height: clamp(15px, 3.6cqw, 22px); border-radius: 6px;
+  background: var(--gw) 0 0 / 120px 120px, linear-gradient(180deg, #3b3936, #24221f);
+  box-shadow: 0 0 0 2px #0b0b0a, 0 2px 0 2px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .15), inset 0 -2px 2px rgb(0 0 0 / .4); }
+.fo-btns span i.led::after { content: ''; position: absolute; right: 4px; top: 4px; width: 4px; height: 4px; border-radius: 50%; background: #E8552A; box-shadow: 0 0 5px 1px rgb(232 85 42 / .8); }
+.fo-btns em { font: 700 7px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); }
+@container foin (max-width: 520px) { .fo-btns { display: none; } }
+.fo-slots.g2 { border-radius: 4px; box-shadow: 0 0 0 4px rgb(255 255 255 / .02); }
+.fo-sticker.g2 { gap: 2px; padding: 10px 12px 12px; }
+.fo-sticker .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-bottom: 5px; border-bottom: 2px solid #1F1C19; margin-bottom: 2px; }
+.fo-sticker .hd span { font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: #6b655c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fo-sticker .ft { display: flex; align-items: center; gap: 8px; margin-top: 6px; font: 600 7.5px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; color: #6b655c; }
+.fo-sticker .ft .bc { width: 64px; height: 16px; flex: none; opacity: .85; }
+.fo-sticker .ft .holo { width: 16px; height: 16px; margin-left: auto; margin-right: 10px; flex: none; border-radius: 3px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .7), transparent 50%), conic-gradient(from 30deg, #f6c1d8, #c3e7f7, #d8f7c3, #f7efc3, #e2c3f7, #f6c1d8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 0 0 .5px rgb(0 0 0 / .2); }
+.fo-sticker .qc { position: absolute; right: 52px; bottom: 6px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  border: 1.5px solid rgb(175 46 27 / .5); color: rgb(175 46 27 / .55); font: 800 7px/1.05 'Avenir Next', Avenir, sans-serif; letter-spacing: .08em; text-transform: uppercase; rotate: -14deg; font-style: normal; }
+@container foin (max-width: 520px) { .fo-sticker.g2 { font-size: 9px; padding: 8px 9px 9px; } .fo-sticker .qc, .fo-sticker .hd span { display: none; } }
+.fo-usb { display: flex; align-items: center; gap: 8px; flex-direction: row-reverse; }
+.fo-usb i { position: relative; width: 28px; height: 10px; border-radius: 5px; background: linear-gradient(180deg, #8f8f8a, #d6d6d1 40%, #9a9a95);
+  box-shadow: 0 0 0 2px #050505, 0 1px 0 2px rgb(255 255 255 / .08), inset 0 0 0 2.5px #2a2a28; }
+.fo-usb i::after { content: ''; position: absolute; left: 6px; right: 6px; top: 4px; height: 2px; border-radius: 1px; background: #0a0a0a; }
+.fo-usb em { font: 700 7px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); }
+@container foin (max-height: 330px) { .fo-usb { display: none; } }
+
+/* 01 radio: a tuning scale with its own bands as the stations, a tuning knob, a phones socket, a chrome trim on the grille */
+.fo-grill.g2 { box-shadow: inset 0 3px 7px rgb(0 0 0 / .24), inset 0 -1.5px 0 var(--fhi), 0 0 0 2px #a8a8a3, 0 0 0 3px #f3f3ef, 0 0 0 4.5px #9a9a95, 0 1.5px 0 4.5px var(--fhi), 0 3px 5px 4.5px rgb(0 0 0 / .1); }
+.fo-tune { height: 62px; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(165deg, rgb(255 255 255 / .2) 0 20%, transparent 32%), linear-gradient(180deg, #1e1d1b, #2c2a27);
+  box-shadow: 0 0 0 3px var(--body), 0 0 0 4px rgb(0 0 0 / .16), 0 1px 0 4px var(--fhi), inset 0 2px 5px rgb(0 0 0 / .6); }
+.fo-tune > * { position: absolute; left: 0; right: 0; }
+.fo-tune .st { top: 6px; height: 22px; }
+.fo-tune .st em { position: absolute; translate: -50% 0; font: 600 7.5px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .03em; color: #efe9dd; white-space: nowrap; }
+.fo-tune::before { content: ''; position: absolute; left: 5%; right: 5%; top: 30px; height: 12px;
+  background: repeating-linear-gradient(90deg, rgb(239 233 221 / .55) 0 1px, transparent 1px 5px) 0 100% / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, rgb(239 233 221 / .9) 0 1.5px, transparent 1.5px 20%) 0 100% / 100% 11px no-repeat; }
+.fo-tune .fq { bottom: 6px; display: flex; justify-content: space-between; padding: 0 3%; font: 700 7px/1 ui-monospace, Menlo, monospace; color: rgb(239 233 221 / .55); }
+.fo-tune .nd { top: 3px; bottom: 3px; right: auto; width: 2px; background: #E8552A; box-shadow: 0 0 6px rgb(232 85 42 / .85); }
+@container foin (max-width: 520px) { .fo-tune .st { display: none; } .fo-tune::before { top: 12px; } }
+.fo-phones { display: flex; align-items: center; gap: 6px; }
+.fo-phones i { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle, #050505 0 32%, #3a3a38 36% 44%, transparent 48%), radial-gradient(circle at 38% 32%, #fff, #cfcfca 40%, #8d8d88);
+  box-shadow: 0 0 0 2px var(--hole), 0 1px 0 2px var(--fhi); }
+.fo-phones em { font: 700 8px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--tone); text-shadow: 0 .5px 0 var(--fhi); }
+@container foin (max-width: 520px) { .fo-phones { display: none; } }
+.fo-tk { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, rgb(255 255 255 / .6), transparent 50%), repeating-conic-gradient(#e2e2dd 0 4deg, #9b9b96 4deg 8deg);
+  box-shadow: 0 0 0 3px var(--hole), 0 1px 0 3px var(--fhi), 0 3px 5px 3px rgb(0 0 0 / .16); }
+.fo-tk .cap { position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #ff9b72, #E8552A 50%, #b8401e); box-shadow: 0 1px 2px rgb(0 0 0 / .35), inset 0 1px 1px rgb(255 255 255 / .4); }
+@container foin (max-height: 330px) { .fo-tk { display: none; } }
+
+/* 06 keys: on a wide back the grille gives way to a small screen, a volume knob and a port */
+.fo-sq.g2 { right: 24px; }
+.fo-kp { right: 24px; width: calc(32cqw - 20px); display: none; flex-direction: column; justify-content: space-between; }
+@container foin (min-width: 520px) and (min-height: 300px) { .fo-sq.g2 { right: calc(24px + 32cqw); } .fo-kp { display: flex; } }
+.fo-oled { box-sizing: border-box; height: clamp(54px, 30cqh, 104px); border-radius: 6px; padding: 8px 11px; display: grid; align-content: center; grid-template-columns: auto 1fr; column-gap: 7px; align-items: baseline;
+  background: linear-gradient(160deg, rgb(255 255 255 / .08) 0 20%, transparent 32%), #030303; box-shadow: 0 0 0 3px #111, 0 0 0 4px rgb(255 255 255 / .06), inset 0 2px 5px rgb(0 0 0 / .9);
+  color: #e9f3ff; font: 600 9px/1.1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.fo-back .fo-oled b { color: #f2f7ff; font: 700 32px/1 ui-monospace, 'SF Mono', Menlo, monospace; text-shadow: 0 0 6px rgb(200 225 255 / .4); }
+.fo-oled em { grid-column: 1 / -1; margin-top: 4px; font-style: normal; color: rgb(233 243 255 / .55); font-size: 8px; }
+.fo-kr { display: flex; align-items: center; justify-content: space-between; }
+.fo-kr > * { position: relative; }
+.fo-tk.dk { box-shadow: 0 0 0 3px #050505, 0 1px 0 3px rgb(255 255 255 / .06), 0 3px 6px 3px rgb(0 0 0 / .4); }
+
+/* 07 speaker: a bass port, binding posts, a turned metal badge */
+.fo-port3 { width: 60px; height: 14px; border-radius: 7px; background: radial-gradient(ellipse at 50% 20%, #000 0 45%, #1d1c1a 85%); box-shadow: inset 0 3px 4px rgb(0 0 0 / .8), 0 1px 0 var(--fhi), 0 0 0 3px rgb(0 0 0 / .04); }
+.fo-posts { display: flex; gap: 10px; padding: 7px 10px 6px; border-radius: 8px; background: var(--body); box-shadow: 0 0 0 1px rgb(0 0 0 / .12), 0 1px 0 1px var(--fhi); }
+.fo-posts > span { display: grid; justify-items: center; gap: 4px; }
+.fo-posts i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #c9b071 0 18%, #8a7438 22%, transparent 26%), radial-gradient(circle at 38% 30%, #5c5c5a, #131313 70%);
+  box-shadow: 0 0 0 2px #cfcfca, 0 0 0 3px rgb(0 0 0 / .25), 0 2px 3px 2px rgb(0 0 0 / .2); }
+.fo-posts i.r { background: radial-gradient(circle, #c9b071 0 18%, #8a7438 22%, transparent 26%), radial-gradient(circle at 38% 30%, #ec7253, #9e2414 70%); }
+.fo-posts em { font: 800 10px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; color: var(--ink); }
+.fo-badge.g2 { color: #4a4945;
+  background: radial-gradient(circle at 36% 28%, rgb(255 255 255 / .7), transparent 55%), repeating-radial-gradient(circle, rgb(255 255 255 / .22) 0 .6px, rgb(0 0 0 / .05) .6px 1.4px),
+    conic-gradient(from 200deg, #f2f2ee, #a5a5a0 20%, #e3e3df 40%, #8f8f8a 60%, #dadad6 80%, #f2f2ee); }
+.fo-back .fo-badge.g2 b { color: #1f1e1b; }
+@container foin (max-height: 300px) { .fo-port3 { display: none; } }
+
+/* 08 plate: a stamped serial, an inspection sticker */
+.fo-np .sn { position: absolute; right: 30px; top: 15px; font: 700 8px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .12em; color: #5a5954; font-style: normal; text-shadow: 0 1px 0 rgb(255 255 255 / .6); }
+.fo-insp { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 800 8px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .04em; color: #fff;
+  background: radial-gradient(circle, transparent 0 62%, rgb(255 255 255 / .5) 63% 66%, transparent 67%), #E8552A; box-shadow: 0 1px 1px rgb(0 0 0 / .35), inset 0 0 0 .5px rgb(0 0 0 / .2); rotate: -8deg; }
+
+/* 05 patch board: the tray's columns and rows printed round it, two lamps by the name */
+.fo-pl { display: inline-block; width: 7px; height: 7px; margin-left: 9px; border-radius: 50%; vertical-align: .32em; background: radial-gradient(circle at 38% 32%, #ffb08f, #E8552A 55%, #a8381a); box-shadow: 0 0 6px 1px rgb(232 85 42 / .6), 0 0 0 2px rgb(0 0 0 / .1); }
+.fo-pl.g { margin-left: 12px; background: radial-gradient(circle at 38% 32%, #d9ffd0, #5fc96a 55%, #2f7a3a); box-shadow: 0 0 6px 1px rgb(95 201 106 / .55), 0 0 0 2px rgb(0 0 0 / .1); }
+.fo-pn { position: absolute; inset: 0; pointer-events: none; }
+.fo-pn i { position: absolute; top: calc(-1 * clamp(9px, 2.2cqw, 16px)); translate: -50% 0; font: 700 clamp(6px, 1.3cqw, 9px)/1 ui-monospace, 'SF Mono', Menlo, monospace; font-style: normal; color: var(--tone); }
+.fo-pn.r i { top: auto; left: calc(-1 * clamp(8px, 2.4cqw, 17px)); translate: 0 -50%; }
+@container foin (max-width: 470px) { .fo-pn { display: none; } }
+
+/* round two of the pass: the iris shows its blades; the camera's battery check, rewind and film door; the counter's battery door */
+.fo-lsv .ir polygon { fill: #11161c; stroke: #56616e; stroke-width: .55; }
+.fo-lsv .ir path { stroke: #4c5866; stroke-opacity: .85; stroke-width: .6; }
+.fo-bc, .fo-rw { display: flex; align-items: center; gap: 8px; }
+.fo-bc i { position: relative; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #fff, #d4d4cf 40%, #9a9a95);
+  box-shadow: 0 0 0 2px var(--hole), 0 1px 0 2px var(--fhi), 0 1px 2px 2px rgb(0 0 0 / .12); }
+.fo-rw i { position: relative; width: 30px; height: 10px; border-radius: 5px; background: var(--hole); box-shadow: inset 0 1px 2px rgb(0 0 0 / .5), 0 1px 0 var(--fhi); }
+.fo-rw i::after { content: ''; position: absolute; left: 2px; top: -2px; width: 12px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #f6f6f2, #c6c6c1); box-shadow: 0 1px 2px rgb(0 0 0 / .35), inset 0 1px 0 #fff; }
+.fo-bc em, .fo-rw em { font: 700 8px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--tone); text-shadow: 0 .5px 0 var(--fhi); }
+.fo-bc em::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; vertical-align: 1px; background: #5fc96a; box-shadow: 0 0 5px rgb(95 201 106 / .7); }
+.fo-door2 { border-radius: 10px; box-shadow: inset 1px 1px 0 rgb(0 0 0 / .14), inset -1px -1px 0 var(--fhi), 1px 1px 0 var(--fhi), -1px -1px 0 rgb(0 0 0 / .07); }
+.fo-door2::before { content: ''; position: absolute; left: 10px; top: calc(50% - 15px); width: 6px; height: 30px; border-radius: 3px; background: repeating-linear-gradient(180deg, rgb(0 0 0 / .2) 0 1px, var(--fhi) 1px 2px, transparent 2px 4px); }
+.fo-door2 em { position: absolute; left: 24px; top: calc(50% - 4px); font: 700 7.5px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--tone); opacity: .75; text-shadow: 0 .5px 0 var(--fhi); }
+@container foin (max-height: 360px) { .fo-bc, .fo-rw, .fo-door2 { display: none; } }
+.fo-batt { border-radius: 9px; box-shadow: inset 1px 1px 0 rgb(0 0 0 / .55), inset -1px -1px 0 var(--fhi), 1px 1px 0 var(--fhi), -1px -1px 0 rgb(0 0 0 / .35); }
+.fo-batt::before { content: ''; position: absolute; right: 16px; top: calc(50% - 18px); width: 24px; height: 36px; border-radius: 4px;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / .55) 0 1px, var(--fhi) 1px 2px, transparent 2px 5px); }
+.fo-batt em { position: absolute; left: 16px; top: 16px; font: 700 8px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); }
+.fo-batt em.o { top: auto; bottom: 16px; opacity: .7; }
+@container foin (max-height: 400px) { .fo-batt { display: none; } }
+
+/* round three: the counter rolls in its own display; plate feet, vent, label, jack; transport keys; radio presets; film window */
+.fo-vfd2 { z-index: 1; }
+.fo-vfd2 .rl { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.fo-vfd2 .rl > span { display: block; }
+.fo-foot { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 34%, rgb(255 255 255 / .1), transparent 46%), radial-gradient(circle, #1b1a19 0 54%, #0c0c0b 62%, #121211 100%);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / .45), 0 1px 0 2px var(--fhi), inset 0 -1px 2px rgb(0 0 0 / .6); }
+.fo-vnt { height: 22px; border-radius: 4px; background: repeating-linear-gradient(90deg, #040404 0 4px, rgb(255 255 255 / .05) 4px 5px, transparent 5px 11px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 2% 98%, transparent); mask: linear-gradient(90deg, transparent, #000 2% 98%, transparent); box-shadow: inset 0 2px 3px rgb(0 0 0 / .5); }
+.fo-lbl { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 5px; color: #2b2824; font: 600 7px/1.55 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--gk) 0 0 / 120px 120px, linear-gradient(172deg, #f6f3ec, #e4ded2); box-shadow: 0 1px 1px rgb(0 0 0 / .45), 0 4px 10px rgb(0 0 0 / .25), inset 0 0 0 .5px rgb(0 0 0 / .1); }
+.fo-lbl > span { display: block; }
+.fo-lbl b { display: block; margin-bottom: 2px; font: 700 9px/1.2 'Avenir Next', Avenir, sans-serif; letter-spacing: .02em; text-transform: none; color: #1F1C19; }
+.fo-lbl .q { width: 44px; height: 44px; flex: none; background: var(--qr); background-size: 100% 100%; }
+.fo-lbl .mk { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: -1px; border: 1px solid #2b2824; box-shadow: inset 0 0 0 1.5px #ece7dd, inset 0 0 0 2.5px #2b2824; box-sizing: border-box; }
+.fo-dc { display: flex; align-items: center; gap: 8px; }
+.fo-dc em { font: 700 7.5px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); text-shadow: 0 .5px 0 var(--fhi); }
+.fo-dc .pin { width: 5px; height: 5px; margin-right: 10px; border-radius: 50%; background: #020202; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .4), 0 1px 0 1.5px var(--fhi); }
+.fo-dc .jk { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #d9d9d4 0 2px, #6d6d69 2.6px, #030303 3.2px 6px, #4a4a47 6.6px 7.6px, #1a1a19 8.4px 9.4px, #6b6b67 10px);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 1px 0 1px var(--fhi), 0 2px 4px 1px rgb(0 0 0 / .35); }
+@container foin (max-height: 330px) { .fo-foot, .fo-vnt, .fo-lbl, .fo-dc { display: none; } }
+@container foin (max-width: 470px) { .fo-dc, .fo-vnt { display: none; } }
+.fo-oled { position: relative; }
+.fo-oled .lv { position: absolute; right: 12px; top: 12px; width: 34px; height: 16px; background: repeating-linear-gradient(90deg, rgb(233 243 255 / .85) 0 2px, transparent 2px 4px); clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  -webkit-mask: linear-gradient(90deg, #000 62%, rgb(0 0 0 / .25) 62%); mask: linear-gradient(90deg, #000 62%, rgb(0 0 0 / .25) 62%); }
+.fo-xp { display: none; gap: 8px; justify-content: flex-start; align-items: flex-start; }
+.fo-xp > span { display: grid; justify-items: center; gap: 5px; }
+.fo-xp > span > i { position: relative; width: 34px; height: 22px; border-radius: 5px; background: linear-gradient(180deg, #2c2c2b, #1a1a19); box-shadow: 0 0 0 2px #050505, 0 1px 0 2px rgb(255 255 255 / .06), 0 2px 3px 2px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .1); }
+.fo-xp > span > i::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 7px; height: 7px; background: #cfcfca; }
+.fo-xp i.r::after { border-radius: 50%; background: #E8552A; box-shadow: 0 0 5px rgb(232 85 42 / .7); }
+.fo-xp i.p::after { width: 7px; height: 8px; clip-path: polygon(0 0, 100% 50%, 0 100%); translate: -35% -50%; }
+.fo-xp i.s::after { width: 6px; height: 6px; border-radius: 1px; }
+.fo-xp em { font: 700 7px/1 'Avenir Next', Avenir, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--tone); }
+@container foin (min-height: 380px) { .fo-xp { display: flex; } }
+.fo-pre { display: none; gap: 4px; height: 20px; }
+.fo-pre i { position: relative; flex: 1; border-radius: 3px; background: linear-gradient(180deg, #fbfbf8, #dfdfd9); box-shadow: 0 0 0 1.5px var(--hole), 0 2px 0 1.5px rgb(0 0 0 / .1), inset 0 -2px 0 rgb(0 0 0 / .06); }
+.fo-pre i.on { translate: 0 1px; background: linear-gradient(180deg, #e9e9e4, #d6d6d0); box-shadow: 0 0 0 1.5px var(--hole), inset 0 1px 2px rgb(0 0 0 / .18); }
+.fo-pre i.on::before { content: ''; position: absolute; left: 30%; right: 30%; top: 3px; height: 2px; border-radius: 1px; background: #E8552A; }
+.fo-pre em { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font: 700 7px/1 ui-monospace, 'SF Mono', Menlo, monospace; font-style: normal; color: #8f8e89; }
+@container foin (min-width: 520px) and (min-height: 400px) { .fo-pre { display: flex; } }
+.fo-ohm { font-size: 7.5px; }
+@container foin (max-height: 300px) { .fo-ohm { display: none; } }
+.fo-door2 .fw { position: absolute; right: 16px; top: calc(50% - 15px); width: 86px; height: 30px; border-radius: 5px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgb(255 255 255 / .22) 0 18%, transparent 30%), repeating-linear-gradient(90deg, #E8552A 0 14px, #1F1C19 14px 17px, #f2efe8 17px 30px, #1F1C19 30px 33px);
+  box-shadow: 0 0 0 3px #1c1b1a, 0 0 0 4px rgb(255 255 255 / .5), inset 0 2px 5px rgb(0 0 0 / .55); }
+.fo-door2 .fw span { padding: 2px 4px; border-radius: 2px; background: rgb(18 17 16 / .82); color: #f6f2ea; font: 700 6.5px/1 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .1em; white-space: nowrap; }
+@container foin (max-width: 560px) { .fo-door2 .fw { display: none; } }
+@container foin (max-width: 470px) { .fo-posts, .fo-ohm { display: none; } }
+@container foin (max-height: 330px) { .fo-insp { display: none; } }
