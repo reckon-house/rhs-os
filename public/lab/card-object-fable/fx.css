@@ -1,0 +1,76 @@
+/* THE FLIP BURST (17 Dec 2026, lab only): light rays, steam and dust from behind a turning card. See fx.js.
+   Everything is a soft gradient on one element, moved by transform and opacity only. */
+.fx { position: absolute; inset: 0; pointer-events: none; }
+.fx > i { position: absolute; opacity: 0; will-change: transform, opacity; }
+/* light: warm rays that read on the paper as well as on the dark cards */
+.fx-rays { border-radius: 50%;
+  background: repeating-conic-gradient(from 3deg, rgb(255 214 150 / .5) 0 1.2deg, transparent 1.2deg 4.5deg, rgb(255 236 200 / .32) 4.5deg 5.4deg, transparent 5.4deg 11deg);
+  -webkit-mask: radial-gradient(closest-side, #000 12%, rgb(0 0 0 / .6) 45%, transparent 100%); mask: radial-gradient(closest-side, #000 12%, rgb(0 0 0 / .6) 45%, transparent 100%); }
+.fx-core { border-radius: 50%; background: radial-gradient(closest-side, rgb(255 250 238 / .95), rgb(255 222 168 / .7) 30%, rgb(255 186 110 / .26) 62%, transparent 100%); }
+/* steam: lumpy clouds of three soft lobes with no hard edge, warm grey at the rims so they read on the paper and
+   light at the heart so they read on the dark cards; stretched along the way they are blown */
+.fx-puff { border-radius: 50%; }
+.fx-puff.a { background:
+  radial-gradient(closest-side at 38% 46%, rgb(252 249 243 / .62), rgb(226 220 210 / .34) 45%, rgb(200 193 182 / .12) 75%, transparent),
+  radial-gradient(closest-side at 64% 40%, rgb(246 242 235 / .5), rgb(214 207 196 / .26) 50%, transparent),
+  radial-gradient(closest-side at 54% 66%, rgb(236 231 222 / .42), rgb(196 189 178 / .2) 55%, transparent); }
+.fx-puff.b { background:
+  radial-gradient(closest-side at 58% 50%, rgb(250 247 241 / .58), rgb(222 215 205 / .32) 48%, rgb(196 189 178 / .1) 78%, transparent),
+  radial-gradient(closest-side at 34% 38%, rgb(244 240 232 / .46), rgb(208 201 190 / .24) 50%, transparent),
+  radial-gradient(closest-side at 40% 70%, rgb(232 226 216 / .38), transparent 70%); }
+.fx-dust { border-radius: 50%; background: #fff1d6; box-shadow: 0 0 4px 1px rgb(255 206 140 / .8); }
+
+/* the spark (his "electric burst", teenage engineering): white-hot, cool at the edges, sparks in the site's orange */
+.fx-flash { border-radius: 50%; background: radial-gradient(closest-side, #fff 0, #fff7ee 18%, rgb(255 178 120 / .85) 38%, rgb(232 85 42 / .45) 62%, transparent 100%); }
+.fx-bloom { border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 214 / .7), rgb(255 160 100 / .3) 30%, rgb(232 85 42 / .1) 58%, transparent 85%); }
+.fx-arcs { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 3px rgb(232 85 42 / .9)) drop-shadow(0 0 10px rgb(255 120 60 / .5)); }
+.fx-arcs g { opacity: 0; }
+.fx-arcs path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.fx-arcs .h { stroke: #E8552A; stroke-width: 3.2; }
+.fx-arcs .c { stroke: #fff4e4; stroke-width: 1.2; }
+.fx-spark { border-radius: 2px; transform-origin: 50% 50%; background: linear-gradient(90deg, rgb(232 85 42 / 0), #E8552A 35%, #ffb27a 70%, #fff3df); box-shadow: 0 0 5px 1px rgb(232 85 42 / .8); }
+
+/* light streaks: a soft amber glow round a tapered white-hot core */
+.fx > i.fx-beam { transform-origin: 0 50%; }
+.fx-beam::before, .fx-beam::after { content: ''; position: absolute; left: 0; top: 50%; }
+.fx-beam::before { width: 100%; height: 340%; translate: -6% -50%; border-radius: 50%;
+  background: radial-gradient(farthest-side at 8% 50%, rgb(255 196 130 / .75), rgb(240 128 60 / .38) 38%, rgb(232 85 42 / .12) 68%, transparent 100%); }
+.fx-beam::after { width: 100%; height: 100%; translate: 0 -50%;
+  background: linear-gradient(90deg, #fff 0, #fff8ec 14%, rgb(255 214 160 / .95) 34%, rgb(255 160 90 / .7) 62%, rgb(255 236 210 / .9) 92%, rgb(255 255 255 / 0));
+  clip-path: polygon(0 0, 100% 47%, 100% 53%, 0 100%); }
+
+/* prism: lights down, prism-edged strands, coloured dashes */
+.fx-pool { border-radius: 50%; background: radial-gradient(closest-side, rgb(10 9 8 / .97) 0, rgb(10 9 8 / .95) 40%, rgb(10 9 8 / .8) 60%, rgb(10 9 8 / .38) 80%, transparent 100%); }
+.fx-prism { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.fx-prism .st { opacity: 0; mix-blend-mode: plus-lighter; }
+.fx-prism path { fill: none; stroke-linecap: round; }
+.fx-prism .gl { stroke: rgb(255 200 150 / .1); }
+.fx-prism .w .gl { stroke: rgb(232 85 42 / .22); }
+.fx-prism .r { stroke: rgb(255 96 50 / .7); }
+.fx-prism .b { stroke: rgb(80 170 255 / .7); }
+.fx-dash { border-radius: 9px; background: var(--c); box-shadow: 0 0 6px 1px var(--c), 0 -1px 2px 0 rgb(255 110 60 / .6), 0 1px 2px 0 rgb(90 190 255 / .6); mix-blend-mode: plus-lighter; transform-origin: 50% 50%; }
+
+/* sparkle: sparkler fizz at the sides, glints in the steam */
+.fx-sparkler { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 2px rgb(232 85 42 / .85)) drop-shadow(0 0 6px rgb(255 170 70 / .45)); }
+.fx-sparkler path { fill: none; stroke-linecap: round; opacity: 0; stroke-width: 1.4; }
+.fx-sparkler .y { stroke: #ffb02e; }
+.fx-sparkler .o { stroke: #E8552A; }
+.fx-sparkler .k { fill: #fff3d6; opacity: 0; }
+.fx-glint::before, .fx-glint::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ffb02e 30%, #fff3d6 50%, #ffb02e 70%, transparent); }
+.fx-glint::before { width: 100%; height: 2px; translate: -50% -50%; }
+.fx-glint::after { width: 2px; height: 100%; translate: -50% -50%; background: linear-gradient(180deg, transparent, #ffb02e 30%, #fff3d6 50%, #ffb02e 70%, transparent); }
+.fx-glint { filter: drop-shadow(0 0 3px rgb(232 85 42 / .7)); }
+.fx-glint.o::before { background: linear-gradient(90deg, transparent, #E8552A 30%, #ffd6b0 50%, #E8552A 70%, transparent); }
+.fx-glint.o::after { background: linear-gradient(180deg, transparent, #E8552A 30%, #ffd6b0 50%, #E8552A 70%, transparent); }
+
+/* sparkle, take two: tiny specks in the steam, no filters or shadows (those made it choppy) */
+.fx-tiny { border-radius: 50%; background: radial-gradient(circle, #fff6e2 0 22%, #ffb02e 45%, rgb(255 140 40 / .35) 65%, transparent 72%); }
+.fx-tiny.o { background: radial-gradient(circle, #ffe6cc 0 20%, #E8552A 45%, rgb(232 85 42 / .3) 65%, transparent 72%); }
+.fx-tiny.w { background: radial-gradient(circle, #fff 0 30%, #ffd9a0 50%, transparent 72%); }
+
+/* the key unit's own grille lit as a level meter (lab, fo3 keys act): orange in the same 8px holes as .fo-sq */
+.fo-eq { position: absolute; background: conic-gradient(from 90deg at 4px 4px, #ff5a28 25%, transparent 0) 0 0 / 8px 8px; }
+/* the homepage's `.cap:empty { display: none }` (crossref2.css) hides the orange cap on .fo-tk keys; this brings it back
+   (lab only; fo.css needs the same line when this goes live) */
+.fo-tk .cap:empty { display: block; }

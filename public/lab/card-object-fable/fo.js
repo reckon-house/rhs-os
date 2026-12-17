@@ -1,4 +1,10 @@
-/* CARD OBJECTS, the Fable take (6 Dec 2026). See fo.css for his words.
+/* fo.js, live on the homepage. Since 17 Dec 2026 it carries the flip burst's hooks (FOPIT.make / play / move, from fx.js:
+   steam with tiny sparkle blown out of the card's sides as it turns), the Tools key unit that plays itself (meter in its
+   own grille, screen runs through the tools, the orange key floods the card) and the Worked With speaker's rings kept
+   inside its grille. These came from the lab copies fo3.js (.playwright-mcp/fo/mk-fo3.py) and fo3w.js
+   (.playwright-mcp/word/mk-word.py); those scripts patched the older fo.js and won't apply to this one.
+
+   CARD OBJECTS, the Fable take (6 Dec 2026). See fo.css for his words.
 
    What is different from the first take (/lab/card-object/obj.js):
    - Eight devices of one family, one per card, each with its own back built from the card's own data (the camera's
@@ -29,7 +35,7 @@
   if (q.get('fo') === '0') return;
   const H0 = document.documentElement;
   if (q.get('fo') !== '1' && (H0.classList.contains('bento-m') || H0.classList.contains('tab') || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  const LAB = q.get('fbench') === '1' || /crossref2-fo2?\.html$/.test(location.pathname);
+  const LAB = q.get('fbench') === '1' || /crossref2-fo[23]?\.html$/.test(location.pathname);
   let tries = 0;
   const boot = () => {
     if (!window.BX || !BX.tiles || !BX.tiles.length || !document.getElementById('bx') || !window.MO) { if (++tries < 200) setTimeout(boot, 100); return; }
@@ -385,6 +391,7 @@
       const a = [o.obj.animate(kO, o2), o.rig.animate(kR, o2), o.fs[0].animate(kA, o2), o.ground.animate(kG, o2), o.shd.animate(kS, o2), o.gl.animate(kL, o2)];
       if (o.fs[1]) a.push(o.fs[1].animate(kB, o2));
       if (o.bshd) a.push(o.bshd.animate(kBS, o2));
+      if (o.pit) a.push(...o.pit.play(at, o2)); // the engine room under the slot (pit.js)
       return a;
     };
 
@@ -468,7 +475,7 @@
        content (OUT). Each act draws in a layer on the back and returns the fill's colours and the kind of cut. */
     const ACT0 = 900, FILL = 380, HOLD0 = 90, OUT = 260; // HOLD0 was 220 while a headline sat on the fill
     // per device: how long it works, how long the fill holds, and whether the card's name sets on the fill
-    const TUNE = { radio: { act: 560, hold: 90, word: false }, calc: { hold: 90, word: false }, patch: { act: 820, hold: 60, word: false } };
+    const TUNE = { keys: { act: 1100, hold: 60, word: false }, radio: { act: 560, hold: 90, word: false }, calc: { hold: 90, word: false }, patch: { act: 820, hold: 60, word: false } };
     const an = (e, kf, o) => e.animate(kf, Object.assign({ fill: 'both', easing: 'linear' }, o));
     const mk = (parent, cls, cssText, tag) => { const e = el(tag || 'i', cls); if (cssText) e.style.cssText = cssText; parent.appendChild(e); return e; };
     // where a device's feature sits on a back of a given size (the same sums as the backs' own css)
@@ -536,19 +543,55 @@
         return { bg: '#1F1C19', fg: '#E8552A', out: 'wipe' };
       },
       // the key unit types: caps light one after another until the whole board is lit
-      keys: ({ A, W, H, t0, seed }) => {
-        const cols = Math.max(4, Math.round(W / 46)), rowsN = Math.max(3, Math.min(8, Math.round(Math.min(H, 440) / 46))), n = cols * rowsN, r = rnd(seed * 7 + 3);
-        const kb = mk(A, 'fo-kb', `grid-template-columns:repeat(${cols},1fr);height:${Math.min(H, 440) - 28}px`, 'div');
+      keys: ({ A, back, W, H, t0, seed, ACT }) => {
+        const hIn = Math.min(H, 440), r = rnd(seed * 7 + 3), tk = back.querySelector('.fo-tk .cap');
+        if (W < 520 || hIn < 300 || !tk) {
+        const cell = Math.max(46, Math.sqrt(W * H / 140)), cols = Math.max(4, Math.round(W / cell)), rowsN = Math.max(3, Math.round(H / cell)), n = cols * rowsN, r = rnd(seed * 7 + 3);
+        const kb = mk(A, 'fo-kb', `grid-template-columns:repeat(${cols},1fr);height:${H - 28}px`, 'div');
         const order = Array.from({ length: n }, (_, i) => i).sort(() => r() - 0.5);
         an(kb, { opacity: [0, 1] }, { duration: 140, delay: t0, fill: 'backwards' });
         order.forEach((ix, i) => { const cap = mk(kb, 'fo-cap'); cap.style.order = ix;
-          an(cap, [{ backgroundColor: 'var(--key)', translate: '0 0' }, { backgroundColor: '#E8552A', translate: '0 2px', offset: 0.4 }, { backgroundColor: '#E8552A', translate: '0 0' }], { duration: 150, delay: t0 + 120 + Math.pow(i / n, 0.7) * (ACT0 - 160), fill: 'both' }); });
+          an(cap, [{ backgroundColor: 'var(--key)', translate: '0 0' }, { backgroundColor: '#E8552A', translate: '0 2px', offset: 0.4 }, { backgroundColor: '#E8552A', translate: '0 0' }], { duration: 150, delay: t0 + 120 + Math.pow(i / n, 0.7) * (ACT - 160), fill: 'both' }); });
         return { bg: '#E8552A', fg: '#141210', out: 'wipe', fill: 220 };
+              }
+        const B = 7, step = ACT / B, P = 8, gx0 = 24, gy0 = 52, gx1 = W - 24 - 0.32 * W, gy1 = hIn - 92, rowsN = Math.floor((gy1 - gy0) / P);
+        // the transport: Rec, then Play, go down
+        back.querySelectorAll('.fo-xp > span > i').forEach((b, i) => { if (i < 2) an(b, [{ translate: '0 0' }, { translate: '0 2px', offset: 0.2 }, { translate: '0 1px' }], { duration: 200, delay: t0 + i * 90, fill: 'forwards' }); });
+        // the grille: an orange level meter lit in its own holes, columns two holes wide, jumping on each beat
+        const cols = Math.max(3, Math.floor((gx1 - gx0 + P) / 24));
+        for (let i = 0; i < cols; i++) {
+          const col = mk(A, 'fo-eq', `left:${gx0 + i * 24}px;top:${gy0}px;width:16px;height:${rowsN * P}px`), kf = [], mid = 1 - Math.abs(i / Math.max(1, cols - 1) - 0.4) * 0.9;
+          for (let b = 0; b <= B * 2; b++) { const lv = b === 0 || b === B * 2 ? 0 : Math.max(1, Math.round(rowsN * (0.18 + 0.82 * mid * (0.35 + 0.65 * r())) * (b === B * 2 - 1 ? 1.1 : 1)));
+            kf.push({ offset: b / (B * 2), clipPath: `inset(${Math.max(0, rowsN - lv) * P}px 0 0 0)`, easing: 'step-end' }); }
+          an(col, kf, { duration: ACT + 60, delay: t0 + 80, fill: 'both' });
+        }
+        // the screen: the tools go by, the count climbs to the total
+        const L = listOf('tools'), N = L.length, nm = (x) => (typeof x === 'string' ? x : x && (x.name || x.label || x.title || x.n || x.t)) || '', K = Math.max(1, Math.min(N, B * 2));
+        const em = back.querySelector('.fo-oled em'), nb = back.querySelector('.fo-oled b'), lv = back.querySelector('.fo-oled .lv');
+        if (em && nb && N) {
+          em.style.position = nb.style.position = 'relative';
+          const hide = [{ opacity: 1 }, { opacity: 0, offset: 0.001 }, { opacity: 0, offset: 0.999 }, { opacity: 1 }];
+          [em, nb].forEach((e) => { const s0 = el('span', ''); s0.innerHTML = e.innerHTML; e.innerHTML = ''; e.appendChild(s0); an(s0, hide, { duration: ACT, delay: t0, fill: 'none' }); });
+          for (let k = 0; k < K; k++) {
+            const on = [{ opacity: 0 }, { opacity: 1, offset: 0.001 }, { opacity: 1, offset: 0.999 }, { opacity: 0 }], o = { duration: ACT / K, delay: t0 + k * ACT / K, fill: 'none' };
+            const a1 = mk(em, '', 'position:absolute;left:0;top:0;white-space:nowrap;opacity:0', 'span'); a1.textContent = nm(L[Math.floor(k * N / K)]); an(a1, on, o);
+            const a2 = mk(nb, '', 'position:absolute;left:0;top:0;opacity:0', 'span'); a2.textContent = String(Math.round((k + 1) * N / K)); an(a2, on, o);
+          }
+          if (lv) an(lv, Array.from({ length: B * 2 + 1 }, (_, b) => ({ offset: b / (B * 2), scale: `${(0.3 + 0.7 * r()).toFixed(2)} 1`, easing: 'step-end' })), { duration: ACT, delay: t0, fill: 'none' });
+        }
+        // the big orange key, struck on every beat, held down on the last
+        an(tk, [{ scale: 1 }, { scale: 0.8, offset: 0.25 }, { scale: 1 }], { duration: step, iterations: B - 1, delay: t0, easing: 'ease-out', fill: 'none' });
+        an(tk, [{ scale: 1 }, { scale: 0.8 }], { duration: 90, delay: t0 + ACT - 90, fill: 'forwards' });
+        return { bg: '#E8552A', fg: '#141210', out: 'wipe', fill: 300, at: { x: W * 0.68 + 17, y: gy1 - 21 } };
       },
       // the speaker of voices: the badge thumps and its rings go out to the edges
-      speaker: ({ A, back, f, t0, far }) => {
-        const b = back.querySelector('.fo-badge'); if (b) an(b, [{ scale: 1 }, { scale: 1.16, offset: 0.2 }, { scale: 1 }], { duration: ACT0 / 4, iterations: 4, delay: t0, easing: 'ease-out', fill: 'none' });
-        for (let i = 0; i < 7; i++) an(mk(A, 'fo-wave thick', `left:${f.x}px;top:${f.y}px;width:80px;height:80px`), [{ scale: 0.8, opacity: 0.9 }, { scale: far / 36, opacity: 0.25 }], { duration: 700, delay: t0 + i * ACT0 / 7, easing: 'ease-out', fill: 'backwards' });
+      speaker: ({ A, back, f, t0, far, W, H }) => {
+        const b = back.querySelector('.fo-badge'); if (b) an(b, [{ scale: 1 }, { scale: 1.04, offset: 0.18 }, { scale: 1 }], { duration: ACT0 / 4, iterations: 4, delay: t0, easing: 'ease-out', fill: 'none' });
+        // the grille's box (.fo-rip: inset 10px in .fo-in, the top min(H, 440px)); from W/H, never measured (the object is still the small card's size here)
+        const gx = 10, gy = 10, gw = W - 20, gh = Math.min(H, 440) - 20;
+        const clip = mk(A, '', `left:${gx}px;top:${gy}px;width:${gw}px;height:${gh}px;overflow:hidden;border-radius:calc(var(--r) - 6px)`, 'div');
+        const cx = f.x - gx, cy = f.y - gy, R = Math.max(60, Math.min(cx, gw - cx, cy, gh - cy) - 6);
+        for (let i = 0; i < 4; i++) an(mk(clip, 'fo-wave', `position:absolute;box-sizing:border-box;left:${cx}px;top:${cy}px;border-width:1.5px`), [{ width: '72px', height: '72px', opacity: 0 }, { width: '86px', height: '86px', opacity: 0.55, offset: 0.08 }, { width: R * 2 + 'px', height: R * 2 + 'px', opacity: 0 }], { duration: 620, delay: t0 + i * ACT0 / 4, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
         return { bg: '#AF2E1B', fg: '#F3EDE4', out: 'split' };
       },
       // the name plate catches the light twice and comes up to meet you
@@ -578,7 +621,7 @@
       return run(t, how);
     };
     const run = (t, how) => {
-      const M = MOVES[st.move], c = cfgOf(t);
+      const M = window.FOPIT && FOPIT.on ? FOPIT.linger(MOVES[st.move]) : MOVES[st.move], c = cfgOf(t); // the turn lingers while the engine is on (pit.js)
       const opening = !BX.isOpen(t);
       const h = live.get(t) || { ax: 0, ay: 0, z: 0 }; live.delete(t); rest(t); over = null;
       const hov = { ax: h.ax, ay: h.ay, z: h.z };
@@ -628,6 +671,7 @@
             const sink = (s, q) => { s.z -= (c.d + 0.6) * E.io(seg(q, 0.72, 1)); return s; };
             if (opening) {
               o = makeObject(t, c, v, M.axis, [{ still: first, box: F }]);
+              if (window.FOPIT) o.pit = FOPIT.make(o, { c, card: F, axis: M.axis, bx, tiles: BX.tiles, cfgOf });
               play(o, (p) => { const q = seg(p, 0, FE), s = sink(M.fly(q, hov), q); s.b = box(F, L, s.k); return s; }, D, 2);
               t.animate({ visibility: ['hidden', 'hidden'], opacity: [0, 0] }, { duration: D * RV });
               const ms = o.obj.style;
@@ -701,6 +745,7 @@
             } else {
               // the content closes back into the device (a still of it on the back), then the flight back to the face
               o = makeObject(t, c, v, M.axis, [{ still: still(t, L), box: L }]);
+              if (window.FOPIT) o.pit = FOPIT.make(o, { c, card: L, axis: M.axis, bx, tiles: BX.tiles, cfgOf });
               const ov = el('div', 'fo-ov'); ov.appendChild(first); o.rig.querySelector('.fo-back').appendChild(ov);
               const k = board ? [`inset(0px 0px ${Math.max(0, big.height - vh).toFixed(1)}px 0px)`, `inset(${mr.y0.toFixed(1)}px ${(big.width - mr.x1).toFixed(1)}px ${(big.height - mr.y1).toFixed(1)}px ${mr.x0.toFixed(1)}px)`, `inset(${mr.cy.toFixed(1)}px ${(big.width - mr.cx).toFixed(1)}px ${(big.height - mr.cy).toFixed(1)}px ${mr.cx.toFixed(1)}px)`]
                 : null;
@@ -728,7 +773,7 @@
                 if (due > fresh && face) { fresh = due; face.replaceChildren(still(t, L, true)); } };
             }
             const top0 = R(bx).top, left0 = R(bx).left; let alive = true;
-            const follow = () => { if (!alive) return; if (refresh) refresh(); const r = R(bx); o.obj.style.translate = o.ground.style.translate = `${(r.left - left0).toFixed(2)}px ${(r.top - top0).toFixed(2)}px`; requestAnimationFrame(follow); };
+            const follow = () => { if (!alive) return; if (refresh) refresh(); const r = R(bx); const tr = `${(r.left - left0).toFixed(2)}px ${(r.top - top0).toFixed(2)}px`; o.obj.style.translate = o.ground.style.translate = tr; if (o.pit) o.pit.move(tr); requestAnimationFrame(follow); };
             follow(); MO.then(() => { alive = false; o.remove(); running = null; });
             FO.last = { card: c.name, move: st.move, dur: D, t1: wk ? T1 : D * FE };
           }
@@ -778,7 +823,7 @@
         <button data-m="turn">Turn</button><button data-m="roll">Roll</button><button data-m="toss">Toss</button><button data-m="off">Plain</button><i class="sep"></i>
         <button data-t="moulded">Moulded</button><button data-t="alu">Aluminium</button><button data-t="clear">Clear</button><button data-t="board">Board</button><i class="sep"></i>
         <button data-c="works">Works</button><button data-c="dots">Dots</button><i class="sep"></i>
-        <button data-a="backs">Backs (B)</button><button data-a="notes">Notes (N)</button>`;
+        <button data-a="pit">Burst (E)</button><button data-a="backs">Backs (B)</button><button data-a="notes">Notes (N)</button>`;
       document.body.appendChild(bench);
       const notes = el('div', 'fo-notes');
       notes.innerHTML = `<span class="hint">Open a card, then Scrub on the motion deck (S, then , and . a frame at a time). A note takes the frame you are on.</span>
@@ -810,6 +855,7 @@
         bench.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === st.act)));
         bench.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === st.mat)));
         bench.querySelector('[data-a=backs]').setAttribute('aria-pressed', String(backsOn));
+        bench.querySelector('[data-a=pit]').setAttribute('aria-pressed', String(!!(window.FOPIT && FOPIT.on)));
         bench.querySelector('[data-a=notes]').setAttribute('aria-pressed', String(notes.classList.contains('on')));
       };
       setMat = (m) => { const was = backsOn; if (was) { backObjs.forEach(({ t, o }) => { o.remove(); t.style.visibility = ''; }); backObjs = []; backsOn = false; } st.mat = m; save(); sync(); if (was) backs(true); };
@@ -819,17 +865,21 @@
         if (b.dataset.t) setMat(b.dataset.t);
         if (b.dataset.c) { st.act = b.dataset.c; save(); }
         if (b.dataset.a === 'backs') backs(!backsOn);
+        if (b.dataset.a === 'pit' && window.FOPIT) FOPIT.on = !FOPIT.on;
         if (b.dataset.a === 'notes') notes.classList.toggle('on');
         sync();
       });
       addEventListener('keydown', (e) => {
         if (e.target.closest && e.target.closest('textarea, input')) return;
         if (e.key === 'b' || e.key === 'B') backs(!backsOn);
+        if ((e.key === 'e' || e.key === 'E') && window.FOPIT) { FOPIT.on = !FOPIT.on; sync(); }
         if (e.key === 'n' || e.key === 'N') { notes.classList.toggle('on'); sync(); }
       });
       sync();
     }
     const FO = (window.FO = { st, backs, run, MOVES, last: null, set: (m, t) => { if (m) st.move = m; if (t) setMat(t); sync(); } });
     if (LAB && q.get('fbacks') === '1') setTimeout(() => backs(true), 1200);
+    // the engine room's wall is built from the resting layout, once the page has settled (pit.js)
+    if (window.FOPIT) { setTimeout(() => FOPIT.prime(bx, BX.tiles, cfgOf), 1500); addEventListener('resize', () => setTimeout(() => FOPIT.prime(bx, BX.tiles, cfgOf), 400)); }
   }
 })();

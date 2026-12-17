@@ -1,0 +1,55 @@
+/* One giant word on each opened card in place of its lead-in, with one short sentence under it (17 Dec 2026,
+   open-word.js). LAB ONLY.
+   Set like the resting cards' .dt-huge (800, -0.075em, tight), sized off the card (the tile is an inline-size
+   container) so the word is about 116% of the card's width: it hangs ~0.09em off the left edge and the rest runs off
+   the right, and the card crops both. The tops of the letters just touch the card's top edge (a deeper top crop cut
+   the bars off the T and F). --em (the word's width in ems) comes from open-word.js. */
+html.ow-on .tile.open .ow {
+  --fit: calc(116cqw / var(--em, 3));
+  font-size: min(var(--fit), 54cqw);
+  font-weight: 800; letter-spacing: -0.075em; line-height: 0.74;
+  white-space: nowrap; pointer-events: none; user-select: none;
+  color: var(--brick, #F2361C);
+  /* placed with top/left, never translate or margins: the open animations move each row's translate, and a negative
+     top margin collapses through .body and lifts the whole card's content. The negative bottom margin gives back the space the
+     lift leaves */
+  --up: calc(61px + 0.06em);
+  position: relative; z-index: 0;
+  top: calc(-1 * var(--up)); left: calc(-16px - 0.09em);
+  /* the bottom margin also pulls the sentence up to just under the baseline (his "move the line up closer to the
+     bottom of the headline"): the box ends 0.055em below the baseline */
+  padding: 0; margin: 0 0 calc(-1 * var(--up) - 0.055em - 6px);
+  grid-column: 1 / -1; justify-self: start; flex: 0 0 100%; column-span: all;
+}
+/* on a dark card the word takes the card's ink, like the resting About card's white "Design" */
+html.ow-on .tile.open .ow.ow-dk { color: var(--fg, #F4F2EE); }
+html.ow-on .tile.open .ow > span { display: inline-block; }
+/* the sentence under it: small, plain, the card's ink, a layer above the word so a descender (the g in Range, the
+   y in Jeremy) runs behind it (his "bring it up a layer so it sits on top of the headline") */
+html.ow-on .tile.open .ow-sub { position: relative; z-index: 1;
+  max-width: 34em; margin: 6px 0 clamp(26px, 3vw, 40px);
+  font-size: clamp(16px, 1.25vw, 19px); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em;
+  color: var(--fg); text-wrap: pretty;
+  grid-column: 1 / -1; justify-self: start; flex: 0 0 100%; column-span: all;
+}
+/* the close button stays above the word */
+html.ow-on .tile.open .hd { z-index: 2; }
+
+/* UNDER (the default, 17 Dec 2026, 11:14 PM): the lead-in sentence is back as it was, and the giant word sits behind
+   it, faint, out of the flow. Absolute against the tile (the body and .td-b aren't positioned), so it takes no room:
+   cap tops at the card's top edge, ~0.09em off the left edge, the rest run off the right. Not a .rw row, so the
+   open animation leaves it be; it fades in with the card. */
+html.ow-on.ow-under .tile.open .ow, html.ow-on.ow-under .tile.open .ow.ow-dk {
+  position: absolute; top: -0.06em; left: -0.09em; margin: 0; padding: 0; z-index: 0;
+  color: color-mix(in srgb, var(--fg, #111) 3%, transparent);
+}
+html.ow-on.ow-under .tile.open .ol-lead { position: relative; z-index: 1; }
+
+/* the close (17 Dec 2026, his "when i close the card the weight of the copy block shifts - it gets heavier"): the close
+   flies a still of the opened card inside the device's .fo-back, and fo.css's `.fo-back b { font-weight: 700; color:
+   var(--ink) }` beats the lead-in's `.ol-lead b` (same specificity, loaded later), so the ink half jumped to 700. The
+   lead-in keeps its own weight and ink there. (Not the giant word: the same happens on crossref2-fo3.html.) */
+.fo-back .ol-lead b { font-weight: 500; color: var(--fg); }
+
+/* the Figures lead columns answer as a whole (open-hit.js) */
+.td-fb.fb-hit, .ol-fr .fb-hit { cursor: pointer; }
