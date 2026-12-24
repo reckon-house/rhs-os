@@ -20,3 +20,17 @@ public/lab/.backups
 public/lab/_review
 public/lab/density/signal-drafts.js
 src/data/signal-drafts.ts
+# working notes and review tools (24 Dec 2026, his "let's remove"): still in the repo and on localhost, never on the live site
+public/lab/**/*.md
+public/lab/**/*.diff
+public/lab/**/*.py
+public/lab/audit-questions.txt
+public/lab/copy-pass-review.html
+public/lab/cover-fable-review.html
+public/lab/arc-sizzle/review.html
+public/lab/dsc-sizzle/review.html
+public/lab/board-sheet.html
+public/lab/board-order.html
+public/lab/board-audit.json
+public/lab/board-roles.json
+public/sizzle-kit/README.md

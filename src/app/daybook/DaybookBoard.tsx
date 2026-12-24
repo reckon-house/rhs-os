@@ -147,7 +147,7 @@ function Entry({ e, hidden }: { e: DaybookEntry; hidden: boolean }) {
           {/* The receipt is the column's chip. Its arrow is drawn by the
               stylesheet so the curtain, which repeats a link's own text,
               repeats the name and not the glyph. */}
-          <Link className={styles.chip} href={link.href}>
+          <Link className={styles.chip} href={link.href} prefetch={link.href === "/" ? false : undefined}>
             <span>{link.label}</span>
             <span className={styles.arr} aria-hidden="true" />
           </Link>
