@@ -64,7 +64,17 @@ const nextConfig: NextConfig = {
          not a year: a re-dealt picture reaches a returning visitor by
          tomorrow */
       { source: "/lab/board-thumbs/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
-      { source: "/case-studies/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
+      /* the homepage's own pictures and films keep their names when re-encoded too, so the same day
+         (24 Dec 2026). They were max-age=0: a returning visitor's browser had every card picture, room
+         picture and film on disk and still asked the server about each one before using it. Only in
+         production: on the dev server a re-encoded file has to show on the next reload */
+      ...(process.env.NODE_ENV === "production"
+        ? ["/lab/density/thumbs", "/lab/density/cover", "/lab/arc-sizzle/film", "/lab/arc-sizzle/vid", "/lab/arc-sizzle/img", "/lab/dsc-sizzle/img", "/lab/sally-sizzle/img", "/lab/sally-sizzle/vid"]
+            .map((dir) => ({ source: dir + "/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] }))
+        : []),
+      /* files only (a folder, then a file): the old study addresses redirect from /case-studies/<slug>
+         (above), and a redirect kept for a year could never be given a page again */
+      { source: "/case-studies/:slug/:path+", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
       /* the homepage's joined scripts and sheets (scripts/bundle-lab.mjs, on Vercel only):
          the name carries a hash of the contents, so a year is safe */
       { source: "/lab/built/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
