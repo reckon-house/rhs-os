@@ -256,7 +256,7 @@ That's it for project-local pre-approvals. Everything else (Vercel MCP, Anthropi
 ```
 src/
   app/                       Next.js App Router pages + API routes
-    api/                     /now-playing, /agent-chat, /apple-music-test, /apple-music/developer-token
+    api/                     /now-playing, /agent-chat, /apple-music/developer-token (localhost only)
     admin/connect-music/     Apple Music user-token enrollment flow
     case-studies/[slug]/     Dynamic case study route
     category/[tag]/          Category landing
