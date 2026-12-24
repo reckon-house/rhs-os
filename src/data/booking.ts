@@ -90,6 +90,8 @@ export const OPENINGS: Record<string, string[]> = {
   // "2026-08-24": ["09:00", "16:00"],
   // "2026-08-26": ["09:30", "15:30"],
   // "2026-08-27": ["10:00"],
+  "2026-12-25": [], // Christmas Day, closed
+  "2027-01-01": [], // New Year's Day, closed
 };
 
 /**
