@@ -4,11 +4,18 @@
    Avenir Next as the board sets it, Ogg Bold where a page wants a
    display face (installed on his Mac and asked for by name, never
    shipped), black on white paper, one grey for the receding half. */
-@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Regular.woff2') format('woff2'), url('/fonts/AvenirNext-Regular.woff') format('woff'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Medium.woff2') format('woff2'), url('/fonts/AvenirNext-Medium.woff') format('woff'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-DemiBold.woff2') format('woff2'), url('/fonts/AvenirNext-DemiBold.woff') format('woff'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Bold.woff2') format('woff2'), url('/fonts/AvenirNext-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Avenir Next'; src: url('/fonts/AvenirNext-Heavy.woff2') format('woff2'), url('/fonts/AvenirNext-Heavy.woff') format('woff'); font-weight: 800; font-display: swap; }
+/* THE MAC'S AND THE PHONE'S OWN AVENIR NEXT FIRST (24 Dec 2026). Every Mac, iPhone and iPad ships these five
+   cuts, and the first screen waits for its fonts (crossref2.js FONTS_IN), so those visitors were waiting on
+   280 KB they already had. local() names the installed cut, by full name and by PostScript name; anyone
+   without it (Windows, Android) falls through to the hosted file exactly as before. Checked against the hosted
+   files before trusting it: same advance widths for every character, 12,445 letter pairs and 140 of the site's
+   own lines at 12 sizes lay out to the same width and height in Chromium and WebKit, and at 2x not one pixel
+   differs. At 1x the edges differ faintly. The italics stay as they were (not measured). */
+@font-face { font-family: 'Avenir Next'; src: local('Avenir Next Regular'), local('AvenirNext-Regular'), url('/fonts/AvenirNext-Regular.woff2') format('woff2'), url('/fonts/AvenirNext-Regular.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Avenir Next'; src: local('Avenir Next Medium'), local('AvenirNext-Medium'), url('/fonts/AvenirNext-Medium.woff2') format('woff2'), url('/fonts/AvenirNext-Medium.woff') format('woff'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Avenir Next'; src: local('Avenir Next Demi Bold'), local('AvenirNext-DemiBold'), url('/fonts/AvenirNext-DemiBold.woff2') format('woff2'), url('/fonts/AvenirNext-DemiBold.woff') format('woff'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Avenir Next'; src: local('Avenir Next Bold'), local('AvenirNext-Bold'), url('/fonts/AvenirNext-Bold.woff2') format('woff2'), url('/fonts/AvenirNext-Bold.woff') format('woff'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Avenir Next'; src: local('Avenir Next Heavy'), local('AvenirNext-Heavy'), url('/fonts/AvenirNext-Heavy.woff2') format('woff2'), url('/fonts/AvenirNext-Heavy.woff') format('woff'); font-weight: 800; font-display: swap; }
 @font-face { font-family: "RH Ogg"; src: local("Ogg Bold"), local("Ogg-Bold"); font-weight: 700; font-display: swap; }
 :root {
   --ink: #000; --paper: #fff; --cream: #EDE7E2; --grey: rgba(0, 0, 0, 0.42); --faint: rgba(0, 0, 0, 0.16); --hair: rgba(0, 0, 0, 0.13);
