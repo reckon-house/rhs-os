@@ -335,7 +335,7 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   H.dataset.bentoLook = "td"; H.dataset.bentoTone = "accents";
   H.dataset.look = q.get("look") || "td";
   if (q.get("skin") !== "0") H.classList.add("bskin");
-  var css = ["/lab/toc-explore/bento/bento.css", "/lab/toc-explore/bento/looks/looks.css", "/lab/toc-explore/bento/looks/transit.css", "/lab/toc-explore/bento/looks/hifi.css", "/lab/toc-explore/bento/looks/dots.css", "/lab/toc-explore/bento/looks/sleeves.css", "/lab/toc-explore/bento/looks/mix.css", "/lab/toc-explore/bento/looks/td.css", "/lab/toc-explore/bento/looks/td-fit.css", "/lab/toc-explore/bento/live-bridge.css", "/lab/toc-explore/bento/live-skin.css", "/lab/toc-explore/bento/depth.css", "/lab/toc-explore/bento/figs.css", "/lab/toc-explore/bento/work-open.css", "/lab/toc-explore/bento/hi.css", "/lab/toc-explore/bento/nums.css", "/lab/toc-explore/bento/open-lists.css", "/lab/toc-explore/bento/open-word.css", "/lab/toc-explore/bento/xk-skin.css", "/lab/toc-explore/bento/loader.css", "/lab/toc-explore/bento/fit-bottom.css", "/lab/toc-explore/bento/weights.css"];
+  var css = ["/lab/toc-explore/bento/bento.css", "/lab/toc-explore/bento/looks/looks.css", "/lab/toc-explore/bento/looks/transit.css", "/lab/toc-explore/bento/looks/hifi.css", "/lab/toc-explore/bento/looks/dots.css", "/lab/toc-explore/bento/looks/sleeves.css", "/lab/toc-explore/bento/looks/mix.css", "/lab/toc-explore/bento/looks/td.css", "/lab/toc-explore/bento/looks/td-fit.css", "/lab/toc-explore/bento/live-bridge.css", "/lab/toc-explore/bento/live-skin.css", "/lab/toc-explore/bento/depth.css", "/lab/toc-explore/bento/figs.css", "/lab/toc-explore/bento/work-open.css", "/lab/toc-explore/bento/hi.css", "/lab/toc-explore/bento/nums.css", "/lab/toc-explore/bento/open-lists.css", "/lab/toc-explore/bento/open-word.css", "/lab/toc-explore/bento/xk-skin.css", "/lab/toc-explore/bento/loader.css", "/lab/toc-explore/bento/fit-bottom.css"];
   if (q.get("weight") !== "full") css.push("/lab/toc-explore/bento/weights.css");
   if (M) css.push(window.BENTO_M_V1 ? "/lab/toc-explore/bento/m/m-v1.css" : "/lab/toc-explore/bento/m/m.css");
   /* the cards as objects (10 Dec 2026, his "i love the moulded look - let's push this live!"): on a desk each card is a
@@ -371,8 +371,6 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <script src="/lab/sally-sizzle/sizzle.js" onerror="this.remove()"></script>
 <script src="/lab/sizzle-reel.js" onerror="this.remove()"></script>
 <script src="/lab/density/shelf-stack.js" onerror="this.remove()"></script>
-<script src="/lab/density/shelf-grid.js" onerror="this.remove()"></script>
-<script src="/lab/density/shelf-spread.js" onerror="this.remove()"></script>
 <script src="/lab/density/curtain.js" onerror="this.remove()"></script>
 <script src="/lab/density/entry-lines.js" onerror="this.remove()"></script>
 <script src="/lab/density/entry-reach.js" onerror="this.remove()"></script>
@@ -382,7 +380,11 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <script src="/lab/density/edits.js" onerror="this.remove()"></script>
 <script src="/lab/density/signal.js" onerror="this.remove()"></script>
 <!-- the cover's sizzles (16 Oct 2026): six ?cvx= options beside Mix, and their picker -->
-<script src="/lab/density/cover-reel.js" onerror="this.remove()"></script>
+<!-- the Grid and Spread shelves and the cover's options load only when their switch is in the address (23 Dec 2026),
+     or on his Mac; no visitor asks for them -->
+<script>(function () { var s = location.search, near = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname), w = function (u) { document.write('<script src="' + u + '"><\/script>'); };
+  if (near || /[?&](shelf|lab)\b/.test(s)) ["/lab/density/shelf-grid.js", "/lab/density/shelf-spread.js"].forEach(w);
+  if (near || /[?&](cvx|cover|lab)\b/.test(s)) ["/lab/density/cover-reel.js"].forEach(w); })();</script>
 <!-- Signal's drafts, for his read only (6 Oct 2026): /?drafts#study/signal-drafts.
      The file is built by npm run signal and ignored by git, so it never ships -->
 <script>if (/[?&]drafts\b/.test(location.search)) document.write('<script src="/lab/density/signal-drafts.js" onerror="this.remove()"><\/script>');</script>

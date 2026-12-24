@@ -114,6 +114,15 @@
         live(k) {
           const box = k.q('.td-hx'), bg = k.q('.td-bg'), av = k.qa('.td-hc.av'), nm = k.qa('.td-cn .stk-i');
           let cells = k.qa('.td-hc'), HX = HEX, f = 0, last = null, built = '';
+          /* most of the dots lie outside the face (it clips them): those hold no twinkle and no move, and one that comes
+             in picks its twinkle up where it would have been */
+          const T0 = performance.now(), idle = new WeakSet();
+          const wake = (x, on) => {
+            if (on === !idle.has(x)) return;
+            if (!on) { idle.add(x); x.style.animation = 'none'; return; }
+            idle.delete(x); x.style.animation = '';
+            x.style.animationDelay = -((parseFloat(x.style.getPropertyValue('--d')) || 0) + (performance.now() - T0) / 1000) + 's';
+          };
           const mode = WFM(), D = () => Math.min(58, box.clientWidth / 3);
           /* the field fills the card at any width (his "when the card is a single column can whatever element we land on
              fill the entire screen?"): the honeycomb grows rings of dots until it reaches the card's corners from any
@@ -173,12 +182,19 @@
           const at = (fi) => {
             const W = box.clientWidth, Hh = box.clientHeight, cx = W / 2, cy = Hh / 2, d0 = D();
             const P = (h) => [d0 * (h.q + h.r / 2), d0 * h.r * 0.866], c0 = P(HX[+av[fi].dataset.h]);
-            return cells.map((x) => { const p = P(HX[+x.dataset.h]), X = p[0] - c0[0], Y = p[1] - c0[1], d = Math.hypot(X, Y);
+            const xy = [], tr = cells.map((x) => { const p = P(HX[+x.dataset.h]), X = p[0] - c0[0], Y = p[1] - c0[1], d = Math.hypot(X, Y);
               const s = Math.max(floor, 1 - Math.pow(d / (d0 * 1.95), 1.6)), base = x.classList.contains('av') ? 60 : 12;
+              xy.push([cx + X, cy + Y]);
               return `translate(${(cx + X - base / 2).toFixed(1)}px,${(cy + Y - base / 2).toFixed(1)}px) scale(${s.toFixed(3)})`; });
+            tr.xy = xy; tr.W = W; tr.H = Hh; return tr;
           };
+          // whether a dot is in the face at either end of its move, or could cross it on the way
+          const seen = (tr, j, from) => { const [x1, y1] = tr.xy[j], [x0, y0] = from ? from.xy[j] : tr.xy[j], m = 8;
+            return Math.max(x0, x1) > -m && Math.min(x0, x1) < tr.W + m && Math.max(y0, y1) > -m && Math.min(y0, y1) < tr.H + m; };
           const set = (tr, anim) => cells.forEach((x, j) => {
-            if (anim && last) x.animate({ transform: [last[j], tr[j]] }, { duration: 900, easing: 'cubic-bezier(.55,0,.25,1)' });
+            const on = x.classList.contains('av') || seen(tr, j, anim && last);
+            if (!x.classList.contains('av')) wake(x, on);
+            if (on && anim && last) x.animate({ transform: [last[j], tr[j]] }, { duration: 900, easing: 'cubic-bezier(.55,0,.25,1)' });
             x.style.transform = tr[j];
           });
           const place = (anim) => { const tr = at(f); set(tr, anim); last = tr; };

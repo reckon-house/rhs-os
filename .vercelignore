@@ -10,3 +10,13 @@ public/lab/cover-fable/takes
 # macOS AppleDouble files the exFAT drive writes beside everything
 **/._*
 undefined
+# a deploy typed on this Mac reads only this file, never .gitignore (23 Dec 2026): what git leaves out stays out here too
+/.playwright-mcp
+/.pbshots
+/.claude
+/.perf-baseline
+/sally-marketing-case-study.pdf
+public/lab/.backups
+public/lab/_review
+public/lab/density/signal-drafts.js
+src/data/signal-drafts.ts

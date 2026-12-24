@@ -27,8 +27,20 @@
      on screen changes. ?mv=awake keeps every loop running, to compare. */
   const IDX = document.getElementById('idx');
   if (!/(^| )awake( |$)/.test(H.dataset.mv || '') && IDX && window.IntersectionObserver) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('m-off', !e.isIntersecting)), { root: IDX, rootMargin: '200px 0px' });
-    document.querySelectorAll('#bx > .tile').forEach((t) => io.observe(t));
+    const cards = [...document.querySelectorAll('#bx > .tile')], far = new Set();
+    /* and while the cover (or a study) has the phone, the whole index is off the side of the screen: every card holds.
+       They wake as the tab is tapped or a finger starts the swipe, before the strip has moved, and hold again once
+       the strip has finished sliding away */
+    const near = () => H.classList.contains('at-index') || H.classList.contains('drag');
+    let away = !near(), tm = 0;
+    const mark = (t) => t.classList.toggle('m-off', away || far.has(t));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { far[e.isIntersecting ? 'delete' : 'add'](e.target); mark(e.target); }), { root: IDX, rootMargin: '200px 0px' });
+    cards.forEach((t) => { io.observe(t); mark(t); });
+    const turn = (v) => { if (v !== away) { away = v; cards.forEach(mark); } };
+    new MutationObserver(() => {
+      if (near()) { clearTimeout(tm); tm = 0; turn(false); }
+      else if (!away && !tm) tm = setTimeout(() => { tm = 0; turn(!near()); }, 900);
+    }).observe(H, { attributes: true, attributeFilter: ['class'] });
     /* while a card opens or closes, html.m-moving: figs.js holds the boards' glow for those 0.7s */
     let raf = 0, t0 = 0;
     const settle = () => { raf = 0; if (window.MO && MO.busy() && performance.now() - t0 < 2500) { raf = requestAnimationFrame(settle); return; } H.classList.remove('m-moving'); };

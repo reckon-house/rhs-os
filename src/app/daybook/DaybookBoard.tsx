@@ -283,7 +283,7 @@ export function DaybookBoard() {
       <PaperGround />
 
       <div className={styles.cover}>
-        <Link className={styles.mark} href="/" aria-label="Reckon House, Daybook">
+        <Link className={styles.mark} href="/" prefetch={false} aria-label="Reckon House, Daybook">
           Reckon<i>*</i>House<span className={styles.here}>Daybook</span>
         </Link>
         <button
