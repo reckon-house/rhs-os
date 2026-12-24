@@ -723,7 +723,7 @@ export function CustomBoard() {
                 </p>
               ))}
               <p className={own.ways}>
-                <Link className={glass.chip} href="/">
+                <Link className={glass.chip} href="/" prefetch={false}>
                   <span className="lbl">{CUSTOM.all}</span>
                   <span className={glass.arr} aria-hidden="true" />
                 </Link>
@@ -770,7 +770,7 @@ export function CustomBoard() {
       <PaperGround />
 
       <div className={glass.cover}>
-        <Link className={glass.mark} href="/" aria-label="Reckon House">
+        <Link className={glass.mark} href="/" prefetch={false} aria-label="Reckon House">
           Reckon<i>*</i>House<span className={glass.here}>{CUSTOM.caption}</span>
         </Link>
         <button

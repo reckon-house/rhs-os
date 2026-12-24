@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
          tomorrow */
       { source: "/lab/board-thumbs/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
       { source: "/case-studies/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
+      /* the homepage's joined scripts and sheets (scripts/bundle-lab.mjs, on Vercel only):
+         the name carries a hash of the contents, so a year is safe */
+      { source: "/lab/built/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
       { source: "/nav/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
       { source: "/masks/:path*", headers: [{ key: "Cache-Control", value: LONG_CACHE }] },
     ];

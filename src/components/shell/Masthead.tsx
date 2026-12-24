@@ -294,6 +294,8 @@ export function Masthead() {
         <span className={styles.lockup}>
           <Link
             href="/"
+            /* / is a static page by rewrite, so a prefetch of it only 404s */
+            prefetch={false}
             data-mark
             className={styles.mark}
             aria-label="Reckon House"

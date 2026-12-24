@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { stampScript } from "@/lib/paper-routes";
 import "./globals.css";
 import { SmoothScroll } from "@/components/shell/SmoothScroll";
-import { HeroPreloader } from "@/components/shell/HeroPreloader";
 import { PressingTransition } from "@/components/shell/PressingTransition";
 import { FilmOverlay } from "@/components/fx/FilmOverlay";
 import { VisibilityPause } from "@/components/fx/VisibilityPause";
@@ -209,7 +208,6 @@ export default function RootLayout({
             component keeps its file; remounting it is one line, hiding
             it properly means giving it data-film-ground first. */}
         <VisibilityPause />
-        <HeroPreloader />
         <CustomCursor />
         <Analytics />
       </body>

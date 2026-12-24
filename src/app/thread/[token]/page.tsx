@@ -113,7 +113,7 @@ export default async function ThreadPage({
         <ThreadReply token={token} />
 
         <p className={styles.back}>
-          <Link href="/">Back to the house</Link>
+          <Link href="/" prefetch={false}>Back to the house</Link>
         </p>
       </div>
     </div>

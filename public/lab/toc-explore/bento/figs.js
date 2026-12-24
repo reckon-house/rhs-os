@@ -64,6 +64,11 @@
   /* the bulbs on every board (3 Dec 2026, his "i LOVE it! let's do that in all the other spots"): the kit's painter is
      swapped for one that draws lit dots as the same warm bulbs as the reel, breathing, with a chase and the odd blink,
      and keeps every board it painted glowing while it is on screen. A board whose lit colour is dark keeps plain dots. */
+  /* whether a board is on screen, told by the browser rather than measured on every frame (a measure makes it settle the
+     whole page's styles first) */
+  const RMQ = matchMedia('(prefers-reduced-motion: reduce)'), OUT = new WeakSet();
+  const isStill = () => document.documentElement.classList.contains('still') || RMQ.matches;
+  const eye = window.IntersectionObserver ? new IntersectionObserver((es) => es.forEach((e) => OUT[e.isIntersecting ? 'delete' : 'add'](e.target))) : { observe() {}, unobserve() {} };
   const paint0 = LOOKS.dotkit.paint, LIVE = new Set(), SEED = new Float32Array(4096).map(() => Math.random());
   const light = (c) => { const m = /#([0-9a-f]{6})/i.exec(c || ''); if (!m) return /255|f2|ff/i.test(c || ''); const n = parseInt(m[1], 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) > 150; };
   const bulbs = (cv, now) => {
@@ -72,9 +77,12 @@
     if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(Hh * r); cv.style.width = W + 'px'; cv.style.height = Hh + 'px'; }
     const x = cv.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, Hh);
     const rad = p * 0.36;
-    if (faint) { x.beginPath(); for (let n = 0; n < cols * rows; n++) if (!on[n]) { const cx = ((n % cols) + 0.5) * p, cy = (Math.floor(n / cols) + 0.5) * p; x.moveTo(cx + rad, cy); x.arc(cx, cy, rad, 0, 7); } x.fillStyle = faint; x.fill(); }
-    if (!light(lit)) { x.beginPath(); for (let n = 0; n < cols * rows; n++) if (on[n]) { const cx = ((n % cols) + 0.5) * p, cy = (Math.floor(n / cols) + 0.5) * p; x.moveTo(cx + rad, cy); x.arc(cx, cy, rad, 0, 7); } x.fillStyle = lit; x.fill(); return; }
-    const still = document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (faint) {
+      if (!b.dark) { b.dark = new Path2D(); for (let n = 0; n < cols * rows; n++) if (!on[n]) { const cx = ((n % cols) + 0.5) * p, cy = (Math.floor(n / cols) + 0.5) * p; b.dark.moveTo(cx + rad, cy); b.dark.arc(cx, cy, rad, 0, 7); } }
+      x.fillStyle = faint; x.fill(b.dark);
+    }
+    if (!light(lit)) { b.flat = true; x.beginPath(); for (let n = 0; n < cols * rows; n++) if (on[n]) { const cx = ((n % cols) + 0.5) * p, cy = (Math.floor(n / cols) + 0.5) * p; x.moveTo(cx + rad, cy); x.arc(cx, cy, rad, 0, 7); } x.fillStyle = lit; x.fill(); return; }
+    const still = isStill(); b.held = still ? now : 0;
     const s = (still ? 0 : now) / 1000, head = ((s * 26) % ((cols + 40) * 1.6)) - 20, LV = 6, paths = Array.from({ length: LV }, () => new Path2D());
     for (let n = 0; n < cols * rows; n++) {
       if (!on[n]) continue;
@@ -90,15 +98,15 @@
     x.shadowBlur = 0; x.globalAlpha = 1;
   };
   /* a phone's card off screen (m/m.js marks it m-off) skips its boards' frames, and its rect is not asked for */
-  const off = (cv) => { if (!cv._tl) cv._tl = cv.closest('.tile'); return !!(cv._tl && cv._tl.classList.contains('m-off')) || HOLD(); };
+  const off = (cv) => { if (OUT.has(cv)) return true; if (!cv._tl) cv._tl = cv.closest('.tile'); return !!(cv._tl && cv._tl.classList.contains('m-off')) || HOLD(); };
   /* and while a card moves on a phone (about 0.7s) every board holds its glow where it is: the bulbs' breathing was
      the heaviest thing left in an open, and the frames went to the move (?mv=awake keeps it) */
   const HOLD = () => window.BENTO_M && document.documentElement.classList.contains('m-moving');
   if (SCRIPT) {
-    LOOKS.dotkit.paint = (cv, cols, rows, p, on, lit, faint) => { cv._bulb = { cols, rows, p, on, lit, faint }; LIVE.add(cv); bulbs(cv, performance.now()); };
+    LOOKS.dotkit.paint = (cv, cols, rows, p, on, lit, faint) => { cv._bulb = { cols, rows, p, on, lit, faint }; if (!LIVE.has(cv)) { LIVE.add(cv); eye.observe(cv); } bulbs(cv, performance.now()); };
     let lastB = 0; const loop = (now) => {
       requestAnimationFrame(loop); if (now - lastB < 33 || document.hidden) return; lastB = now;
-      LIVE.forEach((cv) => { if (!cv.isConnected) { LIVE.delete(cv); return; } if (off(cv)) return; const r = cv.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return; bulbs(cv, now); });
+      LIVE.forEach((cv) => { if (!cv.isConnected) { LIVE.delete(cv); eye.unobserve(cv); OUT.delete(cv); return; } if (off(cv)) return; const b = cv._bulb; if (b.flat || (b.held && isStill() && now - b.held < 1000)) return; bulbs(cv, now); }); // a plain or held board has nothing new to draw
     };
     requestAnimationFrame(loop);
   }
@@ -211,17 +219,23 @@
        marquee sign type of vibe? the lights couple blink across it"): with B.bulbs on, the lit dots are warm bulbs, each
        a little brighter or dimmer at its own phase; a band of light chases across the letters every few seconds, and now
        and then a bulb blinks. The sweeping highlight goes (figs.css). Still and reduced motion keep the bulbs steady. */
+    /* the card's colours are read once and again only when a palette, tone or the card's own state changes; the unlit
+       dots of a resting board are kept as a shape, since only the lit ones move */
+    let ink = null, rest = null; const cs = () => ink || (ink = { fg: css(t, '--fg'), faint: css(t, '--faint') });
+    { const mo = new MutationObserver(() => { ink = null; });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-tone', 'data-pal', 'data-v', 'data-look'] });
+      mo.observe(t, { attributes: true, attributeFilter: ['class', 'style', 'data-lk'] }); }
+    eye.observe(cv);
     const LV = 6, seed = new Float32Array(20000).map(() => Math.random());
     const draw = (g, now) => {
       const r = dpr(), W = B.cols * P, Hh = B.rows * P;
       if (cv.width !== Math.round(W * r) || cv.height !== Math.round(Hh * r)) { cv.width = Math.round(W * r); cv.height = Math.round(Hh * r); cv.style.width = W + 'px'; cv.style.height = Hh + 'px'; }
       const x = cv.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, Hh);
-      const rad = P * 0.36, fg = css(t, '--fg'), dot = (cx, cy) => { x.moveTo(cx + rad, cy); x.arc(cx, cy, rad, 0, Math.PI * 2); };
+      const rad = P * 0.36, { fg, faint } = cs(), dot = (cx, cy) => { x.moveTo(cx + rad, cy); x.arc(cx, cy, rad, 0, Math.PI * 2); };
       // faint and dim as before
-      [[0, css(t, '--faint'), 1], [1, fg, 0.34]].forEach(([v, col, a]) => {
-        x.beginPath(); for (let j = 0; j < B.rows; j++) for (let i = 0; i < B.cols; i++) if (g[j * B.cols + i] === v) dot((i + 0.5) * P, (j + 0.5) * P);
-        x.globalAlpha = a; x.fillStyle = col; x.fill();
-      });
+      const shape = (v) => { const q = new Path2D(); for (let j = 0; j < B.rows; j++) for (let i = 0; i < B.cols; i++) if (g[j * B.cols + i] === v) { const cx = (i + 0.5) * P, cy = (j + 0.5) * P; q.moveTo(cx + rad, cy); q.arc(cx, cy, rad, 0, Math.PI * 2); } return q; };
+      if (g !== B.cur || !rest || rest.g !== g) rest = { g: g === B.cur ? g : null, s: [shape(0), shape(1)] };
+      [[0, faint, 1], [1, fg, 0.34]].forEach(([v, col, a]) => { x.globalAlpha = a; x.fillStyle = col; x.fill(rest.s[v]); });
       if (!B.bulbs || now == null) {
         x.beginPath(); for (let n = 0; n < g.length; n++) if (g[n] === 2) dot(((n % B.cols) + 0.5) * P, (Math.floor(n / B.cols) + 0.5) * P);
         x.globalAlpha = 1; x.fillStyle = fg; x.fill(); return;
@@ -242,14 +256,15 @@
       x.shadowBlur = 0; x.globalAlpha = 1;
     };
     // while bulbs are on and the board isn't re-forming, it keeps glowing (about 30 frames a second)
-    let last = 0; const glow = (now) => {
+    let last = 0, held = null; const glow = (now) => {
       requestAnimationFrame(glow);
       if (!B.bulbs || !B.cur || B.forming || now - last < 33 || document.hidden || off(cv)) return;
-      const still = document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-      last = now; draw(B.cur, still ? 0 : now);
+      const still = isStill();
+      if (still && held === B.cur && now - last < 1000) return; // nothing moves, so nothing new to draw
+      last = now; held = still ? B.cur : null; draw(B.cur, still ? 0 : now);
     };
     requestAnimationFrame(glow);
-    B.size = () => { B.cols = Math.floor(bd.clientWidth / P); B.rows = Math.floor(bd.clientHeight / P); if (!B.cols || !B.rows) { B.cols = 0; return; } if (B.text) { B.cur = grid(B.text, B.lvl); draw(B.cur); } };
+    B.size = () => { B.cols = Math.floor(bd.clientWidth / P); B.rows = Math.floor(bd.clientHeight / P); if (!B.cols || !B.rows) { B.cols = 0; return; } if (B.text) { B.cur = grid(B.text, B.lvl); draw(B.cur, B.bulbs ? performance.now() : undefined); } };
     B.show = (text, lvl = 2) => { B.text = text; B.lvl = lvl; if (!B.cols) return; cancelAnimationFrame(B.raf); B.cur = grid(text, lvl); draw(B.cur); };
     // re-form into the next: the cells change over in a sweep from the left, as the lead figures do
     B.to = (text, lvl = 2, D = 950) => {

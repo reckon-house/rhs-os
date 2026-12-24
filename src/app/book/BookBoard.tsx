@@ -53,7 +53,7 @@ export function BookBoard({ days }: { days: Day[] }) {
       <PaperGround />
 
       <div className={glass.cover}>
-        <Link className={glass.mark} href="/" aria-label="Reckon House">
+        <Link className={glass.mark} href="/" prefetch={false} aria-label="Reckon House">
           Reckon<i>*</i>House<span className={glass.here}>Book</span>
         </Link>
         <button

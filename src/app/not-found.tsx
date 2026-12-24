@@ -29,6 +29,7 @@ export default function NotFound() {
       <div className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] md:text-[15px]">
         <Link
           href="/"
+          prefetch={false}
           className="font-bold underline underline-offset-4 transition-colors hover:text-foreground/60"
         >
           Back to the work
