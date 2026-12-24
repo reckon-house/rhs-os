@@ -2312,7 +2312,17 @@
         const so = document.createElement("source"); so.src = "/lab/density/cover/uber12-" + sh + "." + x; so.type = type; v.appendChild(so);
       });
       box.insertBefore(v, frames);
-      FONTS_IN.then(() => requestAnimationFrame(feed));
+      /* and only while the cover is the page: a link straight into a
+         room (/#study/arc) draws the cover behind the room, and the film
+         came down all the same, 17.9 MB on a desk and 5.4 MB on a phone
+         for a film the visitor might never reach (24 Dec 2026, measured).
+         Asked for on the first frame after the cover comes to rest, which
+         on the homepage is the frame it was always asked for on, so the
+         black's 3.5s still buffers it */
+      let fed = false;
+      const feedOnce = () => { if (fed) return; fed = true; feed(); };
+      const want = () => { if (!fed) requestAnimationFrame(() => { if (!document.body.classList.contains("staged")) feedOnce(); }); };
+      FONTS_IN.then(want);
       /* once it can play through, a pause keeps what it has */
       const can = new Promise((res) => v.addEventListener("canplaythrough", res, { once: true }));
       let my = -1, cb = 0;
@@ -2325,8 +2335,9 @@
       };
       v.addEventListener("ended", () => { if (my !== gen) return; clear(); v.currentTime = 0; if (ok()) later(); else stop(); });
       return {
+        want,
         async run(g) {
-          my = g;
+          my = g; feedOnce();
           /* TAB: a phone fetches a film on play(), not on preload, so a
              muted play, paused at once, asks for it before the wait */
           if (TAB() && v.readyState < 4) { try { await v.play(); v.pause(); v.currentTime = 0; } catch (e) {} if (my !== gen) return; }
@@ -2468,6 +2479,7 @@
     return {
       /* the field at rest or not, from render */
       sync(rest) {
+        if (rest && film) film.want();
         if (XR) XR.rest(rest && !phone());
         /* a sizzle works on the statement it found, so a fresh one (a
            resize, a hover that kept the rest) stops it and starts the
