@@ -243,11 +243,17 @@
   const TIME = "weeks?|years?|months?|days?|hours?|minutes?";
   const COUNT = "stores|tools|trainers|programs|categories|materials|marbles|stones|prints|tiles|shapes|collections|logos|setups|photographs|frames|finishes|weights|colorways|providers|applications|channels|locations|rooms|album covers|clients|lockups|feet";
   const RW = new RegExp("\\b(" + Object.keys(NUMW).join("|") + ")[- ](" + TIME + "|" + COUNT + ")\\b", "gi");
-  const RD = /(?<![A-Za-z0-9'’.\-])(?:Weeks? )?~?\$?\d[\d,]*(?:\.\d+)?(?:[-–]\$?\d[\d,]*(?:\.\d+)?)?(?:%|\+|x\d+|x|KB|MB|ms|fps|M|")?(?:[- ](?:square feet|foot|feet|hours|minutes|weeks|wks|items|stores|store|square|wide|degree|per page|SKUs))?(?![A-Za-z0-9])/g;
+  /* no lookbehind (24 Dec 2026): Safari before 16.4 cannot parse one, and a script that does not parse is a
+     blank page on those phones. What may not stand before a figure (a letter, a digit, an apostrophe, a
+     full stop or a hyphen) is checked by hand in figsIn: a match after one of those is passed over and the
+     search goes on from its second character, which is what the lookbehind did */
+  const RD_NOT_AFTER = /[A-Za-z0-9'’.\-]/;
+  const RD = /(?:Weeks? )?~?\$?\d[\d,]*(?:\.\d+)?(?:[-–]\$?\d[\d,]*(?:\.\d+)?)?(?:%|\+|x\d+|x|KB|MB|ms|fps|M|")?(?:[- ](?:square feet|foot|feet|hours|minutes|weeks|wks|items|stores|store|square|wide|degree|per page|SKUs))?(?![A-Za-z0-9])/g;
   const figsIn = (text) => {
-    const out = []; let m;
+    const out = []; let m; text = String(text);
     const rd = new RegExp(RD.source, "g");
     while ((m = rd.exec(text))) {
+      if (m.index && RD_NOT_AFTER.test(text[m.index - 1])) { rd.lastIndex = m.index + 1; continue; }
       const s = m[0].trim().replace(/[,.]+$/, "");
       if (!s) continue;
       if (/^\d+$/.test(s)) { const n = +s; if (s.length < 2 || (n >= 2000 && n <= 2030)) continue; }
