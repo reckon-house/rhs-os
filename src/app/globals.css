@@ -162,14 +162,15 @@ html.cursor-shape-on * { cursor: none !important; }
    Each .woff stays behind its woff2, and MorphingGlyph reads the .woff
    files directly, since opentype.js cannot read woff2.
 
-   The installed cut goes first since 24 Dec 2026 (see density.css): a
-   Mac or an iPhone already has these five, same widths, and no longer
-   downloads them. The hosted file still stands behind each, so the
-   day described above cannot come back. */
+   The installed cut goes first for Demi Bold, Bold and Heavy since
+   24 Dec 2026 (see density.css): a Mac or an iPhone already has them,
+   they draw the same pixels, and it no longer downloads them. The
+   hosted file still stands behind each, so the day described above
+   cannot come back. Regular and Medium stay hosted: installed, they
+   draw faintly different edges at 18px and under on a 1x screen. */
 @font-face {
   font-family: 'Avenir Next';
-  src: local('Avenir Next Regular'), local('AvenirNext-Regular'),
-       url('/fonts/AvenirNext-Regular.woff2') format('woff2'),
+  src: url('/fonts/AvenirNext-Regular.woff2') format('woff2'),
        url('/fonts/AvenirNext-Regular.woff') format('woff');
   font-weight: 400;
   font-display: swap;
@@ -189,8 +190,7 @@ html.cursor-shape-on * { cursor: none !important; }
 
 @font-face {
   font-family: 'Avenir Next';
-  src: local('Avenir Next Medium'), local('AvenirNext-Medium'),
-       url('/fonts/AvenirNext-Medium.woff2') format('woff2'),
+  src: url('/fonts/AvenirNext-Medium.woff2') format('woff2'),
        url('/fonts/AvenirNext-Medium.woff') format('woff');
   font-weight: 500;
   font-display: swap;
