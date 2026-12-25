@@ -36,7 +36,10 @@ export default function NotFound() {
         </Link>
         <span className="text-foreground/30">/</span>
         {/* the board's own lines, each opening its shelf where the
-            work is, rather than the old category pages */}
+            work is, rather than the old category pages. A shelf's
+            address is /#line/<tag> (24 Dec 2026): ?open=shelf: was the
+            old board's, and the homepage that replaced it ignores it,
+            so all five landed on the cover */}
         {([
           ["Digital", "digital"],
           ["Apps", "app"],
@@ -46,7 +49,7 @@ export default function NotFound() {
         ] as const).map(([label, tag]) => (
           <Link
             key={tag}
-            href={`/?open=shelf:${tag}`}
+            href={`/#line/${tag}`}
             className="underline underline-offset-4 transition-colors hover:text-foreground/60"
           >
             {label}

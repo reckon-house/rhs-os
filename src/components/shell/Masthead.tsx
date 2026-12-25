@@ -19,7 +19,9 @@ import styles from "./Masthead.module.css";
    board reads it: five of them off the study's own tags, and Apps off
    the list in rail-categories, which is the one shelf the corpus
    cannot separate by tag alone. Each is a door back to the board with
-   that shelf standing open, which is what ?open=shelf: does. */
+   that shelf standing open, which is what /#line/<tag> does (24 Dec
+   2026: ?open=shelf: was the old board's address for it, and the
+   homepage that replaced the board ignores it). */
 const LINES: [string, string][] = [
   ["Digital", "digital"],
   ["Apps", "app"],
@@ -308,7 +310,7 @@ export function Masthead() {
                 /* a plain anchor, not a Link: the board is a static
                    document and the row it stands up is read from the
                    address, so this is a page load by design */
-                <a key={tag} href={`/?open=shelf:${tag}`}>
+                <a key={tag} href={`/#line/${tag}`}>
                   {label}
                 </a>
               ))}
