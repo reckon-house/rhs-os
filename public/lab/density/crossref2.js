@@ -243,11 +243,17 @@
   const TIME = "weeks?|years?|months?|days?|hours?|minutes?";
   const COUNT = "stores|tools|trainers|programs|categories|materials|marbles|stones|prints|tiles|shapes|collections|logos|setups|photographs|frames|finishes|weights|colorways|providers|applications|channels|locations|rooms|album covers|clients|lockups|feet";
   const RW = new RegExp("\\b(" + Object.keys(NUMW).join("|") + ")[- ](" + TIME + "|" + COUNT + ")\\b", "gi");
-  const RD = /(?<![A-Za-z0-9'’.\-])(?:Weeks? )?~?\$?\d[\d,]*(?:\.\d+)?(?:[-–]\$?\d[\d,]*(?:\.\d+)?)?(?:%|\+|x\d+|x|KB|MB|ms|fps|M|")?(?:[- ](?:square feet|foot|feet|hours|minutes|weeks|wks|items|stores|store|square|wide|degree|per page|SKUs))?(?![A-Za-z0-9])/g;
+  /* no lookbehind (24 Dec 2026): Safari before 16.4 cannot parse one, and a script that does not parse is a
+     blank page on those phones. What may not stand before a figure (a letter, a digit, an apostrophe, a
+     full stop or a hyphen) is checked by hand in figsIn: a match after one of those is passed over and the
+     search goes on from its second character, which is what the lookbehind did */
+  const RD_NOT_AFTER = /[A-Za-z0-9'’.\-]/;
+  const RD = /(?:Weeks? )?~?\$?\d[\d,]*(?:\.\d+)?(?:[-–]\$?\d[\d,]*(?:\.\d+)?)?(?:%|\+|x\d+|x|KB|MB|ms|fps|M|")?(?:[- ](?:square feet|foot|feet|hours|minutes|weeks|wks|items|stores|store|square|wide|degree|per page|SKUs))?(?![A-Za-z0-9])/g;
   const figsIn = (text) => {
-    const out = []; let m;
+    const out = []; let m; text = String(text);
     const rd = new RegExp(RD.source, "g");
     while ((m = rd.exec(text))) {
+      if (m.index && RD_NOT_AFTER.test(text[m.index - 1])) { rd.lastIndex = m.index + 1; continue; }
       const s = m[0].trim().replace(/[,.]+$/, "");
       if (!s) continue;
       if (/^\d+$/.test(s)) { const n = +s; if (s.length < 2 || (n >= 2000 && n <= 2030)) continue; }
@@ -2312,7 +2318,27 @@
         const so = document.createElement("source"); so.src = "/lab/density/cover/uber12-" + sh + "." + x; so.type = type; v.appendChild(so);
       });
       box.insertBefore(v, frames);
-      FONTS_IN.then(() => requestAnimationFrame(feed));
+      /* and only while the cover is the page: a link straight into a
+         room (/#study/arc) draws the cover behind the room, and the film
+         came down all the same, 17.9 MB on a desk and 5.4 MB on a phone
+         for a film the visitor might never reach (24 Dec 2026, measured).
+         Asked for on the first frame after the cover comes to rest, which
+         on the homepage is the frame it was always asked for on, so the
+         black's 3.5s still buffers it.
+         Held back behind a room only on a link quick enough to start it
+         inside that 3.5s: 8 Mbit/s or more by the browser's own figure
+         (the desk film runs at 4.7). On a slower link, or in a browser
+         that gives no figure (Safari, Firefox), it comes down behind the
+         room as it always did. Held back at 3 Mbit/s, closing a room
+         after 20s left the cover black for 17.7s where it had been 9s;
+         at 5, 6 and 8 it started on 3.5s either way (measured) */
+      let fed = false;
+      const feedOnce = () => { if (fed) return; fed = true; feed(); };
+      const net = navigator.connection, quick = () => !!(net && net.downlink >= 8);
+      const want = () => { if (!fed) requestAnimationFrame(() => { if (!document.body.classList.contains("staged") || !quick()) feedOnce(); }); };
+      FONTS_IN.then(want);
+      /* and if the browser's figure drops while the room is open, it is asked for then */
+      if (net && net.addEventListener) net.addEventListener("change", want);
       /* once it can play through, a pause keeps what it has */
       const can = new Promise((res) => v.addEventListener("canplaythrough", res, { once: true }));
       let my = -1, cb = 0;
@@ -2325,8 +2351,9 @@
       };
       v.addEventListener("ended", () => { if (my !== gen) return; clear(); v.currentTime = 0; if (ok()) later(); else stop(); });
       return {
+        want,
         async run(g) {
-          my = g;
+          my = g; feedOnce();
           /* TAB: a phone fetches a film on play(), not on preload, so a
              muted play, paused at once, asks for it before the wait */
           if (TAB() && v.readyState < 4) { try { await v.play(); v.pause(); v.currentTime = 0; } catch (e) {} if (my !== gen) return; }
@@ -2468,6 +2495,7 @@
     return {
       /* the field at rest or not, from render */
       sync(rest) {
+        if (rest && film) film.want();
         if (XR) XR.rest(rest && !phone());
         /* a sizzle works on the statement it found, so a fresh one (a
            resize, a hover that kept the rest) stops it and starts the
