@@ -15,6 +15,8 @@
                  minutes. Reads as what the work changes, in every medium.
    Without ?fig, the card is the four lead figures as before. The deck's Figures button steps through them (it
    reloads the page, since the card is drawn once). The opened card is unchanged for now. */
+/* the bulbs' colour and their glow; accent.js moves them with the picture on the glass */
+window.ACC_LAMP = { c: '#FFE7BE', g: '255, 196, 110' };
 (function () {
   if (!window.LOOKS || !LOOKS.defs.dots || !LOOKS.dotkit) return;
   const Q = new URLSearchParams(location.search);
@@ -93,8 +95,8 @@
       const lv = Math.max(0, Math.min(LV - 1, Math.round(v * (LV - 1)))), cx = (i + 0.5) * p, cy = (Math.floor(n / cols) + 0.5) * p;
       paths[lv].moveTo(cx + rad, cy); paths[lv].arc(cx, cy, rad, 0, 7);
     }
-    x.fillStyle = '#FFE7BE';
-    paths.forEach((p2, lv) => { const a = 0.35 + 0.65 * (lv / (LV - 1)); x.globalAlpha = a; x.shadowColor = 'rgba(255, 196, 110, ' + (a * 0.85).toFixed(2) + ')'; x.shadowBlur = lv >= LV - 2 ? p * 1.6 : 0; x.fill(p2); });
+    x.fillStyle = window.ACC_LAMP.c;
+    paths.forEach((p2, lv) => { const a = 0.35 + 0.65 * (lv / (LV - 1)); x.globalAlpha = a; x.shadowColor = 'rgba(' + window.ACC_LAMP.g + ', ' + (a * 0.85).toFixed(2) + ')'; x.shadowBlur = lv >= LV - 2 ? p * 1.6 : 0; x.fill(p2); });
     x.shadowBlur = 0; x.globalAlpha = 1;
   };
   /* a phone's card off screen (m/m.js marks it m-off) skips its boards' frames, and its rect is not asked for */
@@ -251,8 +253,8 @@
         const lv = Math.max(0, Math.min(LV - 1, Math.round(b * (LV - 1))));
         const cx = (i + 0.5) * P, cy = (j + 0.5) * P; paths[lv].moveTo(cx + rad, cy); paths[lv].arc(cx, cy, rad, 0, Math.PI * 2);
       }
-      x.fillStyle = '#FFE7BE';
-      paths.forEach((p2, lv) => { const a = 0.35 + 0.65 * (lv / (LV - 1)); x.globalAlpha = a; x.shadowColor = 'rgba(255, 196, 110, ' + (a * 0.85).toFixed(2) + ')'; x.shadowBlur = lv >= LV - 2 ? P * 1.6 : 0; x.fill(p2); });
+      x.fillStyle = window.ACC_LAMP.c;
+      paths.forEach((p2, lv) => { const a = 0.35 + 0.65 * (lv / (LV - 1)); x.globalAlpha = a; x.shadowColor = 'rgba(' + window.ACC_LAMP.g + ', ' + (a * 0.85).toFixed(2) + ')'; x.shadowBlur = lv >= LV - 2 ? P * 1.6 : 0; x.fill(p2); });
       x.shadowBlur = 0; x.globalAlpha = 1;
     };
     // while bulbs are on and the board isn't re-forming, it keeps glowing (about 30 frames a second)

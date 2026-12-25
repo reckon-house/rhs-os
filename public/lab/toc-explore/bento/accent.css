@@ -1,0 +1,17 @@
+/* Accents that follow the current picture (accent.js). The colours arrive as variables on #idx; each part
+   here fades with its own transition, only while a change is on its way (.acc-go). */
+
+html.acc-on #idx #bx .tile[data-lk="td"][data-g="years"] { --bg: var(--say); --fg: var(--say-fg); --on: var(--say-fg);
+  --tone: color-mix(in srgb, var(--say-fg) 62%, transparent); --faint: color-mix(in srgb, var(--say-fg) 20%, transparent); }
+
+/* a bright key and the lit year take the palette too, where a card is open */
+html.acc-on #idx .td-key:nth-child(13n + 8) { background: var(--b5); color: var(--t5); }
+html.acc-on #idx .td-key:nth-child(13n + 8) .kn { color: var(--t5); }
+
+#idx.acc-go #bx .tile[data-g="years"] { transition: background-color 1.1s ease, color 1.1s ease, box-shadow .5s cubic-bezier(.2, .8, .2, 1); }
+#idx.acc-go #bx .tile[data-g="years"] :is(.hi-u, .hi-d, .hi-li, .hi-knob, .hi-caret) { transition: background-color 1.1s ease, color 1.1s ease, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+#idx.acc-go .bu { transition: background-color 1.1s ease, color 1.1s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+#idx.acc-go .td-cmx i { transition: background-color 1.1s ease, transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+#idx.acc-go :is(.dt-huge, .ow, .td-key) { transition: background-color 1.1s ease, color 1.1s ease; }
+
+@media (prefers-reduced-motion: reduce) { #idx.acc-go * { transition: none !important; } }
