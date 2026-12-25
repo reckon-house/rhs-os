@@ -137,7 +137,12 @@
       else if (b.dataset.a === 'pal') MO.palette && MO.palette();
     });
     range.addEventListener('input', () => MO.seek(range.value / 1000));
-    addEventListener('keydown', (e) => {
+    /* THE KEYS ARE THE LAB'S (24 Dec 2026). On the live homepage they answered every visitor: S then a click opened a
+       card invisible and frozen, P reloaded into another look, L looped a card open and shut. There (BENTO_HOME) they
+       now answer only with ?lab or ?deck in the address, or on his Mac. The lab's own pages keep them as they were.
+       The same test stands in looks.js (H) and depth.js (D). */
+    const KEYS = !window.BENTO_HOME || /[?&](lab|deck)\b/.test(location.search) || /^(localhost|127\.|\[::1\])/.test(location.hostname);
+    if (KEYS) addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
       const k = e.key.toLowerCase();
       if (k === 'm') d.classList.toggle('off');

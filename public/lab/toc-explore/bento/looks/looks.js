@@ -74,7 +74,9 @@
     // Still, on the deck, beside the palette (H); the deck is built when the page has loaded
     let b = null;
     const sync = () => b && b.classList.toggle('on', html.classList.contains('still'));
-    addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'h' && !/input|textarea/i.test(e.target.tagName)) { html.classList.toggle('still'); sync(); } });
+    /* H is the lab's key: on the live homepage only with ?lab or ?deck, or on his Mac (24 Dec 2026, see motion.js) */
+    const KEYS = !window.BENTO_HOME || /[?&](lab|deck)\b/.test(location.search) || /^(localhost|127\.|\[::1\])/.test(location.hostname);
+    if (KEYS) addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'h' && !/input|textarea/i.test(e.target.tagName)) { html.classList.toggle('still'); sync(); } });
     const add = () => {
       const deck = document.querySelector('.mo .mo-row'), pal = deck && deck.querySelector('[data-a=pal]');
       if (!pal || b) return;

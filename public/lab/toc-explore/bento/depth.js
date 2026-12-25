@@ -137,7 +137,9 @@
     deck.textContent = NAME[mode]; deck.classList.toggle('on', mode !== 'flat');
     return true;
   };
-  addEventListener('keydown', (e) => {
+  /* D is the lab's key: on the live homepage only with ?lab or ?deck, or on his Mac (24 Dec 2026, see motion.js) */
+  const KEYS = !window.BENTO_HOME || /[?&](lab|deck)\b/.test(location.search) || /^(localhost|127\.|\[::1\])/.test(location.hostname);
+  if (KEYS) addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea|select/i.test(e.target.tagName) || e.target.isContentEditable) return;
     if (e.key === 'd' || e.key === 'D') step();
   });
