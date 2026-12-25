@@ -2341,7 +2341,7 @@
       if (net && net.addEventListener) net.addEventListener("change", want);
       /* once it can play through, a pause keeps what it has */
       const can = new Promise((res) => v.addEventListener("canplaythrough", res, { once: true }));
-      let my = -1, cb = 0;
+      let my = -1, cb = 0, slept = 0;
       const said = (t) => { let w = ""; for (const c of CUES) { if (c[0] > t + 0.001) break; w = c[1]; } if (name.textContent !== w) { name.textContent = w; if (KEY) tabReel.cut(KEY.get(w) || null); } };
       const tick = (now, md) => {
         cb = 0;
@@ -2350,6 +2350,7 @@
         cb = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : requestAnimationFrame(() => tick());
       };
       v.addEventListener("ended", () => { if (my !== gen) return; clear(); v.currentTime = 0; if (ok()) later(); else stop(); });
+      const uncue = () => { if (cb) { if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(cb); else cancelAnimationFrame(cb); cb = 0; } };
       return {
         want,
         async run(g) {
@@ -2368,10 +2369,26 @@
           if (my !== gen) { v.pause(); return; }
           tick();
         },
-        halt() { v.pause(); if (cb) { if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(cb); else cancelAnimationFrame(cb); cb = 0; } },
+        /* under a room or a shelf the field is clipped away, and the film
+           played on there unseen, to its end. It waits instead, and picks
+           up where it was, as it does after a hover; away longer than was
+           left of it, it starts over, as it did when it ran out there */
+        /* the frame callback it left waiting goes too: a paused film shows
+           no frame, so that callback would wait, wake() would ask for a
+           second, and both would run from then on (30 a second became 60
+           after one room, measured) */
+        nap() { if (my === gen && !v.paused) { slept = performance.now(); v.pause(); uncue(); } },
+        wake() {
+          if (!slept) return true;
+          const over = v.currentTime + (performance.now() - slept) / 1000 >= v.duration; slept = 0;
+          if (my !== gen || over) { v.currentTime = 0; return false; }
+          v.play().then(() => { if (my === gen) tick(); else v.pause(); }, () => {});
+          return true;
+        },
+        halt() { slept = 0; v.pause(); uncue(); },
       };
     })() : null;
-    let t = null, live = false, gen = 0, li = 0, lap = 0;
+    let t = null, live = false, gen = 0, li = 0, lap = 0, napT = 0;
     /* the studies the last two runs showed: a study sits in several lines,
        and the same picture twice running reads as a mistake */
     const recent = [];
@@ -2501,9 +2518,12 @@
            resize, a hover that kept the rest) stops it and starts the
            black's clock again */
         if (rest && live && XR && XR.playing()) { stop(); live = true; later(); return; }
+        if (rest && live && film) { clearTimeout(napT); if (!film.wake()) stop(); }
         if (rest && !live) { live = true; later(); }
         else if (!rest && live) stop();
       },
+      /* staged: once the field has closed (0.36s), the film waits */
+      nap() { if (!film || !live) return; clearTimeout(napT); napT = setTimeout(() => { if (document.body.classList.contains("staged")) film.nap(); }, 700); },
     };
   })();
   const render = () => {
@@ -2721,7 +2741,7 @@
   const setStaged = (on) => {
     document.body.classList.toggle("staged", on);
     HTML.classList.toggle("sheet", on && phone());
-    if (on) { FIELD.classList.remove("on"); clearWires(); }
+    if (on) { FIELD.classList.remove("on"); clearWires(); CVR.nap(); }
   };
   const keyOf = (st) => (st.v === "shelf" ? st.key : st.v === "study" ? "study/" + st.k : "");
   const parentOf = (st) => (st.v === "study" && st.from && KEYMAP.has(st.from) ? { v: "shelf", key: st.from } : { v: "rest" });
