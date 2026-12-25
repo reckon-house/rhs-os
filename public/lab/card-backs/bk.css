@@ -1,0 +1,31 @@
+/* bk.css: the backs drawn as pictures (25 Dec 2026, lab). Every length inside .bk is in the back's own pixels, where the
+   back is 670 wide, turned into cqw so a small tile and an opened card share one drawing. See bk.js. */
+.fo-back.bk { background: var(--body); }
+.fo-back.bk::before { display: none; }
+.fo-back.bk::after { display: none; }
+.fo-back.bk > .bkp { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; }
+.bkp img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; max-width: none; }
+.bkp > .bk-foot { position: absolute; left: 0; right: 0; top: 143.3cqw; height: 6.1cqw; background: linear-gradient(transparent, var(--body)); }
+.bkp > i, .bkp > b, .bkp > div { position: absolute; }
+.bkp .cr { background-repeat: no-repeat; background-size: 100cqw auto; }
+.bkp .needle { background: #ff4a1c; box-shadow: 0 0 1.2cqw #ff6a2a; border-radius: 9px; }
+.bkp .wave { border-radius: 50%; border: .5cqw solid rgb(20 18 16 / .5); }
+.bkp .lamp { border-radius: 50%; background: radial-gradient(circle, #fff 0, #ff7a4a 35%, rgb(232 85 42 / .5) 55%, transparent 72%); }
+.bkp .ballx { border-radius: 50%; left: 0; top: 0; will-change: transform; }
+.bkp .ballx::before { content: ''; position: absolute; inset: 0; border-radius: 50%; translate: 34% 38%; background: radial-gradient(circle, rgb(0 0 0 / .5) 25%, transparent 70%); scale: 1.15; }
+.bkp .ballx::after { content: ''; position: absolute; inset: 0; background: url(img/game-ball.webp) center / 112% auto no-repeat; }
+.bkp .lid { inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 22%, rgb(255 255 255 / .13) 22.4%, rgb(255 255 255 / .07) 36%, transparent 36.4% 40%, rgb(255 255 255 / .08) 40.4% 43%, transparent 43.4%); }
+
+/* the switcher */
+.bk-bar { position: fixed; z-index: 9000; right: 36px; top: 36px; width: 268px; box-sizing: border-box; padding: 8px; border-radius: 20px; background: #161514; color: #f3ede4;
+  font: 600 14px/1.2 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+.bk-bar button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 9px 14px; border-radius: 13px; color: rgb(243 237 228 / .74); transition: color .15s; }
+.bk-bar button:hover { color: #fff; }
+.bk-bar button:focus-visible { outline: 2px solid #E8552A; outline-offset: -2px; }
+.bk-bar button[aria-pressed=true] { background: #f3ede4; color: #161514; }
+.bk-bar button em { display: none; margin-top: 4px; font: 500 12.5px/1.38 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; color: #5b564e; }
+.bk-bar button[aria-pressed=true] em { display: block; }
+.bk-bar .flip { margin-top: 6px; background: #E8552A; color: #161514; text-align: center; padding: 11px 14px; }
+.bk-bar .flip:hover { color: #000; }
+.bk-bar .flip[aria-pressed=true] { background: #E8552A; }
+@media (max-height: 640px) { .bk-bar button { padding: 6px 12px; } .bk-bar button[aria-pressed=true] em { display: none; } }

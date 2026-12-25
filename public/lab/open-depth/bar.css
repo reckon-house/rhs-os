@@ -1,0 +1,8 @@
+/* the lab switcher */
+.op-bar { position: fixed; z-index: 9000; right: 36px; top: 36px; width: 268px; box-sizing: border-box; padding: 8px; border-radius: 20px; background: #161514; color: #f3ede4; font: 600 14px/1.2 'Avenir Next', Avenir, 'Helvetica Neue', Arial, sans-serif; box-shadow: 0 12px 40px rgb(0 0 0 / .3); }
+.op-bar button { all: unset; box-sizing: border-box; cursor: pointer; color: rgb(243 237 228 / .74); transition: color .15s; }
+.op-bar button:hover { color: #fff; } .op-bar button:focus-visible { outline: 2px solid #E8552A; outline-offset: -2px; }
+.op-ps button { display: grid; grid-template-columns: 16px 1fr; gap: 8px; width: 100%; padding: 9px 12px; border-radius: 13px; } .op-ps i { font-style: normal; font-weight: 500; opacity: .6; } .op-ps em { display: none; margin-top: 4px; font: 500 12.5px/1.38 'Avenir Next', Avenir, sans-serif; color: #5b564e; }
+.op-ps button[aria-pressed=true] { background: #f3ede4; color: #161514; } .op-ps button[aria-pressed=true] em { display: block; }
+.op-cs { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 4px 4px; margin-top: 6px; border-top: 1px solid rgb(243 237 228 / .16); } .op-cs button { font-size: 12.5px; padding: 7px 11px; border-radius: 10px; background: rgb(243 237 228 / .1); } .op-cs button[aria-pressed=true] { background: #E8552A; color: #161514; }
+@media (max-height: 640px) { .op-ps button { padding: 6px 12px; } .op-ps button[aria-pressed=true] em { display: none; } }
