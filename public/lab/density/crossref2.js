@@ -2324,11 +2324,21 @@
          for a film the visitor might never reach (24 Dec 2026, measured).
          Asked for on the first frame after the cover comes to rest, which
          on the homepage is the frame it was always asked for on, so the
-         black's 3.5s still buffers it */
+         black's 3.5s still buffers it.
+         Held back behind a room only on a link quick enough to start it
+         inside that 3.5s: 8 Mbit/s or more by the browser's own figure
+         (the desk film runs at 4.7). On a slower link, or in a browser
+         that gives no figure (Safari, Firefox), it comes down behind the
+         room as it always did. Held back at 3 Mbit/s, closing a room
+         after 20s left the cover black for 17.7s where it had been 9s;
+         at 5, 6 and 8 it started on 3.5s either way (measured) */
       let fed = false;
       const feedOnce = () => { if (fed) return; fed = true; feed(); };
-      const want = () => { if (!fed) requestAnimationFrame(() => { if (!document.body.classList.contains("staged")) feedOnce(); }); };
+      const net = navigator.connection, quick = () => !!(net && net.downlink >= 8);
+      const want = () => { if (!fed) requestAnimationFrame(() => { if (!document.body.classList.contains("staged") || !quick()) feedOnce(); }); };
       FONTS_IN.then(want);
+      /* and if the browser's figure drops while the room is open, it is asked for then */
+      if (net && net.addEventListener) net.addEventListener("change", want);
       /* once it can play through, a pause keeps what it has */
       const can = new Promise((res) => v.addEventListener("canplaythrough", res, { once: true }));
       let my = -1, cb = 0;
