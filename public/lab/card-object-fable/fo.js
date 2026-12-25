@@ -592,7 +592,9 @@
         const clip = mk(A, '', `left:${gx}px;top:${gy}px;width:${gw}px;height:${gh}px;overflow:hidden;border-radius:calc(var(--r) - 6px)`, 'div');
         const cx = f.x - gx, cy = f.y - gy, R = Math.max(60, Math.min(cx, gw - cx, cy, gh - cy) - 6);
         for (let i = 0; i < 4; i++) an(mk(clip, 'fo-wave', `position:absolute;box-sizing:border-box;left:${cx}px;top:${cy}px;border-width:1.5px`), [{ width: '72px', height: '72px', opacity: 0 }, { width: '86px', height: '86px', opacity: 0.55, offset: 0.08 }, { width: R * 2 + 'px', height: R * 2 + 'px', opacity: 0 }], { duration: 620, delay: t0 + i * ACT0 / 4, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' });
-        return { bg: '#AF2E1B', fg: '#F3EDE4', out: 'split' };
+        // the Say hi card's colour, which follows the picture on the glass (bento/accent.js)
+        const cs = getComputedStyle(document.getElementById('idx')), cv = (n, z) => cs.getPropertyValue(n).trim() || z;
+        return { bg: cv('--say', '#AF2E1B'), fg: cv('--say-fg', '#F3EDE4'), out: 'split' };
       },
       // the name plate catches the light twice and comes up to meet you
       plate: ({ A, back, f, t0, W }) => {
