@@ -6,6 +6,9 @@
 
    CARD OBJECTS, the Fable take (6 Dec 2026). See fo.css for his words.
 
+   Since 25 Dec 2026 the seven backs that open are pictures (backs.js, backs.css, backs/); the css backs below are what
+   a visitor gets until a picture has arrived. ?fpic=0 shows only the css ones.
+
    What is different from the first take (/lab/card-object/obj.js):
    - Eight devices of one family, one per card, each with its own back built from the card's own data (the camera's
      film counter is the number of studies, the clock's dial runs through his years, the patch bay's jacks are his
@@ -76,9 +79,9 @@
     const mix = (a, b, k) => a.slice(0, 3).map((v, i) => Math.round(v + (b[i] - v) * k));
     const css = (c) => `rgb(${c.join(' ')})`;
     const W = [255, 255, 255], K = [0, 0, 0];
-    const colours = (t) => {
+    const colours = (t, own) => { // own: the body colour of a back that is a picture (backs.js)
       const cs = getComputedStyle(t);
-      let body = rgbOf(cs.backgroundColor);
+      let body = own || rgbOf(cs.backgroundColor);
       if (body.length === 4 && body[3] < 0.5) body = [239, 238, 233];
       body = body.slice(0, 3);
       const dark = lum(body) < 0.35;
@@ -286,7 +289,8 @@
     const moduleRect = (b) => { const pw = b.width - BOARD.pad * 2, ph = Math.min(b.height - BOARD.pad * 2, BOARD.max), sz = Math.min(pw * BOARD.w / 100, ph * BOARD.h / 100);
       const cx = BOARD.pad + pw * BOARD.x / 100, cy = BOARD.pad + ph * BOARD.y / 100; return { x0: cx - sz / 2, y0: cy - sz / 2, x1: cx + sz / 2, y1: cy + sz / 2, cx, cy }; };
     // the device's parts keep to the top of a back that has grown tall (an opened card can be 2,000px), so they stay in view
-    const backHTML = (t, c) => st.mat === 'board' ? boardHTML(c) + scr() : chips(c) + `<div class="fo-in">${(BACKS[c.back] || BACKS.grille)(c)}</div>` + (c.back === 'plate' ? '' : scr()) + (['calc', 'speaker', 'keys', 'patch'].includes(c.back) ? '' : reg(c));
+    const pic = (g) => (st.mat === 'moulded' && window.FOB ? FOB.use(g) : null); // the back as a picture, if it is here (backs.js)
+    const backHTML = (t, c) => st.mat === 'moulded' && window.FOB && FOB.on(c.g) ? FOB.html(c.g) : st.mat === 'board' ? boardHTML(c) + scr() : chips(c) + `<div class="fo-in">${(BACKS[c.back] || BACKS.grille)(c)}</div>` + (c.back === 'plate' ? '' : scr()) + (['calc', 'speaker', 'keys', 'patch'].includes(c.back) ? '' : reg(c));
 
     /* ── the body: slices, four edges, the back ─────────────── */
     const bodyHTML = (t, c, axis) => {
@@ -294,7 +298,7 @@
       let h = '';
       for (let i = 1; i <= n; i++) h += `<i class="fo-sl${i === Math.round(n / 2) ? ' pl' : ''}" style="transform:translateZ(${(-i * d / n).toFixed(2)}px)"></i>`;
       ['t', 'r', 'b', 'l'].forEach((s) => { h += `<div class="fo-e fo-e-${s} ${s === 'l' || s === 'r' ? 'fo-v' : 'fo-h'}">${(c.edges[s] || []).map((k) => `<i class="fo-x fo-${k}"></i>`).join('')}</div>`; });
-      h += `<div class="fo-back ${st.mat}" style="transform:translateZ(${-(d + 0.6)}px) ${axis === 'x' ? 'rotateX(180deg)' : 'rotateY(180deg)'}${st.mat === 'clear' ? `;--pcb:${PCB.replace(/"/g, '&quot;')}` : ''}">${backHTML(t, c)}<i class="fo-shd" style="position:absolute;inset:0;background:#000;opacity:0"></i></div>`;
+      h += `<div class="fo-back ${st.mat}${st.mat === 'moulded' && window.FOB && FOB.on(c.g) ? ' bk' : ''}" style="transform:translateZ(${-(d + 0.6)}px) ${axis === 'x' ? 'rotateX(180deg)' : 'rotateY(180deg)'}${st.mat === 'clear' ? `;--pcb:${PCB.replace(/"/g, '&quot;')}` : ''}">${backHTML(t, c)}<i class="fo-shd" style="position:absolute;inset:0;background:#000;opacity:0"></i></div>`;
       return h;
     };
 
@@ -627,14 +631,14 @@
       const opening = !BX.isOpen(t);
       const h = live.get(t) || { ax: 0, ay: 0, z: 0 }; live.delete(t); rest(t); over = null;
       const hov = { ax: h.ax, ay: h.ay, z: h.z };
-      const v = colours(t);
+      const bk = pic(c.g), v = colours(t, bk && bk.body);
       const meas = [];
       const om = BX.measure, op = BX.place, oe = MO.end, oa = Element.prototype.animate;
       let first = null;
       const bd = opening && st.mat === 'board';
       const DOTS = 420; // the dotted build takes longer than the iris did
       const wk = opening && st.mat !== 'board' && st.act === 'works' && !!ACTS[c.back], T1 = M.dur * FL + 60;
-      const tn = TUNE[c.back] || {}, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
+      const tn = bk || TUNE[c.back] || {}, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
       const hold = M.dur * M.hold, inDelay = bd ? (M.dur + 800) * 0.74 - 160 : wk ? T1 + ACT + FILL + HOLD - 40 : M.dur * FL + 120;
       let dur = M.dur, rv = FL;
       const undo = () => { Element.prototype.animate = oa; BX.measure = om; BX.place = op; MO.end = oe; };
@@ -706,7 +710,7 @@
                 const W = big.width, H = big.height, VH = Math.min(H, innerHeight - 100), f = feat(c, W, H), back = o.rig.querySelector('.fo-back');
                 const far = Math.ceil(Math.max(Math.hypot(f.x, f.y), Math.hypot(W - f.x, f.y), Math.hypot(f.x, VH - f.y), Math.hypot(W - f.x, VH - f.y))) + 6;
                 const A = mk(back, 'fo-act', '', 'div');
-                const res = ACTS[c.back]({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT });
+                const res = (bk ? FOB.act : ACTS[c.back])({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT });
                 // the fill: the device's colour takes the card from its feature, and the card's name sets on it
                 if (res.at) { f.x = res.at.x; f.y = res.at.y; }
                 if (res.bg === 'card') { const cb = getComputedStyle(t).backgroundColor; res.bg = /rgba?\(.*,\s*0\)$|transparent/.test(cb) ? '#F6F6F4' : cb; window.__foFill = res.bg; }
@@ -795,7 +799,7 @@
         const vis = BX.tiles.filter((t) => { const r = R(t); return r.width && r.bottom > 0 && r.top < innerHeight && !t.classList.contains('ghost') && getComputedStyle(t).display !== 'none'; });
         vis.forEach((t, i) => {
           const c = cfgOf(t), r = R(t), b = { left: r.left, top: r.top, width: r.width, height: r.height };
-          const o = makeObject(t, c, colours(t), axis, [{ still: still(t, b), box: b }]);
+          const bk = pic(c.g), o = makeObject(t, c, colours(t, bk && bk.body), axis, [{ still: still(t, b), box: b }]);
           const k = axis === 'x' ? 'rx' : 'ry', sg = axis === 'x' ? -1 : 1;
           play(o, (p) => ({ b, z: 40 * Math.sin(Math.PI * p), rx: 0, ry: 0, rz: 0, [k]: sg * 180 * E.io(p) }), 900, 2, { delay: i * 80 });
           t.style.visibility = 'hidden';
@@ -880,6 +884,7 @@
       sync();
     }
     const FO = (window.FO = { st, backs, run, MOVES, last: null, set: (m, t) => { if (m) st.move = m; if (t) setMat(t); sync(); } });
+    if (window.FOB) FOB.load();
     if (LAB && q.get('fbacks') === '1') setTimeout(() => backs(true), 1200);
     // the engine room's wall is built from the resting layout, once the page has settled (pit.js)
     if (window.FOPIT) { setTimeout(() => FOPIT.prime(bx, BX.tiles, cfgOf), 1500); addEventListener('resize', () => setTimeout(() => FOPIT.prime(bx, BX.tiles, cfgOf), 400)); }
