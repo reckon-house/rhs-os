@@ -2215,7 +2215,7 @@
        brings back the reels below, ?cover=off the plain black; reduced
        motion or a data saver keeps the black */
     const FILM = on && cover !== "reel" && !phone() && !new URLSearchParams(location.search).has("cvx") && !(navigator.connection && navigator.connection.saveData);
-    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {} };
+    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {}, nap() {} };
     const HOLD = 3500, PER = 6;
     /* how a picture arrives (12 Oct, his "maybe it's a tiny bit too fast?
        or, do we work some quick transition in like faux reel has or some
