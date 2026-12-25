@@ -129,9 +129,24 @@ export function Week({
      of the real thing. Never changes while the page is open, so the
      subscribe is a no-op. */
   const tz = useSyncExternalStore(NO_SUB, readZone, () => null);
+  /* UNTIL THE ZONE IS KNOWN, THE HOUSE'S CLOCK (24 Dec 2026). With no
+     zone named, this formatter used the machine's own: UTC on the
+     server, the reader's in the browser. So the week the server sent
+     and the week the browser drew disagreed on every time for anyone
+     outside UTC, and React threw the server's week away and drew it
+     again (error 418). tz is null on the server and on the first
+     browser pass, and there both now say the house's time. The moment
+     tz arrives the formatter is the one it always was, no zone named,
+     the reader's own. */
   const local = useMemo(
-    () => new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true }),
-    []
+    () =>
+      new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        ...(tz ? {} : { timeZone: HOUSE_TZ }),
+      }),
+    [tz]
   );
   const wd = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "short" }), []);
   const wd1 = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "narrow" }), []);
