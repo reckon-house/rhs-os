@@ -343,6 +343,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (!M && q.get("fo") !== "0") css.push("/lab/card-object-fable/fo.css", "/lab/card-object-fable/fx.css", "/lab/card-object-fable/backs.css");
   /* the accents take their colours from the picture on the glass (25 Dec 2026), a desk only; ?accent=0 for the old set */
   if (!M && q.get("accent") !== "0") css.push("/lab/toc-explore/bento/accent.css");
+  /* buttons, displays, keys and frames stand a little off the cards, like the rendered backs (25 Dec 2026), a desk only; ?raised=0 for flat */
+  if (!M && q.get("raised") !== "0") { H.classList.add("raised"); css.push("/lab/toc-explore/bento/raised.css"); }
   css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
   if (!q.has("deck")) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
 })();</script>

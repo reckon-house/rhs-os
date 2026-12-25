@@ -1,6 +1,9 @@
 /* ── backs.js, the backs as pictures (25 Dec 2026) ──
    His "i LOOOVVEEE the more detail version, wow - so awesome!!", then "Put them live". The same eight devices fo.js
-   draws in css, modelled as solid objects and rendered in Blender: one picture a card in backs/, 670 x 1000 at 1.6x.
+   draws in css, modelled as solid objects and rendered in Blender: one picture a card, 670 x 1000 at 1.6x.
+   Rendered again that afternoon to match the raised fronts (toc-explore/bento/raised.css): matte plastic, low parts and
+   the site's own colours, then "a tad more realism/depth" in the buttons and knobs. His "i love it!"
+   They are in backs/matte/: a browser keeps a picture for a day by its address (next.config.ts), so a new set needs a new one.
    Every length here is in the picture's own pixels (670 wide), turned into cqw, so a small tile and an opened card
    share one drawing. Each act cuts pieces out of the picture and moves them.
 
@@ -10,12 +13,12 @@
    reduced motion.
 
    THE COUNTS ARE IN THE PICTURES: 60 figures, 31 studies, 63 capabilities, 41 tools, 13 names. When one changes,
-   render that card again. The Blender kit and how to run it: /mnt/project-files/card-backs/ (bl/, build.py). */
+   render that card again. The Blender kit and how to run it: /mnt/project-files/card-backs/ (bl/flat2.py, lab-flat.py). */
 (function () {
   if (new URLSearchParams(location.search).get('fpic') === '0') return;
-  const DIR = '/lab/card-object-fable/backs/', ACT = 1000;
+  const DIR = '/lab/card-object-fable/backs/matte/', ACT = 1000;
   // the picture's edge colour, for the device's sides
-  const BODY = { lines: [232, 231, 226], figures: [52, 52, 51], work: [231, 230, 226], capabilities: [229, 228, 223], tools: [54, 53, 53], credits: [232, 231, 226], about: [56, 56, 55] };
+  const BODY = { lines: [236, 236, 231], figures: [31, 31, 30], work: [236, 235, 231], capabilities: [233, 232, 228], tools: [33, 33, 31], credits: [236, 235, 231], about: [36, 36, 34] };
   const here = {}, used = {};
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
@@ -60,8 +63,8 @@
       const r = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
       for (let i = 0; i < 41; i++) { const c = i % 6, w = Math.floor(i / 6), hot = i === 40, x = 33 + c * 100.8, y = 232 + w * 100.8, W = hot ? 195.6 : 94.8, d = t0 + (hot ? T - 150 : r(i) * (T - 320));
         an(crop(p, I, x, y, W, 94.8, `border-radius:${u(12)};`), [{ scale: 1, translate: '0 0' }, { scale: 0.93, translate: `0 ${u(3)}`, offset: 0.45 }, { scale: 1, translate: '0 0' }], { duration: 170, delay: d, fill: 'backwards' });
-        if (!hot) an(mk(p, '', at(x + 3, y + 3, W - 6, 88) + `border-radius:${u(12)};background:#E8552A;mix-blend-mode:${[5, 7, 11, 16, 25, 32].includes(i) ? 'multiply' : 'color-dodge'}`), { opacity: [0, 1] }, { duration: 60, delay: d + 70 }); }
-      return { out: 'wipe', bg: '#E8552A', x: 535, y: 884, fill: 260 };
+        if (!hot) an(mk(p, '', at(x + 3, y + 3, W - 6, 88) + `border-radius:${u(12)};background:#C4571C;mix-blend-mode:${[5, 7, 11, 16, 25, 32].includes(i) ? 'multiply' : 'lighten'}`), { opacity: [0, 1] }, { duration: 60, delay: d + 70 }); }
+      return { out: 'wipe', bg: '#CC6324', x: 535, y: 884, fill: 260 };
     },
     credits: ({ p, I, t0, T }) => {
       [[335, 316, 240, 1.05], [335, 800, 60, 1.12]].forEach(([x, y, r, k], j) => { const e = circle(p, I, x, y, r); an(e, [{ scale: 1 }, { scale: k, offset: 0.18 }, { scale: 0.99, offset: 0.55 }, { scale: 1 }], { duration: T / 3, iterations: 3, delay: t0 + j * 70, easing: 'ease-out', fill: 'none' }); });

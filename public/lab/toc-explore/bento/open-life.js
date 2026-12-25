@@ -119,7 +119,7 @@
     if (life.on) n.textContent = text; await wait(300); w.classList.remove('ol-typing');
   };
   const about = async (t, life) => {
-    const A = life.about; if (!A) return;
+    const A = life.about; if (!A || !A.words.length) return;
     const rows = [...t.querySelectorAll('.body .td-a')];
     // each row slides up into place, and its word types in as it lands
     rows.forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 420 + i * 110, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
@@ -176,6 +176,10 @@
     const step = () => {
       if (!life.on) return;
       const k = ks[i % ks.length], col = k.closest('.ol-tg'); i++;
+      if (H.classList.contains('raised')) { // a raised key (raised.css) is pressed: the face drops and its side wall closes up
+        const up = getComputedStyle(k).boxShadow;
+        k.animate([{ translate: '0 0', boxShadow: up }, { translate: '.7px 1.4px', boxShadow: 'inset .75px .75px 0 rgba(255,255,255,.34), 0 .5px 1px rgba(0,0,0,.4)', offset: .35 }, { translate: '.7px 1.4px', boxShadow: 'inset .75px .75px 0 rgba(255,255,255,.34), 0 .5px 1px rgba(0,0,0,.4)', offset: .6 }, { translate: '0 0', boxShadow: up }], { duration: 520, easing: 'ease-out' });
+      } else
       k.animate([{ transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(255,255,255,.35)' }, { transform: 'scale(1.18)', boxShadow: '0 0 0 7px rgba(255,255,255,0)' }, { transform: 'scale(1)', boxShadow: '0 0 0 0 rgba(255,255,255,0)' }],
         { duration: 700, easing: 'cubic-bezier(.3,1.2,.5,1)' });
       if (col) col.querySelectorAll('.ol-ti').forEach((n, j) => n.animate([{ opacity: 1 }, { opacity: 0.55 }, { opacity: 1 }], { duration: 700, delay: j * 30 }));
