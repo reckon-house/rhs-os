@@ -58,6 +58,15 @@ const OUT_TAIL_MS = 260;
 const HOLD_MAX_MS = 4000;
 /** Per-beat safety, in case a transitionend never fires (hidden tab). */
 const BEAT_MAX_MS = 1400;
+/** A STUDY'S OLD ADDRESS IS A DOCUMENT LOAD (24 Dec 2026). /case-studies/<slug>
+ *  is a redirect to the study's room on the homepage, /#study/<key>, and
+ *  the room's name is the part after the #. Pushed through the router the
+ *  address is fetched as a route first; the fetch follows the redirect,
+ *  the # is lost on the way, and the reader lands on the bare cover. That
+ *  was every work tile and chip on /custom and every study link on the
+ *  daybook. These leave the way a plain link does: the browser follows
+ *  the redirect itself and keeps the room. */
+const DOC = /^\/case-studies\/[a-z0-9-]+\/?(?:[?#]|$)/;
 
 
 export function PressingTransition() {
@@ -473,6 +482,13 @@ export function PressingTransition() {
      the push, because a prefetched route can resolve inside it. */
   const goTo = useCallback(
     (href: string) => () => {
+      /* under full black, so nothing is seen to swap; the promise never
+         settles because this document is on its way out, and the
+         ceiling gives the page back if the load never comes */
+      if (DOC.test(href)) {
+        window.location.assign(href);
+        return new Promise<void>(() => {});
+      }
       const landed = new Promise<void>((resolve) => {
         arrived.current = resolve;
       });
@@ -504,7 +520,16 @@ export function PressingTransition() {
       if (!href || !href.startsWith("/")) return; /* external, hash, mailto */
       if (a.getAttribute("target") === "_blank") return;
       if (href === pathname) return;
-      if (reduce()) return; /* plain navigation, no curtain */
+      if (reduce()) {
+        /* plain navigation, no curtain; a study's old address still has
+           to be a document load, or Link pushes it and the room is lost */
+        if (DOC.test(href)) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.assign(href);
+        }
+        return;
+      }
 
       /* CAPTURE, and the event stops here. Next's <Link> attaches its
          own click handler to the anchor, so a document listener on the
