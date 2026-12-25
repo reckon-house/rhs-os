@@ -689,10 +689,17 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
       return fb && (!fa || a.ground !== b.ground) ? "flood" : fa && !fb ? "lift" : "cut";
     };
     const CURTAIN = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+    /* A CUT FINISHES EVEN IF THE REEL IS PAUSED UNDER IT (24 Dec 2026). pause() clears the reel's timers, and the
+       shot before was taken away by one of them: scroll the cover out of view in the middle of a cut and that
+       shot was never removed. On a straight cut it sits on top, so the reel played on underneath a still
+       picture until the room was left. What a cut takes away (the shot before, its own overlays) now goes on
+       a timer of its own, which a pause does not clear and which can only ever remove what that cut put up.
+       Review keeps its one clock. The same in the DSC, A.R.C. and Sally reels. */
+    const TC = review ? T : (ms, fn) => { setTimeout(() => { if (!dead) fn(); }, still ? 0 : Math.max(0, ms)); };
     const cut = (kind, prev, prevS, node, S) => {
       if (ctx.clean) kind = cleanCut(prevS, S);
       const put = (under) => (under ? shots.insertBefore(node, prev) : shots.appendChild(node));
-      const drop = (ms) => T(ms, () => { if (prev && prev.isConnected) prev.remove(); });
+      const drop = (ms) => TC(ms, () => { if (prev && prev.isConnected) prev.remove(); });
       const over = (cls, bc) => { const e = el("div", "cutc " + cls); if (bc) e.style.setProperty("--bc", bc); stage.appendChild(e); return e; };
       const contra = (x) => (dark(x) ? "#F4F3F1" : "#1C1413");
       const at = typeof S.at === "function" ? S.at(ctx) : S.at || ctx.focus || { x: ctx.W / 2, y: ctx.H / 2 };
@@ -709,12 +716,12 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
             if (f.tagName === "VIDEO") return f.readyState < 2;
             try { const d = f.contentDocument; return !(d && d.readyState === "complete" && d.body && d.body.firstChild); } catch (e) { return false; }
           };
-          T(0, () => {
+          TC(0, () => {
             const fs = [...node.querySelectorAll("iframe, video")].filter(late);
             if (!fs.length) { go(); return; }
             let left = fs.length;
             fs.forEach((f) => f.addEventListener(f.tagName === "VIDEO" ? "loadeddata" : "load", () => { if (--left <= 0) requestAnimationFrame(() => requestAnimationFrame(go)); }, { once: true }));
-            T(260, go);
+            TC(260, go);
           });
           return 0;
         }
@@ -732,19 +739,19 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
         }
         case "mask":
           node.classList.add("cm"); put();
-          T(20, () => { void node.offsetWidth; node.classList.add("go"); });
-          T(760, () => { drop(0); node.classList.remove("cm", "go"); });
+          TC(20, () => { void node.offsetWidth; node.classList.add("go"); });
+          TC(760, () => { drop(0); node.classList.remove("cm", "go"); });
           return 380;
         case "blink": {
           put(); drop(0);
-          const b = el("i", "blink"); stage.appendChild(b); T(200, () => b.remove());
+          const b = el("i", "blink"); stage.appendChild(b); TC(200, () => b.remove());
           return 60;
         }
         case "whip": {
           put(); const d = 640, dir = S.dir || 1;
           anim(prev, [{ transform: "translateX(0%)" }, { transform: `translateX(${-100 * dir}%)` }], { duration: d, easing: RE, fill: "forwards" });
           anim(node, [{ transform: `translateX(${100 * dir}%)` }, { transform: "translateX(0%)" }], { duration: d, easing: RE });
-          const seam = el("i", "seam" + (dir < 0 ? " r" : "")); node.appendChild(seam); T(d + 20, () => seam.remove());
+          const seam = el("i", "seam" + (dir < 0 ? " r" : "")); node.appendChild(seam); TC(d + 20, () => seam.remove());
           drop(d + 30);
           return 330;
         }
@@ -761,7 +768,7 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
         case "flash": {
           put(true); const f = over("flash");
           anim(f, [{ opacity: 0 }, { opacity: 1, offset: 0.4 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 360 });
-          drop(150); T(380, () => f.remove());
+          drop(150); TC(380, () => f.remove());
           return 170;
         }
         case "pinch": {
@@ -770,7 +777,7 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
             const off = i ? "101%" : "-101%";
             anim(x, [{ transform: `translateY(${off})`, easing: RE }, { transform: "translateY(0%)", offset: 0.45 }, { transform: "translateY(0%)", offset: 0.55, easing: RE }, { transform: `translateY(${off})` }], { duration: 780, fill: "forwards" });
           });
-          drop(370); T(800, () => p.remove());
+          drop(370); TC(800, () => p.remove());
           return 430;
         }
         case "shutter":
@@ -786,7 +793,7 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
             { transform: "scaleY(1)", transformOrigin: "50% 100%", offset: 0.5, easing: RE },
             { transform: "scaleY(0)", transformOrigin: "50% 100%" },
           ], { duration: 860, delay: i * 36, fill: "both" }));
-          drop(430 + 36 * n); T(900 + 36 * n, () => sl.remove());
+          drop(430 + 36 * n); TC(900 + 36 * n, () => sl.remove());
           return 560;
         }
         case "push": {
@@ -801,14 +808,14 @@ try { const q = location.search; if (/[?&]szdots=on/.test(q)) document.documentE
           put(); const w = over("burnw");
           anim(node, [{ opacity: 0, filter: "brightness(1.5) saturate(2.2) contrast(1.4)", transform: "scale(1.02)" }, { opacity: 1, filter: "brightness(1.35) saturate(2) contrast(1.3)", transform: "scale(1.015)", offset: 0.22 }, { opacity: 1, filter: "brightness(1) saturate(1) contrast(1)", transform: "scale(1)" }], { duration: 820, easing: "ease-out" });
           anim(w, [{ opacity: 0 }, { opacity: 0.95, offset: 0.16 }, { opacity: 0.3, offset: 0.4 }, { opacity: 0 }], { duration: 820 });
-          drop(210); T(840, () => w.remove());
+          drop(210); TC(840, () => w.remove());
           return 200;
         }
         default: {
           put(true);
           const b = el("i", "fband"); b.style.setProperty("--bc", contra(prevS)); b.style.setProperty("--bd", "900ms");
           stage.appendChild(b);
-          drop(450); T(940, () => b.remove());
+          drop(450); TC(940, () => b.remove());
           return 520;
         }
       }
