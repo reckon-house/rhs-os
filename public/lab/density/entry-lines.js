@@ -102,7 +102,7 @@ window.ENTRY_LINES = {
      competitive signals into recommendations, drafting the campaign brief
      from raw intel, writing copy in the brand voice." */
   /* what it answered: Sally OS: "Tracking competitors was all manual"; "The information was all there, spread across people and formats, and nobody had pulled it together" */
-  "tool/claude": "In Sally Marketing OS, Claude gets the reasoning jobs. It turns competitive signals into recommendations, drafts the campaign brief and writes in the brand voice.",
+  "tool/claude": "In Sally Marketing OS, Claude gets the reasoning jobs. It turns competitive signals into recommendations, drafts the campaign brief and writes in the brand voice. In A.R.C. it reads every photograph.",
   /* DSC: "athletes can paste one URL into the AI they already use, whether
      that's Claude or ChatGPT, and ask it what's on their schedule,
      which trainer fits a goal, or to book Friday at 10am" */
@@ -192,18 +192,15 @@ window.ENTRY_LINES = {
   "tool/playwright": "Faux Reel uses Playwright, which drives a real browser from code.",
   /* Sally OS: "a single-page app in plain HTML and JavaScript on a Python
      server, hosted on Railway. It has no framework and no build step on
-     purpose". A.R.C.: "a Python backend and a Streamlit frontend" */
-  "tool/python": "A.R.C.'s backend runs on Python, and the server behind Sally Marketing OS's portal does too. The portal itself is plain HTML and JavaScript, with no framework and no build step.",
-  "tool/railway": "Sally Marketing OS's portal is hosted on Railway.",
+     purpose". */
+  "tool/python": "The server behind Sally Marketing OS's portal runs on Python. The portal itself is plain HTML and JavaScript, with no framework and no build step.",
+  "tool/railway": "Sally Marketing OS's portal and A.R.C.'s server are both hosted on Railway.",
   /* Faux Reel's own lead: "just stills cut fast enough to look like motion" */
-  "tool/react": "React is part of Faux Reel, where still photographs are cut fast enough to look like motion.",
+  "tool/react": "A.R.C.'s iPhone app is built in React. It's also part of Faux Reel, where still photographs are cut fast enough to look like motion.",
   "tool/sketch": "Jeffrey New York's first online store and the Cosmo Prof refresh both went through Sketch.",
   /* Floor & Decor: "three bathrooms"; "All three rooms use the same
      marble, white oak and classic tile." */
   "tool/sketchup": "All eight interiors projects were modeled in SketchUp, from the Fairview suite to Floor & Decor's three bathrooms.",
-  /* A.R.C.: "A.R.C. runs on a Python backend and a Streamlit frontend,
-     deployed on Vercel." */
-  "tool/streamlit": "A.R.C.'s front end is Streamlit, on a Python backend deployed on Vercel.",
   /* Jeffrey Spring: "shot entirely in the studio"; "foliage doing the work
      of a location". You By Sally: "ten influencers" */
   /* what it answered: Jeffrey spring: "Jeffrey needed a spring campaign that looked like it had been shot on location, on a studio budget" */
@@ -215,14 +212,14 @@ window.ENTRY_LINES = {
      across text and pictures" */
   /* what it answered: Sally OS: "Supabase holds all of it, with pgvector for a single embedding index that covers documents, product photography, and video scenes at once, so one search runs across text and pictures." No problem is stated for pgvector, so the line stays plain */
   "tool/supabase-pgvector": "One search in Sally Marketing OS covers documents, product photography and video scenes. pgvector keeps all of it in a single index on Supabase.",
-  "tool/typescript": "TypeScript is part of Faux Reel, which builds a sizzle reel out of still photographs.",
+  "tool/typescript": "A.R.C. is written in TypeScript, from the iPhone app to the server. It's also part of Faux Reel, which builds a sizzle reel out of still photographs.",
   /* what it answered: his note, 27 Sept: "next.js and vercel being so flexible of a modern hostion application option" */
-  "tool/vercel": "A.R.C. and Dallas Sport Collective both deploy on Vercel. Three of Sally Marketing OS's apps do as well, the asset hub, the associate site and the scoreboard.",
+  "tool/vercel": "Dallas Sport Collective deploys on Vercel. Three of Sally Marketing OS's apps do as well, the asset hub, the associate site and the scoreboard.",
   /* Sally OS: "Gemini loads Sally's internal knowledge base at the start of
      every conversation: the brand guidelines, campaign history, product
      catalogs, regional variations, and performance data." */
   /* what it answered: Sally OS: "Loading Sally's knowledge base takes a million-token context window, which Gemini has"; "Gemini loads Sally's internal knowledge base at the start of every conversation" */
-  "tool/gemini": "Gemini loads Sally's whole knowledge base at the start of every conversation in Sally Marketing OS. The brand guidelines, campaign history, product catalogs and performance data are there before anyone types. A.R.C. reads every photograph with Gemini 2.5 Flash.",
+  "tool/gemini": "Gemini loads Sally's whole knowledge base at the start of every conversation in Sally Marketing OS. The brand guidelines, campaign history, product catalogs and performance data are there before anyone types.",
 
   /* ── FIGURES (drafted 27 Sept). What the number is, where it comes from,
      and a way into the study. Figures that share one sentence in a study

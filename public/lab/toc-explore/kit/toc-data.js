@@ -2897,10 +2897,11 @@ window.TOC = {
   {
    "key": "tool/claude",
    "label": "Claude",
-   "count": 2,
+   "count": 3,
    "studies": [
     "sally-os",
-    "sally-design-system"
+    "sally-design-system",
+    "arc"
    ]
   },
   {
@@ -2968,9 +2969,8 @@ window.TOC = {
   {
    "key": "tool/gemini",
    "label": "Gemini",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "arc",
     "sally-os"
    ]
   },
@@ -3074,10 +3074,9 @@ window.TOC = {
   {
    "key": "tool/openai",
    "label": "OpenAI",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "sally-os",
-    "arc"
+    "sally-os"
    ]
   },
   {
@@ -3140,26 +3139,27 @@ window.TOC = {
   {
    "key": "tool/python",
    "label": "Python",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "arc",
     "sally-os"
    ]
   },
   {
    "key": "tool/railway",
    "label": "Railway",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sally-os"
+    "sally-os",
+    "arc"
    ]
   },
   {
    "key": "tool/react",
    "label": "React",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sizzle"
+    "sizzle",
+    "arc"
    ]
   },
   {
@@ -3195,14 +3195,6 @@ window.TOC = {
    ]
   },
   {
-   "key": "tool/streamlit",
-   "label": "Streamlit",
-   "count": 1,
-   "studies": [
-    "arc"
-   ]
-  },
-  {
    "key": "tool/studio-photography",
    "label": "Studio photography",
    "count": 2,
@@ -3231,17 +3223,17 @@ window.TOC = {
   {
    "key": "tool/typescript",
    "label": "TypeScript",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sizzle"
+    "sizzle",
+    "arc"
    ]
   },
   {
    "key": "tool/vercel",
    "label": "Vercel",
-   "count": 3,
+   "count": 2,
    "studies": [
-    "arc",
     "sally-os",
     "dsc"
    ]
