@@ -2,12 +2,11 @@
    Every shared text style on the homepage, its cards, its shelves and the case study boards reads from here. Change a
    size once, here, and it changes everywhere it is used.
      Headline   the five names on the opened About card
-     Statement  the line a shelf, a card or a case study starts with
+     Statement  the line the cover, a shelf, a card or a case study starts with
      Copy       anything read as a sentence, and the names beside it
      Label      card labels, captions, long lists
      Small      letters in circles, the tightest tile
-   Statement is always Medium. Below it sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word (fitted to its card) and the
-   cover's line (its own 36: at 25 it is hard to read over the film).
+   Statement is always Medium. Below it sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word, fitted to its card.
 
    Who reads it: lab/type-home.css hands the styles to the homepage's parts; study-bento/sb.css (--t1 to --t3) and the
    scripts that fit words to a card there start from the same sizes. The phone keeps its own sizes for now.
