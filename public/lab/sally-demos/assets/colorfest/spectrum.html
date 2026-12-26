@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ColorFest concept — the spectrum</title><style>@font-face{font-family:'Founders Grotesk';src:url('a/64dc4514c85a.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Founders Grotesk';src:url('a/b2299c8ec559.woff2') format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Founders Grotesk';src:url('a/447863e4c6f0.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/db6fdbfb5691.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/618f4fb1762a.woff2') format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/44543a5dfdce.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Founders Grotesk Mono';src:url('a/b80c8e0dfd66.woff2') format('woff2');font-weight:500;font-style:normal}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:'Founders Grotesk',sans-serif;padding:34px 34px 60px;
+     width:max-content;min-width:100%}
+h1.hp-review-t{font-family:'Founders Grotesk Condensed',sans-serif;font-size:34px;line-height:1;color:#140002;
+               font-weight:500}
+.sub{font-family:'Founders Grotesk Mono',monospace;font-size:13px;text-transform:uppercase;
+     color:rgba(20,0,2,.45);margin:8px 0 30px;letter-spacing:.04em}
+.grp{font-family:'Founders Grotesk Condensed',sans-serif;font-size:72px;color:#140002;font-weight:500;
+     margin:0 0 28px;display:flex;align-items:baseline;gap:18px;line-height:1}
+.grp span{font-size:28px;font-family:'Founders Grotesk Mono',monospace;color:rgba(20,0,2,.5)}
+.board{display:flex;align-items:flex-start;gap:64px}
+.chan{flex:0 0 auto;background:#ffffff;border:1px solid rgba(20,0,2,.07);
+      border-radius:32px;padding:38px 40px 46px;box-shadow:0 2px 10px rgba(20,0,2,.04)}
+.asset{background:transparent}
+/* Native size: a homepage is reviewed at the width the site draws it, and the camera zooms. */
+.canvas{box-shadow:0 2px 6px rgba(20,0,2,.06), 0 12px 44px rgba(20,0,2,.13)}
+figcaption{font-family:'Founders Grotesk Mono',monospace;font-size:15px;text-transform:uppercase;
+           color:rgba(20,0,2,.65);margin-bottom:10px;letter-spacing:.03em}
+figcaption b{color:#140002}
+figcaption i.row{font-style:normal;margin-left:.7em;color:rgba(20,0,2,.5)}
+figcaption span{display:block;text-transform:none;font-family:'Founders Grotesk',sans-serif;
+                font-size:14px;color:rgba(20,0,2,.55);margin-top:3px}
+
+.hp{background:#fff;color:#140002;font-family:'Founders Grotesk',sans-serif;display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;font-kerning:normal;overflow:hidden}
+:where(.hp) *{box-sizing:border-box;margin:0;padding:0}
+:where(.hp) img{display:block}
+:where(.hp) p,:where(.hp) h2{font-weight:400;font-size:inherit}
+.hp-chrome{display:block}
+.hp-offer{font-weight:700;color:#dc1e35}
+.hp-red{color:#dc1e35}
+.hp-u{text-decoration:underline}
+.hp-arrow{position:absolute;width:56px;height:56px;border-radius:100px;background:#fff;
+  box-shadow:0 4px 12px -4px rgba(70,70,70,.5);display:block;z-index:2}
+.hp-arrow svg{display:block}
+.hp-dots{display:flex;gap:16px;justify-content:center;align-items:center}
+.hp-dots i{width:12px;height:12px;border-radius:24px;background:#d5d5d5;display:block}
+.hp-dots i.on{background:#909090}
+/* section header: Founders Grotesk Condensed Medium title, Medium underlined link on the same bottom line */
+.hp-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hp-sh-t{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;white-space:nowrap}
+.hp-sh-l{font-weight:500;color:#140002;text-decoration:underline;white-space:nowrap}
+.hp-sh-l.hp-plain{text-decoration:none}
+/* value props (0:1937) */
+.hp-vps-track{display:flex}
+.hp-vp{flex:none;height:56px;background:#f4f4f4;border-radius:7.65px;padding:12px;display:flex;gap:12px;overflow:hidden}
+.hp-vp-icon{width:32px;height:32px;flex:none}
+.hp-vp-t{display:flex;flex-direction:column;min-width:0}
+.hp-vp-1{font-weight:500;font-size:14px;line-height:16px;color:#000;white-space:nowrap}
+.hp-vp-2{font-size:14px;line-height:16px;color:#000;white-space:nowrap}
+/* billboard card (0:1939) */
+.hp-card{flex:none;border-radius:7.65px;overflow:hidden;display:flex;flex-direction:column;background:#fff0e0}
+.hp-card-pic{flex:none;overflow:hidden;background:#f4f4f4}
+.hp-card-pic img{width:100%;height:100%;object-fit:cover}
+.hp-panel{flex:1;background:#fff0e0;padding:19.14px;display:flex;flex-direction:column;gap:9.57px;min-height:0}
+.hp-copy{display:flex;flex-direction:column;gap:4px}
+.hp-eb{font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;line-height:20px;text-transform:uppercase;color:#dc1e35}
+.hp-hs{display:flex;flex-direction:column;gap:4px}
+.hp-hl{font-family:'Founders Grotesk Condensed';font-weight:400;font-size:32px;line-height:32px;color:#140002}
+.hp-sub{font-size:16px;line-height:20px;color:#140002}
+.hp-cta-row{flex:1;display:flex;align-items:flex-end;min-height:20px}
+.hp-cta{font-weight:500;font-size:16px;line-height:20px;text-decoration:underline;color:#140002;white-space:nowrap}
+/* deal tile (0:1977) */
+.hp-deal{flex:none;display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.hp-deal-pic{background:#fff;border-radius:8px;overflow:hidden}
+.hp-deal-pic img{width:100%;height:100%;object-fit:cover}
+.hp-deal-t{font-weight:500;color:#000;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+/* product card (PDP / Carousel / Item Card) */
+.hp-pc{flex:none;display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.hp-pc-well{position:relative;background:#f5f5f5;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hp-pc-pic{width:100%;height:100%;object-fit:cover}
+.hp-ph{position:absolute;inset:0;background:#e6e6e6;display:flex;align-items:center;justify-content:center}
+/* the empty-picture icon scales with its well: 51px on 219.2, 56 on 239.25, 38 on 165.5 (measured) */
+.hp-ph-icon{width:23.4%;height:auto}
+.hp-badge{position:absolute;background:#9e4841;border-radius:4px;padding:4px 8px;font-family:'Founders Grotesk Mono';
+  font-weight:500;font-size:12px;line-height:12px;text-transform:uppercase;color:#fff}
+.hp-pc-info{display:flex;flex-direction:column;gap:8px}
+.hp-pc-eb{font-family:'Founders Grotesk Mono';font-weight:500;text-transform:uppercase;color:#6d6d6d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-pc-name{font-weight:500;color:#140002;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.hp-pc-name.hp-cut{white-space:nowrap}  /* fit_name set the lines; the ellipsis's empty edge may hang over */
+.hp-pc-desc{color:#464646;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-pc-price{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-rating{display:flex;align-items:center;gap:4px}
+.hp-rating svg{display:block;flex:none}
+.hp-rating svg+svg{margin-left:-4px}
+.hp-rc{color:#140002}
+.hp-pc-promo{height:28px;display:flex;align-items:center;font-weight:500;color:#dc1e35;white-space:nowrap}
+.hp-btn{align-self:flex-start;height:48px;display:inline-flex;align-items:center;padding:8px 24px;border:1px solid #140002;
+  border-radius:8px;font-weight:500;color:#140002;white-space:nowrap}
+/* category tile (0:2064) */
+.hp-cat{flex:none;display:flex;flex-direction:column}
+.hp-cat-pic{border-radius:7.65px;overflow:hidden;background:#d9d9d9}
+.hp-cat-pic img{width:100%;height:100%;object-fit:cover}
+.hp-cat-t{font-weight:500;color:#140002;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* spotlight (0:2090) */
+.hp-spot{position:relative;background:#fff0e0;display:flex;flex-direction:column}
+.hp-spot-stripe{position:absolute;left:0;top:0;width:100%;height:12px;display:block;overflow:hidden}
+.hp-spot-badge{display:block;overflow:hidden}
+/* an empty badge stays in the markup (the editor's panel can still fill it) but takes no room */
+.hp-spot-badge.hp-empty{display:none}
+/* the stripe and badge pictures fill the span the editor picks; a badge is a logo, so it is never cropped */
+.hp-spot-stripe img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-spot-badge img{display:block;width:100%;height:100%;object-fit:contain}
+.hp-spot-t{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-spot-s{color:#140002}
+.hp-spot-rows{display:flex;flex-direction:column;gap:40px}
+.hp-spot-row{position:relative}
+.hp-spot-clip{overflow:hidden}
+.hp-spot-track{display:flex;gap:24px}
+.hp-brand{flex:none;display:flex;flex-direction:column;gap:16px}
+.hp-brand-pic{border-radius:8px;overflow:hidden;background:#e6e6e6}
+.hp-brand-pic img{width:100%;height:100%;object-fit:cover}
+.hp-brand-t{font-weight:500;font-size:23px;line-height:28px;color:#140002}
+/* More to love (0:2167) */
+.hp-mtl{flex:none;display:flex;border-radius:7.65px;overflow:hidden;background:#fff0e0}
+.hp-mtl-pic{flex:none;overflow:hidden}
+.hp-mtl-pic img{width:100%;height:100%;object-fit:cover}
+.hp-mtl-panel{flex:1;padding:19.14px;display:flex;flex-direction:column;gap:8px}
+/* measured from the render: the title sits 6px below the panel padding, the body 8px under the title */
+.hp-mtl-t{font-weight:500;font-size:20px;line-height:24px;color:#140002;margin-top:6px}
+.hp-mtl-b{font-size:12px;line-height:16px;color:#140002}
+.hp-mtl-cta{font-weight:500;text-decoration:underline;color:#140002;white-space:nowrap}
+
+.hp-d{width:1320px;gap:40px}
+.hp-d .hp-top{width:1216px;margin-left:52px;display:flex;flex-direction:column;gap:12px}
+.hp-d .hp-vps-track{gap:24px}
+.hp-d .hp-vp{width:389.33px}
+.hp-d .hp-vp-t{width:321.33px}
+.hp-d .hp-bb{display:flex;gap:24px;width:1216px;overflow:hidden}
+/* the design's 472, as a MINIMUM: copy that runs long grows every card in the row together instead of
+   pushing the link onto the card's edge (fit_report says when, so the words can be cut to fit) */
+.hp-d .hp-card{width:389.33px;min-height:472px}
+.hp-d .hp-card-pic{height:324px}
+.hp-d .hp-sh-t{font-size:41px;line-height:44px}
+.hp-d .hp-sh-l{font-size:18px;line-height:20px}
+/* deals (0:1969): 1320 band, padding 40/64, 32 between header, row and dots */
+.hp-d .hp-deals{background:#fff0e0;padding:40px 64px;display:flex;flex-direction:column;gap:32px}
+.hp-d .hp-deals-track{display:flex;gap:24px;overflow:hidden}
+.hp-d .hp-deal{width:280px;height:352px}
+.hp-d .hp-deal-pic{height:280px}
+.hp-d .hp-deal-t{font-size:23px;line-height:28px;-webkit-line-clamp:2}
+/* new arrivals (0:2015): the 1216 frame at x=52, header then cards 12 apart */
+.hp-d .hp-na{position:relative;width:1216px;margin-left:52px;display:flex;flex-direction:column;gap:12px}
+.hp-d .hp-na .hp-sh-l{font-size:16px}
+/* product carousel (0:2055): padding 0/64/16/64, 32 apart, 219.2px cards 24 apart */
+.hp-d .hp-prod{padding:0 64px 16px;display:flex;flex-direction:column;gap:32px;overflow:hidden}
+.hp-d .hp-prod-row{position:relative}
+.hp-d .hp-prod-track{display:flex;gap:24px;overflow:hidden}
+.hp-d .hp-badge{left:9px;top:11px}
+.hp-d .hp-pc-eb{font-size:16px;line-height:20px}
+.hp-d .hp-pc-desc{font-size:18px;line-height:20px}
+.hp-d .hp-pc-price{font-size:32px;line-height:36px}
+.hp-d .hp-rating{height:20px}
+.hp-d .hp-rc{font-size:18px;line-height:20px}
+.hp-d .hp-pc-promo{font-size:14px;line-height:16px}
+.hp-d .hp-btn{font-size:23px;line-height:28px}
+/* categories (0:2056): header at (64,40), tiles at (62.5,116) 223 wide 20 apart, dots at y=401 */
+.hp-d .hp-cats{height:453px;padding-top:40px;display:flex;flex-direction:column}
+.hp-d .hp-cats .hp-sh{margin:0 64px}
+.hp-d .hp-cats-track{display:flex;gap:20px;width:1195px;margin:32px 0 0 62.5px;overflow:hidden}
+.hp-d .hp-cat{width:223px;gap:17px}
+.hp-d .hp-cat-pic{height:223px}
+.hp-d .hp-cat-t{font-size:18px;line-height:20px}
+.hp-d .hp-cats .hp-dots{margin-top:25px}
+/* spotlight (0:2090): padding 80/64/40/64, 80 between header and rows; 1192 rows of 453.33, 40 apart */
+.hp-d .hp-spot{padding:80px 64px 40px;gap:80px}
+.hp-d .hp-spot-h{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.hp-d .hp-spot-badge{width:102px;height:103px}
+.hp-d .hp-spot-t{font-size:41px;line-height:44px}
+.hp-d .hp-spot-s{font-size:18px;line-height:20px}
+.hp-d .hp-spot-row{width:1192px;height:453.33px}
+.hp-d .hp-brand{width:381.33px}
+.hp-d .hp-brand-pic{height:381.33px}
+.hp-d .hp-pc-compact .hp-pc-info{height:128px}
+/* More to love (0:2160): padding 40/64, header and cards 32 apart, 381.33 x 200 cards 24 apart */
+.hp-d .hp-more{padding:40px 64px;display:flex;flex-direction:column;gap:32px}
+.hp-d .hp-more-track{display:flex;gap:24px}
+.hp-d .hp-mtl{width:381.33px;min-height:200px}
+.hp-d .hp-mtl-pic{width:190.67px}
+.hp-d .hp-mtl-cta{font-size:18px;line-height:20px}
+
+.hp-m{width:400px;gap:40px}
+.hp-m .hp-top{display:flex;flex-direction:column;gap:20px}
+.hp-m .hp-vps{overflow:hidden}
+.hp-m .hp-vps-track{gap:12px;padding-left:10px}
+.hp-m .hp-vp{width:268.67px}
+.hp-m .hp-vp-t{width:200.67px}
+.hp-m .hp-card{width:380px;min-height:460px}
+.hp-m .hp-card-pic{height:312px}
+.hp-m .hp-snap{display:flex;gap:20px;padding:0 10px;overflow:hidden}
+.hp-m .hp-mhero{display:flex;flex-direction:column;gap:20px;min-height:496px}
+.hp-m .hp-mdots{display:flex;gap:15px;justify-content:center}
+.hp-m .hp-mdots i{width:15px;height:15px;border-radius:15px;background:#d5d5d5;display:block}
+.hp-m .hp-mdots i.on{background:#909090}
+.hp-m .hp-sh{padding:0 12px}
+.hp-m .hp-sh-t{font-size:32px;line-height:36px}
+.hp-m .hp-sh-l{font-size:16px;line-height:20px}
+.hp-m .hp-msb{height:6px;position:relative}
+.hp-m .hp-msb i{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:#b1b1b1}
+/* deals (Fresh Deals Carousel, mobile): padding 40/0/40/0, 166px tiles 12 apart from x=12, a 100px thumb */
+.hp-m .hp-deals{background:#fff0e0;padding:40px 0;display:flex;flex-direction:column;gap:20px}
+.hp-m .hp-deals-track{display:flex;gap:12px;padding-left:12px;overflow:hidden}
+.hp-m .hp-deal{width:166px;height:254px}
+.hp-m .hp-deal-pic{height:166px}
+.hp-m .hp-deal-t{font-size:20px;line-height:24px;-webkit-line-clamp:3;min-height:48px}
+.hp-m .hp-msb-deals{margin:-4px 0 0 12px;width:100px}
+.hp-m .hp-msb-deals i{width:100px}
+/* new arrivals (M - Billboard Hero Section): padding 40/0/20/0, header, card, dots 20 apart */
+.hp-m .hp-na{padding:40px 0 20px;display:flex;flex-direction:column;gap:20px}
+/* product carousel (mobile): 368 inner column, 165.5px cards 12 apart, header/row/bar 16 apart */
+.hp-m .hp-prod{padding:0 16px}
+.hp-m .hp-prod-in{display:flex;flex-direction:column;gap:16px}
+.hp-m .hp-prod .hp-sh{padding:0}
+.hp-m .hp-prod-track{display:flex;gap:12px;overflow:hidden}
+.hp-m .hp-badge{left:7px;top:9px}
+.hp-m .hp-pc-eb{font-size:14px;line-height:20px}
+.hp-m .hp-pc-desc{font-size:14px;line-height:16px}
+.hp-m .hp-pc-price{font-size:26px;line-height:28px}
+.hp-m .hp-rating{height:20px}
+.hp-m .hp-rc{font-size:16px;line-height:20px}
+.hp-m .hp-pc-promo{font-size:12px;line-height:16px}
+.hp-m .hp-btn{font-size:20px;line-height:24px}
+.hp-m .hp-msb-prod{width:368px;height:6px}
+.hp-m .hp-msb-prod i{width:100px}
+/* categories (mobile): padding-left 12, 179px tiles 12 apart, an 80px thumb on a 388 track */
+.hp-m .hp-cats{padding-left:12px;display:flex;flex-direction:column;gap:16px}
+.hp-m .hp-cats .hp-sh{padding:0 16px 0 0}
+.hp-m .hp-cats-track{display:flex;gap:12px;overflow:hidden}
+.hp-m .hp-cat{width:179px;gap:8px}
+.hp-m .hp-cat-pic{height:179px}
+.hp-m .hp-cat-t{font-size:16px;line-height:20px}
+.hp-m .hp-msb-cat{width:388px;height:4px}
+.hp-m .hp-msb-cat i{width:80px}
+/* spotlight (mobile, measured): padding 60/12/40/12, 40 apart; badge beside a two-line title */
+.hp-m .hp-spot{padding:60px 12px 40px;gap:40px}
+.hp-m .hp-spot-h{display:flex;flex-direction:column;gap:12px}
+.hp-m .hp-spot-hr{display:flex;align-items:center;gap:12px}
+.hp-m .hp-spot-badge{width:72px;height:72px;flex:none}
+.hp-m .hp-spot-t{font-size:32px;line-height:36px}
+.hp-m .hp-spot-s{font-size:16px;line-height:20px}
+/* the brand rows run to the frame's right edge, past the section's 12px padding (measured) */
+.hp-m .hp-spot-rows{margin-right:-12px}
+.hp-m .hp-spot-row{height:453px}
+.hp-m .hp-brand{width:319px}
+.hp-m .hp-brand-pic{height:319px}
+.hp-m .hp-pc-compact .hp-badge{left:9px;top:11px}
+.hp-m .hp-pc-compact .hp-pc-eb{font-size:16px;line-height:20px}
+.hp-m .hp-pc-compact .hp-pc-price{font-size:32px;line-height:36px}
+.hp-m .hp-pc-compact .hp-rc{font-size:18px;line-height:20px}
+.hp-m .hp-pc-compact .hp-btn{font-size:23px;line-height:28px}
+.hp-m .hp-pc-compact .hp-pc-info{height:128px}
+/* More to love (mobile, measured): header, then 380 x 200 cards 24 apart from x=10 */
+.hp-m .hp-more{display:flex;flex-direction:column;gap:20px;padding-bottom:20px}
+.hp-m .hp-more-track{display:flex;flex-direction:column;gap:24px;padding-left:10px}
+.hp-m .hp-mtl{width:380px;min-height:200px}
+.hp-m .hp-mtl-pic{width:190px}
+.hp-m .hp-mtl-cta{font-size:16px;line-height:20px}
+.hp-m .hp-mtl-panel{padding-bottom:15.14px}
+.hp-d .hp-pc{width:219.2px}
+.hp-d .hp-pc .hp-pc-well{height:219.2px}
+.hp-d .hp-pc .hp-pc-name{font-size:23px;line-height:28px;height:60px;-webkit-line-clamp:2}
+.hp-d .hp-pc-compact{width:239.25px}
+.hp-d .hp-pc-compact .hp-pc-well{height:239.25px}
+.hp-d .hp-pc-compact .hp-pc-name{font-size:23px;line-height:28px;height:28px;-webkit-line-clamp:1}
+.hp-m .hp-pc{width:165.5px}
+.hp-m .hp-pc .hp-pc-well{height:165.5px}
+.hp-m .hp-pc .hp-pc-name{font-size:20px;line-height:24px;height:76px;-webkit-line-clamp:3}
+.hp-m .hp-pc-compact{width:239.25px}
+.hp-m .hp-pc-compact .hp-pc-well{height:239.25px}
+.hp-m .hp-pc-compact .hp-pc-name{font-size:23px;line-height:28px;height:28px;-webkit-line-clamp:1}
+
+.hp-cf{position:relative}
+.hp-pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;
+  font-weight:500;font-size:16px;line-height:20px;white-space:nowrap}
+.hp-pill-light{background:#fff;color:#140002}
+.hp-pill-ink{background:#140002;color:#fff}
+.hp-pill-soft{background:#fff0e0;color:#140002}
+.hp-pill-glass{background:rgba(24,14,44,.42);color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.hp-pill-sm{height:40px;padding:0 18px;font-size:15px}
+.hp-cf-pills{display:flex;flex-wrap:wrap;gap:10px}
+.hp-cf-eb{font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;line-height:16px;letter-spacing:.09em;
+  text-transform:uppercase}
+.hp-cf-title{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-cf-cap{font-size:13px;line-height:18px;color:#7a6a6c}
+.hp-cf-tag{font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:#7a6a6c}
+.hp-grey{color:#7a6a6c}
+.hp-poster{display:grid;overflow:hidden}
+.hp-poster-pic{overflow:hidden;background:#eee9e7}
+.hp-poster-pic img{width:100%;height:100%;object-fit:cover}
+.hp-poster-card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  justify-content:space-between;color:#fff;background:#84A2CF}
+.hp-confetti{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.hp-ph-top{display:flex;justify-content:space-between;gap:12px;font-family:'Founders Grotesk Mono';font-weight:500;
+  font-size:12px;line-height:16px;letter-spacing:.09em;text-transform:uppercase;
+  text-shadow:0 1px 10px rgba(20,10,40,.75),0 0 2px rgba(20,10,40,.5)}
+.hp-ph-hl{font-family:'Founders Grotesk Condensed';font-weight:500;color:#fff;
+  text-shadow:0 2px 18px rgba(20,10,40,.5),0 1px 3px rgba(20,10,40,.35)}
+.hp-ph-deck{font-weight:500;color:#fff;text-shadow:0 1px 10px rgba(20,10,40,.75),0 0 2px rgba(20,10,40,.5)}
+.hp-lineup{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hp-lu-labels{display:flex;justify-content:center;font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;
+  line-height:16px;letter-spacing:.09em;text-transform:uppercase;color:#140002}
+.hp-lu-names{display:flex;flex-wrap:wrap;justify-content:center}
+.hp-lu-pill{display:inline-flex;align-items:center;border-radius:999px;color:#fff;font-family:'Founders Grotesk Condensed';
+  font-weight:500;white-space:nowrap}
+.hp-lu-note{color:#7a6a6c}
+.hp-cf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hp-ss-grid{display:grid}
+.hp-ss-code{background:#fff0e0;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between}
+.hp-ss-q{font-family:'Founders Grotesk Condensed';font-weight:700;color:rgba(20,0,2,.14)}
+.hp-ss-ct{font-weight:500;color:#140002}
+.hp-ss-cb{color:#7a6a6c}
+.hp-ss-steps{display:flex;flex-direction:column}
+.hp-ss-step{background:#fff0e0;border-radius:24px;display:flex;flex-direction:column}
+.hp-ss-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hp-ss-hd b{font-weight:500;color:#140002}
+.hp-ss-ramp,.hp-ss-tones{display:flex}
+.hp-ss-ramp i,.hp-ss-tones i{flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:10px;
+  font-style:normal}
+.hp-ss-ramp b{font-weight:500;color:rgba(255,255,255,.82)}
+.hp-ss-ramp b.hp-lt{color:rgba(20,0,2,.6)}
+.hp-ss-tones b{font-weight:500;color:#140002}
+.hp-ss-tones small{color:rgba(20,0,2,.7)}
+.hp-ss-key{display:flex;justify-content:space-between;font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;
+  letter-spacing:.09em;text-transform:uppercase;color:#7a6a6c}
+.hp-wait{opacity:.55}
+.hp-ss-match{background:#fff0e0;border-radius:24px;display:flex;flex-direction:column}
+.hp-ss-note{font-weight:500;color:#140002}
+.hp-ss-items{display:grid}
+.hp-ss-item{background:#fff;border-radius:14px;display:flex;align-items:center;gap:12px;color:#140002}
+.hp-ss-item i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(20,0,2,.35);flex:none}
+.hp-ss-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hp-colorist{display:grid}
+.hp-co-pic{position:relative;overflow:hidden;border-radius:24px;background:#eee9e7}
+.hp-co-pic img{width:100%;height:100%;object-fit:cover}
+.hp-co-chat{position:absolute;background:#fff;border-radius:18px;box-shadow:0 12px 32px rgba(20,0,2,.18);display:flex;
+  flex-direction:column;gap:10px}
+.hp-co-who{display:flex;align-items:center;gap:10px;font-size:14px;line-height:18px;color:#140002}
+.hp-co-who i{width:30px;height:30px;border-radius:50%;background:#dc1e35;color:#fff;font-style:normal;font-weight:500;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.hp-co-who>span{flex:1;min-width:0}
+.hp-co-who b{font-weight:500}
+.hp-co-who em{font-style:normal;font-size:12px;color:#1a7f4b}
+.hp-co-bubble{background:#fff0e0;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;line-height:19px;
+  color:#140002}
+.hp-co-card{background:#fff0e0;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between}
+.hp-live:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#1a9e5c;
+  margin-right:8px;vertical-align:1px}
+.hp-co-body{color:#4a2028}
+.hp-co-facts{display:grid}
+.hp-co-k{display:block;font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-co-v{display:block;color:#7a6a6c}
+.hp-ofp{display:grid}
+.hp-of-band{background:#dc1e35;color:#fff;border-radius:24px;display:grid;align-items:end}
+.hp-of-band .hp-cf-title{color:#fff}
+.hp-of-upto{display:block;font-weight:500}
+.hp-of-big{font-family:'Founders Grotesk Condensed';font-weight:700;color:#fff;white-space:nowrap}
+.hp-of-sub{font-family:'Founders Grotesk Condensed';font-weight:500}
+.hp-of-body{color:rgba(255,255,255,.88)}
+.hp-of-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hp-of-pic{overflow:hidden;border-radius:24px;background:#eee9e7}
+.hp-of-pic img{width:100%;height:100%;object-fit:cover}
+.hp-perks{display:grid}
+.hp-pk{position:relative;background:#fff0e0;border-radius:18px}
+.hp-pk-w{font-family:'Founders Grotesk Condensed';font-weight:500;color:#dc1e35;white-space:nowrap}
+.hp-pk-say{position:absolute;color:#4a2028}
+.hp-pk-say b{display:block;font-weight:500;color:#140002}
+.hp-pk-say span{display:block}
+@keyframes hp-cf-pop{0%{transform:scale(0.000)}8.33%{transform:scale(0.309)}16.67%{transform:scale(0.538)}25%{transform:scale(0.695)}33.33%{transform:scale(0.800)}41.67%{transform:scale(0.872)}50%{transform:scale(0.921)}58.33%{transform:scale(0.955)}66.67%{transform:scale(0.977)}75%{transform:scale(0.990)}83.33%{transform:scale(0.997)}91.67%{transform:scale(1.000)}100%{transform:scale(1.000)}}
+.hp-confetti circle{transform-box:fill-box;transform-origin:center;animation:hp-cf-pop 380ms linear both}
+@media (prefers-reduced-motion:reduce){.hp-confetti circle{animation:none}}
+
+.hp-d.hp-cfp{gap:72px}
+.hp-d .hp-cf{width:1192px;margin-left:64px}
+.hp-d .hp-poster{grid-template-columns:618.5px 573.5px;height:760px}
+.hp-d .hp-poster-pic{border-radius:24px 0 0 24px}
+.hp-d .hp-poster-card{border-radius:0 24px 24px 0;padding:48px}
+.hp-d .hp-ph-hl{font-size:104px;line-height:94px}
+.hp-d .hp-ph-deck{font-size:22px;line-height:30px;margin-top:22px;max-width:30ch}
+.hp-d .hp-poster .hp-cf-pills{margin-top:32px}
+.hp-d .hp-lu-labels{gap:28px}
+.hp-d .hp-lu-names{gap:12px;margin-top:24px;max-width:1100px}
+.hp-d .hp-lu-pill{height:64px;padding:0 30px;font-size:32px;line-height:36px}
+.hp-d .hp-lu-note{font-size:20px;line-height:28px;margin-top:28px;max-width:46ch}
+.hp-d .hp-cf-head{margin-bottom:32px}
+.hp-d .hp-cf-title{font-size:60px;line-height:60px}
+.hp-d .hp-cf-eb+.hp-cf-title{margin-top:12px}
+.hp-d .hp-ss-grid{grid-template-columns:380px 1fr;gap:20px}
+.hp-d .hp-ss-code{padding:32px;min-height:404px}
+.hp-d .hp-ss-q{font-size:200px;line-height:160px}
+.hp-d .hp-ss-ct{font-size:24px;line-height:28px}
+.hp-d .hp-ss-cb{font-size:16px;line-height:22px;margin-top:6px}
+.hp-d .hp-ss-steps{gap:20px}
+.hp-d .hp-ss-step{padding:24px;gap:16px}
+.hp-d .hp-ss-hd b{font-size:19px;line-height:24px}
+.hp-d .hp-ss-ramp,.hp-d .hp-ss-tones{gap:8px}
+.hp-d .hp-ss-ramp i{height:72px;padding:8px 10px}
+.hp-d .hp-ss-tones i{height:84px;padding:10px 12px}
+.hp-d .hp-ss-ramp b{font-size:14px;line-height:16px}
+.hp-d .hp-ss-tones b{font-size:22px;line-height:24px}
+.hp-d .hp-ss-tones small{font-size:13px;line-height:16px}
+.hp-d .hp-ss-match{margin-top:20px;padding:28px;gap:18px}
+.hp-d .hp-ss-note{font-size:19px;line-height:24px}
+.hp-d .hp-ss-items{grid-template-columns:repeat(3,1fr);gap:12px}
+.hp-d .hp-ss-item{padding:16px 18px;font-size:16px;line-height:20px}
+.hp-d .hp-colorist{grid-template-columns:1fr 1fr;gap:20px;height:640px}
+.hp-d .hp-co-chat{left:24px;bottom:24px;width:320px;padding:14px}
+.hp-d .hp-co-card{padding:56px}
+.hp-d .hp-co-card .hp-cf-title{font-size:64px;line-height:62px;margin-top:20px}
+.hp-d .hp-co-body{font-size:18px;line-height:27px;margin-top:18px;max-width:42ch}
+.hp-d .hp-co-facts{grid-template-columns:repeat(3,1fr);gap:24px}
+.hp-d .hp-co-k{font-size:48px;line-height:46px}
+.hp-d .hp-co-v{font-size:14.5px;line-height:20px;margin-top:8px}
+.hp-d .hp-colorist .hp-ss-cta{margin-top:32px}
+.hp-d .hp-ofp{grid-template-columns:2fr 1fr;gap:20px;min-height:480px}
+.hp-d .hp-of-band{grid-template-columns:auto minmax(0,1fr);gap:48px;padding:64px 56px}
+.hp-d .hp-of-upto{font-size:22px;line-height:26px;margin-bottom:6px}
+.hp-d .hp-of-big{font-size:200px;line-height:160px}
+.hp-d .hp-of-sub{font-size:28px;line-height:32px;margin-top:14px}
+.hp-d .hp-of-copy .hp-cf-title{font-size:52px;line-height:52px;margin-top:14px}
+.hp-d .hp-of-body{font-size:17px;line-height:26px;margin-top:16px}
+.hp-d .hp-of-copy .hp-pill{margin-top:28px}
+.hp-d .hp-perks{grid-template-columns:repeat(3,1fr);gap:20px}
+.hp-d .hp-pk{height:240px;padding:26px}
+.hp-d .hp-pk-w{font-size:76px;line-height:68px}
+.hp-d .hp-pk-say{left:26px;right:26px;bottom:24px;font-size:15px;line-height:21px}
+.hp-d .hp-pk-say b{font-size:18px;line-height:23px}
+
+.hp-m.hp-cfp{gap:48px}
+.hp-m .hp-cf{width:368px;margin-left:16px}
+.hp-m .hp-pill{height:44px;padding:0 20px;font-size:15px}
+.hp-m .hp-poster{grid-template-columns:1fr}
+.hp-m .hp-poster-pic{height:460px;border-radius:24px 24px 0 0}
+.hp-m .hp-poster-card{border-radius:0 0 24px 24px;padding:26px 22px;min-height:440px}
+.hp-m .hp-ph-hl{font-size:60px;line-height:54px}
+.hp-m .hp-ph-deck{font-size:18px;line-height:25px;margin-top:16px}
+.hp-m .hp-poster .hp-cf-pills{margin-top:22px}
+.hp-m .hp-lu-labels{flex-direction:column;gap:4px}
+.hp-m .hp-lu-names{gap:8px;margin-top:18px}
+.hp-m .hp-lu-pill{height:46px;padding:0 18px;font-size:23px;line-height:26px}
+.hp-m .hp-lu-note{font-size:16px;line-height:22px;margin-top:20px}
+.hp-m .hp-cf-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:22px}
+.hp-m .hp-cf-title{font-size:42px;line-height:42px}
+.hp-m .hp-cf-eb+.hp-cf-title{margin-top:10px}
+.hp-m .hp-ss-grid{grid-template-columns:1fr;gap:12px}
+.hp-m .hp-ss-code{padding:22px;min-height:220px}
+.hp-m .hp-ss-q{font-size:120px;line-height:100px}
+.hp-m .hp-ss-ct{font-size:20px;line-height:24px}
+.hp-m .hp-ss-cb{font-size:15px;line-height:20px;margin-top:4px}
+.hp-m .hp-ss-steps{gap:12px}
+.hp-m .hp-ss-step{padding:18px;gap:12px}
+.hp-m .hp-ss-hd b{font-size:17px;line-height:22px}
+.hp-m .hp-ss-ramp,.hp-m .hp-ss-tones{gap:4px}
+.hp-m .hp-ss-ramp i{height:52px;padding:6px 4px;border-radius:8px;text-align:center}
+.hp-m .hp-ss-tones i{height:64px;padding:8px 6px;border-radius:8px}
+.hp-m .hp-ss-ramp b{font-size:12px;line-height:14px}
+.hp-m .hp-ss-tones b{font-size:18px;line-height:20px}
+.hp-m .hp-ss-tones small{font-size:11px;line-height:14px}
+.hp-m .hp-ss-match{margin-top:12px;padding:20px;gap:14px}
+.hp-m .hp-ss-note{font-size:17px;line-height:22px}
+.hp-m .hp-ss-items{grid-template-columns:1fr;gap:8px}
+.hp-m .hp-ss-item{padding:12px 14px;font-size:15px;line-height:19px}
+.hp-m .hp-colorist{grid-template-columns:1fr;gap:12px}
+.hp-m .hp-co-pic{height:460px}
+.hp-m .hp-co-chat{left:14px;right:14px;bottom:14px;padding:12px}
+.hp-m .hp-co-card{padding:30px 22px;gap:28px}
+.hp-m .hp-co-card .hp-cf-title{font-size:44px;line-height:44px;margin-top:14px}
+.hp-m .hp-co-body{font-size:16px;line-height:24px;margin-top:14px}
+.hp-m .hp-co-facts{grid-template-columns:1fr;gap:16px}
+.hp-m .hp-co-k{font-size:40px;line-height:38px}
+.hp-m .hp-co-v{font-size:14px;line-height:19px;margin-top:4px}
+.hp-m .hp-colorist .hp-ss-cta{margin-top:24px}
+.hp-m .hp-ofp{grid-template-columns:1fr;gap:12px}
+.hp-m .hp-of-band{grid-template-columns:1fr;gap:28px;padding:40px 24px}
+.hp-m .hp-of-upto{font-size:18px;line-height:22px;margin-bottom:4px}
+.hp-m .hp-of-big{font-size:132px;line-height:108px}
+.hp-m .hp-of-sub{font-size:24px;line-height:28px;margin-top:10px}
+.hp-m .hp-of-copy .hp-cf-title{font-size:40px;line-height:40px;margin-top:12px}
+.hp-m .hp-of-body{font-size:16px;line-height:24px;margin-top:12px}
+.hp-m .hp-of-copy .hp-pill{margin-top:22px}
+.hp-m .hp-of-pic{height:460px}
+.hp-m .hp-perks{grid-template-columns:1fr;gap:12px}
+.hp-m .hp-pk{height:200px;padding:22px}
+.hp-m .hp-pk-w{font-size:64px;line-height:58px}
+.hp-m .hp-pk-say{left:22px;right:22px;bottom:20px;font-size:15px;line-height:20px}
+.hp-m .hp-pk-say b{font-size:17px;line-height:22px}
+@keyframes hp-mo-push{from{scale:1.12}to{scale:1}}
+@keyframes hp-mo-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.hp-mo-still .hp-confetti circle,.hp-mo-rise .hp-confetti circle,.hp-mo-push_in .hp-confetti circle{animation:none}
+.hp-mo-rise .hp-card:nth-child(1),.hp-mo-push_in .hp-card:nth-child(1),.hp-mo-full .hp-card:nth-child(1){--hp-d:0ms}
+.hp-mo-rise .hp-card:nth-child(2),.hp-mo-push_in .hp-card:nth-child(2),.hp-mo-full .hp-card:nth-child(2){--hp-d:140ms}
+.hp-mo-rise .hp-card:nth-child(3),.hp-mo-push_in .hp-card:nth-child(3),.hp-mo-full .hp-card:nth-child(3){--hp-d:280ms}
+.hp-mo-rise .hp-card:nth-child(4),.hp-mo-push_in .hp-card:nth-child(4),.hp-mo-full .hp-card:nth-child(4){--hp-d:420ms}
+.hp-mo-rise .hp-card:nth-child(5),.hp-mo-push_in .hp-card:nth-child(5),.hp-mo-full .hp-card:nth-child(5){--hp-d:560ms}
+.hp-mo-rise .hp-card:nth-child(6),.hp-mo-push_in .hp-card:nth-child(6),.hp-mo-full .hp-card:nth-child(6){--hp-d:700ms}
+.hp-mo-push_in .hp-poster-pic img,.hp-mo-push_in .hp-card-pic img,.hp-mo-full .hp-poster-pic img,.hp-mo-full .hp-card-pic img{animation:hp-mo-push 1600ms cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--hp-d,0ms)}
+.hp-mo-rise .hp-ph-top,.hp-mo-rise .hp-card .hp-eb{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 0ms)}
+.hp-mo-rise .hp-ph-hl,.hp-mo-rise .hp-card .hp-hl{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 110ms)}
+.hp-mo-rise .hp-ph-deck,.hp-mo-rise .hp-card .hp-sub{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 220ms)}
+.hp-mo-rise .hp-cf-pills,.hp-mo-rise .hp-card .hp-cta-row{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 330ms)}
+.hp-mo-full .hp-ph-top,.hp-mo-full .hp-card .hp-eb{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 600ms)}
+.hp-mo-full .hp-ph-hl,.hp-mo-full .hp-card .hp-hl{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 710ms)}
+.hp-mo-full .hp-ph-deck,.hp-mo-full .hp-card .hp-sub{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 820ms)}
+.hp-mo-full .hp-cf-pills,.hp-mo-full .hp-card .hp-cta-row{animation:hp-mo-rise 700ms cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--hp-d,0ms) + 930ms)}
+@media (prefers-reduced-motion:reduce){[class*=" hp-mo-"] *{animation:none!important}}
+
+.hp-custom{position:relative;display:block}
+@media (prefers-reduced-motion:reduce){.hp-custom,.hp-custom *{animation:none!important;transition:none!important}}
+</style></head><body><h1 class="hp-review-t" style="display: none !important;">ColorFest concept — the spectrum</h1><div class="sub" style="display: none !important;">Homepage · 8 modules</div><div class="board"><section class="chan"><h2 class="grp">Desktop <span>1320</span></h2><figure class="asset" data-asset-type="Homepage desktop" data-request-id="desktop" style="--nw:1320"><figcaption><b>Homepage desktop</b><span>1320 px wide</span></figcaption><div class="canvas"><div class="hp hp-d hp-cfp"><img class="hp-chrome" src="a/70ae2e543f3f.webp" alt=""><section class="hp-custom hp-custom-0" data-module="custom" data-custom-label="Spectrum hero — shifting headline, drifting photos, shade ticker"><style>@keyframes cf-hue-hpcustom0{ to { background-position:300% 0; } }@keyframes cf-drift-hpcustom0{ 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-16px) rotate(-1.5deg); } }@keyframes cf-pop-hpcustom0{ 0%,100% { transform:scale(1); } 50% { transform:scale(1.3); } }@keyframes cf-roll-hpcustom0{ to { transform:translateX(-50%); } }.hp-custom-0{ background:#140002; color:#fff0e0; overflow:hidden; position:relative; font-family:'Founders Grotesk',sans-serif; }.hp-custom-0 .wrap{ display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; padding:72px 52px 48px; }.hp-m .hp-custom-0 .wrap{ grid-template-columns:1fr; padding:40px 20px 28px; gap:28px; }.hp-custom-0 .eyebrow{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#ffe0e3; margin:0; }.hp-custom-0 h1{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:700; font-size:116px; line-height:.88; margin:16px 0 24px; color:#fff0e0; }.hp-m .hp-custom-0 h1{ font-size:60px; }.hp-custom-0 .shift{ background:linear-gradient(90deg,#DC1D33,#E24C83,#A93783,#6F3B7C,#0E8A90,#EE614F,#DC1D33); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:cf-hue-hpcustom0 8s linear infinite; }.hp-custom-0 .deck{ font-size:20px; line-height:26px; max-width:470px; margin:0; }.hp-m .hp-custom-0 .deck{ font-size:17px; line-height:22px; }.hp-custom-0 .ctas{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }.hp-custom-0 .btn{ font-weight:500; font-size:16px; padding:14px 26px; border-radius:999px; background:#dc1e35; color:#fff; text-decoration:none; }.hp-custom-0 .btn.ghost{ background:transparent; border:1.5px solid #fff0e0; color:#fff0e0; }.hp-custom-0 .collage{ position:relative; height:540px; }.hp-m .hp-custom-0 .collage{ height:360px; }.hp-custom-0 .ph{ position:absolute; margin:0; overflow:hidden; }.hp-custom-0 .ph img{ width:100%; height:100%; object-fit:cover; display:block; }.hp-custom-0 .p1{ width:56%; height:80%; left:0; top:8%; border-radius:999px 999px 24px 24px; animation:cf-drift-hpcustom0 7s ease-in-out infinite; }.hp-custom-0 .p2{ width:42%; height:44%; right:0; top:0; border-radius:50%; animation:cf-drift-hpcustom0 9s ease-in-out -3s infinite; }.hp-custom-0 .p3{ width:40%; height:46%; right:4%; bottom:0; border-radius:24px; animation:cf-drift-hpcustom0 8s ease-in-out -5s infinite; }.hp-custom-0 .dot{ position:absolute; border-radius:50%; animation:cf-pop-hpcustom0 5s ease-in-out infinite; }.hp-custom-0 .d1{ width:64px; height:64px; background:#E24C83; left:50%; top:0; }.hp-custom-0 .d2{ width:28px; height:28px; background:#0E8A90; left:2%; bottom:2%; animation-delay:-2s; }.hp-custom-0 .d3{ width:42px; height:42px; background:#EE614F; left:52%; bottom:8%; animation-delay:-3.5s; }.hp-custom-0 .ticker{ border-top:1px solid rgba(255,240,224,.25); overflow:hidden; white-space:nowrap; padding:18px 0; }.hp-custom-0 .track{ display:inline-flex; align-items:center; gap:36px; animation:cf-roll-hpcustom0 32s linear infinite; font-family:'Founders Grotesk Condensed',sans-serif; font-weight:500; font-size:44px; text-transform:uppercase; }.hp-m .hp-custom-0 .track{ font-size:26px; gap:20px; }.hp-custom-0 .track span:nth-of-type(8n+1){ color:#DC1D33; }.hp-custom-0 .track span:nth-of-type(8n+2){ color:#E24C83; }.hp-custom-0 .track span:nth-of-type(8n+3){ color:#ffe0e3; }.hp-custom-0 .track span:nth-of-type(8n+4){ color:#A93783; }.hp-custom-0 .track span:nth-of-type(8n+5){ color:#b98bc6; }.hp-custom-0 .track span:nth-of-type(8n+6){ color:#84A2CF; }.hp-custom-0 .track span:nth-of-type(8n+7){ color:#EE614F; }.hp-custom-0 .track span:nth-of-type(8n){ color:#fff0e0; }.hp-custom-0 .track i{ display:inline-block; width:12px; height:12px; border-radius:50%; background:#fff0e0; }</style><div class="wrap"><div class="copy"><p class="eyebrow">ColorFest 2026</p><h1>Every shade<br>gets a <span class="shift">stage.</span></h1><p class="deck">Vivid pink, deep teal, copper or a toned-down blonde. Pick your color, then get free advice from a Licensed Colorist to make it last.</p><div class="ctas"><a class="btn">Shop the lineup</a><a class="btn ghost">Chat with a colorist</a></div></div><div class="collage"><figure class="ph p1"><img src="a/6786937a8af7.webp" data-dam="f3cd6522-4640-4dae-87a7-a7ae828c619b" alt="Teal, purple and bronze braided hair"></figure><figure class="ph p2"><img src="a/a9de91a29ed8.webp" data-dam="6ef35ec0-c7d5-4570-a5a6-66c8a09b3fc7" alt="Purple highlights on curly hair"></figure><figure class="ph p3"><img src="a/70f931fec7d9.webp" data-dam="ceef7e59-0b3e-4a69-aa6d-8903ce96c82c" alt="Long teal waves"></figure><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div></div><div class="ticker"><div class="track"><span>Vampire Red</span><i></i><span>Neon Pink</span><i></i><span>Ex-Girl</span><i></i><span>Magenta</span><i></i><span>Purple AF</span><i></i><span>Sapphire</span><i></i><span>Merlot</span><i></i><span>Light Ash Blonde</span><i></i><span>Vampire Red</span><i></i><span>Neon Pink</span><i></i><span>Ex-Girl</span><i></i><span>Magenta</span><i></i><span>Purple AF</span><i></i><span>Sapphire</span><i></i><span>Merlot</span><i></i><span>Light Ash Blonde</span><i></i></div></div></section><section class="hp-cf hp-lineup" data-module="lineup"><div class="hp-lu-labels"><span class="hp-red" data-edit="modules[1].eyebrow">The lineup</span><span class="" data-edit="modules[1].when">ColorFest 2026</span><span class="hp-grey" data-edit="modules[1].tag">Only at Sally</span></div><div class="hp-lu-names"><span class="hp-lu-pill" style="background:#9A0819" data-edit="modules[1].names[0].name">ion</span><span class="hp-lu-pill" style="background:#0E8A90" data-edit="modules[1].names[1].name">Strawberry Leopard</span><span class="hp-lu-pill" style="background:#A93783" data-edit="modules[1].names[2].name">bondbar</span><span class="hp-lu-pill" style="background:#6F3B7C" data-edit="modules[1].names[3].name">GVP</span><span class="hp-lu-pill" style="background:#DC1D33" data-edit="modules[1].names[4].name">Beyond the Zone</span><span class="hp-lu-pill" style="background:#E24C83" data-edit="modules[1].names[5].name">Inspired by Nature</span></div><p class="hp-lu-note" data-edit="modules[1].note">Brands you'll only find at Sally, from vivid color to the care that keeps it.</p></section><div class="hp-top"><div class="hp-bb hp-mo-full" data-module="billboards" data-edit-choice="modules[2].motion"><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[0]" data-edit-src="modules[2].cards[0].image"><img class="" src="a/666e31e861f2.webp" alt="Purple, pink, all of it."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[0].eyebrow">GO VIVID</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[0].headline">Purple, pink, all of it.</p><p class="hp-sub" data-edit="modules[2].cards[0].subcopy">Semi-permanent brights for a season or for good.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[0].cta">Shop vivids</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[1]" data-edit-src="modules[2].cards[1].image"><img class="" src="a/03935d46018f.webp" alt="Red, copper &amp; in between."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[1].eyebrow">GO WARM</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[1].headline">Red, copper &amp; in between.</p><p class="hp-sub" data-edit="modules[2].cards[1].subcopy">Warm shades with real depth, fall into winter.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[1].cta">Shop reds</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[2]" data-edit-src="modules[2].cards[2].image"><img class="" src="a/d0e28cb9b649.webp" alt="Teal, root to tip."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[2].eyebrow">GO COOL</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[2].headline">Teal, root to tip.</p><p class="hp-sub" data-edit="modules[2].cards[2].subcopy">Lighten, tone, then go deep. Your shade, your rules.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[2].cta">Shop blues &amp; teals</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[3]" data-edit-src="modules[2].cards[3].image"><img class="" src="a/65c9e3a916f0.webp" alt="Section. Paint. Process."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[3].eyebrow">START HERE</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[3].headline">Section. Paint. Process.</p><p class="hp-sub" data-edit="modules[2].cards[3].subcopy">Step-by-step how-tos for coloring at home.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[3].cta">See the how-tos</span></div></div></div></div></div><section class="hp-custom hp-custom-3" data-module="custom" data-custom-label="Shade wall — six real shades, red to blue, moving as a wave"><style>@keyframes cf-wave-hpcustom3{ 0%,100% { transform:translateY(0); } 50% { transform:translateY(-22px); } }.hp-custom-3{ background:#fff0e0; color:#140002; font-family:'Founders Grotesk',sans-serif; padding:72px 0 80px; }.hp-m .hp-custom-3{ padding:44px 0 48px; }.hp-custom-3 .head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin:0 52px 40px; }.hp-m .hp-custom-3 .head{ margin:0 20px 24px; flex-direction:column; align-items:flex-start; gap:12px; }.hp-custom-3 .eyebrow{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#dc1e35; margin:0 0 8px; }.hp-custom-3 h2{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:500; font-size:52px; line-height:44px; margin:0 0 12px; }.hp-m .hp-custom-3 h2{ font-size:36px; line-height:32px; }.hp-custom-3 .intro{ font-size:18px; margin:0; color:#4a2028; }.hp-custom-3 .link{ font-weight:500; font-size:16px; color:#140002; text-decoration:underline; white-space:nowrap; }.hp-custom-3 .wall{ display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin:0 52px; align-items:end; }.hp-m .hp-custom-3 .wall{ grid-template-columns:repeat(3,1fr); gap:10px; margin:0 20px; row-gap:20px; }.hp-custom-3 .bar{ height:400px; border-radius:999px 999px 20px 20px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:0 12px 20px; color:#fff; animation:cf-wave-hpcustom3 4.2s ease-in-out infinite; }.hp-m .hp-custom-3 .bar{ height:250px; padding:0 6px 12px; border-radius:999px 999px 14px 14px; }.hp-custom-3 .pk{ width:100%; max-width:132px; aspect-ratio:3/4; background:#fff; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; box-shadow:0 10px 24px rgba(20,0,2,.18); }.hp-m .hp-custom-3 .pk{ max-width:84px; margin-bottom:10px; border-radius:12px; }.hp-custom-3 .pk img{ max-width:84%; max-height:88%; object-fit:contain; }.hp-custom-3 .shade{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:700; font-size:28px; line-height:28px; margin:0; text-align:center; }.hp-m .hp-custom-3 .shade{ font-size:18px; line-height:18px; }.hp-custom-3 .brand{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin:6px 0 0; opacity:.85; text-align:center; }.hp-m .hp-custom-3 .brand{ font-size:10px; }.hp-custom-3 .s1 .bar{ background:#9A0819; animation-delay:0s; }.hp-custom-3 .s2 .bar{ background:#E24C83; animation-delay:-.45s; }.hp-custom-3 .s3 .bar{ background:#EE614F; animation-delay:-.9s; }.hp-custom-3 .s4 .bar{ background:#A93783; animation-delay:-1.35s; }.hp-custom-3 .s5 .bar{ background:#6F3B7C; animation-delay:-1.8s; }.hp-custom-3 .s6 .bar{ background:#234A8A; animation-delay:-2.25s; }</style><div class="head"><div><p class="eyebrow">The shade wall</p><h2>Red to blue, in six shades.</h2><p class="intro">Real shades from the lineup, warmest to coolest. Start anywhere.</p></div><a class="link">Shop all vivids</a></div><div class="wall"><div class="col s1"><div class="bar"><div class="pk"><img src="a/db3c9e731574.webp" data-sku="484002" alt="Manic Panic Vampire Red"></div><p class="shade">Vampire Red</p><p class="brand">Manic Panic</p></div></div><div class="col s2"><div class="bar"><div class="pk"><img src="a/02605b8b031d.webp" data-sku="5947" alt="Iroiro Neon Pink"></div><p class="shade">Neon Pink</p><p class="brand">Iroiro</p></div></div><div class="col s3"><div class="bar"><div class="pk"><img src="a/d03e4d6a1fe5.webp" data-sku="415006" alt="Good Dye Young Ex-Girl"></div><p class="shade">Ex-Girl</p><p class="brand">Good Dye Young</p></div></div><div class="col s4"><div class="bar"><div class="pk"><img src="a/04baffdc041c.webp" data-sku="500240" alt="HiColor HiLights Magenta"></div><p class="shade">Magenta</p><p class="brand">HiColor</p></div></div><div class="col s5"><div class="bar"><div class="pk"><img src="a/3384436e034c.webp" data-sku="222301" alt="Arctic Fox Purple AF"></div><p class="shade">Purple AF</p><p class="brand">Arctic Fox</p></div></div><div class="col s6"><div class="bar"><div class="pk"><img src="a/a2b5db7697ac.webp" data-sku="025066" alt="ion Sapphire"></div><p class="shade">Sapphire</p><p class="brand">ion</p></div></div></div></section><section class="hp-cf hp-shade" data-module="shade_steps"><div class="hp-cf-head"><div><p class="hp-cf-eb hp-red" data-edit="modules[4].eyebrow">The color code</p><h2 class="hp-cf-title" data-edit="modules[4].title">Two steps to your shade.</h2></div><span class="hp-pill hp-pill-soft hp-pill-sm" data-edit="modules[4].link">Decode tone codes</span></div><div class="hp-ss-grid"><div class="hp-ss-code"><p class="hp-ss-q">??</p><div><p class="hp-ss-ct" data-edit="modules[4].card_title">Find your level</p><p class="hp-ss-cb" data-edit="modules[4].card_body">1 is black, 10 the lightest blonde.</p></div></div><div class="hp-ss-steps"><div class="hp-ss-step"><div class="hp-ss-hd"><b class="" data-edit="modules[4].step1">1 · Find your level</b><span class="hp-cf-tag" data-edit="modules[4].step1_tag">Ten levels</span></div><div class="hp-ss-ramp"><i style="background:#1a1411"><b>1</b></i><i style="background:#2b1d16"><b>2</b></i><i style="background:#3d2a1c"><b>3</b></i><i style="background:#5a3a22"><b>4</b></i><i style="background:#6e4828"><b>5</b></i><i style="background:#8a5e34"><b>6</b></i><i style="background:#a87c4a"><b class="hp-lt">7</b></i><i style="background:#c6a06a"><b class="hp-lt">8</b></i><i style="background:#ddc394"><b class="hp-lt">9</b></i><i style="background:#ece0bf"><b class="hp-lt">10</b></i></div><div class="hp-ss-key"><span>1 · Black</span><span>10 · Lightest</span></div></div><div class="hp-ss-step hp-wait"><div class="hp-ss-hd"><b class="" data-edit="modules[4].step2">2 · Pick your tone</b><span class="hp-cf-tag" data-edit="modules[4].step2_tag">Five ways</span></div><div class="hp-ss-tones"><i style="background:#b9aa8d"><b>A</b><small>Ash</small></i><i style="background:#c2a173"><b>N</b><small>Neutral</small></i><i style="background:#cfa45e"><b>G</b><small>Gold</small></i><i style="background:#c07a45"><b>C</b><small>Copper</small></i><i style="background:#a8503c"><b>R</b><small>Red</small></i></div><div class="hp-ss-key"><span>Cool</span><span>Warm</span></div></div></div></div><div class="hp-ss-match hp-wait"><p class="hp-ss-note" data-edit="modules[4].note">We'll match the formula, developer, and toner.</p><div class="hp-ss-items"><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[0].text">Formula built for your level</span></div><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[1].text">Right developer for your level</span></div><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[2].text">Whole formula to your bag</span></div></div><div class="hp-ss-cta"><span class="hp-pill hp-pill-ink" data-edit="modules[4].cta">Chat with a colorist</span><span class="hp-cf-cap" data-edit="modules[4].cta_note">Avg. wait 2 min</span></div></div></section><section class="hp-cf hp-colorist" data-module="colorist"><div class="hp-co-pic" data-edit-crop="modules[5]" data-edit-src="modules[5].image"><img class="" src="a/36b1e0a0b1a4.webp" alt="Free hair color advice."><div class="hp-co-chat"><p class="hp-co-who"><i>M</i><span><b class="" data-edit="modules[5].agent">Mia</b> · <span class="" data-edit="modules[5].agent_role">Licensed colorist</span></span><em>Online</em></p><p class="hp-co-bubble" data-edit="modules[5].chat">Hi, I'm Mia. What are we coloring today?</p></div></div><div class="hp-co-card"><div><p class="hp-cf-eb hp-live" data-edit="modules[5].eyebrow">Licensed Colorist OnDemand</p><h2 class="hp-cf-title" data-edit="modules[5].title">Free hair color advice.</h2><p class="hp-co-body" data-edit="modules[5].body">Send a photo, get a formula, leave with a plan. No appointment, no charge.</p></div><div><div class="hp-co-facts"><div><span class="hp-co-k" data-edit="modules[5].facts[0].value">2 min</span><span class="hp-co-v" data-edit="modules[5].facts[0].label">Average wait is under two minutes</span></div><div><span class="hp-co-k" data-edit="modules[5].facts[1].value">Yours</span><span class="hp-co-v" data-edit="modules[5].facts[1].label">A personalized formula for your hair</span></div><div><span class="hp-co-k" data-edit="modules[5].facts[2].value">1 tap</span><span class="hp-co-v" data-edit="modules[5].facts[2].label">To shop your formula</span></div></div><div class="hp-ss-cta"><span class="hp-pill hp-pill-ink" data-edit="modules[5].cta">Chat with a colorist</span><span class="hp-cf-cap" data-edit="modules[5].cta_note">Free · 7am–11pm CT</span></div></div></div></section><section class="hp-prod" data-module="product_carousel"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[6].title">Make it last.</h2><span class="hp-sh-l hp-plain" data-edit="modules[6].link">Shop color care</span></div><div class="hp-prod-row"><div class="hp-prod-track"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[0]" data-edit-src="modules[6].products[0].image"><img class="hp-pc-pic" src="a/bb7274ae7fe0.webp" alt="STRAWBERRY LEOPARD SHAMPOO"></div><div class="hp-pc-info"><p class="hp-pc-eb">Strawberry Leopard</p><p class="hp-pc-name">STRAWBERRY LEOPARD SHAMPOO</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[1]" data-edit-src="modules[6].products[1].image"><img class="hp-pc-pic" src="a/d46306fe9876.webp" alt="STRAWBERRY LEOPARD CONDITIONER"></div><div class="hp-pc-info"><p class="hp-pc-eb">Strawberry Leopard</p><p class="hp-pc-name hp-cut">STRAWBERRY<br>LEOPARD CONDITIO…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[2]" data-edit-src="modules[6].products[2].image"><img class="hp-pc-pic" src="a/2f238f9e10b3.webp" alt="UHC COLOR CLENDITIONER COPPER"></div><div class="hp-pc-info"><p class="hp-pc-eb">Keracolor</p><p class="hp-pc-name hp-cut">UHC COLOR<br>CLENDITIONER COP…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[3]" data-edit-src="modules[6].products[3].image"><img class="hp-pc-pic" src="a/6a2a0382cfbc.webp" alt="KERACOLOR HIGH SHINE TINTED GLOSS MERLOT"></div><div class="hp-pc-info"><p class="hp-pc-eb">Keracolor</p><p class="hp-pc-name hp-cut">KERACOLOR HIGH<br>SHINE TINTED GLOS…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[4]" data-edit-src="modules[6].products[4].image"><img class="hp-pc-pic" src="a/6830d0245845.webp" alt="WELLA CC TONER T18 LGHT ASH BLND"></div><div class="hp-pc-info"><p class="hp-pc-eb">Wella</p><p class="hp-pc-name">WELLA CC TONER T18 LGHT ASH BLND</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div><span class="hp-arrow" style="left:-24px;top:97px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polyline points="31.5,20.5 24.5,28 31.5,35.5" fill="none" stroke="#140002" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></span><span class="hp-arrow" style="left:1272px;top:97px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polyline points="24.5,20.5 31.5,28 24.5,35.5" fill="none" stroke="#140002" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></span></div><div class="hp-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></section><section class="hp-cf hp-perks" data-module="perks"><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[0].word">2-hour</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[0].title">Free 2-hour delivery</b><span class="" data-edit="modules[7].tiles[0].body">On orders $35+</span></p></div><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[1].word">pickup</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[1].title">In-store pickup</b><span class="" data-edit="modules[7].tiles[1].body">Always free</span></p></div><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[2].word">colorist</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[2].title">Colorist OnDemand</b><span class="" data-edit="modules[7].tiles[2].body">Free, 7am–11pm CT</span></p></div></section><img class="hp-chrome" src="a/541b424e2319.webp" alt=""></div></div></figure></section><section class="chan"><h2 class="grp">Mobile <span>400</span></h2><figure class="asset" data-asset-type="Homepage mobile" data-request-id="mobile" style="--nw:400"><figcaption><b>Homepage mobile</b><span>400 px wide</span></figcaption><div class="canvas"><div class="hp hp-m hp-cfp"><div class="hp-top"><img class="hp-chrome" src="a/ec2ae27b7139.webp" alt=""></div><section class="hp-custom hp-custom-0" data-module="custom" data-custom-label="Spectrum hero — shifting headline, drifting photos, shade ticker"><style>@keyframes cf-hue-hpcustom0{ to { background-position:300% 0; } }@keyframes cf-drift-hpcustom0{ 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-16px) rotate(-1.5deg); } }@keyframes cf-pop-hpcustom0{ 0%,100% { transform:scale(1); } 50% { transform:scale(1.3); } }@keyframes cf-roll-hpcustom0{ to { transform:translateX(-50%); } }.hp-custom-0{ background:#140002; color:#fff0e0; overflow:hidden; position:relative; font-family:'Founders Grotesk',sans-serif; }.hp-custom-0 .wrap{ display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; padding:72px 52px 48px; }.hp-m .hp-custom-0 .wrap{ grid-template-columns:1fr; padding:40px 20px 28px; gap:28px; }.hp-custom-0 .eyebrow{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#ffe0e3; margin:0; }.hp-custom-0 h1{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:700; font-size:116px; line-height:.88; margin:16px 0 24px; color:#fff0e0; }.hp-m .hp-custom-0 h1{ font-size:60px; }.hp-custom-0 .shift{ background:linear-gradient(90deg,#DC1D33,#E24C83,#A93783,#6F3B7C,#0E8A90,#EE614F,#DC1D33); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:cf-hue-hpcustom0 8s linear infinite; }.hp-custom-0 .deck{ font-size:20px; line-height:26px; max-width:470px; margin:0; }.hp-m .hp-custom-0 .deck{ font-size:17px; line-height:22px; }.hp-custom-0 .ctas{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }.hp-custom-0 .btn{ font-weight:500; font-size:16px; padding:14px 26px; border-radius:999px; background:#dc1e35; color:#fff; text-decoration:none; }.hp-custom-0 .btn.ghost{ background:transparent; border:1.5px solid #fff0e0; color:#fff0e0; }.hp-custom-0 .collage{ position:relative; height:540px; }.hp-m .hp-custom-0 .collage{ height:360px; }.hp-custom-0 .ph{ position:absolute; margin:0; overflow:hidden; }.hp-custom-0 .ph img{ width:100%; height:100%; object-fit:cover; display:block; }.hp-custom-0 .p1{ width:56%; height:80%; left:0; top:8%; border-radius:999px 999px 24px 24px; animation:cf-drift-hpcustom0 7s ease-in-out infinite; }.hp-custom-0 .p2{ width:42%; height:44%; right:0; top:0; border-radius:50%; animation:cf-drift-hpcustom0 9s ease-in-out -3s infinite; }.hp-custom-0 .p3{ width:40%; height:46%; right:4%; bottom:0; border-radius:24px; animation:cf-drift-hpcustom0 8s ease-in-out -5s infinite; }.hp-custom-0 .dot{ position:absolute; border-radius:50%; animation:cf-pop-hpcustom0 5s ease-in-out infinite; }.hp-custom-0 .d1{ width:64px; height:64px; background:#E24C83; left:50%; top:0; }.hp-custom-0 .d2{ width:28px; height:28px; background:#0E8A90; left:2%; bottom:2%; animation-delay:-2s; }.hp-custom-0 .d3{ width:42px; height:42px; background:#EE614F; left:52%; bottom:8%; animation-delay:-3.5s; }.hp-custom-0 .ticker{ border-top:1px solid rgba(255,240,224,.25); overflow:hidden; white-space:nowrap; padding:18px 0; }.hp-custom-0 .track{ display:inline-flex; align-items:center; gap:36px; animation:cf-roll-hpcustom0 32s linear infinite; font-family:'Founders Grotesk Condensed',sans-serif; font-weight:500; font-size:44px; text-transform:uppercase; }.hp-m .hp-custom-0 .track{ font-size:26px; gap:20px; }.hp-custom-0 .track span:nth-of-type(8n+1){ color:#DC1D33; }.hp-custom-0 .track span:nth-of-type(8n+2){ color:#E24C83; }.hp-custom-0 .track span:nth-of-type(8n+3){ color:#ffe0e3; }.hp-custom-0 .track span:nth-of-type(8n+4){ color:#A93783; }.hp-custom-0 .track span:nth-of-type(8n+5){ color:#b98bc6; }.hp-custom-0 .track span:nth-of-type(8n+6){ color:#84A2CF; }.hp-custom-0 .track span:nth-of-type(8n+7){ color:#EE614F; }.hp-custom-0 .track span:nth-of-type(8n){ color:#fff0e0; }.hp-custom-0 .track i{ display:inline-block; width:12px; height:12px; border-radius:50%; background:#fff0e0; }</style><div class="wrap"><div class="copy"><p class="eyebrow">ColorFest 2026</p><h1>Every shade<br>gets a <span class="shift">stage.</span></h1><p class="deck">Vivid pink, deep teal, copper or a toned-down blonde. Pick your color, then get free advice from a Licensed Colorist to make it last.</p><div class="ctas"><a class="btn">Shop the lineup</a><a class="btn ghost">Chat with a colorist</a></div></div><div class="collage"><figure class="ph p1"><img src="a/6786937a8af7.webp" data-dam="f3cd6522-4640-4dae-87a7-a7ae828c619b" alt="Teal, purple and bronze braided hair"></figure><figure class="ph p2"><img src="a/a9de91a29ed8.webp" data-dam="6ef35ec0-c7d5-4570-a5a6-66c8a09b3fc7" alt="Purple highlights on curly hair"></figure><figure class="ph p3"><img src="a/70f931fec7d9.webp" data-dam="ceef7e59-0b3e-4a69-aa6d-8903ce96c82c" alt="Long teal waves"></figure><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div></div><div class="ticker"><div class="track"><span>Vampire Red</span><i></i><span>Neon Pink</span><i></i><span>Ex-Girl</span><i></i><span>Magenta</span><i></i><span>Purple AF</span><i></i><span>Sapphire</span><i></i><span>Merlot</span><i></i><span>Light Ash Blonde</span><i></i><span>Vampire Red</span><i></i><span>Neon Pink</span><i></i><span>Ex-Girl</span><i></i><span>Magenta</span><i></i><span>Purple AF</span><i></i><span>Sapphire</span><i></i><span>Merlot</span><i></i><span>Light Ash Blonde</span><i></i></div></div></section><section class="hp-cf hp-lineup" data-module="lineup"><div class="hp-lu-labels"><span class="hp-red" data-edit="modules[1].eyebrow">The lineup</span><span class="" data-edit="modules[1].when">ColorFest 2026</span><span class="hp-grey" data-edit="modules[1].tag">Only at Sally</span></div><div class="hp-lu-names"><span class="hp-lu-pill" style="background:#9A0819" data-edit="modules[1].names[0].name">ion</span><span class="hp-lu-pill" style="background:#0E8A90" data-edit="modules[1].names[1].name">Strawberry Leopard</span><span class="hp-lu-pill" style="background:#A93783" data-edit="modules[1].names[2].name">bondbar</span><span class="hp-lu-pill" style="background:#6F3B7C" data-edit="modules[1].names[3].name">GVP</span><span class="hp-lu-pill" style="background:#DC1D33" data-edit="modules[1].names[4].name">Beyond the Zone</span><span class="hp-lu-pill" style="background:#E24C83" data-edit="modules[1].names[5].name">Inspired by Nature</span></div><p class="hp-lu-note" data-edit="modules[1].note">Brands you'll only find at Sally, from vivid color to the care that keeps it.</p></section><div class="hp-top"><div class="hp-mhero hp-mo-full" data-module="billboards" data-edit-choice="modules[2].motion"><div class="hp-snap"><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[0]" data-edit-src="modules[2].cards[0].image"><img class="" src="a/666e31e861f2.webp" alt="Purple, pink, all of it."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[0].eyebrow">GO VIVID</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[0].headline">Purple, pink, all of it.</p><p class="hp-sub" data-edit="modules[2].cards[0].subcopy">Semi-permanent brights for a season or for good.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[0].cta">Shop vivids</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[1]" data-edit-src="modules[2].cards[1].image"><img class="" src="a/03935d46018f.webp" alt="Red, copper &amp; in between."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[1].eyebrow">GO WARM</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[1].headline">Red, copper &amp; in between.</p><p class="hp-sub" data-edit="modules[2].cards[1].subcopy">Warm shades with real depth, fall into winter.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[1].cta">Shop reds</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[2]" data-edit-src="modules[2].cards[2].image"><img class="" src="a/d0e28cb9b649.webp" alt="Teal, root to tip."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[2].eyebrow">GO COOL</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[2].headline">Teal, root to tip.</p><p class="hp-sub" data-edit="modules[2].cards[2].subcopy">Lighten, tone, then go deep. Your shade, your rules.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[2].cta">Shop blues &amp; teals</span></div></div></div><div class="hp-card"><div class="hp-card-pic" data-edit-crop="modules[2].cards[3]" data-edit-src="modules[2].cards[3].image"><img class="" src="a/65c9e3a916f0.webp" alt="Section. Paint. Process."></div><div class="hp-panel"><div class="hp-copy"><p class="hp-eb" data-edit="modules[2].cards[3].eyebrow">START HERE</p><div class="hp-hs"><p class="hp-hl" data-edit="modules[2].cards[3].headline">Section. Paint. Process.</p><p class="hp-sub" data-edit="modules[2].cards[3].subcopy">Step-by-step how-tos for coloring at home.</p></div></div><div class="hp-cta-row"><span class="hp-cta" data-edit="modules[2].cards[3].cta">See the how-tos</span></div></div></div></div><div class="hp-mdots"><i class="on"></i><i></i><i></i></div></div></div><section class="hp-custom hp-custom-3" data-module="custom" data-custom-label="Shade wall — six real shades, red to blue, moving as a wave"><style>@keyframes cf-wave-hpcustom3{ 0%,100% { transform:translateY(0); } 50% { transform:translateY(-22px); } }.hp-custom-3{ background:#fff0e0; color:#140002; font-family:'Founders Grotesk',sans-serif; padding:72px 0 80px; }.hp-m .hp-custom-3{ padding:44px 0 48px; }.hp-custom-3 .head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin:0 52px 40px; }.hp-m .hp-custom-3 .head{ margin:0 20px 24px; flex-direction:column; align-items:flex-start; gap:12px; }.hp-custom-3 .eyebrow{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#dc1e35; margin:0 0 8px; }.hp-custom-3 h2{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:500; font-size:52px; line-height:44px; margin:0 0 12px; }.hp-m .hp-custom-3 h2{ font-size:36px; line-height:32px; }.hp-custom-3 .intro{ font-size:18px; margin:0; color:#4a2028; }.hp-custom-3 .link{ font-weight:500; font-size:16px; color:#140002; text-decoration:underline; white-space:nowrap; }.hp-custom-3 .wall{ display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin:0 52px; align-items:end; }.hp-m .hp-custom-3 .wall{ grid-template-columns:repeat(3,1fr); gap:10px; margin:0 20px; row-gap:20px; }.hp-custom-3 .bar{ height:400px; border-radius:999px 999px 20px 20px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding:0 12px 20px; color:#fff; animation:cf-wave-hpcustom3 4.2s ease-in-out infinite; }.hp-m .hp-custom-3 .bar{ height:250px; padding:0 6px 12px; border-radius:999px 999px 14px 14px; }.hp-custom-3 .pk{ width:100%; max-width:132px; aspect-ratio:3/4; background:#fff; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; box-shadow:0 10px 24px rgba(20,0,2,.18); }.hp-m .hp-custom-3 .pk{ max-width:84px; margin-bottom:10px; border-radius:12px; }.hp-custom-3 .pk img{ max-width:84%; max-height:88%; object-fit:contain; }.hp-custom-3 .shade{ font-family:'Founders Grotesk Condensed',sans-serif; font-weight:700; font-size:28px; line-height:28px; margin:0; text-align:center; }.hp-m .hp-custom-3 .shade{ font-size:18px; line-height:18px; }.hp-custom-3 .brand{ font-family:'Founders Grotesk Mono',monospace; font-weight:500; font-size:12px; letter-spacing:.06em; text-transform:uppercase; margin:6px 0 0; opacity:.85; text-align:center; }.hp-m .hp-custom-3 .brand{ font-size:10px; }.hp-custom-3 .s1 .bar{ background:#9A0819; animation-delay:0s; }.hp-custom-3 .s2 .bar{ background:#E24C83; animation-delay:-.45s; }.hp-custom-3 .s3 .bar{ background:#EE614F; animation-delay:-.9s; }.hp-custom-3 .s4 .bar{ background:#A93783; animation-delay:-1.35s; }.hp-custom-3 .s5 .bar{ background:#6F3B7C; animation-delay:-1.8s; }.hp-custom-3 .s6 .bar{ background:#234A8A; animation-delay:-2.25s; }</style><div class="head"><div><p class="eyebrow">The shade wall</p><h2>Red to blue, in six shades.</h2><p class="intro">Real shades from the lineup, warmest to coolest. Start anywhere.</p></div><a class="link">Shop all vivids</a></div><div class="wall"><div class="col s1"><div class="bar"><div class="pk"><img src="a/db3c9e731574.webp" data-sku="484002" alt="Manic Panic Vampire Red"></div><p class="shade">Vampire Red</p><p class="brand">Manic Panic</p></div></div><div class="col s2"><div class="bar"><div class="pk"><img src="a/02605b8b031d.webp" data-sku="5947" alt="Iroiro Neon Pink"></div><p class="shade">Neon Pink</p><p class="brand">Iroiro</p></div></div><div class="col s3"><div class="bar"><div class="pk"><img src="a/d03e4d6a1fe5.webp" data-sku="415006" alt="Good Dye Young Ex-Girl"></div><p class="shade">Ex-Girl</p><p class="brand">Good Dye Young</p></div></div><div class="col s4"><div class="bar"><div class="pk"><img src="a/04baffdc041c.webp" data-sku="500240" alt="HiColor HiLights Magenta"></div><p class="shade">Magenta</p><p class="brand">HiColor</p></div></div><div class="col s5"><div class="bar"><div class="pk"><img src="a/3384436e034c.webp" data-sku="222301" alt="Arctic Fox Purple AF"></div><p class="shade">Purple AF</p><p class="brand">Arctic Fox</p></div></div><div class="col s6"><div class="bar"><div class="pk"><img src="a/a2b5db7697ac.webp" data-sku="025066" alt="ion Sapphire"></div><p class="shade">Sapphire</p><p class="brand">ion</p></div></div></div></section><section class="hp-cf hp-shade" data-module="shade_steps"><div class="hp-cf-head"><div><p class="hp-cf-eb hp-red" data-edit="modules[4].eyebrow">The color code</p><h2 class="hp-cf-title" data-edit="modules[4].title">Two steps to your shade.</h2></div><span class="hp-pill hp-pill-soft hp-pill-sm" data-edit="modules[4].link">Decode tone codes</span></div><div class="hp-ss-grid"><div class="hp-ss-code"><p class="hp-ss-q">??</p><div><p class="hp-ss-ct" data-edit="modules[4].card_title">Find your level</p><p class="hp-ss-cb" data-edit="modules[4].card_body">1 is black, 10 the lightest blonde.</p></div></div><div class="hp-ss-steps"><div class="hp-ss-step"><div class="hp-ss-hd"><b class="" data-edit="modules[4].step1">1 · Find your level</b><span class="hp-cf-tag" data-edit="modules[4].step1_tag">Ten levels</span></div><div class="hp-ss-ramp"><i style="background:#1a1411"><b>1</b></i><i style="background:#2b1d16"><b>2</b></i><i style="background:#3d2a1c"><b>3</b></i><i style="background:#5a3a22"><b>4</b></i><i style="background:#6e4828"><b>5</b></i><i style="background:#8a5e34"><b>6</b></i><i style="background:#a87c4a"><b class="hp-lt">7</b></i><i style="background:#c6a06a"><b class="hp-lt">8</b></i><i style="background:#ddc394"><b class="hp-lt">9</b></i><i style="background:#ece0bf"><b class="hp-lt">10</b></i></div><div class="hp-ss-key"><span>1 · Black</span><span>10 · Lightest</span></div></div><div class="hp-ss-step hp-wait"><div class="hp-ss-hd"><b class="" data-edit="modules[4].step2">2 · Pick your tone</b><span class="hp-cf-tag" data-edit="modules[4].step2_tag">Five ways</span></div><div class="hp-ss-tones"><i style="background:#b9aa8d"><b>A</b><small>Ash</small></i><i style="background:#c2a173"><b>N</b><small>Neutral</small></i><i style="background:#cfa45e"><b>G</b><small>Gold</small></i><i style="background:#c07a45"><b>C</b><small>Copper</small></i><i style="background:#a8503c"><b>R</b><small>Red</small></i></div><div class="hp-ss-key"><span>Cool</span><span>Warm</span></div></div></div></div><div class="hp-ss-match hp-wait"><p class="hp-ss-note" data-edit="modules[4].note">We'll match the formula, developer, and toner.</p><div class="hp-ss-items"><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[0].text">Formula built for your level</span></div><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[1].text">Right developer for your level</span></div><div class="hp-ss-item"><i></i><span class="" data-edit="modules[4].items[2].text">Whole formula to your bag</span></div></div><div class="hp-ss-cta"><span class="hp-pill hp-pill-ink" data-edit="modules[4].cta">Chat with a colorist</span><span class="hp-cf-cap" data-edit="modules[4].cta_note">Avg. wait 2 min</span></div></div></section><section class="hp-cf hp-colorist" data-module="colorist"><div class="hp-co-pic" data-edit-crop="modules[5]" data-edit-src="modules[5].image"><img class="" src="a/36b1e0a0b1a4.webp" alt="Free hair color advice."><div class="hp-co-chat"><p class="hp-co-who"><i>M</i><span><b class="" data-edit="modules[5].agent">Mia</b> · <span class="" data-edit="modules[5].agent_role">Licensed colorist</span></span><em>Online</em></p><p class="hp-co-bubble" data-edit="modules[5].chat">Hi, I'm Mia. What are we coloring today?</p></div></div><div class="hp-co-card"><div><p class="hp-cf-eb hp-live" data-edit="modules[5].eyebrow">Licensed Colorist OnDemand</p><h2 class="hp-cf-title" data-edit="modules[5].title">Free hair color advice.</h2><p class="hp-co-body" data-edit="modules[5].body">Send a photo, get a formula, leave with a plan. No appointment, no charge.</p></div><div><div class="hp-co-facts"><div><span class="hp-co-k" data-edit="modules[5].facts[0].value">2 min</span><span class="hp-co-v" data-edit="modules[5].facts[0].label">Average wait is under two minutes</span></div><div><span class="hp-co-k" data-edit="modules[5].facts[1].value">Yours</span><span class="hp-co-v" data-edit="modules[5].facts[1].label">A personalized formula for your hair</span></div><div><span class="hp-co-k" data-edit="modules[5].facts[2].value">1 tap</span><span class="hp-co-v" data-edit="modules[5].facts[2].label">To shop your formula</span></div></div><div class="hp-ss-cta"><span class="hp-pill hp-pill-ink" data-edit="modules[5].cta">Chat with a colorist</span><span class="hp-cf-cap" data-edit="modules[5].cta_note">Free · 7am–11pm CT</span></div></div></div></section><section class="hp-prod" data-module="product_carousel"><div class="hp-prod-in"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[6].title">Make it last.</h2><span class="hp-sh-l hp-plain" data-edit="modules[6].link">Shop color care</span></div><div class="hp-prod-track"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[0]" data-edit-src="modules[6].products[0].image"><img class="hp-pc-pic" src="a/bb7274ae7fe0.webp" alt="STRAWBERRY LEOPARD SHAMPOO"></div><div class="hp-pc-info"><p class="hp-pc-eb">Strawberry Leopard</p><p class="hp-pc-name">STRAWBERRY LEOPARD SHAMPOO</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[1]" data-edit-src="modules[6].products[1].image"><img class="hp-pc-pic" src="a/d46306fe9876.webp" alt="STRAWBERRY LEOPARD CONDITIONER"></div><div class="hp-pc-info"><p class="hp-pc-eb">Strawberry Leopard</p><p class="hp-pc-name">STRAWBERRY LEOPARD CONDITIONER</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[2]" data-edit-src="modules[6].products[2].image"><img class="hp-pc-pic" src="a/2f238f9e10b3.webp" alt="UHC COLOR CLENDITIONER COPPER"></div><div class="hp-pc-info"><p class="hp-pc-eb">Keracolor</p><p class="hp-pc-name">UHC COLOR CLENDITIONER COPPER</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[3]" data-edit-src="modules[6].products[3].image"><img class="hp-pc-pic" src="a/6a2a0382cfbc.webp" alt="KERACOLOR HIGH SHINE TINTED GLOSS MERLOT"></div><div class="hp-pc-info"><p class="hp-pc-eb">Keracolor</p><p class="hp-pc-name">KERACOLOR HIGH SHINE TINTED GLOSS MERLOT</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[6].products[4]" data-edit-src="modules[6].products[4].image"><img class="hp-pc-pic" src="a/6830d0245845.webp" alt="WELLA CC TONER T18 LGHT ASH BLND"></div><div class="hp-pc-info"><p class="hp-pc-eb">Wella</p><p class="hp-pc-name">WELLA CC TONER T18 LGHT ASH BLND</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div><div class="hp-msb hp-msb-prod"><i></i></div></div></section><section class="hp-cf hp-perks" data-module="perks"><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[0].word">2-hour</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[0].title">Free 2-hour delivery</b><span class="" data-edit="modules[7].tiles[0].body">On orders $35+</span></p></div><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[1].word">pickup</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[1].title">In-store pickup</b><span class="" data-edit="modules[7].tiles[1].body">Always free</span></p></div><div class="hp-pk"><p class="hp-pk-w" data-edit="modules[7].tiles[2].word">colorist</p><p class="hp-pk-say"><b class="" data-edit="modules[7].tiles[2].title">Colorist OnDemand</b><span class="" data-edit="modules[7].tiles[2].body">Free, 7am–11pm CT</span></p></div></section><img class="hp-chrome" src="a/fdf418ac13cf.webp" alt=""></div></div></figure></section></div></body></html>

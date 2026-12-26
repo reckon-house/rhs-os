@@ -52,7 +52,7 @@
           "g": "so your job becomes reviewing what it found",
           "li": [
             "Video | You sweep the room with your phone, and Perceptron’s Mk1 model follows objects across the frames to catch what a single photo would miss.",
-            "What it reads | Gemini 2.5 Flash identifies each object along with its material, style, condition and rough era.",
+            "What it reads | Claude Sonnet 5.5 identifies each object along with its material, style, condition and rough era.",
             "Any phone | It works from the camera already in your phone, with no extra hardware or calibration."
           ],
           "pic": "arc-room-scanning-interface.jpg"
@@ -82,7 +82,7 @@
           "g": "with AI helping the whole way through",
           "li": [
             "Built with AI | I had no engineering team, PM, design review or QA. Claude Code wrote the code from day one while I described what I wanted, tested what came back and shipped it.",
-            "The stack | It runs on a Python back end with a Streamlit front end, using Supabase for data and Vercel for hosting.",
+            "The stack | The iPhone app is React and TypeScript, with a Node server on Railway and the data in Supabase.",
             "Ten weeks | I split the work into five two-week steps: concept validation, architecture, interface design and build, the financial layer, then brand and go-to-market."
           ],
           "pic": "arc-multi-device-lifestyle-hero.jpg"

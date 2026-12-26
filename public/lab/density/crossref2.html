@@ -370,6 +370,25 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <script src="/lab/density/density.js"></script>
 <script src="/lab/vendor/lenis.min.js" onerror="this.remove()"></script>
 <script src="/lab/density/study-panel.js"></script>
+<!-- the case studies as bentos (22 to 25 Dec 2026, public/lab/study-bento/): on a window 1240 or wider a study opens as a board;
+     narrower windows and phones keep study-panel's page and never load these files. An address that opens a study gets them
+     with the page; everyone else gets them once the homepage has loaded, and a click that comes sooner waits for them
+     (crossref2.js, SB_WAIT). ?sb=0 turns the boards off -->
+<script>(function () {
+  if (/[?&]sb=0\b/.test(location.search)) return;
+  var H = document.documentElement, css = ["/lab/study-bento/sb.css", "/lab/study-bento/ivy.css", "/lab/study-bento/kx.css", "/lab/study-bento/tx.css"],
+    js = ["/lab/study-bento/sb.js", "/lab/study-bento/ivy.js", "/lab/study-bento/sizes.js", "/lab/study-bento/kx.js", "/lab/study-bento/s-brands-1.js", "/lab/study-bento/s-brands-2.js", "/lab/study-bento/s-fashion-1.js", "/lab/study-bento/s-fashion-2.js", "/lab/study-bento/s-interiors-1.js", "/lab/study-bento/s-interiors-2.js", "/lab/study-bento/s-kitchen.js", "/lab/study-bento/s-nordstrom.js", "/lab/study-bento/s-own.js", "/lab/study-bento/s-products-1.js", "/lab/study-bento/s-products-2.js", "/lab/study-bento/s-zcombo-data.js", "/lab/study-bento/s-zcombo.js", "/lab/study-bento/s-zvoice.js", "/lab/study-bento/tx.js"];
+  var wide = function () { return innerWidth >= 1240 && !H.classList.contains("tab") && !H.classList.contains("stack"); }, P = null, up = false;
+  window.SBTX0 = { g: 9, h: 14 }; /* the move between studies and the way a hero loads (tx.js) */
+  var one = function (make) { return new Promise(function (ok) { var e = make(); e.onload = e.onerror = function () { ok(); }; document.head.appendChild(e); }); };
+  var load = function () { return P || (P = Promise.all(css.map(function (u) { return one(function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = u; return l; }); })
+    .concat(js.map(function (u) { return one(function () { var s = document.createElement("script"); s.async = false; s.src = u; return s; }); }))).then(function () { up = true; })); };
+  if (wide() && /^#study\//.test(location.hash)) { up = true; P = Promise.resolve();
+    css.forEach(function (u) { document.write('<link rel="stylesheet" href="' + u + '">'); }); js.forEach(function (u) { document.write('<script src="' + u + '"><\/script>'); }); }
+  else { var soon = function () { if (wide()) load(); };
+    addEventListener("load", function () { window.requestIdleCallback ? requestIdleCallback(soon, { timeout: 3000 }) : setTimeout(soon, 600); }); addEventListener("resize", soon); }
+  window.SB_WAIT = function () { return up || !wide() ? null : Promise.race([load(), new Promise(function (ok) { setTimeout(ok, 4000); })]); };
+})();</script>
 <script src="/lab/dsc-sizzle/sizzle.js" onerror="this.remove()"></script>
 <script src="/lab/arc-sizzle/sizzle.js" onerror="this.remove()"></script>
 <script src="/lab/sally-sizzle/sizzle.js" onerror="this.remove()"></script>

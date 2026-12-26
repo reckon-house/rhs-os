@@ -1,0 +1,15 @@
+/* ============================================================
+   DEMO ONLY, for chat.html. Not product CSS: sally-studio.css
+   is the portal's; this is what a replay needs on top of it.
+   ============================================================ */
+body { margin: 0; padding: 48px 20px; background: #f4f0ea; }
+.sp-frame { max-width: 1120px; height: 760px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(20, 0, 2, 0.13), 0 4px 18px rgba(20, 0, 2, 0.05); text-align: left; }
+.sp-caption { max-width: 1120px; margin: 12px auto 0; font-family: 'Founders Grotesk', -apple-system, sans-serif; font-size: 12px; color: #9a7a80; }
+#chatDemo .sp-frame { display: block; position: relative; font-family: 'Founders Grotesk', -apple-system, sans-serif; }
+#chatDemo .pb-scale { position: absolute; left: 0; top: 0; width: 1080px; height: var(--pbh, 950px); transform: scale(var(--pbs, 0.8)); transform-origin: 0 0; overflow: hidden; }
+#chatDemo .pb-body { height: 100%; margin: 0; }
+
+
+/* the chip press */
+.pb-body .tc-send.sd-press { transform: scale(0.94); }

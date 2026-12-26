@@ -118,7 +118,7 @@ window.DENSITY_EDITS = {
      "g": "so your job becomes reviewing what it found",
      "li": [
       "Video | You sweep the room with your phone, and Perceptron’s Mk1 model follows objects across the frames to catch what a single photo would miss.",
-      "What it reads | Gemini 2.5 Flash identifies each object along with its material, style, condition and rough era.",
+      "What it reads | Claude Sonnet 5.5 identifies each object along with its material, style, condition and rough era.",
       "Any phone | It works from the camera already in your phone, with no extra hardware or calibration."
      ],
      "pic": "arc-room-scanning-interface.jpg"
@@ -148,7 +148,7 @@ window.DENSITY_EDITS = {
      "g": "with AI helping the whole way through",
      "li": [
       "Built with AI | I had no engineering team, PM, design review or QA. Claude Code wrote the code from day one while I described what I wanted, tested what came back and shipped it.",
-      "The stack | It runs on a Python back end with a Streamlit front end, using Supabase for data and Vercel for hosting.",
+      "The stack | The iPhone app is React and TypeScript, with a Node server on Railway and the data in Supabase.",
       "Ten weeks | I split the work into five two-week steps: concept validation, architecture, interface design and build, the financial layer, then brand and go-to-market."
      ],
      "pic": "arc-multi-device-lifestyle-hero.jpg"
@@ -2458,7 +2458,7 @@ window.DENSITY_EDITS = {
    ],
    "factSet": {
     "Field": "Marketing Technology, Enterprise Tools",
-    "Built": "Six deployed applications: a portal with seventeen apps, an agent with about 110 tools, an asset hub, a store-associate site, a Figma plugin and a scoreboard. The agent also works inside Figma, InDesign, a Mac app and Claude."
+    "Built": "Six deployed applications: a portal with seventeen apps, an agent with more than 80 tools, an asset hub, a store-associate site, a Figma plugin and a scoreboard. The agent also works inside Figma, InDesign, a Mac app and Claude."
    },
    "moreTo": "chapters",
    "did": [
@@ -2487,7 +2487,7 @@ window.DENSITY_EDITS = {
     "Jim now proposes campaigns": "Approving a play writes a production request for each channel into the team's queue.",
     "Sally's old asset library": "AI tags every image when it's uploaded.",
     "Ten tools each handle a job": "Each tool opens inside the portal, with no separate login.",
-    "The team that needed the Marketing OS": "More than 40 people use it, and Sally’s IT team is moving it onto the company’s own cloud."
+    "The team that needed the Marketing OS": "More than 40 people use it."
    },
    "stand": "I’m rebuilding Sally Beauty’s marketing and creative org around AI. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
    "abs": [],
@@ -2534,7 +2534,7 @@ window.DENSITY_EDITS = {
      "li": [
       "Projects | Each project keeps its own files, instructions and memory, and a desk adds approvers to it.",
       "Mentions | Mentioning the agent brings it in, and a message sent while it works steers the answer already in progress.",
-      "Everywhere | The same agent answers inside Figma, InDesign, a Mac app and Claude, with about 110 tools at hand."
+      "Everywhere | The same agent answers inside Figma, InDesign, a Mac app and Claude, with more than 80 tools at hand."
      ]
     },
     "Fourteen apps each handle a job": {

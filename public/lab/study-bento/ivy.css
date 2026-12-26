@@ -1,0 +1,143 @@
+/* Ivy Park as a bento (22 Dec 2026). See ivy.js; the cards, type and pages are sb.css's. */
+.sb[data-k="ivy-park"] { --red: #157CA3; --cream: #F4F6F6; }
+@keyframes iv-turn { to { transform: rotate(360deg); } }
+.iv-h { position: absolute; inset: 0; display: block; pointer-events: none; }
+.iv-h svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: iv-turn 80s linear infinite; }
+.iv-h polygon { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* ── the first card: the word, and somebody in front of it ── */
+.iv-os { --bg: #AEB7BB; }
+.iv-sc { position: absolute; inset: 0; overflow: hidden; }
+.iv-os .sb-word { mix-blend-mode: normal; right: auto; letter-spacing: -.05em; }
+.iv-os .iv-wall { left: 0; top: 0; width: 100%; height: 100%; }
+.iv-tn { position: absolute; color: rgba(255, 255, 255, .8); }
+.iv-fig { will-change: translate; }
+.iv-os .sb-id, .iv-os .sb-id span { transition: color .4s .3s; }
+.iv-os > .sb-in:is([data-s=os], [data-s=page], [data-s=crop], [data-s=launch]) .sb-id { color: #fff; }
+.iv-os > .sb-in:is([data-s=os], [data-s=page], [data-s=crop], [data-s=launch]) .sb-id span { color: rgba(255, 255, 255, .74); }
+.sb-load .iv-tn { opacity: 0; }
+/* the word fills with blue while the pictures load, and goes white as the photograph comes up behind it */
+.iv-os .sb-word { transition: color .5s .55s; } .sb-load .iv-os .sb-word { color: #157CA3 !important; transition: none; } .sb-load .iv-os > .sb-in .sb-id { color: #111; transition: none; } .sb-load .iv-os > .sb-in .sb-id span { color: rgba(17, 17, 17, .5); transition: none; }
+
+/* ── the tiles: grey until their turn ── */
+.iv-pt .iv-ph { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: #C9CFD2; }
+/* the photograph is the whole tile and its name sits on it (his "is there a cleaner text treatment we can use on these?", 22 Dec 2026) */
+.iv-pt .iv-ph::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(rgba(14, 17, 19, 0), rgba(14, 17, 19, .24) 45%, rgba(14, 17, 19, .66)); }
+.iv-pt .iv-ph img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .5s ease; }
+.iv-pt b { left: 14px; right: auto; bottom: 12px; white-space: nowrap; color: #fff; }
+.iv-pt { --ab: var(--red); --af: var(--cream); } .iv-pt:is(.now, :hover) .iv-ph img { filter: none; }
+.sb-load .iv-pt .iv-ph img { transition: opacity .5s ease; } .sb-load .iv-pt:not(.lit) .iv-ph img { opacity: 0; }
+
+/* ── nested outlines ── */
+.iv-nest { position: absolute; inset: 0; } .iv-nest .iv-h { left: 50%; top: 47%; width: var(--z); height: var(--z); right: auto; bottom: auto; margin: calc(var(--z) / -2) 0 0 calc(var(--z) / -2); }
+.iv-nest .n1 { --z: calc(46px * var(--u, 1)); } .iv-nest .n2 { --z: calc(92px * var(--u, 1)); } .iv-nest .n3 { --z: calc(150px * var(--u, 1)); opacity: .6; } .iv-nest .n4 { --z: calc(226px * var(--u, 1)); opacity: .32; }
+.iv-nest .iv-h svg { animation-duration: 26s; } .iv-nest .n2 svg { animation-duration: 38s; animation-direction: reverse; } .iv-nest .n3 svg { animation-duration: 54s; } .iv-nest .n4 svg { animation-duration: 76s; animation-direction: reverse; }
+.iv-nest .n1 polygon { fill: currentColor; }
+
+/* ── the page, moodboard to live. Everything is placed in the page's own widths (cqw), off the 1950px original ── */
+.iv-pg { position: relative; container-type: inline-size; overflow: hidden; background: #fff; border-radius: 7px; box-shadow: 0 0 0 1px rgba(17, 17, 17, .07); }
+.iv-pg > * { position: absolute; }
+.iv-pg .mb { inset: 0; padding: 4cqw; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 44cqw; gap: 4cqw; background: #fff; z-index: 6; opacity: 0; transition: opacity .4s; }
+.iv-pg .mb i { overflow: hidden; } .iv-pg .mb i:nth-child(3n+1) { grid-row: span 2; } .iv-pg .mb img, .iv-pg .bx img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); }
+.iv-pg[data-s="1"] .mb { opacity: 1; }
+.iv-pg .bx { overflow: hidden; background: #DFE1E2; transition: background .5s, box-shadow .5s; } .iv-pg .bx.c, .iv-pg .bx.f { background: #C9CCCE; z-index: 2; }
+.iv-pg .bx i { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; font-style: normal; font-size: 4.6cqw; font-weight: 600; line-height: 1; color: rgba(17, 17, 17, .5); transition: opacity .3s; }
+.iv-pg .bx img { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path .8s var(--ez), filter .7s; }
+.iv-pg .a { left: 10.3cqw; top: 7.6cqw; width: 89.7cqw; height: 58.2cqw; } .iv-pg .c { left: 47.7cqw; top: 67.7cqw; width: 52.3cqw; height: 64.6cqw; } .iv-pg .d { left: 9cqw; top: 142.7cqw; width: 83.7cqw; height: 44cqw; } .iv-pg .e { left: 7cqw; top: 184cqw; width: 41.8cqw; height: 62cqw; z-index: 3; } .iv-pg .f { left: 0; top: 266cqw; width: 100cqw; height: 94cqw; }
+.iv-pg .tx { left: 26.7cqw; top: 53cqw; width: 20cqw; height: 26cqw; background: #fff; padding: 4cqw 2.4cqw; display: grid; gap: 2.2cqw; align-content: start; z-index: 3; } .iv-pg .tx u { height: 1.6cqw; background: #B9BCBE; } .iv-pg .tx u:last-child { width: 60%; }
+.iv-pg > .iv-h { left: 8cqw; top: 58cqw; right: auto; bottom: auto; width: 84cqw; height: 84cqw; color: #9AA3A8; opacity: 0; transition: opacity .5s; z-index: 1; }
+.iv-pg .ty { left: 55.2cqw; top: 200cqw; width: 31cqw; height: 33cqw; opacity: 0; transition: opacity .5s; } .iv-pg .ty img { position: absolute; left: 0; top: 0; width: 100%; } .iv-pg .ty img + img { left: 87.6%; top: 28.7%; width: 12%; }
+.iv-pg:is([data-s="3"], [data-s="4"], [data-s="5"]) :is(.iv-h, .ty) { opacity: 1; } .iv-pg:is([data-s="3"], [data-s="4"], [data-s="5"]) .tx u { background: #111; }
+.iv-pg[data-s="3"] .bx { background: #F4F5F5; box-shadow: inset 0 0 0 1px #AEB6BA; } .iv-pg:not([data-s="1"], [data-s="2"]) .bx i { opacity: 0; }
+.iv-pg:is([data-s="4"], [data-s="5"], [data-s="6"]) .bx img { clip-path: inset(0 0 0 0); } .iv-pg:is([data-s="5"], [data-s="6"]) .bx img { filter: none; }
+.iv-pg[data-s="4"] .iv-h svg { animation-duration: 14s; }
+.iv-pg .lv { inset: 0; z-index: 7; opacity: 0; overflow: hidden; background: #fff; transition: opacity .5s; } .iv-pg .lv img { position: absolute; left: 0; top: 0; width: 100%; display: block; } .iv-pg[data-s="6"] .lv { opacity: 1; }
+.iv-one { position: absolute; left: 16px; right: 16px; top: 46px; bottom: 58px; display: flex; justify-content: center; } .iv-one .iv-pg { width: 66%; height: 100%; }
+/* ── the finished page, scrolling ── */
+.iv-scr { position: absolute; left: 16px; right: 16px; top: 48px; bottom: 0; overflow: hidden; border-radius: 9px 9px 0 0; background: #fff; } .iv-scr img { position: absolute; left: 0; top: 0; width: 100%; display: block; will-change: transform; }
+.iv-full .iv-scr { inset: 0; border-radius: 0; }
+
+/* ── the hexagon ── */
+.iv-hp { position: absolute; left: 0; right: 0; top: 40px; bottom: 60px; } .iv-hp i { position: absolute; left: 50%; top: 0; bottom: 0; aspect-ratio: .82; translate: -50% 0; overflow: hidden; } .iv-hp i img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iv-hp .big { left: 50%; top: 50%; right: auto; bottom: auto; height: 172%; aspect-ratio: 1; translate: -50% -50%; color: #fff; } .iv-hp .big svg { animation-duration: 18s; }
+.iv-hexs { --bg: #AEB7BB; --fg: #fff; } .iv-hexs > .sb-in { overflow: hidden; } .iv-hxf { position: absolute; inset: 0; overflow: hidden; } :is(.iv-hexs, .iv-hxf) h4, .iv-ui h4 { z-index: 4; top: auto; bottom: 16px; } :is(.iv-hexs > .sb-in, .iv-hxf)::after, .iv-ui > .sb-in::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(transparent 68%, rgba(12, 14, 15, .55)); }
+/* "make it large so only a portion of it is on the screen" (22 Dec 2026, 11:54 PM): its middle sits off a corner, a different one for each picture, so one side and a point always pass behind the model */
+:is(.iv-hexs > .sb-in, .iv-hxf) > .big { left: -6%; top: 104%; right: auto; bottom: auto; width: 212%; aspect-ratio: 1; translate: calc(-50% + var(--mx, 0) * -26px) calc(-50% + var(--my, 0) * -26px); color: #fff; transition: translate .5s cubic-bezier(.2, .75, .2, 1), left 1.4s var(--ez), top 1.4s var(--ez); } :is(.iv-hexs > .sb-in, .iv-hxf) > .big[data-k="1"] { left: 112%; top: 96%; } :is(.iv-hexs > .sb-in, .iv-hxf) > .big[data-k="2"] { left: 108%; top: -4%; } :is(.iv-hexs, .iv-hxf) .big svg { animation-duration: 34s; } :is(.iv-hexs, .iv-hxf) .big polygon { stroke-width: 1.6; }
+.iv-por { position: absolute; inset: 0; isolation: isolate; } .iv-por i { position: absolute; inset: 0; overflow: hidden; } .iv-por img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.iv-lat { position: absolute; inset: 0; color: rgba(255, 255, 255, .5); } .iv-lat .iv-h { right: auto; bottom: auto; width: var(--z); aspect-ratio: 1; } .iv-lat svg { animation-duration: 60s; }
+.iv-lat .q0 { --z: 24%; left: 5%; top: 10%; } .iv-lat .q1 { --z: 12%; left: 82%; top: 15%; } .iv-lat .q1 svg { animation-direction: reverse; } .iv-lat .q2 { --z: 34%; left: 72%; top: 74%; } .iv-lat .q3 { --z: 9%; left: 12%; top: 84%; } .iv-lat .q3 polygon, .iv-lat .q1 polygon { fill: rgba(255, 255, 255, .5); stroke: none; } .iv-lat .q4 { --z: 16%; left: -5%; top: 66%; } .iv-lat .q4 svg, .iv-lat .q2 svg { animation-direction: reverse; }
+.iv-ui { --bg: #1b1d1e; --fg: #fff; } .iv-ui .sb-sh img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+
+/* ── the lettering, in its own proportions ── */
+.iv-lk { position: absolute; container-type: size; aspect-ratio: 585 / 548; } .iv-lk.two { aspect-ratio: 606 / 634; }
+.iv-lk img { position: absolute; display: block; } .iv-lk s { position: absolute; text-decoration: none; font-weight: 800; line-height: .72; letter-spacing: -.03em; color: #EEF0F1; white-space: nowrap; left: -16cqw; top: -13cqh; font-size: 78cqh; } .iv-lk.two s { left: 18cqw; top: -18cqh; font-size: 168cqh; }
+.iv-lk .l1 { left: 0; top: 0; width: 95.7%; } .iv-lk .l2 { left: 57%; top: 28%; width: 4.6%; } .iv-lk .l3 { left: 77.8%; top: 23.5%; width: 22.2%; } .iv-lk.two .l1 { width: 100%; } .iv-lk.two .l2 { left: 55.4%; top: 30%; } .iv-lk.two .l3 { left: 87.6%; top: 28.7%; width: 12%; }
+.sb-fa .iv-lk { left: 50%; bottom: 18px; height: calc(100% - 74px); translate: -50% 0; } .sb-fa .iv-lk[data-k="1"] { visibility: hidden; }
+.iv-type { --bg: #fff; } .iv-ts { position: absolute; inset: 0; background: #fff; } .iv-ts .iv-lk { left: 13%; top: 25%; height: 58%; } .iv-ts .iv-lk.two { left: 12%; height: 62%; }
+.iv-type h4 { z-index: 4; } .iv-ts.ev { overflow: hidden; } .iv-ts.ev > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 20%; display: block; }
+.iv-ts.ev::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(12, 14, 15, .74) 86%); } .iv-ev { position: absolute; left: 13%; bottom: 7.5%; width: 74%; height: auto; z-index: 2; overflow: visible; fill: #fff; } .iv-ev .t { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; } .iv-ev .t path { stroke-dasharray: 1 1; }
+.iv-tp { position: absolute; right: 0; top: 0; bottom: 0; width: 39%; overflow: hidden; } .iv-tp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+.iv-ts > .big { left: auto; right: 6%; top: 50%; bottom: auto; width: 62%; aspect-ratio: 1; translate: 0 -50%; color: #B4BCC0; }
+
+/* ── one picture, any shape ── */
+.iv-fr { position: absolute; left: 16px; right: 16px; top: 46px; bottom: 58px; container-type: size; display: grid; place-items: center; }
+.iv-fr > div { position: relative; overflow: hidden; width: 100cqw; height: 36cqh; transition: width .9s var(--ez), height .9s var(--ez); } .iv-fr img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 17%; display: block; }
+.iv-fr[data-k="1"] > div { width: 74cqh; height: 100cqh; } .iv-fr[data-k="2"] > div { width: min(100cqh, 100cqw); height: min(100cqh, 100cqw); } .iv-fr[data-k="3"] > div { width: 58cqh; height: 100cqh; }
+.iv-shape { --bg: #E8D9D5; } .iv-shape .iv-fr { top: 52px; bottom: 52px; } .iv-st { position: absolute; left: 16px; bottom: 15px; font-size: var(--t1); font-weight: 600; letter-spacing: -.005em; }
+
+/* ── the work itself, filling the first card ── */
+.iv-im { background: #16181A; } .iv-im > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.im-lap > img { object-position: 42% 40%; transform-origin: 48% 38%; } .im-sign > img { height: auto; } .im-sign > img { translate: 0 -23%; }
+.im-col { background: #fff; } .iv-im.im-col > img { position: absolute; max-width: none; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
+/* a face sits under the title on this one, so the title steps out while it is up */
+.iv-os .sb-id { transition: opacity .35s, color .4s .3s; } .iv-os > .sb-in[data-s=grid] .sb-id { opacity: 0; }
+/* a crop being chosen: the photograph dims and the part that was used stays lit, between its marks */
+.ve { position: absolute; inset: 0; background: rgba(12, 14, 15, .66); } .fm { position: absolute; } .fm > div { position: absolute; inset: 0; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .95); }
+.fm s { position: absolute; width: 16px; height: 16px; border: solid #fff; border-width: 0; } .fm s:nth-of-type(1) { left: -9px; top: -9px; border-width: 2px 0 0 2px; } .fm s:nth-of-type(2) { right: -9px; top: -9px; border-width: 2px 2px 0 0; } .fm s:nth-of-type(3) { left: -9px; bottom: -9px; border-width: 0 0 2px 2px; } .fm s:nth-of-type(4) { right: -9px; bottom: -9px; border-width: 0 2px 2px 0; }
+
+
+/* the grid as channels: two sheets that fill the card, every frame drawn as its channel and then filled */
+.iv-board { --bg: #fff; } .iv-chs { position: absolute; inset: 0; transition: transform 1s var(--ez); } .iv-chs.dn { transform: translateY(calc(-100% - 5px)); }
+.iv-sh { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px; } .iv-sh.b { top: calc(100% + 5px); bottom: calc(-100% - 5px); } .iv-sh .r { display: flex; gap: 5px; min-height: 0; flex-basis: 0 !important; } .iv-sh .c { flex: 42; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.iv-n { --k: calc(28px * var(--u)); flex: 1 1 0; min-width: 0; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #EDF0F2; color: #141617; font-size: var(--t1); font-weight: 600; letter-spacing: -.005em; line-height: 1; white-space: nowrap; clip-path: inset(0 100% 0 0); transition: clip-path .75s var(--ez) calc(var(--i) * 90ms); }
+.p1 .iv-n { clip-path: inset(0 0 0 0); } .n-story { flex-grow: 42; } .n-page { flex-grow: 58; } .n-mail { flex-grow: 33; } .n-post { flex-grow: 34; } .n-phone { flex-grow: 32; } .n-sign { flex-grow: 58; }
+.iv-n s { text-decoration: none; display: block; flex: none; } .iv-n svg path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; } .iv-n .gp { flex: 1; }
+.iv-n .t, .iv-n .f { flex: none; height: var(--k); display: flex; align-items: center; gap: calc(6px * var(--u)); padding: 0 calc(10px * var(--u)); background: #fff; }
+.iv-n .p { position: relative; flex: 1; min-height: 0; overflow: hidden; } .iv-n .x { position: absolute; inset: 0; width: 100%; height: 100%; } .iv-n .x path { stroke: #C6CDD1; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.iv-n .im { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path .85s var(--ez) calc(var(--i) * 90ms); } .iv-n .im img { width: 100%; height: 100%; object-fit: cover; display: block; } .p2 .iv-n .im { clip-path: inset(0 0 0 0); }
+.iv-n .av { width: calc(16px * var(--u)); height: calc(16px * var(--u)); border-radius: 50%; background: #157CA3; } .iv-n .dt { width: calc(6px * var(--u)); height: calc(6px * var(--u)); border-radius: 50%; background: #C6CDD1; } .n-car .dt:nth-of-type(2) { background: #157CA3; }
+.iv-n .ad { flex: 1; margin-left: calc(4px * var(--u)); height: calc(18px * var(--u)); border-radius: 99px; background: #EDF0F2; display: grid; place-items: center; } .iv-n .ln { flex: 1; height: calc(5px * var(--u)); border-radius: 9px; background: #DDE2E5; margin-left: calc(4px * var(--u)); }
+.n-post .f { gap: calc(9px * var(--u)); }
+.iv-n .ov { position: absolute; inset: 0; } .n-story .br { position: absolute; left: calc(10px * var(--u)); right: calc(10px * var(--u)); top: calc(10px * var(--u)); display: flex; gap: 4px; } .n-story .br s { flex: 1; height: 2.5px; border-radius: 9px; background: rgba(20, 22, 23, .25); } .n-story .br s:first-child, .n-story .br s:nth-child(2) { background: #141617; }
+.n-story .who { position: absolute; left: calc(10px * var(--u)); top: calc(21px * var(--u)); display: flex; align-items: center; gap: calc(6px * var(--u)); } .n-story .rp { position: absolute; left: calc(10px * var(--u)); right: calc(10px * var(--u)); bottom: calc(10px * var(--u)); display: flex; align-items: center; gap: calc(8px * var(--u)); } .n-story .rp s { flex: 1; height: calc(24px * var(--u)); border-radius: 99px; box-shadow: inset 0 0 0 1.3px currentColor; }
+.n-phone { background: #141617; padding: calc(5px * var(--u)); } .n-phone .t { border-radius: calc(13px * var(--u)) calc(13px * var(--u)) 0 0; height: calc(24px * var(--u)); } .n-phone .p { border-radius: 0 0 calc(13px * var(--u)) calc(13px * var(--u)); background: #EDF0F2; } .n-phone .hm { position: absolute; left: 50%; bottom: calc(6px * var(--u)); width: 36%; height: 3px; border-radius: 9px; translate: -50% 0; background: #141617; }
+.n-shop .sw { width: calc(11px * var(--u)); height: calc(11px * var(--u)); border-radius: 50%; background: var(--c); }
+.n-sign { background: #141617; padding: calc(7px * var(--u)) calc(7px * var(--u)) 0; } .n-sign .p { background: #EDF0F2; } .n-sign .f { background: none; color: #fff; } .n-sign .bo { width: calc(5px * var(--u)); height: calc(5px * var(--u)); border-radius: 50%; background: #6F7B81; }
+.n-ban .ov { color: #6F7B81; transition: color .5s calc(.35s + var(--i) * 90ms); } .p2 .n-ban .ov { color: #fff; } .n-ban .iv-bl { position: absolute; right: calc(20px * var(--u)); bottom: 14%; top: 8%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: calc(9px * var(--u)); } .n-ban .iv-lg { position: static; width: auto; height: calc(66px * var(--u)); aspect-ratio: 752.4 / 539.2; flex: none; display: block; } .n-ban .iv-lg path { fill: currentColor; stroke: none; } .n-ban .nm { position: absolute; left: calc(10px * var(--u)); top: calc(10px * var(--u)); padding: calc(5px * var(--u)) calc(8px * var(--u)); background: #fff; color: #141617; } .n-ban .bt { flex: none; padding: calc(7px * var(--u)) calc(12px * var(--u)); background: #fff; color: #141617; }
+
+/* ── the crops ── */
+.iv-orig { --bg: #141617; --fg: #fff; } .iv-or { position: absolute; } .iv-or > img { width: 100%; height: 100%; display: block; }
+.iv-cut { --bg: #141617; --fg: #fff; } .iv-ci { position: absolute; inset: 0; overflow: hidden; } .iv-cut h4 { z-index: 4; } .iv-cut > .sb-in::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(rgba(0, 0, 0, .5), transparent 24%); }
+.iv-cw { position: absolute; left: 0; right: 0; top: 44px; bottom: 16px; display: grid; place-items: center; } .iv-cw > div { position: relative; height: 100%; aspect-ratio: .71; overflow: hidden; }
+/* the pictures as they came: a contact sheet, edge to edge */
+.iv-ct { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: grid; gap: 3px; } .iv-ct div { display: flex; gap: 3px; } .iv-ct img { min-width: 0; width: 0; display: block; object-fit: cover; } .iv-sheet { --bg: #111; --fg: #fff; } .iv-sheet h4 { z-index: 2; } .iv-sheet > .sb-in::before, .sb-fa[data-f="brief"]::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(rgba(0, 0, 0, .72), transparent 36%); } .sb-fa[data-f="brief"] h4 { z-index: 2; }
+
+.iv-pic .sb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sb[data-k="ivy-park"] .sb-fa[data-f="os"] { --g: rgba(244, 246, 246, .9); }
+/* on a small desk the next study's name needs the arrow's room */
+@media (max-width: 1360px) { .sb[data-k="ivy-park"] .sb-nx.sb-wp .sb-ar { display: none; } .sb[data-k="ivy-park"] .sb-nx.sb-wp .sb-nm { right: calc(40% + 12px); } }
+.iv-sc[data-s="os"]::after { content: ''; position: absolute; inset: 0; background: radial-gradient(82% 50% at 0 0, rgba(0, 0, 0, .82), transparent); } .im-sign::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 40% at 0 0, rgba(0, 0, 0, .6), transparent); } .sb-load .iv-sc::after { opacity: 0; }
+
+/* the portrait in a hexagon with seven hairlines turning around her, from his first Ivy Park study */
+.iv-spin { --bg: #F0F1F1; background: linear-gradient(#ECEEEE, #F4F5F5 58%, #EDEFEF); } .iv-spin > .sb-in { overflow: hidden; }
+.iv-st7 { position: absolute; left: 50%; top: 51.5%; height: var(--h); width: calc(var(--h) * 1.139); translate: calc(-50% + var(--mx, 0) * 10px) calc(-50% + var(--my, 0) * 10px); transition: translate .5s cubic-bezier(.2, .75, .2, 1); }
+.iv-st7 > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+.iv-rg { position: absolute; left: 50%; top: 50%; height: 94.9%; aspect-ratio: 801 / 928; margin: calc(var(--h) * -.4745) 0 0 calc(var(--h) * -.4096); display: block; } .iv-rg svg { display: block; width: 100%; height: 100%; overflow: visible; } .iv-rg path { fill: none; stroke: #141414; stroke-width: .6; vector-effect: non-scaling-stroke; }
+.iv-fld { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; -webkit-mask-image: radial-gradient(130px 52px at 58px 27px, rgba(0, 0, 0, .12) 45%, #000); mask-image: radial-gradient(130px 52px at 58px 27px, rgba(0, 0, 0, .12) 45%, #000); } .sb-fa[data-f="os"] .iv-fld { -webkit-mask-image: linear-gradient(#000 60%, rgba(0, 0, 0, .16) 82%), radial-gradient(110px 46px at 50px 25px, rgba(0, 0, 0, .14) 45%, #000); mask-image: linear-gradient(#000 60%, rgba(0, 0, 0, .16) 82%), radial-gradient(110px 46px at 50px 25px, rgba(0, 0, 0, .14) 45%, #000); -webkit-mask-composite: source-in; mask-composite: intersect; } .iv-spin h4 { z-index: 2; }
+
+/* the launch page's lettering on the full-frame photos */
+.iv-ov { position: absolute; inset: 0; } .iv-ov svg { overflow: visible; } .iv-ov > svg { position: absolute; display: block; fill: #fff; }
+.iv-lg svg { overflow: hidden !important; } .wl .iv-lg { right: 70.05%; top: 39%; width: calc(18.75% * min(1, var(--v) / .6)); }
+.rn::before { content: ''; position: absolute; inset: 0 30% 0 0; background: linear-gradient(rgba(10, 12, 13, .58), rgba(10, 12, 13, .42) 13%, transparent 32%); -webkit-mask: linear-gradient(90deg, #000 86%, transparent); mask: linear-gradient(90deg, #000 86%, transparent); } .rn .iv-cp { transform-origin: 65.5% 3.7%; scale: clamp(.84, var(--v) / .54, 1); inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 9px rgba(0, 0, 0, .5)); } .iv-cp .c { fill: none; stroke: #fff; stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; } .iv-cp .c path { stroke-dasharray: 1 1; } .iv-cp .i { stroke: #fff; stroke-width: 23; }
+.iv-run { --bg: #2B2C2C; } .iv-run .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transform-origin: 45% 25%; }
+.iv-run .tk { position: absolute; left: 0; bottom: 15%; height: 15.5%; display: flex; column-gap: 1.6em; font-size: 40px; will-change: transform; } .iv-run .tk img { height: 100%; width: auto; aspect-ratio: 2713 / 73; max-width: none; display: block; flex: none; filter: drop-shadow(0 1px 5px rgba(0, 0, 0, .35)); }

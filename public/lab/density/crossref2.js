@@ -3971,7 +3971,10 @@
     if (RM && RM.k === st.k) { RM.from = st.from; return; }
     if (st.from && KEYMAP.has(st.from)) holdShelf(KEYMAP.get(st.from));
     else if (SH && !RM) { /* a room opened from a shelf it does not belong to keeps no shelf behind it */ }
-    openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
+    const open = () => openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
+    /* a study opened before its board's files are in (crossref2.html, SB_WAIT) waits for them, unless the reader has moved on */
+    const wait = window.SB_WAIT && window.SB_WAIT();
+    if (wait) wait.then(() => { if (VIEW === st) open(); }); else open();
   };
   /* TAB: every step tells the strip, so it can slide to what changed
      (phone-tab.js); a shelf on a phone is wired to its entry once its
