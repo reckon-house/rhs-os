@@ -36,7 +36,12 @@
     if (!on) return null;
     const { c, card, axis } = ctx;
     const L = o.ground.parentNode, box = document.createElement('div'); box.className = 'fx'; box.setAttribute('aria-hidden', 'true');
-    L.insertBefore(box, o.ground);
+    /* the steam gets a window-wide layer of its own just under the card's (19 Dec 2026): the card's layer is clipped to
+       the index's rounded window (live-skin.css), and his "can we check the steam/smoke still is on top of the mask?"
+       wants the burst to spill past it as before. Same box as .fo-layer, so its coordinates don't change */
+    let FL = document.querySelector('body > .fo-fxlayer');
+    if (!FL) { FL = document.createElement('div'); FL.className = 'fo-fxlayer'; FL.setAttribute('aria-hidden', 'true'); FL.style.cssText = 'position:fixed;inset:0;z-index:59;pointer-events:none'; document.body.appendChild(FL); }
+    FL.appendChild(box); void L;
     let anims = [];
     const rm = o.remove; o.remove = () => { anims.forEach((a) => a.cancel()); box.remove(); rm(); };
     const play = (at, o2) => {

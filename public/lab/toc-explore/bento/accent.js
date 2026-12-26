@@ -50,6 +50,8 @@
     'you-by-sally':              ['#B5354A', '#F3EDE4', '#CE7596', '#C6A279 #403B2F #C03C43 #6B859F #CE7596 #D9B994', '011000', '#FFE5C8', '254, 192, 118'] };
   /* today's colours, as td.css has them */
   const TODAY = ['#AF2E1B', CREAM, '#AF2E1B', '#BFA07A #3B4B59 #AF2E1B #736B1E #CC6324 #D9C3B0', '011100', '#FFE7BE', '255, 196, 110'], T0 = [INK, '#EFE9DF', CREAM, '#F1ECDF', INK, INK];
+  /* Ivy Park's opening board is blue where its shelf picture is brown */
+  const ROOM = { 'ivy-park': ['#157CA3', CREAM, '#30261F', '#999693 #2B2827 #157CA3 #5C5854 #83543F #C1BFBD', '011110', '#FFE7BE', '255, 196, 110'] };
   /* What I Make's order in the Dots look (--d) is Digital, Campaigns, Branding, Apps, Systems, Interiors */
   const D = [0, 3, 4, 1, 2, 5];
 
@@ -94,7 +96,15 @@
   };
   const read = () => {
     const v = X.view || {};
-    if (v.v === 'study' && P[v.k]) return [P[v.k], v.k];
+    if (v.v === 'study' && P[v.k]) {
+      /* inside a study, a page that brings its own colours (study-bento/sb.js, HUES) keeps them on the card and the giant word */
+      const S = window.SB, on = S && H.classList.contains('sb-acc'), say = H.style.getPropertyValue('--say').trim(), a = on && S.ACCENT[v.k], p = (on && ROOM[v.k]) || P[v.k];
+      if (a && say && (say !== a || H.style.getPropertyValue('--acc').trim() !== a)) {
+        const fg = H.style.getPropertyValue('--say-fg').trim() || CREAM, big = H.style.getPropertyValue('--acc').trim() || say;
+        return [[say, fg, big === say ? p[2] : big, ...p.slice(3)], v.k + '/' + say + big];
+      }
+      return [p, v.k + (on ? '/room' : '')];
+    }
     const box = v.v === 'shelf' ? X.shelf && X.shelf.layer : document.querySelector('#focus .shelf.pv');
     const k = box && middle(box);
     return k && P[k] ? [P[k], k] : v.v === 'shelf' ? null : [TODAY, 'today'];
@@ -114,6 +124,7 @@
   }, { capture: true, passive: true });
   const stage = document.getElementById('stage');
   if (stage) new MutationObserver(() => soon(260)).observe(stage, { childList: true });
+  new MutationObserver(() => { if ((X.view || {}).v === 'study') soon(60); }).observe(H, { attributes: true, attributeFilter: ['style'] });
   ['pointerover', 'pointerleave'].forEach((n) => IDX.addEventListener(n, () => { const v = (X.view || {}).v; if (v !== 'shelf' && v !== 'study') soon(HOVER); }, { passive: true }));
   addEventListener('popstate', () => soon(260));
 

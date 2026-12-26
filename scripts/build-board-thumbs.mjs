@@ -71,7 +71,7 @@ const IMG_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
  *  something.
  *
  *  EXCEPT WHAT THE ORDER FILE NAMES. Sally's environment shots live in
- *  sally-os/heroes/, and the sheet's swap can name one for a line. So
+ *  sally-os/heroes-2/, and the sheet's swap can name one for a line. So
  *  the walk goes below the top level too, and a deep file is yielded
  *  only when scripts/lib/board-order.txt names it; the deal treats it
  *  like any named picture. reel/ is never the board's. */

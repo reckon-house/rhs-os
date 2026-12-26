@@ -113,3 +113,28 @@ html.bskin :is(#stage, #focus) .xk-see a:hover { background: var(--ink); color: 
 html.bskin :is(#stage, #focus) .xk-cap { align-items: center; }
 html.bskin :is(#stage, #focus) .xk-cap .xk-y { display: inline-grid; place-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-size: 11.5px; font-weight: 600; }
+
+/* a shelf head's run spans its box (18 Dec 2026, his "the text in these isnt spanning the width of the container"):
+   the 17em cap came from the stack's own head (shelf-stack.css) */
+.xk-head .xk-stand, .sh-foot-t.stand, html.stack .sh-foot-t.stand { max-width: none; }
+
+/* the left side held in a window like the study (19 Dec 2026, his "see how the
+   case study is contained in the outside wrapper ... can we contain the left
+   side as well?"): the index keeps scrolling as before, but it shows only
+   through a rounded window inset by the same margin and corner as #stage, so
+   cards slide under its edges instead of running to the top and bottom of
+   the window. ?clip=0 turns it off */
+html.bskin:not(.stack, .tab):not(.noclip) #idx { clip-path: inset(var(--ci) 0 var(--ci) var(--pad) round var(--crad)); }
+/* the card's flight (fo.js draws it in .fo-layer, fixed over the whole
+   window) is held in the same window, so a card opening or closing slides
+   under its edges too (his 19 Dec "when the cards animate open it overflows
+   the bottom and same when you close it") */
+html.bskin:not(.stack, .tab):not(.noclip) .fo-layer { clip-path: inset(var(--ci) calc(100% - var(--pad) - var(--bw)) var(--ci) var(--pad) round var(--crad)); }
+
+/* the room's running head edge to edge (19 Dec 2026, his "make sure it goes edge to edge - right now there's padding on
+   the left and right"): the bar steps out over the room's 10px side padding, so its burn band and rule meet the window */
+html.bskin:not(.stack, .tab) #stage .roomc .sp > .sp-bar { margin-inline: -10px; }
+/* a clean study has no sections, so the bar drops its chapter numbers (his "we can get rid of the chapters") */
+.sp.sp-cleaned .sp-chs { display: none; }
+/* the words and Close stay where they were */
+html.bskin:not(.stack, .tab) #stage .roomc .sp > .sp-bar .sp-bar-in { padding-left: calc(var(--cp) + 10px); padding-right: 22px; }

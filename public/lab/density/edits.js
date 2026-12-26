@@ -68,8 +68,8 @@ window.DENSITY_EDITS = {
  },
  "arc": {
   "index": {
-   "note": "Flow opens the room: what A.R.C. is and why it matters, then six chapters that are also the section titles, each opening to three specifics; the vision model goes unnamed.",
-   "stand": "A.R.C. is an iPhone app I designed and built for home inventory. | About 60% of American homeowners are underinsured because they have never cataloged what they own.",
+   "note": "Flow opens the room: what A.R.C. is and why it matters, then six chapters that are also the section titles, each opening to three specifics; the vision model goes unnamed. | Clean (19 Dec 2026, his \"keep the majority, if not all the copy to that top section\"): sections keep only pictures and captions; their heads, decks, lines and stat grids are folded into the top rows.",
+   "stand": "A.R.C. is an iPhone app I designed and built for home inventory. | About 60% of American homeowners are underinsured because they’ve never cataloged what they own.",
    "abs": [],
    "did": [
     "Product Design",
@@ -104,70 +104,298 @@ window.DENSITY_EDITS = {
     "I built A.R.C. because": "I had a renovated house and years of collected objects, and nothing documented anywhere that would survive an insurance claim."
    },
    "chapters": {
-    "One photo of a room": {
-     "t": "AI recognizes what's in a photo or a video of a room,",
-     "g": "so your job turns into reviewing what it found",
+    "Most homeowners have never": {
+     "t": "I downloaded every home inventory app I could find,",
+     "g": "and each one had me identify and price every item myself, one at a time",
      "li": [
-      "Video | sweep a room with your phone and the AI reasons across frames, tracking objects through space and picking up what a single photo misses.",
-      "What it reads | what each object is, what it's made of, its style, its condition and a rough era.",
-      "Confidence | every decision point is checked against a threshold."
+      "The scale | An average American home holds around 300,000 things.",
+      "Spreadsheets | Some of the apps were really a spreadsheet in app form, with every item typed in by hand.",
+      "Carrier tools | The rest were insurance carrier tools, built to make claims easier for the adjusters."
+     ]
+    },
+    "One photo of a room": {
+     "t": "A.R.C. uses AI to recognize what’s in a photo or video of a room,",
+     "g": "so your job becomes reviewing what it found",
+     "li": [
+      "Video | You sweep the room with your phone, and Perceptron’s Mk1 model follows objects across the frames to catch what a single photo would miss.",
+      "What it reads | Claude Sonnet 5.5 identifies each object along with its material, style, condition and rough era.",
+      "Any phone | It works from the camera already in your phone, with no extra hardware or calibration."
      ],
-     "proof": "I first tested whether computer vision could pick out household items from ordinary phone photos, and it could, with a few caveats that ended up shaping the UX.",
      "pic": "arc-room-scanning-interface.jpg"
     },
     "Thirteen item categories": {
-     "t": "A.R.C. sorts every item into thirteen categories that match the ones insurance claims use,",
-     "g": "without asking you to know any of the terms",
+     "t": "Every item lands in one of the thirteen categories insurance claims use,",
+     "g": "so you never have to learn the terms yourself",
      "li": [
-      "The categories | furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
-      "Value | what each item would cost to replace today, matched against market data, which is the number insurance runs on.",
-      "Archive entry | puts each item into your inventory, linked to a room, tagged, tied to the photograph it came from and counted in the totals right away."
+      "The categories | Furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
+      "Value | Each item gets a replacement cost checked against market data, since that’s the number an insurer works from.",
+      "The sample home | The demo home holds 73 items worth $49,630, or about $680 each."
      ],
      "pic": "arc-app-living-room-furniture-selection.jpg"
     },
     "A.R.C. compares what you own": {
-     "t": "A.R.C. compares what you own against your policy limit,",
-     "g": "and shows any gap as a dollar amount",
-     "p": [
-      "A home that was covered five years ago might be $50,000 short today, and there is no way of knowing until something goes wrong."
-     ],
+     "t": "A.R.C. checks what you own against your policy limit",
+     "g": "and shows any shortfall as a dollar amount",
      "li": [
-      "Your limit | the personal property limit on your policy, which you enter yourself.",
-      "As you go | the documented total updates with each item.",
-      "Room by room | A.R.C. ties the gap to specific items."
+      "Your limit | You enter the personal property limit from your policy, and A.R.C. measures everything you’ve documented against it.",
+      "Item by item | A.R.C. ties the gap to the specific items behind it.",
+      "Why it matters | Coverage is set when you buy the policy and rarely changes after that, so a home that was covered five years ago might be $50,000 short today."
      ],
      "pic": "arc-app-vinyl-turntable-shelves-lifestyle.jpg"
     },
     "Ten weeks after the first idea": {
-     "t": "I made A.R.C. on my own in ten weeks,",
+     "t": "I built A.R.C. on my own in ten weeks,",
      "g": "with AI helping the whole way through",
      "li": [
-      "Claude | wrote the code from the start. I described what I wanted in plain language, read what came back, tested it and shipped.",
-      "No team | no engineering team, no PM handing out tickets, no design review and no QA, so every decision came down to priorities.",
-      "Interface | I designed it and built it at the same time, with no handoff between what I meant and what showed up in code."
+      "Built with AI | I had no engineering team, PM, design review or QA. Claude Code wrote the code from day one while I described what I wanted, tested what came back and shipped it.",
+      "The stack | The iPhone app is React and TypeScript, with a Node server on Railway and the data in Supabase.",
+      "Ten weeks | I split the work into five two-week steps: concept validation, architecture, interface design and build, the financial layer, then brand and go-to-market."
      ],
-     "proof": "The bottleneck sits less on syntax and more on being clear about what the product should do, which is the design part.",
      "pic": "arc-multi-device-lifestyle-hero.jpg"
     },
     "Every screen here is from": {
-     "t": "Every screen puts the value first,",
-     "g": "what you own, what it is worth and whether it is covered",
+     "t": "Every screen leads with value,",
+     "g": "showing what you own, what it’s worth and whether it’s covered",
      "li": [
-      "Rooms | each room is its own archive, its items shown as cards you can sort by value, category or the date they were added.",
-      "Document AI | upload a receipt, an appraisal, a warranty or an insurance document, and the AI pulls out the purchase date, amount, vendor and coverage terms.",
-      "Reports | PDF summaries by room, by category or for the whole home, with photographs, descriptions, values and totals, laid out to hand to an agent or advisor."
+      "Rooms | Each room is its own archive, with items shown as cards you can sort by value, category or the date they were added.",
+      "Document AI | Upload a receipt, appraisal, warranty or insurance document, and the AI pulls out the purchase date, amount, vendor and coverage terms.",
+      "Reports | The PDF reports cover a room, a category or the whole home, with photos, descriptions and values laid out for an agent or advisor."
      ],
      "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg"
     },
     "Documenting a 1,168-item home": {
      "t": "Documenting a 1,168-item home in A.R.C. takes under eight hours,",
-     "g": "against an estimated 128 to 192 hours by hand",
+     "g": "compared with an estimated 128 to 192 hours by hand",
      "li": [
-      "In the app | 73 items in under 30 minutes.",
-      "By hand | you open a spreadsheet, walk room to room, describe each item, price it, photograph it and attach the receipt, and hardly anyone finishes.",
-      "The difference | the app is 16 to 24 times faster."
+      "In the app | The 73 items in the demo home took under 30 minutes to document.",
+      "By hand | Doing it yourself means walking room to room with a spreadsheet to describe, price and photograph every item, which is why hardly anyone finishes.",
+      "The difference | The app is 16 to 24 times faster."
      ],
      "pic": "arc-app-kitchen-project-selection-lifestyle.jpg"
+    },
+    "I built A.R.C. because": {
+     "t": "A.R.C. started with my own house,",
+     "g": "and now it’s live on the App Store with real users",
+     "li": [
+      "Why | I had a renovated house full of things I’d collected over the years, with nothing documented that would hold up in an insurance claim.",
+      "What I did | I handled all of it myself, including the concept, the code, the brand and the launch.",
+      "Next | Version 2 is underway, with better scanning and deeper financial analysis."
+     ]
+    }
+   },
+   "lines": {
+    "A.R.C. has real users": "A.R.C. is live on the App Store and has real users.",
+    "I made the whole product alone": "V2 is underway, with better scanning and deeper financial analysis."
+   },
+   "facts": [
+    "Field",
+    "Published"
+   ],
+   "factSet": {
+    "Field": "AI Home Inventory, Computer Vision, Insurance Technology"
+   },
+   "clean": true,
+   "caps": {
+    "arc-dashboard-800.jpg": "The demo’s whole-home dashboard, showing $49,630 across 73 items.",
+    "arc-ui-report-configuration-pdf.jpg": "A few pieces of the interface, including the setup for a PDF report."
+   },
+   "layout": [
+    {
+     "at": [
+      "Most homeowners have never",
+      "One photo of a room",
+      "Ten weeks after the first idea"
+     ],
+     "gal": [
+      {
+       "src": "/case-studies/hp/rhs-arc-app-project-select-phone.jpg",
+       "w": 1600,
+       "h": 1900,
+       "alt": "The A.R.C. project picker on an iPhone, lying on blue-grey paper",
+       "note": "real file is 1600x2169; h 1900 makes object-fit crop the smeared strips at its top and foot"
+      },
+      "arc-multi-device-lifestyle-hero.jpg",
+      "arc-room-scanning-interface.jpg",
+      "arc-app-living-room-furniture-selection.jpg",
+      {
+       "f": "arc-app-tablet-kitchen-living-room-lifestyle.jpg",
+       "r": 1.15
+      },
+      "arc-app-smartphone-wooden-table-mockup.jpg",
+      {
+       "f": "arc-app-kitchen-project-selection-lifestyle.jpg",
+       "r": 0.96
+      }
+     ]
+    },
+    {
+     "at": [
+      "Thirteen item categories",
+      "A.R.C. compares what you own",
+      "Every screen here is from"
+     ],
+     "grid": [
+      "arc-three-screen-lifestyle-mockup.png",
+      "arc-dashboard-screen-hero.png",
+      "arc-dashboard-800.jpg",
+      "arc-ui-most-valuable-items-card.jpg",
+      "arc-ui-select-your-project.jpg",
+      "arc-ui-nav-grid-account-summary.jpg",
+      "arc-ui-category-insights-top-values.jpg",
+      "arc-ui-quick-stats.jpg",
+      "arc-ui-report-configuration-pdf.jpg",
+      "arc-ui-backup-status-account-info.jpg",
+      "arc-ui-document-ai-scan-upload.jpg"
+     ]
+    },
+    {
+     "at": [
+      "Documenting a 1,168-item home",
+      "I built A.R.C. because"
+     ]
+    }
+   ],
+   "drop": [
+    "arc-five-screen-app-showcase.png",
+    "arc-app-dashboard-categories-configuration.png",
+    "arc-app-vinyl-turntable-shelves-lifestyle.jpg"
+   ],
+   "palette": [
+    {
+     "name": "Primary",
+     "hex": "#B1BC94"
+    },
+    {
+     "name": "Warm Register",
+     "hex": "#C4A265"
+    },
+    {
+     "name": "Ground",
+     "hex": "#000000"
+    },
+    {
+     "name": "Cream",
+     "hex": "#F1F0EE"
+    },
+    {
+     "name": "Olive",
+     "hex": "#4A463A"
+    },
+    {
+     "name": "Oak Tan",
+     "hex": "#BAA383"
+    }
+   ],
+   "paletteNote": "first three declared by the brand; Cream, Olive, Oak Tan measured off the photography (arc-case-study.ts palette notes)"
+  },
+  "plain": {
+   "note": "Plain pass (10 Dec 2026, 'How we write'): dense opening paragraph with short contents lines; section titles carry the full sentences, so nothing repeats word for word.",
+   "stand": "A.R.C. is an iPhone app I designed and built for keeping a home inventory. | Without one, about 60% of American homeowners end up underinsured.",
+   "abs": [],
+   "did": [
+    "Product Design",
+    "Brand Identity",
+    "Full-Stack Engineering",
+    "Go-to-Market Strategy"
+   ],
+   "didTitle": "What I did",
+   "rest": "drop",
+   "moreTo": "chapters",
+   "heads": {
+    "Most homeowners have never": "I downloaded every home inventory app I could find, | and each one had you identify and price every item yourself, one at a time.",
+    "I built A.R.C. because": "A.R.C. started with my own house.",
+    "One photo of a room": "A.R.C. finds the items in a photo or video of a room, | and you review what it found.",
+    "Thirteen item categories": "A.R.C. sorts every item into thirteen categories, | the same ones insurance claims use.",
+    "A.R.C. compares what you own": "A.R.C. compares what you own against your policy limit, | and shows the gap room by room.",
+    "Ten weeks after the first idea": "I built A.R.C. on my own in ten weeks, | with Claude writing the code.",
+    "Every screen here is from": "Every screen shows what you own, | what it's worth and whether it's covered.",
+    "Documenting a 1,168-item home": "A 1,168-item home takes under eight hours in A.R.C., | and an estimated 128 to 192 hours by hand."
+   },
+   "labels": {
+    "Most homeowners have never": "The problem",
+    "One photo of a room": "The scan",
+    "Thirteen item categories": "Categories",
+    "A.R.C. compares what you own": "Coverage",
+    "Ten weeks after the first idea": "How it was built",
+    "Every screen here is from": "The app",
+    "Documenting a 1,168-item home": "Speed",
+    "I built A.R.C. because": "Where it started"
+   },
+   "decks": {
+    "Most homeowners have never": "Some were spreadsheets in app form. The rest were insurance carrier tools built to make claims easier for adjusters.",
+    "One photo of a room": "It uses the phone camera, with no special hardware or calibration.",
+    "Thirteen item categories": "Sub-categories add the detail each value needs.",
+    "A.R.C. compares what you own": "Coverage is set when you buy the policy and usually stays put. What's in the house keeps changing.",
+    "Ten weeks after the first idea": "When I found a problem, a fix could be live within hours.",
+    "Every screen here is from": "The home screen shows total items, total value, the category breakdown, coverage status and recent activity.",
+    "Documenting a 1,168-item home": "That's sixteen rooms of 73 items: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage.",
+    "I built A.R.C. because": "I had a renovated home and years of collected objects, and nothing documented that would hold up in an insurance claim."
+   },
+   "chapters": {
+    "One photo of a room": {
+     "t": "AI finds the items in a room,",
+     "li": [
+      "Video | sweep a room with your phone and the AI follows objects across frames, catching what a single photo misses.",
+      "What it reads | what each object is, what it's made of, its style, its condition and a rough era.",
+      "Confidence | each decision is checked against a confidence threshold."
+     ],
+     "proof": "Before building, I tested whether computer vision could pick out household items from ordinary phone photos. It could, with a few caveats that shaped the design.",
+     "pic": "arc-room-scanning-interface.jpg",
+     "g": "from a photo or video"
+    },
+    "Thirteen item categories": {
+     "t": "Each item gets a category,",
+     "li": [
+      "The categories | furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
+      "Value | what the item would cost to replace today, from market data.",
+      "Inventory | each item is saved to a room, tagged, linked to its photo and added to the totals."
+     ],
+     "pic": "arc-app-living-room-furniture-selection.jpg",
+     "g": "and a replacement value"
+    },
+    "A.R.C. compares what you own": {
+     "t": "It checks what you own against your policy,",
+     "p": [
+      "A home that was covered five years ago can be $50,000 short today."
+     ],
+     "li": [
+      "Your limit | the personal property limit on your policy, which you enter.",
+      "As you go | the total updates with each item.",
+      "Room by room | the gap is tied to specific items."
+     ],
+     "pic": "arc-app-vinyl-turntable-shelves-lifestyle.jpg",
+     "g": "with any gap in dollars"
+    },
+    "Ten weeks after the first idea": {
+     "t": "Built alone in ten weeks,",
+     "li": [
+      "Claude | I described what I wanted in plain language, read what came back, tested it and shipped.",
+      "No team | no engineers, PM, design review or QA.",
+      "Design and code | I designed the interface while building it, with no handoff."
+     ],
+     "proof": "The hard part was less the code and more being clear about what the product should do.",
+     "pic": "arc-multi-device-lifestyle-hero.jpg",
+     "g": "with Claude"
+    },
+    "Every screen here is from": {
+     "t": "Every screen leads with value,",
+     "li": [
+      "Rooms | each room has its own list of items, sortable by value, category or date added.",
+      "Document AI | upload a receipt, appraisal, warranty or insurance document and the AI pulls out the date, amount, vendor and coverage terms.",
+      "Reports | PDF summaries by room, category or the whole home, with photos, descriptions, values and totals, ready to share with an agent or advisor."
+     ],
+     "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg",
+     "g": "then coverage"
+    },
+    "Documenting a 1,168-item home": {
+     "t": "A whole home in under eight hours,",
+     "li": [
+      "In the app | 73 items in under 30 minutes.",
+      "By hand | a spreadsheet, room by room, describing, pricing, photographing and attaching a receipt for each item.",
+      "The difference | 16 to 24 times faster."
+     ],
+     "pic": "arc-app-kitchen-project-selection-lifestyle.jpg",
+     "g": "against 128 to 192 by hand"
     }
    },
    "lines": {
@@ -2165,7 +2393,7 @@ window.DENSITY_EDITS = {
    }
   },
   "index": {
-   "note": "Flow opens the room: what the Marketing OS is, then six chapters that are also the six section titles; each opens to what it does, three specifics and a proof. The problem head is his (6 Oct): production was slow and could not scale to personalization goals; the study itself does not say it. Trim pass 9 Nov 2026 (his \"color\" rule): tacked-on payoffs, invented detail and the morning-to-evening closing line cut; stand, abstract and chapter 06 are his picks.",
+   "note": "Flow opens the room: what the Marketing OS is, then six chapters that are also the six section titles; each opens to what it does, three specifics and a proof. The problem head is his (6 Oct): production was slow and could not scale to personalization goals; the study itself does not say it. Trim pass 9 Nov 2026 (his \"color\" rule): tacked-on payoffs, invented detail and the morning-to-evening closing line cut; stand, abstract and chapter 06 are his picks. Clean pass 19 Dec 2026 (his \"the next one we might want to try is sally marketing OS\"): the A.R.C. treatment, every word in the flow, device photos as a gallery, then the six current demos; the earlier version's pictures and demos are dropped. | Refresh 19 Dec 2026 (his \"it's more the messaging, features, time saved, assets run through it\"): design and structure kept; stand, Built, the deck under How it was built and five of the seven chapters rewritten around what shipped Oct-Dec (Agent SDK rebuild, brief to a month of assets, Figma and InDesign, Image Studio, desks, checkers, the code lane) and the portal's own counts as of 19 Dec. Problem and the Intelligence head kept. 19 Dec 2026, 3:30 PM: his Sally project's refresh (scripts/edits/marked-up/, sources in sally-os.changes.md) applied, with a light voice polish (one joining \"and\", no X-not-Y).",
    "rest": "more",
    "lines": {
     "Retail marketing runs on cycles": "drop",
@@ -2230,12 +2458,13 @@ window.DENSITY_EDITS = {
    ],
    "factSet": {
     "Field": "Marketing Technology, Enterprise Tools",
-    "Built": "Six deployed applications: a portal with eight apps, an AI strategist with 21 tools, an asset hub, a store-associate site, a Figma plugin, and a scoreboard"
+    "Built": "Six deployed applications: a portal with seventeen apps, an agent with more than 80 tools, an asset hub, a store-associate site, a Figma plugin and a scoreboard. The agent also works inside Figma, InDesign, a Mac app and Claude."
    },
    "moreTo": "chapters",
    "did": [
     "Product Management",
     "Product Design",
+    "Agent Design",
     "Full-stack engineering, brand to backend",
     "AI Strategy",
     "Design System"
@@ -2254,18 +2483,213 @@ window.DENSITY_EDITS = {
    },
    "decks": {
     "Three AI models watch": "Every signal gets an AI-written read that checks it against the brand and says whether it's worth acting on.",
-    "Jim answers with the context": "It writes the copy and makes the homepage card, and a Figma plugin builds the emails.",
+    "Jim answers with the context": "It writes the copy, lays out the assets and draws them into Figma.",
     "Jim now proposes campaigns": "Approving a play writes a production request for each channel into the team's queue.",
     "Sally's old asset library": "AI tags every image when it's uploaded.",
     "Ten tools each handle a job": "Each tool opens inside the portal, with no separate login.",
-    "The team that needed the Marketing OS": "All six apps are in daily use, and Sally's IT team is now moving them onto the company's own cloud."
+    "The team that needed the Marketing OS": "More than 40 people use it."
    },
-   "stand": "I set the AI direction for Sally Beauty's marketing team and built the agent at the center of it. | It holds the brand and the voice, and it does a lot of the thinking and the work across the company.",
-   "abs": [
-    "Sally ships thousands of assets per month across digital, email, social, and physical stores.",
-    "The agent works with the team as a partner: it reads the market, plans campaigns, writes the copy, builds the digital assets and the store signs, and checks the work before a person signs off."
-   ],
+   "stand": "I’m rebuilding Sally Beauty’s marketing and creative org around AI. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
+   "abs": [],
    "chapters": {
+    "Sally's marketing tools and files": {
+     "t": "Sally ships thousands of assets every month,",
+     "g": "but production was too slow to keep up with the personalization the team wanted",
+     "li": [
+      "Every channel | The work goes out across digital, email, social and more than 2,000 stores.",
+      "Scattered | Competitive intel lived in browser tabs, brand guidelines in a PDF and campaign briefs in email threads.",
+      "Disconnected | None of the team’s marketing tools talked to each other."
+     ]
+    },
+    "Intelligence keeps up": {
+     "t": "Intelligence keeps an eye on the market every week,",
+     "g": "including the homepages of six competitors",
+     "li": [
+      "Six pages | It reads the market, customers, search demand, campaigns, competitor prices and personas side by side.",
+      "Stories | It proposes campaign stories from what it reads, and a second model critiques each one before a person decides. It has proposed about 500 so far.",
+      "Homepage watch | Once a week it captures each competitor’s homepage and notes what’s different."
+     ]
+    },
+    "Campaign Studio lays out": {
+     "t": "Campaign Studio turns one brief into finished work for every channel,",
+     "g": "about 2,000 production requests so far, most of them with copy the agent wrote",
+     "li": [
+      "From the brief | Given a month’s omni brief, it writes the copy, picks the products and photos, then lays out every asset. On a real December brief it got every one right in about 15 minutes.",
+      "Every channel | It has laid out about 1,800 assets on 78 campaign sheets, plus 62 homepages and a store sign kit every month.",
+      "Into Figma | It draws the boards into Figma from the designers’ own examples, 90 frames from a single brief."
+     ]
+    },
+    "Sally's old asset library": {
+     "t": "The Asset Hub finds any picture by what’s in it,",
+     "g": "searching 1,550 approved images and about 25,000 tags",
+     "li": [
+      "What it sees | Claude tags every upload with its product category, colors and campaign ideas, learning from each correction.",
+      "Image Studio | Pick the products and a few reference photos, then the agent makes the shot from the real, checked packshot.",
+      "By eye | When it looks for photos, it reads a contact sheet of the results the way an art director would."
+     ]
+    },
+    "Teammates and the agent work": {
+     "t": "The new workflow runs in shared threads,",
+     "g": "where teammates and the agent have had about 6,300 conversations since April",
+     "li": [
+      "Projects | Each project keeps its own files, instructions and memory, and a desk adds approvers to it.",
+      "Mentions | Mentioning the agent brings it in, and a message sent while it works steers the answer already in progress.",
+      "Everywhere | The same agent answers inside Figma, InDesign, a Mac app and Claude, with more than 80 tools at hand."
+     ]
+    },
+    "Fourteen apps each handle a job": {
+     "t": "Seventeen apps each take on a job that used to take hours,",
+     "g": "and one of them turns half a day of deck work into three minutes",
+     "li": [
+      "In the portal | Deck Studio, Image Studio, Copy Compare, Mood Radio, Voiceover, Clip Studio and Sizzle Reel all open right inside it.",
+      "Product pages | PDP Copy Studio audits a product page, finds the angle no competitor owns and rewrites the copy around it.",
+      "Store radio | Mood Radio writes the 15-second spots read over the store speakers, two or three to pick from, and learns from the copy team’s notes."
+     ]
+    },
+    "The team that needed the Marketing OS": {
+     "t": "I’m building for where the team is heading, too,",
+     "g": "so this fall I rebuilt the agent on Anthropic’s Agent SDK, and it now works the way Claude does",
+     "li": [
+      "Files | Every campaign sheet, homepage, sign kit and deck opens to the agent as a folder of files it can edit, render or look at, with an undo for every save.",
+      "Checks its own work | A separate model has run about 1,800 checks on figures, copy and pictures before anyone saw them. Each week the team’s feedback becomes notes it learns from.",
+      "Claude Code | I describe a tool, read the code it writes and test it on the team’s real work. When the agent hits a bug, it writes up the fix as code for me to review."
+     ]
+    }
+   },
+   "captions": {
+    "Brand Brain · Jim": "Brand Brain · the AI strategy partner",
+    "Utilities · PDP Copy Studio": "PDP Copy Studio",
+    "The full arc · Feed to channel requests": "The full arc · from a competitor's move to production requests",
+    "The Asset Hub": "Asset Hub"
+   },
+   "clean": true,
+   "layout": [
+    {
+     "at": [
+      "Sally's marketing tools and files",
+      "Intelligence keeps up",
+      "Campaign Studio lays out",
+      "Sally's old asset library",
+      "Teammates and the agent work",
+      "Fourteen apps each handle a job",
+      "The team that needed the Marketing OS"
+     ],
+     "gal": [
+      "sally-os-platform-hero.jpg",
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-intel-market.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Intelligence, this week in the market",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-intel-market@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-intel-market@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-intel-market@1320.webp"
+      },
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-intel-homepages.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Intelligence, the week’s competitor homepages",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-intel-homepages@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-intel-homepages@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-intel-homepages@1320.webp"
+      },
+      "sally-os-brand-brain-hero.jpg",
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-campaign-spectrum.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Campaign Studio, the ColorFest concept",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-campaign-spectrum@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-campaign-spectrum@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-campaign-spectrum@1320.webp"
+      },
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-campaign-homepage.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Campaign Studio, the ColorFest homepage",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-campaign-homepage@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-campaign-homepage@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-campaign-homepage@1320.webp"
+      },
+      "sally-os-asset-hub-hero.jpg",
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-assets-wall.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Asset Hub, the library",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-assets-wall@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-assets-wall@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-assets-wall@1320.webp"
+      },
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-assets-detail.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Asset Hub, one picture and its tags",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-assets-detail@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-assets-detail@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-assets-detail@1320.webp"
+      },
+      "sally-os-utilities-marketplace-hero.jpg",
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-apps-grid.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Apps",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-apps-grid@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-apps-grid@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-apps-grid@1320.webp"
+      },
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-apps-sizzle.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Sizzle Reel, a reel the agent wrote",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-apps-sizzle@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-apps-sizzle@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-apps-sizzle@1320.webp"
+      },
+      {
+       "src": "/case-studies/sally-os/portal/sally-os-portal-chat-thread.jpg",
+       "w": 2240,
+       "h": 1520,
+       "alt": "Chat, teammates and the agent in one thread",
+       "t384": "/case-studies/sally-os/portal/sally-os-portal-chat-thread@384.webp",
+       "t768": "/case-studies/sally-os/portal/sally-os-portal-chat-thread@768.webp",
+       "tp": "/case-studies/sally-os/portal/sally-os-portal-chat-thread@1320.webp"
+      }
+     ]
+    },
+    {
+     "live": [
+      "intel.html",
+      "campaign.html",
+      "demo=asset-hub",
+      "/chat.html",
+      "apps.html",
+      "pdp-studio.html"
+     ]
+    }
+   ],
+   "drop": [
+    "sally-os-asset-hub-detail.jpg",
+    "sally-os-marketing-insight-dual-view.png",
+    "sally-os-model-selection-dual-view.png",
+    "sally-os-model-detail-dual-view.png",
+    "sally-os-social-trends-dashboard.png",
+    "sally-os-brand-brain-chat-dual-view.png",
+    "sally-os-model-chat-interface.png",
+    "screen-flow.html",
+    "shot=console",
+    "trends-to-jim.html",
+    "jim-chat.html",
+    "brief-builder.html",
+    "requests-email.html",
+    "figma-build.html"
+   ],
+   "chapters_preclean": {
     "Three AI models watch": {
      "t": "Three AI models watch competitors and 14 industry publications,",
      "g": "saving 30 hours a week",
@@ -2326,6 +2750,777 @@ window.DENSITY_EDITS = {
       "Five AI providers | Claude for reasoning and copy, Gemini for research, Perplexity for live search, GPT-Image-2 for photography and a vision model for video."
      ],
      "proof": "The judgment calls are still mine, and the AI writes the code."
+    }
+   },
+   "abs_preclean": [
+    "Sally ships thousands of assets per month across digital, email, social, and physical stores.",
+    "The agent works with the team as a partner: it reads the market, plans campaigns, writes the copy, builds the digital assets and the store signs, and checks the work before a person signs off."
+   ],
+   "liveQ": "speed=1.6",
+   "cards": [
+    {
+     "kind": "map",
+     "hold": 0.6,
+     "ground": "#140203",
+     "ink": "#FFEFDF",
+     "dark": true,
+     "line": "One app for the whole job of marketing.",
+     "rows": [
+      [
+       "Read the market",
+       "Intelligence",
+       "Read",
+       "#F5F4F1",
+       "#140203"
+      ],
+      [
+       "Plan the season",
+       "Campaign calendar",
+       "Plan",
+       "#DC1E35",
+       "#FFEFDF"
+      ],
+      [
+       "Write the brief",
+       "Brief builder",
+       "Brief",
+       "#FBDDE3",
+       "#4A0410"
+      ],
+      [
+       "Make the campaign",
+       "Campaign Studio",
+       "Make",
+       "#4A0410",
+       "#FFEFDF"
+      ],
+      [
+       "Talk it through",
+       "Team chat",
+       "Talk",
+       "#FFEFDF",
+       "#140203"
+      ],
+      [
+       "Handle the rest",
+       "Apps",
+       "Apps",
+       "#EFC9A0",
+       "#140203"
+      ]
+     ],
+     "big": true
+    },
+    {
+     "kind": "one",
+     "src": "/case-studies/sally-os/portal/sally-os-portal-intel-market@1320.webp",
+     "w": 2240,
+     "h": 1520,
+     "hold": 0.55,
+     "ground": "#F5F4F1",
+     "alt": "Intelligence, this week in the market",
+     "job": "Read",
+     "line": "It reads the market every week, so planning starts with what’s new."
+    },
+    {
+     "kind": "plan",
+     "job": "Plan",
+     "hold": 0.6,
+     "ground": "#DC1E35",
+     "ink": "#FFEFDF",
+     "dark": true,
+     "line": "Each month’s campaigns live on one calendar.",
+     "months": [
+      {
+       "name": "November",
+       "items": [
+        [
+         "Black Friday",
+         "#FFEFDF",
+         "#140203"
+        ],
+        [
+         "Cyber Week",
+         "#FBDDE3",
+         "#DC1E35"
+        ],
+        [
+         "Holiday Gifting",
+         "#140203",
+         "#FFEFDF"
+        ],
+        [
+         "Holiday Hair Color",
+         "#EFC9A0",
+         "#140203"
+        ],
+        [
+         "Holiday Nails",
+         "#4A0410",
+         "#FFEFDF"
+        ],
+        [
+         "Holiday Routine",
+         "#FFEFDF",
+         "#140203"
+        ],
+        [
+         "Nov 8–14",
+         "#FBDDE3",
+         "#DC1E35"
+        ],
+        [
+         "Nov 15–21",
+         "#140203",
+         "#FFEFDF"
+        ],
+        [
+         "Nov 22–25",
+         "#EFC9A0",
+         "#140203"
+        ],
+        [
+         "Store signs",
+         "#4A0410",
+         "#FFEFDF"
+        ]
+       ]
+      },
+      {
+       "name": "December",
+       "items": [
+        [
+         "Cyber Week",
+         "#140203",
+         "#FFEFDF"
+        ],
+        [
+         "Holiday Gifting and Convenience",
+         "#EFC9A0",
+         "#140203"
+        ],
+        [
+         "Holiday Hair Color",
+         "#4A0410",
+         "#FFEFDF"
+        ],
+        [
+         "Holiday Last Minute Gifting",
+         "#FFEFDF",
+         "#140203"
+        ],
+        [
+         "Holiday Nails",
+         "#FBDDE3",
+         "#DC1E35"
+        ],
+        [
+         "Holiday Routine",
+         "#140203",
+         "#FFEFDF"
+        ],
+        [
+         "NYE Glam",
+         "#EFC9A0",
+         "#140203"
+        ],
+        [
+         "Dec 5–13",
+         "#4A0410",
+         "#FFEFDF"
+        ],
+        [
+         "Dec 14–21",
+         "#FFEFDF",
+         "#140203"
+        ],
+        [
+         "Dec 27–31",
+         "#FBDDE3",
+         "#DC1E35"
+        ],
+        [
+         "Store signs",
+         "#140203",
+         "#FFEFDF"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ask",
+     "job": "Brief",
+     "hold": 0.6,
+     "ground": "#FBDDE3",
+     "ink": "#4A0410",
+     "small": true,
+     "line": "Every brief answers these before anything gets made.",
+     "q": [
+      "What problem are we solving?",
+      "What behavior shift do we need?",
+      "Who is this for?",
+      "What are they thinking and feeling?",
+      "Why should they care?",
+      "Where will this live?",
+      "How do we measure success?"
+     ]
+    },
+    {
+     "kind": "brief",
+     "job": "Brief",
+     "hold": 0.55,
+     "ground": "#EFC9A0",
+     "ink": "#140203",
+     "line": "When a brief isn’t ready, it says so.",
+     "src": "/case-studies/sally-os/cards/brief.webp",
+     "w": 1188,
+     "h": 2300,
+     "alt": "A finished campaign brief",
+     "notes": [
+      "“Discovery, Stand Out” is two need states. Pick one persona.",
+      "Free colorist advice is buried in the value prop. Make it the offer.",
+      "No success metric. What does a winning COLORfest look like?"
+     ]
+    },
+    {
+     "kind": "live",
+     "key": "campaign.html",
+     "hold": 0.7,
+     "ground": "#4A0410",
+     "ink": "#FFEFDF",
+     "word": "Campaign Studio",
+     "wordInk": "#DC1E35",
+     "dark": true,
+     "job": "Make",
+     "line": "Then it lays out the campaign.",
+     "at": "foot"
+    },
+    {
+     "kind": "spread",
+     "hold": 0.6,
+     "ground": "#F7CDD3",
+     "items": [
+      {
+       "src": "/case-studies/sally-os/cards/s-home.webp",
+       "x": 0.03,
+       "y": -0.03,
+       "w": 0.7,
+       "z": 1,
+       "r": 0.8,
+       "edge": "#d8c4bd"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-email.webp",
+       "x": -0.37,
+       "y": 0.13,
+       "w": 0.27,
+       "z": 2,
+       "r": 0.42,
+       "edge": "#d9bfae"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-story-b.webp",
+       "x": 0.4,
+       "y": -0.36,
+       "w": 0.25,
+       "z": 2,
+       "r": 0.4637,
+       "edge": "#5e0310"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-story-c.webp",
+       "x": -0.33,
+       "y": -0.46,
+       "w": 0.23,
+       "z": 3,
+       "r": 0.4637,
+       "edge": "#5e0310"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-mobile.webp",
+       "x": 0.34,
+       "y": 0.26,
+       "w": 0.27,
+       "z": 3,
+       "r": 0.5,
+       "rad": 22,
+       "edge": "#cfc4be"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-poster.webp",
+       "x": 0,
+       "y": 0.47,
+       "w": 0.29,
+       "z": 4,
+       "r": 0.6936,
+       "edge": "#7a4a30"
+      },
+      {
+       "src": "/case-studies/sally-os/cards/s-round.webp",
+       "x": -0.31,
+       "y": 0.56,
+       "w": 0.27,
+       "z": 4,
+       "r": 1,
+       "round": true,
+       "edge": "#8f0d1e"
+      }
+     ],
+     "job": "Make"
+    },
+    {
+     "kind": "wall",
+     "cols": [
+      [
+       "/case-studies/sally-os/cards/wall-0.webp",
+       318,
+       4590
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-1.webp",
+       318,
+       4432
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-2.webp",
+       318,
+       4390
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-3.webp",
+       318,
+       4564
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-4.webp",
+       318,
+       4807
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-5.webp",
+       318,
+       4648
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-6.webp",
+       318,
+       4366
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-7.webp",
+       318,
+       4611
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-8.webp",
+       318,
+       4842
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-4.webp",
+       318,
+       4807
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-0.webp",
+       318,
+       4590
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-6.webp",
+       318,
+       4366
+      ],
+      [
+       "/case-studies/sally-os/cards/wall-2.webp",
+       318,
+       4390
+      ]
+     ],
+     "hold": 0.7,
+     "ground": "#1a0205",
+     "from": 3.2,
+     "alt": "Emails, store signs, stories, homepages and photographs made and kept in the Sally Marketing OS",
+     "dark": true,
+     "job": "Make",
+     "line": "And then it starts on the next one.",
+     "at": "mid"
+    },
+    {
+     "kind": "talk",
+     "job": "Talk",
+     "hold": 0.55,
+     "ground": "#FFEFDF",
+     "ink": "#140203",
+     "line": "Anyone on the team can bring the agent into the conversation.",
+     "msgs": [
+      [
+       "/case-studies/sally-os/cards/chat-0.webp",
+       1560,
+       252,
+       "A teammate shares the ColorFest homepage"
+      ],
+      [
+       "/case-studies/sally-os/cards/chat-1.webp",
+       1560,
+       186,
+       "Another asks the agent what is rising in hair color"
+      ],
+      [
+       "/case-studies/sally-os/cards/chat-2.webp",
+       1560,
+       279,
+       "The agent answers from this week’s Intelligence page"
+      ],
+      [
+       "/case-studies/sally-os/cards/chat-3.webp",
+       1560,
+       252,
+       "A teammate asks it to add a blonde module"
+      ],
+      [
+       "/case-studies/sally-os/cards/chat-4.webp",
+       1560,
+       141,
+       "The agent starts on it"
+      ]
+     ],
+     "small_msgs": [
+      [
+       "/case-studies/sally-os/cards/chatp-0.webp",
+       1092,
+       315,
+       "A teammate shares the ColorFest homepage"
+      ],
+      [
+       "/case-studies/sally-os/cards/chatp-1.webp",
+       1092,
+       252,
+       "Another asks the agent what is rising in hair color"
+      ],
+      [
+       "/case-studies/sally-os/cards/chatp-2.webp",
+       1092,
+       345,
+       "The agent answers from this week’s Intelligence page"
+      ],
+      [
+       "/case-studies/sally-os/cards/chatp-3.webp",
+       1092,
+       252,
+       "A teammate asks it to add a blonde module"
+      ],
+      [
+       "/case-studies/sally-os/cards/chatp-4.webp",
+       1092,
+       141,
+       "The agent starts on it"
+      ]
+     ]
+    },
+    {
+     "kind": "full",
+     "src": "/case-studies/sally-os/cards/full.webp",
+     "w": 2600,
+     "h": 1463,
+     "x": [
+      0.22,
+      0.5
+     ],
+     "hold": 0.45,
+     "ground": "#0c0b0c",
+     "alt": "The Apps page of the Sally Marketing OS on a laptop",
+     "dark": true,
+     "job": "Apps",
+     "line": "The smaller jobs have apps of their own.",
+     "at": "foot"
+    },
+    {
+     "kind": "tiles",
+     "job": "Apps",
+     "hold": 0.5,
+     "ground": "#F5F4F1",
+     "tiles": [
+      [
+       "/case-studies/sally-os/cards/tile-3.webp",
+       591,
+       459,
+       "Copy Compare"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-2.webp",
+       594,
+       1005,
+       "Sizzle Reel"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-5.webp",
+       591,
+       459,
+       "Voiceover Studio"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-4.webp",
+       594,
+       459,
+       "PDP Copy Studio"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-10.webp",
+       591,
+       459,
+       "Meeting Recorder"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-6.webp",
+       591,
+       459,
+       "Deck Studio"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-1.webp",
+       591,
+       519,
+       "Shelf Talker Generator"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-9.webp",
+       594,
+       459,
+       "Clip Studio"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-8.webp",
+       591,
+       459,
+       "WAM"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-7.webp",
+       594,
+       459,
+       "Team to-do"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-11.webp",
+       594,
+       459,
+       "Dashboard"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-13.webp",
+       594,
+       459,
+       "How-to Library"
+      ],
+      [
+       "/case-studies/sally-os/cards/tile-12.webp",
+       591,
+       459,
+       "Figma Plugins"
+      ]
+     ]
+    }
+   ],
+   "dock": [
+    "Read",
+    "Plan",
+    "Brief",
+    "Make",
+    "Talk",
+    "Apps"
+   ]
+  },
+  "plain": {
+   "note": "Plain pass (10 Dec 2026, 'How we write'): dense opening with short lines, section titles carry the full sentences, nothing repeats word for word; same facts as Index.",
+   "rest": "more",
+   "lines": {
+    "Retail marketing runs on cycles": "drop",
+    "Four months in, the Marketing OS": "drop",
+    "It now reads the market and the customers": "drop",
+    "Competitive intel sat in someone's browser tabs": "Competitive intel sat in browser tabs, brand guidelines in a PDF, campaign briefs in email threads, and assets on shared drives.",
+    "Sally carries thousands of SKUs": "drop",
+    "It has 2,000+ stores": "drop",
+    "Tracking competitors was all manual": "drop",
+    "The information was all there": "drop",
+    "So every planning cycle started": "drop",
+    "Asset management meant thousands of images": "drop",
+    "The shared drives cost the team hours": "drop",
+    "The Trends Feed uses Claude": "more",
+    "Each Sally's Take is one click": {
+     "more": "Each Sally's Take is one click from a new brief."
+    },
+    "The brand guidelines, tone rules": "drop",
+    "Gemini loads Sally's internal knowledge base": "drop",
+    "The marketing team's whole institutional memory": "drop",
+    "A competitor launches something": "drop",
+    "Jim is trained on Sally's complete brand": "more",
+    "Brand Brain ingests and indexes": "drop",
+    "It takes in the brand guidelines, performance history": "drop",
+    "Brand Brain works out the strategy": "The AI works out the strategy and writes the brief, then the team approves it",
+    "The newest app in the portal": "more",
+    "The Approve button writes": "drop",
+    "I built the whole Marketing OS": "drop",
+    "The team needed two things from the old library": "more",
+    "AI tags every image on upload": "drop",
+    "The right asset comes up in search": "drop",
+    "Every tool in the Utilities Marketplace": {
+     "more": "Click a card and the tool loads inline, without onboarding, a separate login or an IT ticket."
+    },
+    "Each tool is hosted separately": "drop",
+    "Exec Deck Builder": "drop",
+    "The deck builder turns the campaign brief": {
+     "more": "The deck builder turns the campaign brief into the executive deck: it pulls the brand template, fills in the key metrics, and exports a PPTX."
+    },
+    "It's the one place to check": "drop",
+    "The team can look up what Ulta": "drop",
+    "Six applications are in daily use": "drop",
+    "I designed, engineered, and deployed all six": "drop",
+    "The Marketing OS uses five AI providers": "drop",
+    "Nothing sits between the code": "drop",
+    "Every app in the Marketing OS shares data": "drop",
+    "The people at Sally call": "keep"
+   },
+   "moreTitle": {
+    "Sally's marketing tools and files": "The intel, the briefs, the shared drive",
+    "Three AI models watch": "What Claude, Gemini and Perplexity each do in the feed",
+    "Jim answers with the context": "Long documents, the visual side, live data",
+    "Jim now proposes campaigns": "Pass, the second model, and the first live scan",
+    "Sally's old asset library": "Tagging, studio photography, search, vendors, workflow, files",
+    "Fourteen apps each handle a job": "How a tool gets added, and what the tools do",
+    "The team that needed the Marketing OS": "My workflows, Claude Code, the stack"
+   },
+   "facts": [
+    "Field",
+    "Published",
+    "Built"
+   ],
+   "factSet": {
+    "Field": "Marketing Technology, Enterprise Tools",
+    "Built": "Six deployed applications: a portal with fourteen apps, an agent with about 85 tools, an asset hub, a store-associate site, a Figma plugin, and a scoreboard"
+   },
+   "moreTo": "chapters",
+   "did": [
+    "Product Management",
+    "Product Design",
+    "Full-stack engineering, brand to backend",
+    "AI Strategy",
+    "Design System"
+   ],
+   "heads": {
+    "Sally's marketing tools and files": "Assets couldn't be made fast enough for Sally's personalization goals, | and none of the marketing tools talked to each other.",
+    "Three AI models watch": "Three AI models watch competitors and 14 industry publications, | saving 30 hours a week.",
+    "Jim answers with the context": "AI trained on Sally's brand makes campaigns from copy to code, | saving 40 hours a week across teams.",
+    "Jim now proposes campaigns": "The agent proposes campaigns on its own, | built from the market, searches and customers' own words.",
+    "Sally's old asset library": "Any asset can be found by what's in it",
+    "Fourteen apps each handle a job": "Fourteen apps each handle a job | that used to take hours.",
+    "The team that needed the Marketing OS": "I set the strategy for the agent and build it.",
+    "Intelligence keeps up": "Intelligence keeps up with the market | and six competitors' homepages.",
+    "Campaign Studio lays out": "Campaign Studio lays out the work | from the team's briefs.",
+    "Teammates and the agent work": "Teammates and the agent work | in the same thread.",
+    "The study as it was": "The study as it was, | before the rebuild."
+   },
+   "labels": {
+    "Sally's marketing tools and files": "The problem",
+    "Three AI models watch": "Trends",
+    "Jim answers with the context": "Brand Brain",
+    "Jim now proposes campaigns": "Campaigns",
+    "Sally's old asset library": "Asset Hub",
+    "Fourteen apps each handle a job": "Apps",
+    "The team that needed the Marketing OS": "How it was built",
+    "Intelligence keeps up": "Intelligence",
+    "Campaign Studio lays out": "Campaign Studio",
+    "Teammates and the agent work": "Chat",
+    "The study as it was": "Earlier version (to remove)"
+   },
+   "decks": {
+    "Three AI models watch": "Every signal gets an AI-written read that checks it against the brand and says whether it's worth acting on.",
+    "Jim answers with the context": "It writes the copy and builds the homepage, and it works inside Figma and Claude too.",
+    "Jim now proposes campaigns": "Approving a play writes a production request for each channel into the team's queue.",
+    "Sally's old asset library": "Approving an upload starts the tagging.",
+    "Fourteen apps each handle a job": "Each tool opens inside the portal, with no separate login.",
+    "The team that needed the Marketing OS": "All six applications are in daily use."
+   },
+   "stand": "I set the AI direction for Sally Beauty's marketing team and built the agent at the center of it. | It holds the brand and the voice, and it does a lot of the thinking and the work across the company.",
+   "abs": [
+    "Sally ships thousands of assets a month across digital, email, social and stores.",
+    "The agent works with the team as a partner: it reads the market, plans campaigns, writes copy, builds digital assets and store signs, and checks the work before a person signs off."
+   ],
+   "chapters": {
+    "Three AI models watch": {
+     "t": "It watches competitors and 14 publications,",
+     "g": "saving 30 hours a week",
+     "li": [
+      "Claude, the strategist | turns each signal into a recommendation in the brand voice.",
+      "Gemini, the librarian | holds Sally's whole knowledge base at once: brand guidelines, campaign history, product catalogs and performance data.",
+      "Perplexity, the researcher | searches the live web when a competitor comes up, for current pricing, promotions and press."
+     ],
+     "proof": "A question that used to take a research request and two weeks gets answered in the same conversation."
+    },
+    "Jim answers with the context": {
+     "t": "It knows the brand,",
+     "g": "and writes, designs and codes campaigns",
+     "li": [
+      "What it knows | voice guidelines, visual standards, competitive positioning, campaign history, performance data and rules for how to think before it answers.",
+      "Claude, the writer | strategy memos and competitive analyses for leadership.",
+      "Campaign Studio | builds campaign sheets, homepages, landing pages and store sign kits from the team's briefs."
+     ],
+     "proof": "In the brief builder, it points out what a brief is missing."
+    },
+    "Jim now proposes campaigns": {
+     "t": "It proposes campaigns,",
+     "g": "from trends and what customers say",
+     "p": [
+      "On a schedule, it reads four live feeds: the market scan, daily signals, what customers say and what people search for."
+     ],
+     "li": [
+      "Three to five plays | each names its signal, makes its case and comes drafted as billboard, email and SMS, with real photography and SKUs.",
+      "A second opinion | another model critiques every play before anyone sees it, and a person decides.",
+      "It learns | when the team passes on a play, they say why, and the agent learns from it."
+     ],
+     "proof": "The first live scan proposed a competitive intercept, a seasonal play built on real search volume and a play built on a customer's own words."
+    },
+    "Sally's old asset library": {
+     "t": "It tags every upload,",
+     "li": [
+      "What it sees | Claude tags every upload with product category, dominant colors and campaign ideas, and learns from each correction.",
+      "Studio shots | two AI passes put a product photo on white and light it like a studio shot.",
+      "Text and pictures | one search covers documents, product photos and video scenes."
+     ],
+     "proof": "Vendors upload without a login.",
+     "g": "and finds assets by what's in them"
+    },
+    "Fourteen apps each handle a job": {
+     "t": "Fourteen apps for jobs that took hours,",
+     "g": "one cuts deck work from half a day to three minutes",
+     "li": [
+      "Product page copy | paste a product URL and it audits the page, finds the space in the category no competitor owns and rewrites the copy, then Gemini and Perplexity grade it.",
+      "Mood Radio | writes 15-second radio spots for the stores.",
+      "Sizzle reels | builds a reel as code from the team's own pictures and clips, and exports it as video."
+     ]
+    },
+    "The team that needed the Marketing OS": {
+     "t": "I set the strategy for the agent",
+     "g": "and build it",
+     "li": [
+      "My own workflows | I use the tools every day, so there was no requirements document.",
+      "Claude Code | I describe a tool, read the code it writes, test it on the team's real work and deploy.",
+      "Five AI providers | Claude for reasoning and copy, Gemini for research, Perplexity for live search, GPT-Image-2 for photography and a vision model for video."
+     ],
+     "proof": "I make the judgment calls. The AI writes the code."
+    },
+    "Intelligence keeps up": {
+     "t": "It reads the market each week,",
+     "g": "and six competitors' homepages"
+    },
+    "Campaign Studio lays out": {
+     "t": "It lays out the work,",
+     "g": "from the team's briefs"
+    },
+    "Teammates and the agent work": {
+     "t": "Teammates and the agent work",
+     "g": "in the same thread"
     }
    },
    "captions": {

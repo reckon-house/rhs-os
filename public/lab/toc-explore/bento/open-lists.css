@@ -67,3 +67,31 @@ html[data-look] #bx .ol-ti.once { color: var(--tone) !important; }
 
 /* open-life.js: the caret behind a word being typed in the open About card */
 #bx .ol-typing::after { content: ''; display: inline-block; width: .09em; height: .8em; margin-left: .04em; vertical-align: -0.04em; background: #C8662F; animation: hi-blink 1s steps(1) infinite; }
+
+/* What I Make's opening paragraph, set like a case study's opening flow (12 Dec 2026) */
+.ol-lead.ol-flow { max-width: none; margin: 4px 0 clamp(26px, 3vw, 40px); font-size: clamp(22px, 2vw, 30px); font-weight: 500;
+  letter-spacing: -0.04em; line-height: 1.12; text-wrap: pretty; }
+.ol-flow b { font-weight: 500; color: var(--fg); }
+.ol-flow span { font-weight: 500; }
+.ol-flow > .ol-fs > span:not(.ol-th) { color: var(--tone); }
+.ol-flow .ol-th { position: relative; display: inline-block; width: 1.7em; height: 0.8em; margin: 0 0.22em 0 0.06em; vertical-align: -0.04em;
+  border-radius: 0.14em; overflow: hidden; background: rgba(0, 0, 0, 0.06); }
+.ol-flow .ol-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* an opened card drops its name and the Reckon*House mark (12 Dec 2026, his "drop the reckon house and the label once
+   the cards flip around? keep it clean?"); the header keeps its height so the close button stays put */
+.tile.open .hd > :is(.pill, .num, .mk) { display: none; }
+
+/* every opened card's lead-in set like a case study's opening (12 Dec 2026): large, ink then grey */
+.ol-lead { max-width: none; margin: 4px 0 clamp(26px, 3vw, 40px); font-size: clamp(22px, 2vw, 30px); font-weight: 500;
+  letter-spacing: -0.04em; line-height: 1.12; text-wrap: pretty; }
+.ol-lead b, .ol-lead span { font-weight: 500; }
+/* one headline voice (13 Dec 2026, his "make them both the left size in size but [the right] in weight"): both at 500
+   (his "scratch that, lets move both to 500"), and the line heads (a room's head and its Next) take the lead-ins' size */
+.ol-lead, .ol-lead b, .ol-lead span, .ol-flow b, .ol-flow span { font-weight: 500; }
+html.bskin :is(#stage, #focus) :is(.xk-stand, .xg-stand, .xs-stand, .sh-foot-t.stand) { font-size: clamp(22px, 2vw, 30px); font-weight: 500; }
+
+/* What I Make's opened tiles keep their sentence's room but not its words (18 Dec 2026, his "the cards here and the
+   header on the right say the same thing. let's remove the small text from the cards but keep the space so there's
+   some breathing room in them"): the shelf's head says it now */
+#bx .tile.open .td-bl .td-l .sen { visibility: hidden; }

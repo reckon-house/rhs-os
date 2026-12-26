@@ -20,7 +20,7 @@
     "tail": "<a href=\"/daybook\">The daybook</a> · <a href=\"/signal\">Signal</a> · <a href=\"/book\">Book 30 minutes</a> · <a href=\"mailto:hello@reckon.house\">hello@reckon.house</a>"
   },
   "statement": {
-    "lead": "This is an index of design across <u class=\"term\" data-ask=\"brand\">brand</u>, <u class=\"term\" data-ask=\"product\">product</u> and <u class=\"term\" data-ask=\"place\">place</u>. <span class=\"q\">Each project records the problem, the decisions and what was made, and is cross-referenced by discipline, capability, figure and tool.</span> ",
+    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer’s marketing org.</span> ",
     "ask": "“Marble surfaces”",
     "longest": "“How do I reach you?”"
   },
@@ -37,37 +37,37 @@
     [
       "Digital",
       "digital",
-      "Sites, stores and platforms, designed and shipped."
+      "Websites and online stores, often with the platform that runs them."
     ],
     [
       "Apps",
       "app",
-      "Native tools and AI products, built end to end."
+      "Apps and AI products I design, then code myself."
     ],
     [
       "Systems",
       "systems",
-      "Design systems, internal tools and new ways of working."
+      "Design systems and internal tools that teams inside a company use every day."
     ],
     [
       "Campaigns",
       "creative",
-      "Creative direction and execution for international brands."
+      "Campaigns and photo shoots I direct through to the final assets."
     ],
     [
       "Branding",
       "branding",
-      "Marks, type and patterns, on packaging, print and apparel."
+      "Logos and type that hold up on packaging, print and apparel."
     ],
     [
       "Interiors",
       "interiors",
-      "Rooms designed like products, down to the hardware."
+      "Interiors for private homes, designed down to the cabinet hardware."
     ],
     [
       "Staples",
       "staples",
-      "Pictures and lines saved from other people's work."
+      "Pictures and lines from other people's work that stuck with me."
     ]
   ],
   "quotes": [
@@ -241,17 +241,17 @@
       {
         "id": "about",
         "name": "About",
-        "lede": "I can work across an organization, or take something new with no structure and make something of it.",
+        "lede": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built.",
         "body": [
           "I spent eight years at Nordstrom, where I worked with engineering to roll out a new CMS and led the redesign of the digital experience, from marketing down to the product page.",
-          "I've taken a new app from idea through brand and code, and made the marketing platform that a 2,000-store retailer now runs on daily.",
+          "I've taken a new app from idea through brand and code, and built the AI platform that a 2,000-store retailer's marketing teams now run on daily, which puts out five times the work, saves more than $1.5M a year and took each asset from 20-40 hours to under an hour.",
           "I'm a tinkerer. My degree is in management information systems, and my first job was at a six-person startup, where I ran all the digital and print marketing and wrote the front end for a custom CMS."
         ]
       },
       {
         "id": "design",
         "name": "Design",
-        "lede": "I've been doing experience design and creative direction for twenty years, across digital products, stores and homes.",
+        "lede": "The test I hold my work to is whether it solved the problem in a beautiful way.",
         "body": [
           "I've worked for Neiman Marcus, JCPenney, Nordstrom, At Home, PetSmart and Sally Beauty. At Nordstrom I directed a team of 27 across site, email and apps, and led the US digital launch of Ivy Park by Beyoncé, six weeks from concept to live.",
           "At Sally Beauty I lead design teams and outside agencies across digital and 2,000+ stores, including a full redesign of the digital experience and a new boutique store concept.",
@@ -261,7 +261,7 @@
       {
         "id": "process",
         "name": "Process & Workflow",
-        "lede": "I know how things get made inside a big company, and I put new ways of working into practice.",
+        "lede": "I set the strategy, design the workflow and stay on the work until it ships.",
         "body": [
           "At Nordstrom the new CMS saved $3M over four years. Redesigning the UI and templates cut concept-to-web time 35% and lifted customer engagement 22%.",
           "At Sally Beauty and CosmoProf I built the in-house creative teams and a new operating model that raised execution efficiency 27%. At PetSmart, new site patterns, email templates and AI-assisted product photography lifted creative output 30%."
@@ -270,7 +270,7 @@
       {
         "id": "ai",
         "name": "AI & Technology",
-        "lede": "I build the tools as much as the output.",
+        "lede": "I lead a team of people and AI agents, working in a platform I built.",
         "body": [
           "Sally OS is a marketing platform I came up with and built at Sally Beauty. It went in front of the board, leadership approved it, and it's used across the company. A full campaign on Sally OS goes from request to execution in hours instead of weeks.",
           "Sally OS reads competitor research and voice-of-customer data, plans a campaign, then writes and designs the emails, web assets and signage, and delivers them into Figma through a plugin I wrote. It answers from what the brand has shipped, and a governance layer holds automated work to the same standard as anything made by hand.",

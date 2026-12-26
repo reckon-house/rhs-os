@@ -104,7 +104,7 @@
      agent", not "Claude Code. Claude Code is"). The label a figure's
      sentence carries (the column it came from, a chart's title) and See
      also stay under it. A foot sets the same run (crossref2.js runOf) */
-  const RUNS = ["cap", "tool", "fig", "about"];
+  const RUNS = ["cap", "tool", "fig", "about", "credit", "year"];
   const runOf = (S, e) => {
     const n = e.name || "", t = e.sentence, rest = t.slice(n.length);
     if (n && t.slice(0, n.length).toLowerCase() === n.toLowerCase() && /^[\s,'’]/.test(rest)) return S.esc(t.slice(0, n.length)) + '<span class="g">' + S.esc(rest) + "</span>";
@@ -128,6 +128,16 @@
     }
     if (e.sentence && RUNS.includes(e.kind) && headMode() === "run") {
       top.appendChild(el("h2", "xk-stand", runOf(S, e)));
+      if (S.ks.length) top.appendChild(el("span", "xk-n caps", S.esc(S.lbl("Work")) + "<b>" + S.ks.length + "</b>"));
+      h.appendChild(top);
+      if (e.label) h.appendChild(el("p", "xk-lbl caps", S.esc(S.lbl(e.label))));
+      if (e.see && e.see.length) h.appendChild(seeEl(S, e));
+      S.nm = null;
+      return h;
+    }
+    /* a name with no sentence (a client, a year) stands alone at the same size under run (18 Dec 2026) */
+    if (!e.sentence && headMode() === "run" && e.kind !== "study") {
+      top.appendChild(el("h2", "xk-stand", S.esc(e.name || "") + (/[.!?]$/.test(e.name || "") ? "" : ".")));
       if (S.ks.length) top.appendChild(el("span", "xk-n caps", S.esc(S.lbl("Work")) + "<b>" + S.ks.length + "</b>"));
       h.appendChild(top);
       if (e.label) h.appendChild(el("p", "xk-lbl caps", S.esc(S.lbl(e.label))));

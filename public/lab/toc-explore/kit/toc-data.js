@@ -3,8 +3,8 @@ window.TOC = {
  "note": "Exported from the live homepage index (localhost:3000, window.XREF + window.DENSITY) on 2026-10-29. Every label, sentence and count is the site's own. \"studies\" lists the study keys each entry touches (the cross-reference).",
  "mark": "Reckon*House",
  "statement": {
-  "ink": "This is an index of design across brand, product and place.",
-  "grey": "Each project records the problem, the decisions and what was made, and is cross-referenced by discipline, capability, figure and tool."
+  "ink": "Designer who builds. Strategist who steers.",
+  "grey": "For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer’s marketing org."
  },
  "byline": [
   "Work by Jeremy Prasatik",
@@ -549,7 +549,7 @@ window.TOC = {
   "sally-os": {
    "k": "sally-os",
    "title": "Sally Marketing OS",
-   "kind": "Product design, engineering",
+   "kind": "AI strategy, product, engineering",
    "year": 2025,
    "tags": [
     "digital",
@@ -695,7 +695,7 @@ window.TOC = {
     "neiman-marcus",
     "sally-design-system"
    ],
-   "sentence": "Sites, stores and platforms, designed and shipped.",
+   "sentence": "Websites and online stores, often with the platform that runs them.",
    "lead": "ivy-park"
   },
   {
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Native tools and AI products, built end to end.",
+   "sentence": "Apps and AI products I design, then code myself.",
    "lead": "arc"
   },
   {
@@ -724,7 +724,7 @@ window.TOC = {
     "sizzle",
     "sally-design-system"
    ],
-   "sentence": "Design systems, internal tools and new ways of working.",
+   "sentence": "Design systems and internal tools that teams inside a company use every day.",
    "lead": "sally-os"
   },
   {
@@ -748,7 +748,7 @@ window.TOC = {
     "big-bend",
     "branding-graphics"
    ],
-   "sentence": "Creative direction and execution for international brands.",
+   "sentence": "Campaigns and photo shoots I direct through to the final assets.",
    "lead": "robert-rodriguez"
   },
   {
@@ -766,7 +766,7 @@ window.TOC = {
     "j-christianson",
     "branding-graphics"
    ],
-   "sentence": "Marks, type and patterns, on packaging, print and apparel.",
+   "sentence": "Logos and type that hold up on packaging, print and apparel.",
    "lead": "amber-shockey-co"
   },
   {
@@ -783,7 +783,7 @@ window.TOC = {
     "fairview-bedroom",
     "chalet"
    ],
-   "sentence": "Rooms designed like products, down to the hardware.",
+   "sentence": "Interiors for private homes, designed down to the cabinet hardware.",
    "lead": "hill-country-kitchen"
   }
  ],
@@ -1281,15 +1281,16 @@ window.TOC = {
   {
    "key": "about/about",
    "label": "About",
-   "count": 5,
+   "count": 6,
    "studies": [
+    "sally-os",
     "nordstrom-personalization",
     "nordstrom-framework",
     "loved-by-nordstrom",
     "nordstrom-beauty",
     "about:about"
    ],
-   "lede": "I can work across an organization, or take something new with no structure and make something of it."
+   "lede": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built."
   },
   {
    "key": "about/design",
@@ -1309,13 +1310,15 @@ window.TOC = {
     "sally-design-system",
     "about:design"
    ],
-   "lede": "I've been doing experience design and creative direction for twenty years, across digital products, stores and homes."
+   "lede": "The test I hold my work to is whether it solved the problem in a beautiful way."
   },
   {
    "key": "about/process",
    "label": "Process & Workflow",
-   "count": 9,
+   "count": 11,
    "studies": [
+    "ivy-park",
+    "arc",
     "nordstrom-personalization",
     "nordstrom-framework",
     "loved-by-nordstrom",
@@ -1326,7 +1329,7 @@ window.TOC = {
     "sally-design-system",
     "about:process"
    ],
-   "lede": "I know how things get made inside a big company, and I put new ways of working into practice."
+   "lede": "I set the strategy, design the workflow and stay on the work until it ships."
   },
   {
    "key": "about/ai",
@@ -1340,7 +1343,7 @@ window.TOC = {
     "sally-design-system",
     "about:ai"
    ],
-   "lede": "I build the tools as much as the output."
+   "lede": "I lead a team of people and AI agents, working in a platform I built."
   },
   {
    "key": "about/signal",
@@ -1366,6 +1369,23 @@ window.TOC = {
   {
    "key": "fig/2-000-store",
    "label": "2,000-store",
+   "count": 1,
+   "studies": [
+    "about:about"
+   ]
+  },
+  {
+   "key": "fig/1-5m",
+   "label": "$1.5M",
+   "count": 2,
+   "studies": [
+    "sally-os",
+    "about:about"
+   ]
+  },
+  {
+   "key": "fig/20-40-hours",
+   "label": "20-40 hours",
    "count": 1,
    "studies": [
     "about:about"
@@ -2877,10 +2897,11 @@ window.TOC = {
   {
    "key": "tool/claude",
    "label": "Claude",
-   "count": 2,
+   "count": 3,
    "studies": [
     "sally-os",
-    "sally-design-system"
+    "sally-design-system",
+    "arc"
    ]
   },
   {
@@ -2948,9 +2969,8 @@ window.TOC = {
   {
    "key": "tool/gemini",
    "label": "Gemini",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "arc",
     "sally-os"
    ]
   },
@@ -3054,10 +3074,9 @@ window.TOC = {
   {
    "key": "tool/openai",
    "label": "OpenAI",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "sally-os",
-    "arc"
+    "sally-os"
    ]
   },
   {
@@ -3120,26 +3139,27 @@ window.TOC = {
   {
    "key": "tool/python",
    "label": "Python",
-   "count": 2,
+   "count": 1,
    "studies": [
-    "arc",
     "sally-os"
    ]
   },
   {
    "key": "tool/railway",
    "label": "Railway",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sally-os"
+    "sally-os",
+    "arc"
    ]
   },
   {
    "key": "tool/react",
    "label": "React",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sizzle"
+    "sizzle",
+    "arc"
    ]
   },
   {
@@ -3175,14 +3195,6 @@ window.TOC = {
    ]
   },
   {
-   "key": "tool/streamlit",
-   "label": "Streamlit",
-   "count": 1,
-   "studies": [
-    "arc"
-   ]
-  },
-  {
    "key": "tool/studio-photography",
    "label": "Studio photography",
    "count": 2,
@@ -3211,17 +3223,17 @@ window.TOC = {
   {
    "key": "tool/typescript",
    "label": "TypeScript",
-   "count": 1,
+   "count": 2,
    "studies": [
-    "sizzle"
+    "sizzle",
+    "arc"
    ]
   },
   {
    "key": "tool/vercel",
    "label": "Vercel",
-   "count": 3,
+   "count": 2,
    "studies": [
-    "arc",
     "sally-os",
     "dsc"
    ]

@@ -54,7 +54,7 @@
     years: { name: 'Years', list: T.years },
     capabilities: { name: 'Range', list: T.capabilities }, // Range since 15 Nov 2026 (his pick; was Capabilities)
     tools: { name: 'Tools', list: T.tools },
-    credits: { name: 'Worked With', list: T.credits }  /* the long name dropped from the opened card (3 Dec 2026, his "we repeat ourselves a lot here"); the lead-in says it once */,
+    credits: { name: 'Credits', list: T.credits }  /* the long name dropped from the opened card (3 Dec 2026, his "we repeat ourselves a lot here"); the lead-in says it once */,
     about: { name: 'About', list: T.about },
   };
   const ORDER = ['lines', 'figures', 'work', 'years', 'capabilities', 'tools', 'credits', 'about'];

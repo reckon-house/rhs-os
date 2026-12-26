@@ -1,0 +1,42 @@
+/* ============================================================
+   DEMO ONLY, for apps.html (Apps, then the Sizzle Reel app). Not
+   product CSS: sally-sizzle.css is the portal's; this is what a
+   replay needs on top of it.
+   ============================================================ */
+body { margin: 0; padding: 48px 20px; background: #f4f0ea; }
+.sp-frame { max-width: 1120px; height: 760px; margin: 0 auto; background: #ffffff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(20, 0, 2, 0.13), 0 4px 18px rgba(20, 0, 2, 0.05); text-align: left; }
+.sp-caption { max-width: 1120px; margin: 12px auto 0; font-family: 'Founders Grotesk', -apple-system, sans-serif; font-size: 12px; color: #9a7a80; }
+#sizzleDemo .sp-frame { display: block; position: relative; font-family: 'Founders Grotesk', -apple-system, sans-serif; }
+#sizzleDemo .pb-scale { position: absolute; left: 0; top: 0; width: 1400px; height: var(--pbh, 950px); transform: scale(var(--pbs, 0.8)); transform-origin: 0 0; overflow: hidden; }
+#sizzleDemo .pb-body { height: 100%; margin: 0; }
+.pb-body .main-content { position: relative; }
+
+/* the scripted cursor is not a pointer: .is-hover repeats the card's :hover */
+.pb-body .fl.is-hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(20,0,2,0.12); }
+.pb-body .hov.is-hover .dots circle { animation: dotrun 0.9s calc(var(--i) * 28ms) both; }
+.pb-body .fl.sd-press { transform: translateY(-1px) scale(0.99); }
+.pb-body .szp-reel.is-hover { background: rgba(220, 30, 53, 0.05); }
+.pb-body .szp-btn.is-hover { filter: brightness(1.12); }
+
+/* the cards arrive (translate, because hover owns transform) */
+.pb-body .fl-apps.ut-staging > .fl { opacity: 0; translate: 0 14px; }
+.pb-body .fl-apps.ut-staging > .fl.ut-in { opacity: 1; translate: 0 0;
+  transition: opacity 0.42s ease, translate 0.42s cubic-bezier(0.22, 0.9, 0.3, 1), transform 0.2s, box-shadow 0.2s; }
+
+/* view swaps: the portal toggles display; the replay fades */
+.pb-body #utilitiesGrid, .pb-body #utilityInline, .pb-body #szWork, .pb-body #szCodeCard { transition: opacity 0.32s ease; }
+.pb-body .ut-out { opacity: 0; }
+.pb-body .szp-reel.sz-new { opacity: 0; translate: 0 8px; }
+.pb-body .szp-reel { transition: opacity 0.4s ease, translate 0.4s cubic-bezier(0.22, 0.9, 0.3, 1), background 0.2s; }
+
+/* the cursor, at the portal's scale */
+.rq-cursor { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; filter: drop-shadow(0 2px 4px rgba(20,0,2,0.35)); }
+.rq-cursor.gone { opacity: 0; }
+#szCursor { width: 25px; height: 25px; transition: transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.4s ease, scale 0.12s ease; }
+#szCursor svg { width: 25px; height: 25px; }
+#szCursor.ut-click { scale: 0.84; }
+
+/* the send press */
+.pb-body .send-btn.sd-press { transform: scale(0.92); }
+.pb-body .szw-stage iframe { border: 0; }

@@ -563,11 +563,16 @@
         back.querySelectorAll('.fo-xp > span > i').forEach((b, i) => { if (i < 2) an(b, [{ translate: '0 0' }, { translate: '0 2px', offset: 0.2 }, { translate: '0 1px' }], { duration: 200, delay: t0 + i * 90, fill: 'forwards' }); });
         // the grille: an orange level meter lit in its own holes, columns two holes wide, jumping on each beat
         const cols = Math.max(3, Math.floor((gx1 - gx0 + P) / 24));
+        const ACC = [1, 0.55, 0.82, 0.55], EB = 4, beatE = (b, n = EB) => { const k = Math.floor((b - 1) / 2), on = (b - 1) % 2 === 0, last = k >= n - 1; return (last ? 1 : ACC[k % 4]) * (on ? 1 : 0.5); }; // EB: the bars keep four slower beats while the screen keeps its own count
         for (let i = 0; i < cols; i++) {
           const col = mk(A, 'fo-eq', `left:${gx0 + i * 24}px;top:${gy0}px;width:16px;height:${rowsN * P}px`), kf = [], mid = 1 - Math.abs(i / Math.max(1, cols - 1) - 0.4) * 0.9;
-          for (let b = 0; b <= B * 2; b++) { const lv = b === 0 || b === B * 2 ? 0 : Math.max(1, Math.round(rowsN * (0.18 + 0.82 * mid * (0.35 + 0.65 * r())) * (b === B * 2 - 1 ? 1.1 : 1)));
-            kf.push({ offset: b / (B * 2), clipPath: `inset(${Math.max(0, rowsN - lv) * P}px 0 0 0)`, easing: 'step-end' }); }
-          an(col, kf, { duration: ACT + 60, delay: t0 + 80, fill: 'both' });
+          // on a beat, not at random (19 Dec 2026, his "when this plays it feels chaotic - can it look like it has a little more
+          // rhythm to it?"): every column jumps together on the count (strong one, light two, firm three, light four), drops
+          // back on the off-beat, a gentle wave rolls across the bars, and only a hair of jitter is left
+          for (let b = 0; b <= EB * 2; b++) { const lv = b === 0 || b === EB * 2 ? 0 : Math.max(1, Math.round(rowsN * Math.min(1, Math.max(0.08, 0.1 + 0.82 * mid * beatE(b) + 0.1 * Math.sin(i * 0.55 - b * 0.8) + 0.14 * (r() - 0.5)))));
+            kf.push({ offset: b / (EB * 2), clipPath: `inset(${Math.max(0, rowsN - lv) * P}px 0 0 0)`, easing: 'step-end' }); }
+          // a little variance (his "so they dont all move at the same time"): each column a few ms behind or ahead of the beat
+          an(col, kf, { duration: ACT + 60, delay: t0 + 80 + Math.round(r() * 60), fill: 'both' });
         }
         // the screen: the tools go by, the count climbs to the total
         const L = listOf('tools'), N = L.length, nm = (x) => (typeof x === 'string' ? x : x && (x.name || x.label || x.title || x.n || x.t)) || '', K = Math.max(1, Math.min(N, B * 2));
@@ -581,7 +586,7 @@
             const a1 = mk(em, '', 'position:absolute;left:0;top:0;white-space:nowrap;opacity:0', 'span'); a1.textContent = nm(L[Math.floor(k * N / K)]); an(a1, on, o);
             const a2 = mk(nb, '', 'position:absolute;left:0;top:0;opacity:0', 'span'); a2.textContent = String(Math.round((k + 1) * N / K)); an(a2, on, o);
           }
-          if (lv) an(lv, Array.from({ length: B * 2 + 1 }, (_, b) => ({ offset: b / (B * 2), scale: `${(0.3 + 0.7 * r()).toFixed(2)} 1`, easing: 'step-end' })), { duration: ACT, delay: t0, fill: 'none' });
+          if (lv) an(lv, Array.from({ length: B * 2 + 1 }, (_, b) => ({ offset: b / (B * 2), scale: `${b === 0 || b === B * 2 ? '0.30' : (0.3 + 0.7 * beatE(b, B)).toFixed(2)} 1`, easing: 'step-end' })), { duration: ACT, delay: t0, fill: 'none' });
         }
         // the big orange key, struck on every beat, held down on the last
         an(tk, [{ scale: 1 }, { scale: 0.8, offset: 0.25 }, { scale: 1 }], { duration: step, iterations: B - 1, delay: t0, easing: 'ease-out', fill: 'none' });
