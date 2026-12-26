@@ -1,7 +1,7 @@
 /* Faux Reel. The point: no video, only stills cut fast. So everything that moves on this board is the tool itself (/lab/sizzle-reel.js, the
    component the study ships), playing photographs from his own projects. */
 KX.study('sizzle', ({ cam, ph, on, flip, sw, demo, dom, loop, still }) => {
-  const B = '/lab/study-bento/p/', PIC = ['nordstrom-personalization/daisy', 'hill-country-bath/main', 'nordstrom-framework/hand', 'hill-country-kitchen/main', 'hill-country-oak/banner', 'j-christianson/window', 'capitan-boot-co/buff'].map((x) => `${B}${x}.webp`);
+  const PIC = ['nordstrom-personalization/daisy', 'hill-country-bath/main', 'nordstrom-framework/hand', 'hill-country-kitchen/main', 'hill-country-oak/banner', 'j-christianson/window', 'capitan-boot-co/buff'].map(KXU);
   const COL = ['#0AA7CA', '#181B17', '#776549', '#F5EAE7', '#8A8784'], FG = ['#fff', '#fff', '#fff', '#111', '#fff'], RED = '#0A7F9A';
   const bus = new EventTarget();
   /* the component, filling its card. seq = beats by hand (its own .sequence), or a headline for the run it makes itself */
@@ -79,7 +79,7 @@ KX.study('sizzle', ({ cam, ph, on, flip, sw, demo, dom, loop, still }) => {
 /* Sally design system. The point: the frame holds and the content changes, so AI can fill it. One brief in five shapes, three weeks of the
    homepage landing on the same footer, a hundred banners off one template. */
 KX.study('sally-design-system', ({ cam, ph, on, flip, set, reel, sw, demo, dom, loop, still }) => {
-  const R = '#E11324', I = '#1C1413', P = '#F4F3F1', V = '#442861', T = '#0E4043', SH = [['sq', 380], ['v45', 308], ['v916', 220], ['h169', 704], ['h31', 1188]], src = (n) => `/lab/study-bento/p/sally-design-system/${n}.webp`;
+  const R = '#E11324', I = '#1C1413', P = '#F4F3F1', V = '#442861', T = '#0E4043', SH = [['sq', 380], ['v45', 308], ['v916', 220], ['h169', 704], ['h31', 1188]], src = (n) => KXU('sally-design-system/' + n);
   const NAME = ['A seasonal campaign', 'A category drive', 'A sale', 'A cause', 'A loyalty push', 'A project', 'A new drop'];
   /* one brief in every shape, then the next brief in the same shapes. rows: which shapes share a row */
   const brief = (rows, o = {}) => dom(rows.flat().map((k) => `<div class="kx-wl" data-k="${k}"></div>`).join(''), { bg: P, fg: I, ...o,

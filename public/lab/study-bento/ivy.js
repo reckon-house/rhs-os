@@ -8,7 +8,8 @@
 (function () {
   const SB = window.SB; if (!SB || !SB.kit) return;
   const { el, loop, script, still, EZ, OUT, run, note, lead, nx, sayCard, liveCard, copyPage, photoPage } = SB.kit;
-  const I = '/lab/study-bento/ivy/', src = (n) => `${I}${n}.webp`, im = (n, p) => `<img src="${src(n)}" alt=""${p ? ` style="object-position:${p}"` : ''}>`;
+  /* photographs are AVIF; cut-outs, lettering and the lightest ones are WebP */
+  const I = '/lab/study-bento/ivy/', WEBP = /^(cut-|fig-|t-|(f-duo|f-wall|h-hex|h-hexh|m-sign|o-wall|ph-cobalt|ph-curl|ph-dancer|ph-skate)$)/, src = (n) => `${I}${n}.${WEBP.test(n) ? 'webp' : 'avif'}`, im = (n, p) => `<img src="${src(n)}" alt=""${p ? ` style="object-position:${p}"` : ''}>`;
   const PTS = '-50,0 -25,-43.3 25,-43.3 50,0 25,43.3 -25,43.3';
   const hex = (c) => `<span class="iv-h ${c || ''}"><svg viewBox="-50 -43.3 100 86.6"><polygon points="${PTS}"/></svg></span>`;
 

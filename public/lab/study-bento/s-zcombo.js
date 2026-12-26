@@ -43,7 +43,7 @@
       const p = d.pages[id], q0 = p.in || 's'; Object.keys(c).forEach((q) => { if (/^f\d$/.test(q) && q !== 'f1' && q !== q0) delete c[q]; }); if (p.s) c[q0] = { c: p.at || c[q0].c, html: () => big(p.s) }; (p.cut || []).forEach((q) => delete c[q]); Object.entries(p.put || {}).forEach(([q, at]) => { c[q].c = at; });
       Object.entries(p.words || {}).forEach(([q, l]) => { const h = c[q].html; c[q].html = (...a) => l.reduce((t, [x, y]) => t.replace(x, y), h(...a)); });
       Object.entries(p.face || {}).forEach(([q, [l, at]]) => { c[q] = { ...B.FACE[l], c: at }; });
-      Object.entries(p.pic || {}).forEach(([q, [n, at, x, y, k]]) => { c[q] = { c: at, html: () => `<div class="sb-sh"><img src="/lab/study-bento/p/${n}.webp" alt="" style="position:absolute;max-width:none;width:${100 / k}%;height:auto;left:50%;top:50%;transform:translate(${-x * 100}%,${-y * 100}%)"></div>` }; });
+      Object.entries(p.pic || {}).forEach(([q, [n, at, x, y, k]]) => { c[q] = { c: at, html: () => `<div class="sb-sh"><img src="${KXU(n)}" alt="" style="position:absolute;max-width:none;width:${100 / k}%;height:auto;left:50%;top:50%;transform:translate(${-x * 100}%,${-y * 100}%)"></div>` }; });
       c.f1 = { c: [0, end, 3, 1], html: () => small(p.f) }; });
     B.order.splice(0, B.order.length, ...w.order); delete B.open.spec; if (on && d.spec) spec(B, d.spec); });
   window.ZC = { set, big, small, mix, has: (k) => !!D[k] };

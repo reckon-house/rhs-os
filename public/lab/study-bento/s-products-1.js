@@ -1,7 +1,7 @@
 /* A.R.C. The point: one photo of a room turns into a list with values on it, and the list says whether the policy covers it. So the board
    reads a real photo, stacks the home up in dollars and holds it against the line. */
 KX.study('arc', ({ cam, ph, on, flip, set, sw, big, num, dom, loop, still }) => {
-  const LV = '/lab/study-bento/p/hill-country-living/', C = { sage: '#B1BC94', gold: '#C4A265', deep: '#5F6F43', ink: '#1C1E16', cream: '#F1EEE2', sand: '#DCD6C2' };
+  const C = { sage: '#B1BC94', gold: '#C4A265', deep: '#5F6F43', ink: '#1C1E16', cream: '#F1EEE2', sand: '#DCD6C2' };
   /* a line goes across the photograph once and everything it passes gets its name. items: name, category, x, y, w, h, where the name goes */
   const scan = (n, a, items, o = {}) => dom(`<div class="kx-mv axs"><img src="${n}" alt=""><div class="axs-l"></div>${items.map(([m, c, x, y, w, h, s]) => `<div class="axs-b ${s || ''}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;--d:${Math.round(260 + (x + w / 2) * 2300)}ms"><b>${m}<em>${c}</em></b></div>`).join('')}</div>`, { bg: '#CFC6B2', ...o,
     size(e, w, h) { const m = e.querySelector('.axs'), W = Math.max(w, h * a), H = W / a; m.style.cssText = `width:${W}px;height:${H}px;transform:translate(${Math.min(0, Math.max(w - W, w / 2 - (o.x || .5) * W))}px,${Math.min(0, Math.max(h - H, h / 2 - (o.y || .5) * H))}px);visibility:${m.style.visibility}`; m._w = W; },
@@ -30,7 +30,7 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, big, num, dom, loop, still }) => 
     open: { word: 'A.R.C.', pic: ph('tablet', .42, .5, 1, { flat: 1 }), bg: '#A87B45', wc: '#F6F2E4', ink: 'none', ls: '-.05em' },
     story: [
       ['os', 'A.R.C.', 'I designed and built A.R.C., an iPhone app that tells you', 'whether your insurance would cover what you own.', ''],
-      ['scan', 'One photo', 'Photograph a room', 'and get back a list of what’s in it.', [LV + 'player.webp', .4, .4]],
+      ['scan', 'One photo', 'Photograph a room', 'and get back a list of what’s in it.', [KXU('hill-country-living/player'), .4, .4]],
       ['value', 'What it’s worth', 'Each item is priced at what it would cost to replace,', 'which is the number insurance works from.', ['dash', .6, .25]],
       ['cover', 'The policy', 'It sets that total against your policy', 'and shows you what isn’t covered.', ['reports', .3, .12]],
       ['time', 'The time', 'By hand, a whole house is 16 to 24 days of work.', 'With A.R.C. it’s one.', ['kitchen', .5, .6]],
@@ -38,12 +38,12 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, big, num, dom, loop, still }) => 
     ],
     copy: [['', 'Most homeowners have never added up what they own.', 'About 60% of them are underinsured.'], ['scan', 'I built an app that does it from a photo of the room,', 'down to the gap in the policy.'], ['time', 'A house that takes weeks by hand', 'takes a day.'], ['made', 'There was no agency and no engineering team.', 'I directed it, and Claude wrote the code.']],
     notes: [['I downloaded every home inventory app I could find first.', 'They all start with typing.'], ['I named it, branded it and launched it.', 'It’s on the <a href="https://apps.apple.com/us/app/a-r-c-home-inventory-ai/id6762497959" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">App Store</a>.']],
-    scenes: { scan: scan(LV + 'player.webp', 1700 / 1617, WALL, { x: .53, ink: 'none' }), value: cam('rooms', [[.5, .3, 1, 1900], [.5, .8, 1]], { ink: 'none' }), cover: report({ ink: 'none' }), time: ph('kitchen', .52, .5, 1, { ink: 'none' }), made: ph('vinyl', .52, .5, 1, { ink: 'none' }) },
+    scenes: { scan: scan(KXU('hill-country-living/player'), 1700 / 1617, WALL, { x: .53, ink: 'none' }), value: cam('rooms', [[.5, .3, 1, 1900], [.5, .8, 1]], { ink: 'none' }), cover: report({ ink: 'none' }), time: ph('kitchen', .52, .5, 1, { ink: 'none' }), made: ph('vinyl', .52, .5, 1, { ink: 'none' }) },
     face: { os: ph('kitchen', .51, .42, 1.9), scan: ph('wood', .47, .4, 1.55), value: num(49630, { pre: '$', bg: C.sage, fg: C.ink, t: ['The demo home', 'To replace what’s in it'] }), cover: num(50000, { pre: '$', bg: C.gold, fg: C.ink, t: ['Short after five years', 'On a larger home'] }), time: big([['16–24×', C.deep]], { bg: C.cream, t: ['Faster', 'than an inventory by hand'] }), made: ph('grid', .5, .5, 1) },
-    tiles: { scan: [LV + 'player.webp', .42, .42, 1.5, { ar: 1700 / 1617 }], value: ['rooms', .5, .35, 1.1], cover: ['dash', .5, .13, 1], time: ['kitchen', .51, .6, 1.4], made: ['grid', .5, .5, 1.1] }, quiet: false,
+    tiles: { scan: [KXU('hill-country-living/player'), .42, .42, 1.5, { ar: 1700 / 1617 }], value: ['rooms', .5, .35, 1.1], cover: ['dash', .5, .13, 1], time: ['kitchen', .51, .6, 1.4], made: ['grid', .5, .5, 1.1] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       scan: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], scan(LV + 'wide.webp', 1700 / 1178, ROOM)), s: say([0, 7, 2, 1], ...line('scan')), b: at([7, 5, 2, 1], cam('wood', [[.47, .36, 1.5, 1900], [.47, .62, 1.5, 1700]])),
+        a: at([0, 12, 0, 2], scan(KXU('hill-country-living/wide'), 1700 / 1178, ROOM)), s: say([0, 7, 2, 1], ...line('scan')), b: at([7, 5, 2, 1], cam('wood', [[.47, .36, 1.5, 1900], [.47, .62, 1.5, 1700]])),
         f1: fact([0, 5, 3, 1], 'It notes the material, the style', 'and the condition of each one.'), f2: fact([5, 4, 3, 1], 'Video works as well,', 'one sweep per room.'), next: next([9, 3, 3, 1], 'vinyl') } },
       vinyl: full('vinyl', 'The A.R.C. app on a phone lying on black leather, with a record player being added to the inventory', [[.5, .5, 2700]], 'value'),
       value: { main: 'a', cells: {
