@@ -8,12 +8,16 @@ html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-ba .td-aw > 
 
 /* Statement: a sentence, then a name */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-lead.rw > b, h2.xk-stand, .sh-foot-t.stand) { font-size: var(--ty-statement); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en, .hi-tile > .hd > .pill) { font-size: var(--ty-statement); font-weight: var(--ty-name); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en) { font-size: var(--ty-statement); font-weight: var(--ty-name); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; font-weight: var(--ty-sentence); line-height: .96; } /* the six category links: the weight of a study's opening line (his "can match the 'statement' styling, right?"); six share one card */
+
+/* Say hi: all three lines are Statement (his "this was all statement at one point"), held to the width the address needs on its narrow card */
+html.bento-home:not(.tab) #bx .hi-tile :is(.hd > .pill, .hi-mail) { font-size: min(var(--ty-statement), calc(100cqw / 5.76)); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
+html.bento-home:not(.tab) #bx .hi-mail { margin-left: 2px; white-space: nowrap; }
 
 /* Copy: a sentence, then a name */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(p.sen, p.od-s, .ol-fi > em) { font-size: var(--ty-copy); font-weight: var(--ty-sentence); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.hi-mail > span, .ol-th > b, .dt-tools > .en, .td-wc > .en, .td-wtx b, .dt-ab > .en, .od-fv > b, .ol-fn, .ol-fi > b, .td-k > .en, .td-caps .td-cr > .en) { font-size: var(--ty-copy); font-weight: var(--ty-name); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-th > b, .dt-tools > .en, .td-wc > .en, .td-wtx b, .dt-ab > .en, .od-fv > b, .ol-fn, .ol-fi > b, .td-k > .en, .td-caps .td-cr > .en) { font-size: var(--ty-copy); font-weight: var(--ty-name); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
 
 /* Label */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.tile > .hd > .pill:not(.hi-tile .pill), .tile > .hd > .mk, .oc-l > b, .oc-l > em, .oc-w, .ol-ti, .td-cn > span, .td-tb .dt-b > .en, .td-k > .meta, .td-wtx em, .td-wc > em, .td-crd, .hi-li, .l1 > b, .l2) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
