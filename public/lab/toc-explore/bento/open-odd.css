@@ -1,0 +1,12 @@
+/* Figures as odd numbers (open-odd.js, 18 Dec 2026) */
+#bx .od .od-cv { transition: opacity 0.35s ease; }
+#bx .od .od-fv { font-size: 15px; letter-spacing: -0.02em; }
+#bx .od .od-fv b { font-weight: 700; }
+#bx .od .od-s { display: block; padding-top: 2px; font-size: 15px; line-height: 1.4; letter-spacing: -0.015em; color: var(--fg); }
+#bx .od .od-c { min-width: 0; }
+#bx .od .od-c .od-s { margin: 0; }
+#bx .od .od-c .ol-fl { margin-top: 10px; }
+/* twice the room under each row before its rule (19 Dec 2026, his "below each row can we double the white space before the next?", then "let's triple what it was") */
+#bx .od .ol-fr.od-r { padding-bottom: 42px; }
+/* under 640px the row has no third column, so the words go under the name and not under the picture (25 Dec 2026) */
+@container (max-width: 640px) { #bx .od .od-c { grid-column: 2; margin-top: 4px; } #bx .od .ol-fr > .ol-fp { grid-row: 1 / span 2; } #bx .od .ol-fn { grid-column: 2; } }

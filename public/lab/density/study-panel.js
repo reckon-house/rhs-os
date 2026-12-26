@@ -130,7 +130,7 @@
     "fairview-entry": "/case-studies/fairview-entry/hero1.avif",
     "chalet": "/case-studies/chalet/chalet-living-room-a-frame-glass-doors-malm-fireplace-sputnik-chandelier.jpg",
     "robert-rodriguez": "/case-studies/robert-rodriguez/neiman-marcus-robert-rodriguez-woman-cream-polka-dot-dress-pink-blazer-orange-yellow-backdrop-storefront-window-display-campaign.jpg",
-    "sally-os": "/case-studies/sally-os/heroes/sally-os-asset-hub-platform-hero.jpg",
+    "sally-os": "/case-studies/sally-os/heroes-2/sally-os-asset-hub-platform-hero.jpg",
     "dsc": "/case-studies/dsc/dsc-marketing-site-laptop-stool-hero.jpg",
     "sally-design-system": "/case-studies/sally-design-system/sally-design-system-homepage-concept-10-the-edit-desktop.jpg",
   };
@@ -654,8 +654,10 @@
      projects the posts touch. The plain links under each post step aside
      for them. scripts/build-signal.mjs writes the pieces */
   const SGNEWS = (new URLSearchParams(location.search).get("signal") || "").toLowerCase() === "news";
-  const EDIT = (() => { const q = (new URLSearchParams(location.search).get("edit") || "").toLowerCase(); return /^(today|trim|fold|index)$/.test(q) ? q : q === "off" ? "" : "index"; })();
-  const EDIT_NAMES = [["today", "Today"], ["trim", "Trim"], ["fold", "Fold"], ["index", "Index"]];
+  const EDIT = (() => { const q = (new URLSearchParams(location.search).get("edit") || "").toLowerCase(); return /^(today|trim|fold|index|plain)$/.test(q) ? q : q === "off" ? "" : "index"; })();
+  /* the flow's pictures as circles (10 Dec 2026; default on every study since 19 Dec, his "let's make those circles for all studies"): ?th=pill brings the pills back */
+  { const th = (new URLSearchParams(location.search).get("th") || "").toLowerCase(); if (th !== "pill") document.documentElement.dataset.th = "circle"; }
+  const EDIT_NAMES = [["today", "Today"], ["trim", "Trim"], ["fold", "Fold"], ["index", "Index"], ["plain", "Plain"]];
   const editOf = (k) => (EDIT && EDIT !== "today" && window.DENSITY_EDITS && window.DENSITY_EDITS[k] && window.DENSITY_EDITS[k][EDIT]) || null;
   const hasEdits = (k) => !!(window.DENSITY_EDITS && window.DENSITY_EDITS[k]);
   /* the mark at the end of a row that opens (5 Oct, his "the +...maybe it's
@@ -694,7 +696,7 @@
   const FLOWSEP = (() => { const q = (new URLSearchParams(location.search).get("flowsep") || "").toLowerCase(); return q === "bar" || q === "lead" || q === "dot" ? q : "pic"; })();
   /* the index edit opens on Flow with pictures in its lines (6 Oct, his "i
      think i am loving this!"); ?toc=table shows the small table it began as */
-  const TOC = (() => { const q = (new URLSearchParams(location.search).get("toc") || "").toLowerCase(); if (q === "table") return ""; return TOCS.includes(q) ? q : EDIT === "index" ? "flow" : ""; })();
+  const TOC = (() => { const q = (new URLSearchParams(location.search).get("toc") || "").toLowerCase(); if (q === "table") return ""; return TOCS.includes(q) ? q : EDIT === "index" || EDIT === "plain" ? "flow" : ""; })();
   const OPEN_MARK = (() => { const q = (new URLSearchParams(location.search).get("open") || "").toLowerCase(); return q === "arrow" || q === "word" ? q : "plus"; })();
   const openMark = () => OPEN_MARK === "word" ? '<span class="sp-chap-x sp-x-word" aria-hidden="true"><b>More</b><b>Less</b></span>'
     : OPEN_MARK === "arrow" ? '<span class="sp-chap-x sp-x-arrow" aria-hidden="true">↓</span>' : '<span class="sp-chap-x sp-x-plus" aria-hidden="true"><i></i></span>';
@@ -737,7 +739,7 @@
         if (chO && chO[1].t) { const t = String(chO[1].t).replace(/[\s,;:]+$/, ""), g = String(chO[1].g || "").replace(/[\s,;:.]+$/, ""); sec.head = Object.assign(swap(sec.head, g ? t + ", | " + g + "." : t + "."), { orig }); }
         const lb = find(LB, orig); if (lb) sec.head = Object.assign({}, sec.head, { label: lb });
         const dk = find(DK, orig);
-        if (dk) sec.items.unshift({ t: "deck", f: { id: "xd-" + sec.head.id, k: M.k, kind: "line", text: dk, weight: "sub", where: "text", pi: 800000 } });
+        if (dk && !v.clean) sec.items.unshift({ t: "deck", f: { id: "xd-" + sec.head.id, k: M.k, kind: "line", text: dk, weight: "sub", where: "text", pi: 800000 } });
       }
       let more = null; const items = [];
       sec.items.forEach((it0) => {
@@ -862,7 +864,7 @@
   const FRAME = {
     "sally-os-platform-hero.jpg": { r: 1, x: 0.7 },
   };
-  const frameOf = (f) => FRAME[fileOf(f)] || null;
+  const frameOf = (f) => (f && f.noFrame ? null : FRAME[fileOf(f)] || null); /* a clean gallery shows the whole picture (noFrame) */
   const COVER_HI = {
     "ivy-park": { src: "/case-studies/ivy-park/ivy-park-roller-skate-cover.jpg", w: 2868, h: 1912,
       t384: "/lab/density/thumbs/ivy-park/ivy-park-roller-skate-cover@384.webp", t768: "/lab/density/thumbs/ivy-park/ivy-park-roller-skate-cover@768.webp" },
@@ -966,10 +968,13 @@
        (6 Oct: the standard for every study), keyed by the first words of
        their sections' heads and set in the sections' order */
     const chSrc = (() => {
-      const own = (window.DENSITY_CHAPTERS || {})[k]; if (own && own.length) return own;
-      const ch = M && M.edit && M.edit.chapters; if (!ch) return [];
+      const own = (window.DENSITY_CHAPTERS || {})[k], ch = M && M.edit && M.edit.chapters;
+      /* a clean edit's chapters are the whole list (19 Dec 2026, Sally Marketing OS gains a problem row); chapters.js still lends app and pic */
+      if (own && own.length && !(M.edit && M.edit.clean && ch)) return own;
+      if (!ch) return [];
+      const ownOf = (h) => (own || []).find((c) => h.startsWith(c.head) || c.head.startsWith(h)) || {};
       const at = (h) => M.secs.findIndex((x) => x.head && String(x.head.orig || x.head.text || "").startsWith(h));
-      return Object.keys(ch).filter((h) => at(h) >= 0).sort((a, b) => at(a) - at(b)).map((h) => ({ head: h, t: ch[h].t, g: ch[h].g || "", app: ch[h].app || "", pic: ch[h].pic || "" }));
+      return Object.keys(ch).filter((h) => at(h) >= 0).sort((a, b) => at(a) - at(b)).map((h) => ({ head: h, t: ch[h].t, g: ch[h].g || "", app: ch[h].app || ownOf(h).app || "", pic: ch[h].pic || ownOf(h).pic || "" }));
     })();
     const CHAPS = CHM === "off" ? [] : chSrc
       .map((c) => {
@@ -1376,6 +1381,7 @@
       const fr = frameOf(f);
       b._f = f; b.style.setProperty("--ar", mk ? "1 / 1" : fr ? fr.r + " / 1" : f.w + " / " + f.h); b.style.setProperty("--r", ratio(f).toFixed(4));
       if (fr) { b.style.setProperty("--opx", (fr.x * 100).toFixed(1) + "%"); b._zoom = Math.max(1, (f.w / f.h) / fr.r); }
+      if (f.zoom > 1) b._zoom = f.zoom; /* a layout crop loads a rung wide enough for the crop */
       if (mk) { b.style.background = mk.bg; b.style.setProperty("--mk", String(mk.k)); }
       return tag(b, f);
     };
@@ -1449,6 +1455,7 @@
          the section's name, and the one the reader is in opens to its line
          (his "could the tabs auto open as you scroll through?"); each
          number opens its chapter */
+      root.classList.toggle("sp-cleaned", !!(M.edit && M.edit.clean));
       if (CHAPS.length) {
         root.classList.add("sp-has-ch");
         const st = el("span", "sp-chs");
@@ -1719,15 +1726,21 @@
         b.setAttribute("aria-expanded", "false");
         const pnl = el("div", "sp-chap-p"), pi = el("div", "sp-chap-pi"), body = el("div", "sp-chap-pb");
         fill(body);
-        if (jump) { const go = el("a", "sp-chap-go", esc("Go to the section") + ' <span aria-hidden="true">↓</span>'); go.href = "#"; go.addEventListener("click", (ev) => { ev.preventDefault(); jump(); }); body.appendChild(go); }
+        /* a clean edit has no sections to go to: each row tells its part on its own (19 Dec 2026) */
+        if (jump && !(M.edit && M.edit.clean)) { const go = el("a", "sp-chap-go", esc("Go to the section") + ' <span aria-hidden="true">↓</span>'); go.href = "#"; go.addEventListener("click", (ev) => { ev.preventDefault(); jump(); }); body.appendChild(go); }
         pi.appendChild(body); pnl.appendChild(pi); item.appendChild(b); item.appendChild(pnl); item._b = b;
         b.addEventListener("click", () => {
           const open = !item.classList.contains("on");
           /* the first time a row opens its words come in as the room's do:
              each line under the wipe's band, the titles as heads, the link
              faded; they stay put after that */
-          nav.querySelectorAll(".sp-chap-i.on").forEach((x) => { x.classList.remove("on"); if (x._b) { x._b.classList.remove("on"); x._b.setAttribute("aria-expanded", "false"); } });
-          if (open) { item.classList.add("on"); b.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
+          /* in a flow a row closes as it opened, backwards (10 Dec 2026, his
+             "on close it just 'jumps' back. can we just reverse the open
+             animation?"): .shut holds it open while the slide runs up */
+          const shut = TOC === "flow" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+          nav.querySelectorAll(".sp-chap-i.on").forEach((x) => { x.classList.remove("on"); if (x._b) { x._b.classList.remove("on"); x._b.setAttribute("aria-expanded", "false"); }
+            if (shut) { x.classList.add("shut"); clearTimeout(x._st); x._st = setTimeout(() => x.classList.remove("shut"), 440); } });
+          if (open) { clearTimeout(item._st); item.classList.remove("shut"); item.classList.add("on"); b.classList.add("on"); b.setAttribute("aria-expanded", "true"); }
           if (open && mo && !item._rvd) {
             item._rvd = true;
             body.querySelectorAll(".sp-chap-pp, .sp-chap-ph, .sp-chap-go, .sp-chap-lead, .sp-chap-li li").forEach((e) => {
@@ -1832,7 +1845,11 @@
          flip the images below that text": What I did and the abstract stay
          under Flow, the opening plates come next, the figure field after
          them where it has one */
-      const platesFirst = !!M.top && M.openPics.length > 0;
+      const CL = { on: !!(M.edit && M.edit.clean && Array.isArray(M.edit.layout)), anc: [], pics: new Map(), other: [] };
+      /* with a layout the opening plates join its pictures too, so the layout sets them (his 19 Dec "can this image be the
+         same width as the others too?") */
+      if (CL.on) M.openPics.forEach((f) => CL.pics.set(fileOf(f), f));
+      const platesFirst = !CL.on && !!M.top && M.openPics.length > 0;
       frag.appendChild(open);
       P.meta = meta; P.rail = rail; P.open = open; P.openBare = !absLines.length;
       if (platesFirst) frag.appendChild(picGroup(M.openPics, "sp-plates sp-first"));
@@ -1842,7 +1859,10 @@
         : blackOr(figBlock(band, "sp-band" + (band.length === 2 && band.some((x) => x.fig.length > 5) ? " sp-stack" : ""))));
 
       /* the opening plates, then whatever the study put before its first head */
-      if (M.openPics.length && !platesFirst) frag.appendChild(picGroup(M.openPics, "sp-plates sp-first"));
+      if (M.openPics.length && !platesFirst && !CL.on) frag.appendChild(picGroup(M.openPics, "sp-plates sp-first"));
+      /* a clean edit with a layout (19 Dec 2026, A.R.C.: "scenes full width, screens in a carousel"): the sections'
+         pictures are gathered by file and set in the layout's order after the loop; each section leaves only its
+         marker, which the layout places beside the pictures it belongs with */
       M.secs.forEach((sec) => {
         figs.n = 0; lede = !sec.open;
         /* with the site's scroll a section's text stays together, its
@@ -1850,8 +1870,30 @@
            it, as the live site sets a brief and then its plates; without
            it, a picture moves into the middle of a long stretch of text */
         const blocks = CH && !sec.open ? asideUp(shape(sec.items, figs)) : spread(asideUp(shape(sec.items, figs)));
-        if (sec.open) { blocks.forEach((b) => frag.appendChild(blockEl(b))); return; }
+        if (sec.open) { blocks.forEach((b) => {
+          /* a clean edit's `drop` reaches the opening demos too (19 Dec 2026, Sally Marketing OS's old screen-flow) */
+          if (CL.on && b.t === "lives") { const dl = (M.edit.drop || []).filter((x) => /\.html|=/.test(x)); b.list = b.list.filter((f) => !dl.some((k) => String(f.src || "").includes(k))); if (!b.list.length) return; }
+          frag.appendChild(blockEl(b)); }); return; }
         const se = el("section", "sp-sec");
+        /* a clean edit (19 Dec 2026, his "keep the majority, if not all the copy to that top section ... all these
+           sections we'd remove and keep the rest clean with images and maybe the occasional small text below an
+           image"): a section keeps only its pictures and live frames, with their captions; its label, head, deck,
+           paragraphs and stat grids go (what mattered in them is written into the top section's rows). An empty
+           marker keeps the head's id, so a row in the top section still scrolls to its pictures */
+        if (M.edit && M.edit.clean) {
+          se.classList.add("sp-clean");
+          const anc = tag(el("div", "sp-anc"), sec.head);
+          if (CL.on) {
+            CL.anc.push({ k: String(sec.head.orig || sec.head.text || ""), el: anc });
+            blocks.forEach((b) => { if (b.t === "pics") b.list.forEach((f) => CL.pics.set(fileOf(f), f)); else if (b.t === "aside") CL.pics.set(fileOf(b.f), b.f); else if (["lives", "spic", "thumbs", "link"].includes(b.t)) CL.other.push(b); });
+            return;
+          }
+          se.appendChild(anc);
+          const KEEP = new Set(["pics", "lives", "spic", "thumbs", "link"]);
+          blocks.forEach((b) => { if (KEEP.has(b.t)) se.appendChild(blockEl(b)); else if (b.t === "aside") se.appendChild(blockEl({ t: "pics", list: [b.f] })); });
+          frag.appendChild(se);
+          return;
+        }
         /* the label as the study writes it, in small grey caps, over the head */
         const lab = secLabel(sec.head.label); se._lab = lab;
         /* the section's full place, study and section (26.03), the same
@@ -1884,12 +1926,72 @@
         frag.appendChild(se);
       });
 
+      if (CL.on) {
+        const se = el("section", "sp-sec sp-clean sp-lay"), used = new Set();
+        const place = (k) => { const a = CL.anc.find((x) => !x.used && x.k.startsWith(k)); if (a) { a.used = true; se.appendChild(a.el); } };
+        /* the card deck (22 Dec 2026, ?cards=1, study-cards.js): the edit's `cards` stand in for the whole stack of
+           pictures and demos; a link card still follows them */
+        const DK = window.SPCards && window.SPCards.on && Array.isArray(M.edit.cards);
+        if (DK) {
+          CL.anc.forEach((a) => { a.used = true; se.appendChild(a.el); });
+          P.deck = window.SPCards.build({ cards: M.edit.cards, dock: M.edit.dock, root, container, motion: mo, lenis: () => room.lenis,
+            live: (key) => { for (const b of CL.other) { if (b.t !== "lives") continue; const f = b.list.find((x) => String(x.src || "").includes(key)); if (f) return liveEl(M.edit.liveQ ? Object.assign({}, f, { src: f.src + (f.src.includes("?") ? "&" : "?") + M.edit.liveQ }) : f); } return null; },
+            run: (L, yes) => { L.rest = !yes; liveRun(L); } });
+          P.stops.push(P.deck.destroy); se.appendChild(P.deck.el);
+          CL.pics.clear(); CL.other = CL.other.filter((b) => b.t === "link");
+        }
+        (DK ? [] : M.edit.layout).forEach((it) => {
+          (it.at || []).forEach(place);
+          if (it.full) { const f = CL.pics.get(it.full); if (f) { used.add(it.full); se.appendChild(picGroup([f])); } }
+          /* a gallery: scenes one after another, every one at the full width whatever its pixels (19 Dec 2026, his
+             "make them all the same width (even if some arent wide enough - i can recrop those later)") */
+          if (it.gal) it.gal.forEach((x) => {
+            /* {f: file, r: w/h} crops one of the study's own pictures to that shape, centred (his 19 Dec "make this image
+               taller and crop into the sides") */
+            if (x && x.f && x.r) { const o = CL.pics.get(x.f); x = o ? Object.assign({}, o, { h: Math.round(o.w / x.r), zoom: (o.w / o.h) / x.r }) : null; if (o) used.add(fileOf(o)); }
+            let f = typeof x === "string" ? CL.pics.get(x) || M.pool.find((p) => fileOf(p) === x) : x; if (!f) return; if (frameOf(f)) f = Object.assign({}, f, { noFrame: true }); if (typeof x === "string") used.add(x); /* an object is a picture from outside the sections, e.g. the cover film's first frame */ se.appendChild(picGroup([f], "sp-plates sp-gal")); P.rows[P.rows.length - 1].force = true; });
+          if (it.grid) { const L = it.grid.map((x) => CL.pics.get(x)).filter(Boolean); L.forEach((f) => used.add(fileOf(f))); if (L.length) se.appendChild(picGroup(L)); }
+          if (it.car) { const L = it.car.map((x) => CL.pics.get(x)).filter(Boolean); L.forEach((f) => used.add(fileOf(f))); if (L.length) se.appendChild(carousel(L)); }
+          /* big figures, set at the room's full width (19 Dec 2026, his "nothing is large in scale either - i think we can push
+             the design some!"): [{n: "1,800", l: "assets laid out"}], counted up once when they come into view */
+          if (it.big) se.appendChild(bigEl(it.big));
+          /* live demos, one per row, picked by a piece of their address (19 Dec 2026, Sally Marketing OS: "intel.html",
+             "demo=asset-hub"); they leave the leftovers */
+          if (it.live) it.live.forEach((key) => {
+            for (const b of CL.other) {
+              if (b.t !== "lives" || b.used) continue;
+              const f = b.list.find((x) => String(x.src || "").includes(key)); if (!f) continue;
+              b.list = b.list.filter((x) => x !== f); if (!b.list.length) b.used = true;
+              /* `liveQ` adds to every placed demo's address, e.g. "speed=1.6" */
+              const g = M.edit.liveQ ? Object.assign({}, f, { src: f.src + (f.src.includes("?") ? "&" : "?") + M.edit.liveQ }) : f;
+              se.appendChild(blockEl({ t: "lives", phone: !!f.phone, fit: f.mode === "fit", list: [g] })); break;
+            }
+          });
+        });
+        /* live demos he took off the page: a `drop` entry that is a piece of a demo's address */
+        const dropL = (M.edit.drop || []).filter((x) => /\.html|=/.test(x));
+        CL.other.forEach((b) => { if (b.t === "lives" && !b.used) { b.list = b.list.filter((f) => !dropL.some((k) => String(f.src || "").includes(k))); if (!b.list.length) b.used = true; } });
+        /* pictures he took off the page (19 Dec 2026): the edit's `drop` list, kept out of the leftovers too */
+        (M.edit.drop || []).forEach((x) => used.add(x));
+        CL.anc.filter((a) => !a.used).forEach((a) => se.appendChild(a.el));
+        /* nothing is dropped: a picture the layout doesn't name still shows, after it */
+        const left = [...CL.pics].filter(([k]) => !used.has(k)).map(([, f]) => f);
+        if (left.length) se.appendChild(picGroup(left));
+        CL.other.forEach((b) => { if (!b.used) se.appendChild(blockEl(b)); });
+        frag.appendChild(se);
+      }
+
       /* the title block: the study under a hairline, its facts as a
          table, its services and stack as lists side by side, its palette
          as swatches with the hex under each */
       const spec = el("section", "sp-spec");
-      spec.appendChild(el("div", "sp-spec-h sp-kk", esc(D.title(k)) + '<span class="y">' + esc(s.y) + "</span>"));
-      if (M.facts.length) {
+      /* a clean study drops the name, year and rule here too (his 19 Dec "get rid of: A.R.C. - AI Home Inventory 2025 and the rule") */
+      if (M.edit && M.edit.clean) spec.classList.add("sp-spec-clean");
+      else spec.appendChild(el("div", "sp-spec-h sp-kk", esc(D.title(k)) + '<span class="y">' + esc(s.y) + "</span>"));
+      /* a clean edit drops the field notes (facts, stack) at the foot; what matters moved up into the flow
+         (19 Dec 2026, his "remove the bottom field note section. anything not in the top let's move up") */
+      const CLEAN = !!(M.edit && M.edit.clean);
+      if (M.facts.length && !CLEAN) {
         const tb = el("dl", "sp-tb");
         M.facts.forEach((f) => { const r = el("div", "sp-tr"); r.appendChild(el("dt", null, esc(lbl(f.label)))); r.appendChild(el("dd", null, esc(f.value))); tb.appendChild(tag(r, f)); });
         spec.appendChild(tb);
@@ -1897,7 +1999,7 @@
       const byLabel = new Map(); M.tools.forEach((f) => { if (!byLabel.has(f.label)) byLabel.set(f.label, []); byLabel.get(f.label).push(f); });
       /* an index's What I did is the study's services: the foot leaves them out */
       if (M.top && M.top.did.length) { byLabel.delete("Service"); byLabel.delete("Services"); }
-      if (byLabel.size) {
+      if (byLabel.size && !CLEAN) {
         const cols = el("div", "sp-tcols");
         byLabel.forEach((list, label) => {
           const c = el("div", "sp-tcol"); c.appendChild(el("div", "sp-caps", esc(lbl(label))));
@@ -1906,14 +2008,16 @@
         });
         spec.appendChild(cols);
       }
-      const pl = PAL();
+      /* and its palette as plain swatches (his "simplify the color palette") */
+      const pl = CLEAN ? "swatch" : PAL();
       /* the palette opens the title block, under its rule and the study's
          name. It stood before the block at first, and so read as part of
          the closing section, its closing lines like a caption to the
          colours (his "what does this block of text align with? ... they
          sit inside of the closing section", 27 Sept) */
-      if (M.palette && M.palette.colors && M.palette.colors.length && pl !== "swatch") spec.insertBefore(palSection(pl), spec.firstChild.nextSibling);
-      if (M.palette && M.palette.colors && M.palette.colors.length && pl === "swatch") {
+      if (CLEAN && ((M.palette && M.palette.colors && M.palette.colors.length) || (M.edit.palette && M.edit.palette.length))) spec.appendChild(palFlip());
+      else if (M.palette && M.palette.colors && M.palette.colors.length && pl !== "swatch") spec.insertBefore(palSection(pl), spec.firstChild.nextSibling);
+      else if (M.palette && M.palette.colors && M.palette.colors.length && pl === "swatch") {
         const pal = el("div", "sp-pal"); pal.style.setProperty("--n", M.palette.colors.length);
         M.palette.colors.forEach((c) => {
           const sw = el("div", "sp-sw", '<i style="background:' + esc(c.hex) + '"></i><span>' + esc(String(c.hex).toUpperCase()) + "</span>" + (c.name ? "<span>" + esc(lbl(c.name)) + "</span>" : ""));
@@ -1926,13 +2030,27 @@
 
       /* the foot */
       const foot = el("footer", "sp-foot");
+      if (CLEAN) foot.classList.add("sp-foot-clean");
       if (o.next && o.next.k && D.study(o.next.k)) {
         const nk = o.next.k;
         const a = el("a", "sp-next"); a.href = D.href(nk);
-        a.appendChild(el("span", "sp-caps", esc(lbl("Next"))));
-        a.appendChild(el("span", "sp-next-t", esc(o.next.t || D.title(nk))));
+        /* a clean study's Next wears the shelves' head card (19 Dec 2026, his "make the 'next case study' section at the
+           bottom like our header cards in other sections so it's the same styling and pattern"): the Next line with its
+           rule, then the grey card with the study's name and, in grey, what kind of work it is */
         const nc = cover(nk);
-        if (nc) { const nb = picBox({ src: nc.src, w: nc.w, h: nc.h, t384: nc.t384, t768: nc.t768, alt: "" }, "sp-next-pic"); a.appendChild(nb); watch(nb); }
+        if (CLEAN) {
+          a.classList.add("sp-next-card");
+          a.appendChild(el("span", "sp-nx-k", "<span>" + esc(lbl("Next")) + "</span><i></i>"));
+          const kind = (D.study(nk) && D.study(nk).s) || "";
+          const hl = el("span", "sp-nx-hl", '<span class="sp-nx-t">' + esc(o.next.t || D.title(nk)) + "." + (kind ? ' <span class="g">' + esc(kind.charAt(0).toUpperCase() + kind.slice(1)) + ".</span>" : "") + "</span>");
+          /* its thumbnail anchors the card's right (his "add the thumbnail back ... anchor on the right side") */
+          if (nc) { const nb = picBox({ src: nc.src, w: nc.w, h: nc.h, t384: nc.t384, t768: nc.t768, alt: "" }, "sp-next-pic sp-nx-pic"); hl.appendChild(nb); watch(nb); }
+          a.appendChild(hl);
+        } else {
+          a.appendChild(el("span", "sp-caps", esc(lbl("Next"))));
+          a.appendChild(el("span", "sp-next-t", esc(o.next.t || D.title(nk))));
+        }
+        if (nc && !CLEAN) { const nb = picBox({ src: nc.src, w: nc.w, h: nc.h, t384: nc.t384, t768: nc.t768, alt: "" }, "sp-next-pic"); a.appendChild(nb); watch(nb); }
         a.addEventListener("click", (ev) => {
           if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; /* a new tab is still a new tab */
           if (!o.onNext) return;
@@ -1941,7 +2059,7 @@
         foot.appendChild(a);
       }
       /* a room that is not a study (Signal) is the whole of itself */
-      if (!(D.isRoom && D.isRoom(k))) { const full = el("a", "sp-full", "Full study"); full.href = D.href(k); foot.appendChild(full); }
+      if (!CLEAN && !(D.isRoom && D.isRoom(k))) { const full = el("a", "sp-full", "Full study"); full.href = D.href(k); foot.appendChild(full); }
       frag.appendChild(foot);
 
       root.replaceChildren(frag);
@@ -1949,6 +2067,50 @@
       parts = P;
 
       /* ── the builders ── */
+      /* a clean study's palette: one circle that flips through the colours, as the Credits circles flip through
+         their projects, its name and hex under it and a dot for each colour (19 Dec 2026, his "make the colors circle
+         swatches - and maybe we do one circle and it cycles through the colors? maybe it flips like the Credits
+         section? ... add some additional colors"). The edit's `palette` can carry more colours than the study's
+         own; a click (circle or dot) moves it on; held still it only changes on a click; off screen it waits */
+      function palFlip() {
+        const cols = ((M.edit && M.edit.palette) || M.palette.colors).map((c) => ({ hex: String(c.hex).toUpperCase(), name: c.name || "" }));
+        const w = el("div", "sp-pf");
+        w.appendChild(el("div", "sp-caps sp-palh", esc(lbl((M.palette && M.palette.title) || "Palette"))));
+        const disc = el("button", "sp-pf-c"); disc.type = "button"; disc.setAttribute("aria-label", "Next colour");
+        const meta = el("div", "sp-pf-m"), nm = el("span", "sp-pf-n"), hx = el("span", "sp-pf-h");
+        meta.appendChild(nm); meta.appendChild(hx);
+        const dots = el("div", "sp-pf-d");
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let i = 0, busy = false, timer = 0, vis = false, dead = false;
+        const paint = () => { const c = cols[i]; disc.style.background = c.hex; nm.textContent = c.name; hx.textContent = c.hex; [...dots.children].forEach((d, j) => { d.classList.toggle("on", j === i); d.setAttribute("aria-pressed", j === i ? "true" : "false"); }); };
+        const to = (n) => {
+          if (busy || dead || n === i) return;
+          if (still) { i = n; paint(); return; }
+          busy = true;
+          [nm, hx].forEach((t) => t.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-5px)" }], { duration: 160, fill: "forwards" }));
+          disc.animate([{ transform: "perspective(500px) rotateY(0deg)" }, { transform: "perspective(500px) rotateY(90deg) scale(.94)" }], { duration: 240, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" }).finished.then(() => {
+            i = n; paint(); disc.getAnimations().forEach((a) => a.cancel()); [nm, hx].forEach((t) => t.getAnimations().forEach((a) => a.cancel()));
+            disc.animate([{ transform: "perspective(500px) rotateY(-90deg) scale(.94)" }, { transform: "perspective(500px) rotateY(8deg)", offset: 0.75 }, { transform: "perspective(500px) rotateY(0deg)" }], { duration: 460, easing: "cubic-bezier(.2,.8,.3,1)" });
+            [nm, hx].forEach((t) => t.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" }));
+            busy = false;
+          }, () => { busy = false; });
+        };
+        const loop = () => {
+          clearTimeout(timer);
+          if (!disc.isConnected && w.parentNode) return;
+          if (dead || still || !vis || document.hidden) return;
+          timer = setTimeout(() => { if (!disc.isConnected) return; to((i + 1) % cols.length); loop(); }, 2400);
+        };
+        cols.forEach((c, j) => { const d = el("button", "sp-pf-dot"); d.type = "button"; d.style.background = c.hex; d.setAttribute("aria-label", c.name + " " + c.hex); d.addEventListener("click", () => { to(j); loop(); }); dots.appendChild(d); });
+        disc.addEventListener("click", () => { to((i + 1) % cols.length); loop(); });
+        paint();
+        const io = new IntersectionObserver((es) => { vis = es[0].isIntersecting; loop(); });
+        io.observe(disc);
+        document.addEventListener("visibilitychange", loop);
+        P.stops.push(() => { dead = true; clearTimeout(timer); io.disconnect(); document.removeEventListener("visibilitychange", loop); });
+        w.appendChild(disc); w.appendChild(meta); w.appendChild(dots);
+        return w;
+      }
       /* the palette as a moment of its own, before the title block */
       function palSection(pl) {
         const cols = M.palette.colors.map((c) => ({ hex: String(c.hex).toUpperCase(), name: c.name || "", rgb: hexRgb(c.hex), ink: D.ink(c.hex), L: lstar(c.hex) }));
@@ -2079,6 +2241,27 @@
          data-paused contract when hidden; a page set whole stands at its
          full height. The frame never takes the wheel, and a click opens
          the page itself in a new tab */
+      function bigEl(L) {
+        const w = el("div", "sp-big");
+        const items = L.map((x) => {
+          const d = el("div", "sp-big-i"), n = el("div", "sp-big-n"), l = el("div", "sp-big-l");
+          n.textContent = x.n; l.textContent = x.l; d.appendChild(n); d.appendChild(l); w.appendChild(d); return { n, to: x.n };
+        });
+        const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!RM && "IntersectionObserver" in window) {
+          /* the number's own shape: digits roll up, commas, "+" and "~" stay put */
+          const roll = (it) => {
+            const m = it.to.match(/[\d,]+/); if (!m) return; const N = +m[0].replace(/,/g, ""), pre = it.to.slice(0, m.index), post = it.to.slice(m.index + m[0].length), t0 = performance.now(), D = 1400;
+            const f = (now) => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4), v = Math.round(N * e); it.n.textContent = pre + (m[0].includes(",") ? v.toLocaleString("en-US") : String(v)) + post; if (k < 1 && !dead) requestAnimationFrame(f); };
+            requestAnimationFrame(f);
+          };
+          items.forEach((it) => { it.n.style.minWidth = ""; });
+          const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io2.unobserve(e.target); const it = items.find((x) => x.n.parentNode === e.target); if (it) roll(it); }), { threshold: 0.4 });
+          items.forEach((it) => io2.observe(it.n.parentNode));
+          P.stops.push(() => io2.disconnect());
+        }
+        return w;
+      }
       function livesEl(b) {
         const wrap = el("div", "sp-lives" + (b.phone ? " phone" : "") + (b.fit ? " fit" : ""));
         const ls = b.list.map((f) => liveEl(f));
@@ -2290,7 +2473,7 @@
       }
       const liveReduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
       function liveRun(L) {
-        const on = L.vis && !document.hidden;
+        const on = L.vis && !L.rest && !document.hidden; /* rest: a deck card not in front */
         if (L.f.mode === "demo") { const h = liveHost(L); if (h) { if (on) delete h.dataset.paused; else h.dataset.paused = "true"; } return; }
         if (L.f.mode === "fit") {
           let d = null; try { d = L.fr.contentDocument; } catch (e) { return; }
@@ -2314,6 +2497,40 @@
         try { w.scrollTo({ top: L.y, behavior: "instant" }); } catch (e) { w.scrollTo(0, L.y); }
         L.raf = requestAnimationFrame((t) => liveTick(L, t));
       }
+      /* a carousel (19 Dec 2026, his "there's no reason we cant utilize a carousel and organize the images a little
+         better"): the screens at one height in a row that scrolls sideways, snapping slide to slide, with drag for a
+         mouse, arrows and a counter; a slide's caption, if the edit gives one (caps), shows under the row */
+      function carousel(list) {
+        const CAPS = (M.edit && M.edit.caps) || {}, mg = W >= 560 ? Math.max(0, margin(W) - 10) : margin(W);
+        const Wr = W >= 560 ? W - 20 : W, H = Math.round(Math.min(V * 0.62, Wr * (W >= 560 ? 0.62 : 1.1), 640));
+        const wrap = el("div", "sp-car"), track = el("div", "sp-car-t");
+        wrap.style.setProperty("--carm", mg + "px"); track.setAttribute("data-lenis-prevent-wheel", "");
+        const slides = list.map((f) => {
+          const sl = el("div", "sp-car-s"), b = picBox(f, "sp-car-p");
+          b.style.width = Math.round(H * ratio(f)) + "px"; b.style.height = H + "px";
+          sl.appendChild(b); track.appendChild(sl); watch(b); return sl;
+        });
+        const bar = el("div", "sp-car-b");
+        const num = el("span", "sp-car-n"), cap = el("p", "sp-car-c"), prev = el("button", "sp-car-btn prev", "<span>←</span>"), next = el("button", "sp-car-btn next", "<span>→</span>");
+        prev.setAttribute("aria-label", "Previous"); next.setAttribute("aria-label", "Next");
+        bar.append(num, cap, prev, next); wrap.append(track, bar);
+        let at = 0;
+        const now = () => { const x = track.scrollLeft; let best = 0, d = Infinity; slides.forEach((sl, i) => { const dd = Math.abs(sl.offsetLeft - mg - x); if (dd < d) { d = dd; best = i; } }); return best; };
+        const show = () => {
+          at = now(); num.textContent = two(at + 1) + " / " + two(slides.length); cap.textContent = CAPS[fileOf(list[at])] || "";
+          prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        };
+        const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - mg, behavior: MOTION() ? "smooth" : "auto" }); };
+        prev.addEventListener("click", () => go(at - 1)); next.addEventListener("click", () => go(at + 1));
+        let raf = 0; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(show); }, { passive: true });
+        /* drag with a mouse; a drag that moved doesn't count as a click on the picture */
+        let drag = null;
+        track.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; drag = { x: e.clientX, s: track.scrollLeft, moved: false }; });
+        addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add("drag"); } if (drag.moved) track.scrollLeft = drag.s - dx; });
+        addEventListener("pointerup", () => { if (!drag) return; const moved = drag.moved; drag = null; if (!moved) return; const i = now(); track.classList.remove("drag"); go(i); track.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true }); });
+        requestAnimationFrame(show);
+        return wrap;
+      }
       function picGroup(list, cls) {
         const wrap = el("div", cls || "sp-plates");
         partition(list, W, V, g).forEach((ps) => {
@@ -2334,7 +2551,10 @@
              row even when it shares it (8 Oct 2026: Cosmo Prof's stand-in
              phone says it is a stand-in) */
           let one = null, cap = null;
-          const words = ps.length === 1 ? ps[0].cap || ps[0].alt : ps.filter((f) => f.cap).map((f) => f.cap).join(" ");
+          /* a clean edit captions only the pictures it names (caps, by file), in its own words; the rest go bare
+             (19 Dec 2026: the alt-text captions "add nothing") */
+          const CAPS = M.edit && M.edit.clean ? M.edit.caps || {} : null;
+          const words = CAPS ? ps.map((f) => CAPS[fileOf(f)]).filter(Boolean).join(" ") : ps.length === 1 ? ps[0].cap || ps[0].alt : ps.filter((f) => f.cap).map((f) => f.cap).join(" ");
           if (words) {
             one = el("div", "sp-one"); one.appendChild(row);
             cap = el("p", "sp-cap", '<span class="sp-fno">' + two(++figNo) + "</span>" + esc(words)); one.appendChild(cap);
@@ -2681,10 +2901,16 @@
         const n = R.ps.length, g = parseFloat(R.row.style.getPropertyValue("--g")) || 8;
         const sum = R.ps.reduce((s, f) => s + ratio(f), 0);
         /* a mark's square is flat colour, so only the glass limits it */
-        const Hc = Math.min(Math.min(...R.ps.map((f) => (markOf(f) ? Infinity : f.h / 2))), R.ps.every(full) ? Infinity : V * 0.84);
+        /* a clean edit lets a picture run at its own pixels (1x) rather than half of them, so more of them reach the
+           full width (his "i think we have more images in there [that] could be full width") */
+        const DEN = M.edit && M.edit.clean ? 1 : 2;
+        const Hc = Math.min(Math.min(...R.ps.map((f) => (markOf(f) ? Infinity : f.h / DEN))), R.ps.every(full) ? Infinity : V * 0.84);
         const maxW = Hc * sum + g * (n - 1);
         let w, ml;
-        if (maxW >= Wf - 0.5) { w = Wf; ml = 0; }
+        /* a clean edit: full width when the pixels allow it, else at the copy's left margin, never alternating */
+        if (R.force) { w = Wf; ml = 0; }
+        else if (M.edit && M.edit.clean) { if (maxW >= Wf - 0.5) { w = Wf; ml = 0; } else { w = Math.min(maxW, C); ml = Math.round((W - w) / 2); } } /* centred (19 Dec, his "maybe we center the ones that dont span the width?") */
+        else if (maxW >= Wf - 0.5) { w = Wf; ml = 0; }
         else if (maxW > C) { w = maxW; ml = Math.min((W - w) / 2, Wf - w); }
         else {
           w = maxW;
@@ -2705,7 +2931,7 @@
         if (R.cap) {
           const gs = Math.max(18, Math.round(W * 0.03));
           const right = W - m - (ml + w), left = ml - m;
-          const side = !wide ? null : right >= 190 ? "r" : left >= 190 ? "l" : null;
+          const side = !wide || (M.edit && M.edit.clean) ? null : right >= 190 ? "r" : left >= 190 ? "l" : null;
           R.one.classList.toggle("side", !!side);
           R.cap.style.left = R.cap.style.width = R.cap.style.marginLeft = R.cap.style.maxWidth = "";
           /* a picture in the left half keeps its words in the right one,
@@ -2716,6 +2942,7 @@
           else { R.cap.style.marginLeft = Math.max(m, Math.round(ml)) + "px"; R.cap.style.maxWidth = Math.max(240, Math.min(C, Math.floor(w))) + "px"; }
         }
       });
+      if (parts.deck) parts.deck.layout();
       /* live frames run as wide as the pictures do; a row of phones and
          emails starts at the copy's margin */
       parts.lives.forEach((Lv) => {

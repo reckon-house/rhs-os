@@ -26,6 +26,11 @@
   const PHOTO = ["neiman-marcus", "nordstrom-personalization", "ivy-park", "jeffrey-spring", "capitan-boot-co", "nordstrom-beauty", "hill-country-oak", "cosmo-prof", "you-by-sally", "robert-rodriguez"];
 
   window.ENTRY_REACH = {
+    /* About's shelves show the projects their longer lines name (25 Dec 2026) */
+    "about/about": ["sally-os"],
+    "about/process": ["ivy-park", "arc"],
+    "fig/1-5m": ["sally-os"],
+
     /* the rooms: every interiors project */
     "cap/interior-design": INTERIORS,
     "cap/finish-selection": INTERIORS,

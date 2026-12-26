@@ -622,7 +622,7 @@ export const arcCaseStudy: CaseStudy = {
          $49,630 and 73 items the sections above count. */
       poster: `${IMG}/demo/stills/arc-dashboard-800.jpg`,
       posterAlt:
-        "A.R.C.'s whole-home dashboard: $49,630 documented across 8 rooms and 73 items",
+        "A.R.C.'s whole-home dashboard in the live demo: $49,630 across 73 items",
       instruction: "Open a room, tap an item, then try the AI scan.",
       /* A.R.C. is a phone app, so it is shown as one. The stage is
          height-driven and the device derives its width from that, so

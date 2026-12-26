@@ -1193,6 +1193,9 @@ html:not([data-type="bold"]) .sp .sp-tr dd, html:not([data-type="bold"]) .sp .sp
 .sp .sp-chap.toc-flow .sp-flowp > .sp-chap-i.on { display: block; }
 .sp .sp-chap.toc-flow .sp-flowp > .sp-chap-i.on > .sp-chap-p { animation: sp-flow-open 0.42s cubic-bezier(0.45, 0, 0.2, 1) both; }
 @keyframes sp-flow-open { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+.sp .sp-chap.toc-flow .sp-flowp > .sp-chap-i.shut { display: block; }
+.sp .sp-chap.toc-flow .sp-flowp > .sp-chap-i.shut > .sp-chap-p { animation: sp-flow-shut 0.42s cubic-bezier(0.8, 0, 0.55, 1) both; }
+@keyframes sp-flow-shut { from { grid-template-rows: 1fr; } to { grid-template-rows: 0fr; } }
 .sp .sp-chap.toc-flow .sp-chap-pi { grid-template-columns: minmax(0, 1fr); }
 .sp .sp-chap.toc-flow .sp-chap-pb { grid-column: 1 / -1; max-width: 44em; padding: 0.3em 0 0.2em; }
 .sp .sp-chap.toc-flow :is(.sp-chap-pp, .sp-chap-ph, .sp-chap-go) { font-size: 13px; }
@@ -1372,6 +1375,11 @@ html:not([data-type="bold"]) .sp .sp-tr dd, html:not([data-type="bold"]) .sp .sp
   border-radius: 0.14em; overflow: hidden; background: rgba(0, 0, 0, 0.06); transition: opacity 0.25s ease; }
 .sp .sp-chap.toc-flow .sp-flowp:has(.sp-chap-r.on) .sp-chap-r:not(.on) .fl-th { opacity: 0.4; }
 .sp .sp-chap.toc-flow .fl-glue { white-space: nowrap; }
+/* circles in place of the pills (10 Dec 2026, his "could we look at them
+   being circles vs the rectangular shapes?"): on under ?edit=plain and
+   ?th=circle, ?th=pill turns it off */
+html[data-th="circle"] .sp .sp-chap.toc-flow .fl-th { width: 0.96em; height: 0.96em; border-radius: 50%; margin: 0 0.2em 0 0.06em; vertical-align: -0.14em; }
+html[data-th="circle"] .sp .sp-chap.toc-flow .fl-th :is(img, picture, video, span) { border-radius: 50%; }
 
 /* flow's open words across the whole width, in columns (6 Oct, his "i
    wonder if the open text should span the entire width?"): one line of the
@@ -1528,3 +1536,58 @@ html:not([data-type="bold"]) .sp.sp-one .sp-head > .sp-stand { max-width: none; 
 .sp .sp-thumb-t { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
 .sp .sp-thumb-s { font-size: 13px; font-weight: 400; line-height: 1.4; color: var(--grey); }
 @media (prefers-reduced-motion: reduce) { .sp .sp-spicl img, .sp .sp-thumb-i img { transition: none; } }
+
+/* the clean layout's carousel (19 Dec 2026, A.R.C.: "scenes full width, screens in a carousel"): screens at one
+   height in a row that scrolls sideways and snaps, a counter, the slide's caption and two round arrows under it */
+.sp-car { margin-top: clamp(40px, 8cqw, 76px); }
+.sp-car-t { display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--carm); padding-inline: var(--carm); scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.sp-car-t::-webkit-scrollbar { display: none; }
+.sp-car-t.drag { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.sp-car-t.drag img { pointer-events: none; }
+.sp-car-s { flex: 0 0 auto; scroll-snap-align: start; }
+.sp-car-s > .sp-pic { aspect-ratio: auto; }
+.sp-car-b { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-inline: var(--carm); font-size: 13px; line-height: 1.35; color: var(--tone, #8A8A8A); }
+.sp-car-n { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; flex: none; }
+.sp-car-c { flex: 1; margin: 0; min-width: 0; }
+.sp-car-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; background: rgba(0, 0, 0, 0.06); color: var(--ink, #111); font-size: 15px; cursor: pointer; display: grid; place-items: center; transition: background 0.2s ease, opacity 0.2s ease; }
+.sp-car-btn:hover:not(:disabled) { background: rgba(0, 0, 0, 0.12); }
+.sp-car-btn:disabled { opacity: 0.3; cursor: default; }
+.sp-lay > .sp-plates + .sp-plates { margin-top: clamp(14px, 2cqw, 22px); }
+/* the clean layout's gallery: scenes stacked tight at one width */
+.sp-lay > .sp-gal + .sp-gal { margin-top: 12px; }
+
+/* a clean study's foot: no name, year or rule; the palette is one flipping circle (19 Dec 2026) */
+.sp-spec.sp-spec-clean { border-top: 0; padding-top: 0; }
+.sp-pf .sp-palh { margin-bottom: 18px; }
+.sp-pf-c { display: block; width: clamp(150px, 26cqw, 240px); aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); backface-visibility: hidden; }
+.sp-pf-m { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; min-height: 1.4em; }
+.sp-pf-n { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+.sp-pf-h { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--grey); font-variant-numeric: tabular-nums; }
+.sp-pf-d { display: flex; gap: 8px; margin-top: 14px; }
+.sp-pf-dot { width: 12px; height: 12px; border: 0; padding: 0; border-radius: 50%; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  outline: 1.5px solid transparent; outline-offset: 2px; transition: outline-color 0.2s ease; }
+.sp-pf-dot.on { outline-color: var(--ink); }
+.sp-spec.sp-spec-clean::before { display: none; }
+
+/* a clean study's Next, as the shelves' head card (xk-skin.css .sh-foot-hl): label + rule, then one grey card */
+.sp-next.sp-next-card { display: block; }
+.sp-nx-k { display: flex; align-items: center; gap: 12px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.005em; color: #8E8E8A; }
+.sp-nx-k i { flex: 1 1 auto; height: 1px; background: var(--hair); }
+.sp-nx-hl { display: block; margin-top: 14px; padding: 22px 22px 20px; background: #EBEBE8; border-radius: 18px; }
+.sp-nx-t { display: block; font-size: clamp(24px, 4.2cqw, 30px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; color: #0A0A0A; transition: color 0.2s ease; }
+.sp-nx-t .g { color: #8E8E8A; }
+.sp-next-card:hover .sp-nx-t { color: #8E8E8A; }
+.sp-foot.sp-foot-clean { border-top: 0; padding-top: 0; }
+.sp-foot.sp-foot-clean::before { display: none; }
+.sp-foot-clean .sp-next.sp-next-card { flex: 1 1 100%; }
+.sp-foot-clean .sp-full { margin-left: auto; }
+.sp-nx-hl { display: flex; align-items: center; justify-content: space-between; gap: clamp(16px, 3cqw, 28px); }
+.sp-nx-hl .sp-nx-pic { flex: none; width: clamp(84px, 19cqw, 170px); aspect-ratio: var(--ar); border-radius: 12px; overflow: hidden; }
+
+/* big figures in a clean study (19 Dec 2026, his "nothing is large in scale ... push the design some!") */
+.sp-big { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5cqw, 56px) clamp(16px, 3cqw, 32px); padding: clamp(56px, 10cqw, 120px) 0; }
+.sp-big-i { border-top: 1px solid rgba(0,0,0,.14); padding-top: 14px; }
+.sp-big-n { font-size: clamp(64px, 15.5cqw, 210px); font-weight: 500; letter-spacing: -0.055em; line-height: .86; font-variant-numeric: tabular-nums; color: #111; white-space: nowrap; }
+.sp-big-l { margin-top: 14px; font-size: clamp(14px, 1.9cqw, 19px); color: #8E8E8A; letter-spacing: -0.01em; }
+@container (max-width: 520px) { .sp-big { grid-template-columns: 1fr; } .sp-big-n { font-size: 25cqw; } }

@@ -610,7 +610,9 @@
      head as a line's is, name and sentence one two-tone run (shelf-stack.js
      RUNS), and its foot the same */
   { const q = (new URLSearchParams(location.search).get("shelfhead") || "").toLowerCase();
-    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); else if (q === "run") HTML.classList.add("sh-run"); }
+    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); else if (q !== "sub") HTML.classList.add("sh-run"); } /* run is the default since 18 Dec 2026 (his "these headers for each sections are different...let's have them all styled like 'what i make'"); ?shelfhead=sub the one before */
+  /* ?clip=0: the left side runs to the window's edges again (live-skin.css, 19 Dec 2026) */
+  if (["0", "off"].includes((new URLSearchParams(location.search).get("clip") || "").toLowerCase())) HTML.classList.add("noclip");
   /* the cover's small line over the statement is his name and the contact
      (4 Oct 2026, his "Work by Jeremy Prasatik hello@reckon.house LinkedIn
      in the small section above the main statement - nothing at the top?").

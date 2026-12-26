@@ -1,120 +1,348 @@
 {
- "k": "arc",
- "variants": {
-  "index": {
-   "note": "Flow opens the room: what A.R.C. is and why it matters, then six chapters that are also the section titles, each opening to three specifics; the vision model goes unnamed.",
-   "stand": "A.R.C. is an iPhone app I designed and built for home inventory. | About 60% of American homeowners are underinsured because they have never cataloged what they own.",
-   "abs": [],
-   "did": [
-    "Product Design",
-    "Brand Identity",
-    "Full-Stack Engineering",
-    "Go-to-Market Strategy"
-   ],
-   "didTitle": "What I did",
-   "rest": "drop",
-   "moreTo": "chapters",
-   "heads": {
-    "Most homeowners have never": "I downloaded every home inventory app I could find, | and all of them left you to identify each item and put a value on it, one at a time."
-   },
-   "labels": {
-    "Most homeowners have never": "The problem",
-    "One photo of a room": "The scan",
-    "Thirteen item categories": "Categories",
-    "A.R.C. compares what you own": "Coverage",
-    "Ten weeks after the first idea": "How it was built",
-    "Every screen here is from": "The app",
-    "Documenting a 1,168-item home": "Speed",
-    "I built A.R.C. because": "Where it started"
-   },
-   "decks": {
-    "Most homeowners have never": "Some were a spreadsheet in app form, and the rest were insurance carrier tools built to make claims easier for adjusters.",
-    "One photo of a room": "It works from the phone camera, with no special hardware and no calibration.",
-    "Thirteen item categories": "Sub-categories give each valuation enough detail to be accurate.",
-    "A.R.C. compares what you own": "You set the coverage when you buy the policy and it tends to sit there, while the stuff inside the house keeps changing.",
-    "Ten weeks after the first idea": "When I noticed a problem, a fix could be live within hours.",
-    "Every screen here is from": "The home screen is the overview: total items, total estimated value, the category breakdown, coverage status and recent activity.",
-    "Documenting a 1,168-item home": "The home is sixteen rooms of 73 items: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage.",
-    "I built A.R.C. because": "I had a renovated house and years of collected objects, and nothing documented anywhere that would survive an insurance claim."
-   },
-   "chapters": {
-    "One photo of a room": {
-     "t": "AI recognizes what's in a photo or a video of a room,",
-     "g": "so your job turns into reviewing what it found",
-     "li": [
-      "Video | sweep a room with your phone and the AI reasons across frames, tracking objects through space and picking up what a single photo misses.",
-      "What it reads | what each object is, what it's made of, its style, its condition and a rough era.",
-      "Confidence | every decision point is checked against a threshold."
-     ],
-     "proof": "I first tested whether computer vision could pick out household items from ordinary phone photos, and it could, with a few caveats that ended up shaping the UX.",
-     "pic": "arc-room-scanning-interface.jpg"
+  "k": "arc",
+  "variants": {
+    "index": {
+      "note": "Flow opens the room: what A.R.C. is and why it matters, then six chapters that are also the section titles, each opening to three specifics; the vision model goes unnamed. | Clean (19 Dec 2026, his \"keep the majority, if not all the copy to that top section\"): sections keep only pictures and captions; their heads, decks, lines and stat grids are folded into the top rows.",
+      "stand": "A.R.C. is an iPhone app I designed and built for home inventory. | About 60% of American homeowners are underinsured because they’ve never cataloged what they own.",
+      "abs": [],
+      "did": [
+        "Product Design",
+        "Brand Identity",
+        "Full-Stack Engineering",
+        "Go-to-Market Strategy"
+      ],
+      "didTitle": "What I did",
+      "rest": "drop",
+      "moreTo": "chapters",
+      "heads": {
+        "Most homeowners have never": "I downloaded every home inventory app I could find, | and all of them left you to identify each item and put a value on it, one at a time."
+      },
+      "labels": {
+        "Most homeowners have never": "The problem",
+        "One photo of a room": "The scan",
+        "Thirteen item categories": "Categories",
+        "A.R.C. compares what you own": "Coverage",
+        "Ten weeks after the first idea": "How it was built",
+        "Every screen here is from": "The app",
+        "Documenting a 1,168-item home": "Speed",
+        "I built A.R.C. because": "Where it started"
+      },
+      "decks": {
+        "Most homeowners have never": "Some were a spreadsheet in app form, and the rest were insurance carrier tools built to make claims easier for adjusters.",
+        "One photo of a room": "It works from the phone camera, with no special hardware and no calibration.",
+        "Thirteen item categories": "Sub-categories give each valuation enough detail to be accurate.",
+        "A.R.C. compares what you own": "You set the coverage when you buy the policy and it tends to sit there, while the stuff inside the house keeps changing.",
+        "Ten weeks after the first idea": "When I noticed a problem, a fix could be live within hours.",
+        "Every screen here is from": "The home screen is the overview: total items, total estimated value, the category breakdown, coverage status and recent activity.",
+        "Documenting a 1,168-item home": "The home is sixteen rooms of 73 items: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage.",
+        "I built A.R.C. because": "I had a renovated house and years of collected objects, and nothing documented anywhere that would survive an insurance claim."
+      },
+      "chapters": {
+        "Most homeowners have never": {
+          "t": "I downloaded every home inventory app I could find,",
+          "g": "and each one had me identify and price every item myself, one at a time",
+          "li": [
+            "The scale | An average American home holds around 300,000 things.",
+            "Spreadsheets | Some of the apps were really a spreadsheet in app form, with every item typed in by hand.",
+            "Carrier tools | The rest were insurance carrier tools, built to make claims easier for the adjusters."
+          ]
+        },
+        "One photo of a room": {
+          "t": "A.R.C. uses AI to recognize what’s in a photo or video of a room,",
+          "g": "so your job becomes reviewing what it found",
+          "li": [
+            "Video | You sweep the room with your phone, and Perceptron’s Mk1 model follows objects across the frames to catch what a single photo would miss.",
+            "What it reads | Gemini 2.5 Flash identifies each object along with its material, style, condition and rough era.",
+            "Any phone | It works from the camera already in your phone, with no extra hardware or calibration."
+          ],
+          "pic": "arc-room-scanning-interface.jpg"
+        },
+        "Thirteen item categories": {
+          "t": "Every item lands in one of the thirteen categories insurance claims use,",
+          "g": "so you never have to learn the terms yourself",
+          "li": [
+            "The categories | Furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
+            "Value | Each item gets a replacement cost checked against market data, since that’s the number an insurer works from.",
+            "The sample home | The demo home holds 73 items worth $49,630, or about $680 each."
+          ],
+          "pic": "arc-app-living-room-furniture-selection.jpg"
+        },
+        "A.R.C. compares what you own": {
+          "t": "A.R.C. checks what you own against your policy limit",
+          "g": "and shows any shortfall as a dollar amount",
+          "li": [
+            "Your limit | You enter the personal property limit from your policy, and A.R.C. measures everything you’ve documented against it.",
+            "Item by item | A.R.C. ties the gap to the specific items behind it.",
+            "Why it matters | Coverage is set when you buy the policy and rarely changes after that, so a home that was covered five years ago might be $50,000 short today."
+          ],
+          "pic": "arc-app-vinyl-turntable-shelves-lifestyle.jpg"
+        },
+        "Ten weeks after the first idea": {
+          "t": "I built A.R.C. on my own in ten weeks,",
+          "g": "with AI helping the whole way through",
+          "li": [
+            "Built with AI | I had no engineering team, PM, design review or QA. Claude Code wrote the code from day one while I described what I wanted, tested what came back and shipped it.",
+            "The stack | It runs on a Python back end with a Streamlit front end, using Supabase for data and Vercel for hosting.",
+            "Ten weeks | I split the work into five two-week steps: concept validation, architecture, interface design and build, the financial layer, then brand and go-to-market."
+          ],
+          "pic": "arc-multi-device-lifestyle-hero.jpg"
+        },
+        "Every screen here is from": {
+          "t": "Every screen leads with value,",
+          "g": "showing what you own, what it’s worth and whether it’s covered",
+          "li": [
+            "Rooms | Each room is its own archive, with items shown as cards you can sort by value, category or the date they were added.",
+            "Document AI | Upload a receipt, appraisal, warranty or insurance document, and the AI pulls out the purchase date, amount, vendor and coverage terms.",
+            "Reports | The PDF reports cover a room, a category or the whole home, with photos, descriptions and values laid out for an agent or advisor."
+          ],
+          "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg"
+        },
+        "Documenting a 1,168-item home": {
+          "t": "Documenting a 1,168-item home in A.R.C. takes under eight hours,",
+          "g": "compared with an estimated 128 to 192 hours by hand",
+          "li": [
+            "In the app | The 73 items in the demo home took under 30 minutes to document.",
+            "By hand | Doing it yourself means walking room to room with a spreadsheet to describe, price and photograph every item, which is why hardly anyone finishes.",
+            "The difference | The app is 16 to 24 times faster."
+          ],
+          "pic": "arc-app-kitchen-project-selection-lifestyle.jpg"
+        },
+        "I built A.R.C. because": {
+          "t": "A.R.C. started with my own house,",
+          "g": "and now it’s live on the App Store with real users",
+          "li": [
+            "Why | I had a renovated house full of things I’d collected over the years, with nothing documented that would hold up in an insurance claim.",
+            "What I did | I handled all of it myself, including the concept, the code, the brand and the launch.",
+            "Next | Version 2 is underway, with better scanning and deeper financial analysis."
+          ]
+        }
+      },
+      "lines": {
+        "A.R.C. has real users": "A.R.C. is live on the App Store and has real users.",
+        "I made the whole product alone": "V2 is underway, with better scanning and deeper financial analysis."
+      },
+      "facts": [
+        "Field",
+        "Published"
+      ],
+      "factSet": {
+        "Field": "AI Home Inventory, Computer Vision, Insurance Technology"
+      },
+      "clean": true,
+      "caps": {
+        "arc-dashboard-800.jpg": "The demo’s whole-home dashboard, showing $49,630 across 73 items.",
+        "arc-ui-report-configuration-pdf.jpg": "A few pieces of the interface, including the setup for a PDF report."
+      },
+      "layout": [
+        {
+          "at": [
+            "Most homeowners have never",
+            "One photo of a room",
+            "Ten weeks after the first idea"
+          ],
+          "gal": [
+            {
+              "src": "/case-studies/hp/rhs-arc-app-project-select-phone.jpg",
+              "w": 1600,
+              "h": 1900,
+              "alt": "The A.R.C. project picker on an iPhone, lying on blue-grey paper",
+              "note": "real file is 1600x2169; h 1900 makes object-fit crop the smeared strips at its top and foot"
+            },
+            "arc-multi-device-lifestyle-hero.jpg",
+            "arc-room-scanning-interface.jpg",
+            "arc-app-living-room-furniture-selection.jpg",
+            {
+              "f": "arc-app-tablet-kitchen-living-room-lifestyle.jpg",
+              "r": 1.15
+            },
+            "arc-app-smartphone-wooden-table-mockup.jpg",
+            {
+              "f": "arc-app-kitchen-project-selection-lifestyle.jpg",
+              "r": 0.96
+            }
+          ]
+        },
+        {
+          "at": [
+            "Thirteen item categories",
+            "A.R.C. compares what you own",
+            "Every screen here is from"
+          ],
+          "grid": [
+            "arc-three-screen-lifestyle-mockup.png",
+            "arc-dashboard-screen-hero.png",
+            "arc-dashboard-800.jpg",
+            "arc-ui-most-valuable-items-card.jpg",
+            "arc-ui-select-your-project.jpg",
+            "arc-ui-nav-grid-account-summary.jpg",
+            "arc-ui-category-insights-top-values.jpg",
+            "arc-ui-quick-stats.jpg",
+            "arc-ui-report-configuration-pdf.jpg",
+            "arc-ui-backup-status-account-info.jpg",
+            "arc-ui-document-ai-scan-upload.jpg"
+          ]
+        },
+        {
+          "at": [
+            "Documenting a 1,168-item home",
+            "I built A.R.C. because"
+          ]
+        }
+      ],
+      "drop": [
+        "arc-five-screen-app-showcase.png",
+        "arc-app-dashboard-categories-configuration.png",
+        "arc-app-vinyl-turntable-shelves-lifestyle.jpg"
+      ],
+      "palette": [
+        {
+          "name": "Primary",
+          "hex": "#B1BC94"
+        },
+        {
+          "name": "Warm Register",
+          "hex": "#C4A265"
+        },
+        {
+          "name": "Ground",
+          "hex": "#000000"
+        },
+        {
+          "name": "Cream",
+          "hex": "#F1F0EE"
+        },
+        {
+          "name": "Olive",
+          "hex": "#4A463A"
+        },
+        {
+          "name": "Oak Tan",
+          "hex": "#BAA383"
+        }
+      ],
+      "paletteNote": "first three declared by the brand; Cream, Olive, Oak Tan measured off the photography (arc-case-study.ts palette notes)"
     },
-    "Thirteen item categories": {
-     "t": "A.R.C. sorts every item into thirteen categories that match the ones insurance claims use,",
-     "g": "without asking you to know any of the terms",
-     "li": [
-      "The categories | furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
-      "Value | what each item would cost to replace today, matched against market data, which is the number insurance runs on.",
-      "Archive entry | puts each item into your inventory, linked to a room, tagged, tied to the photograph it came from and counted in the totals right away."
-     ],
-     "pic": "arc-app-living-room-furniture-selection.jpg"
-    },
-    "A.R.C. compares what you own": {
-     "t": "A.R.C. compares what you own against your policy limit,",
-     "g": "and shows any gap as a dollar amount",
-     "p": [
-      "A home that was covered five years ago might be $50,000 short today, and there is no way of knowing until something goes wrong."
-     ],
-     "li": [
-      "Your limit | the personal property limit on your policy, which you enter yourself.",
-      "As you go | the documented total updates with each item.",
-      "Room by room | A.R.C. ties the gap to specific items."
-     ],
-     "pic": "arc-app-vinyl-turntable-shelves-lifestyle.jpg"
-    },
-    "Ten weeks after the first idea": {
-     "t": "I made A.R.C. on my own in ten weeks,",
-     "g": "with AI helping the whole way through",
-     "li": [
-      "Claude | wrote the code from the start. I described what I wanted in plain language, read what came back, tested it and shipped.",
-      "No team | no engineering team, no PM handing out tickets, no design review and no QA, so every decision came down to priorities.",
-      "Interface | I designed it and built it at the same time, with no handoff between what I meant and what showed up in code."
-     ],
-     "proof": "The bottleneck sits less on syntax and more on being clear about what the product should do, which is the design part.",
-     "pic": "arc-multi-device-lifestyle-hero.jpg"
-    },
-    "Every screen here is from": {
-     "t": "Every screen puts the value first,",
-     "g": "what you own, what it is worth and whether it is covered",
-     "li": [
-      "Rooms | each room is its own archive, its items shown as cards you can sort by value, category or the date they were added.",
-      "Document AI | upload a receipt, an appraisal, a warranty or an insurance document, and the AI pulls out the purchase date, amount, vendor and coverage terms.",
-      "Reports | PDF summaries by room, by category or for the whole home, with photographs, descriptions, values and totals, laid out to hand to an agent or advisor."
-     ],
-     "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg"
-    },
-    "Documenting a 1,168-item home": {
-     "t": "Documenting a 1,168-item home in A.R.C. takes under eight hours,",
-     "g": "against an estimated 128 to 192 hours by hand",
-     "li": [
-      "In the app | 73 items in under 30 minutes.",
-      "By hand | you open a spreadsheet, walk room to room, describe each item, price it, photograph it and attach the receipt, and hardly anyone finishes.",
-      "The difference | the app is 16 to 24 times faster."
-     ],
-     "pic": "arc-app-kitchen-project-selection-lifestyle.jpg"
+    "plain": {
+      "note": "Plain pass (10 Dec 2026, 'How we write'): dense opening paragraph with short contents lines; section titles carry the full sentences, so nothing repeats word for word.",
+      "stand": "A.R.C. is an iPhone app I designed and built for keeping a home inventory. | Without one, about 60% of American homeowners end up underinsured.",
+      "abs": [],
+      "did": [
+        "Product Design",
+        "Brand Identity",
+        "Full-Stack Engineering",
+        "Go-to-Market Strategy"
+      ],
+      "didTitle": "What I did",
+      "rest": "drop",
+      "moreTo": "chapters",
+      "heads": {
+        "Most homeowners have never": "I downloaded every home inventory app I could find, | and each one had you identify and price every item yourself, one at a time.",
+        "I built A.R.C. because": "A.R.C. started with my own house.",
+        "One photo of a room": "A.R.C. finds the items in a photo or video of a room, | and you review what it found.",
+        "Thirteen item categories": "A.R.C. sorts every item into thirteen categories, | the same ones insurance claims use.",
+        "A.R.C. compares what you own": "A.R.C. compares what you own against your policy limit, | and shows the gap room by room.",
+        "Ten weeks after the first idea": "I built A.R.C. on my own in ten weeks, | with Claude writing the code.",
+        "Every screen here is from": "Every screen shows what you own, | what it's worth and whether it's covered.",
+        "Documenting a 1,168-item home": "A 1,168-item home takes under eight hours in A.R.C., | and an estimated 128 to 192 hours by hand."
+      },
+      "labels": {
+        "Most homeowners have never": "The problem",
+        "One photo of a room": "The scan",
+        "Thirteen item categories": "Categories",
+        "A.R.C. compares what you own": "Coverage",
+        "Ten weeks after the first idea": "How it was built",
+        "Every screen here is from": "The app",
+        "Documenting a 1,168-item home": "Speed",
+        "I built A.R.C. because": "Where it started"
+      },
+      "decks": {
+        "Most homeowners have never": "Some were spreadsheets in app form. The rest were insurance carrier tools built to make claims easier for adjusters.",
+        "One photo of a room": "It uses the phone camera, with no special hardware or calibration.",
+        "Thirteen item categories": "Sub-categories add the detail each value needs.",
+        "A.R.C. compares what you own": "Coverage is set when you buy the policy and usually stays put. What's in the house keeps changing.",
+        "Ten weeks after the first idea": "When I found a problem, a fix could be live within hours.",
+        "Every screen here is from": "The home screen shows total items, total value, the category breakdown, coverage status and recent activity.",
+        "Documenting a 1,168-item home": "That's sixteen rooms of 73 items: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage.",
+        "I built A.R.C. because": "I had a renovated home and years of collected objects, and nothing documented that would hold up in an insurance claim."
+      },
+      "chapters": {
+        "One photo of a room": {
+          "t": "AI finds the items in a room,",
+          "li": [
+            "Video | sweep a room with your phone and the AI follows objects across frames, catching what a single photo misses.",
+            "What it reads | what each object is, what it's made of, its style, its condition and a rough era.",
+            "Confidence | each decision is checked against a confidence threshold."
+          ],
+          "proof": "Before building, I tested whether computer vision could pick out household items from ordinary phone photos. It could, with a few caveats that shaped the design.",
+          "pic": "arc-room-scanning-interface.jpg",
+          "g": "from a photo or video"
+        },
+        "Thirteen item categories": {
+          "t": "Each item gets a category,",
+          "li": [
+            "The categories | furniture, electronics, artwork, appliances, fixtures, textiles, collectibles, vehicles, tools, sporting goods, musical instruments, jewelry and documents.",
+            "Value | what the item would cost to replace today, from market data.",
+            "Inventory | each item is saved to a room, tagged, linked to its photo and added to the totals."
+          ],
+          "pic": "arc-app-living-room-furniture-selection.jpg",
+          "g": "and a replacement value"
+        },
+        "A.R.C. compares what you own": {
+          "t": "It checks what you own against your policy,",
+          "p": [
+            "A home that was covered five years ago can be $50,000 short today."
+          ],
+          "li": [
+            "Your limit | the personal property limit on your policy, which you enter.",
+            "As you go | the total updates with each item.",
+            "Room by room | the gap is tied to specific items."
+          ],
+          "pic": "arc-app-vinyl-turntable-shelves-lifestyle.jpg",
+          "g": "with any gap in dollars"
+        },
+        "Ten weeks after the first idea": {
+          "t": "Built alone in ten weeks,",
+          "li": [
+            "Claude | I described what I wanted in plain language, read what came back, tested it and shipped.",
+            "No team | no engineers, PM, design review or QA.",
+            "Design and code | I designed the interface while building it, with no handoff."
+          ],
+          "proof": "The hard part was less the code and more being clear about what the product should do.",
+          "pic": "arc-multi-device-lifestyle-hero.jpg",
+          "g": "with Claude"
+        },
+        "Every screen here is from": {
+          "t": "Every screen leads with value,",
+          "li": [
+            "Rooms | each room has its own list of items, sortable by value, category or date added.",
+            "Document AI | upload a receipt, appraisal, warranty or insurance document and the AI pulls out the date, amount, vendor and coverage terms.",
+            "Reports | PDF summaries by room, category or the whole home, with photos, descriptions, values and totals, ready to share with an agent or advisor."
+          ],
+          "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg",
+          "g": "then coverage"
+        },
+        "Documenting a 1,168-item home": {
+          "t": "A whole home in under eight hours,",
+          "li": [
+            "In the app | 73 items in under 30 minutes.",
+            "By hand | a spreadsheet, room by room, describing, pricing, photographing and attaching a receipt for each item.",
+            "The difference | 16 to 24 times faster."
+          ],
+          "pic": "arc-app-kitchen-project-selection-lifestyle.jpg",
+          "g": "against 128 to 192 by hand"
+        }
+      },
+      "lines": {
+        "A.R.C. has real users": "A.R.C. is live on the App Store and has real users.",
+        "I made the whole product alone": "V2 is underway, with better scanning and deeper financial analysis."
+      },
+      "facts": [
+        "Field",
+        "Published"
+      ],
+      "factSet": {
+        "Field": "AI Home Inventory, Computer Vision, Insurance Technology"
+      }
     }
-   },
-   "lines": {
-    "A.R.C. has real users": "A.R.C. is live on the App Store and has real users.",
-    "I made the whole product alone": "V2 is underway, with better scanning and deeper financial analysis."
-   },
-   "facts": [
-    "Field",
-    "Published"
-   ],
-   "factSet": {
-    "Field": "AI Home Inventory, Computer Vision, Insurance Technology"
-   }
   }
- }
 }

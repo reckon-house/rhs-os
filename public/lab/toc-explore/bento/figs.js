@@ -182,7 +182,8 @@ window.ACC_LAMP = { c: '#FFE7BE', g: '255, 196, 110' };
      statement because many projects fit under them vs just the one": the two names that pull on their own, and four
      whats carrying What I Make's own lines, cut fast */
   const NAMES = [
-    { k: 'fig/eight-years', w: 'Nordstrom', l1: 'Eight years, the digital redesign', l2: 'Design system, direction, a team of 27' }, // "eight years at Nordstrom and led the redesign of its digital experience ... a team of 27"
+    { k: 'fig/eight-years', w: 'Nordstrom', l1: 'Eight years, the digital redesign', l2: 'Design system, direction and the team' }, // "eight years at Nordstrom and led the redesign of its digital experience ... a team of 27"
+    { k: 'fig/1-5m', w: '$1.5M', l1: 'Saved every year, and five times the work', l2: 'Sally Marketing OS' }, // his 24 and 25 Dec answers
     { k: 'line/app', w: 'AI Strategy', l1: 'Native tools and AI products, built end to end', n: 1 }, // What I Make, Apps
     { k: 'credit/crate-barrel', w: 'Crate & Barrel', l1: 'Hill Country kitchen', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
     { k: 'fig/95', w: 'Beyoncé', l1: 'Ivy Park’s digital launch', l2: 'Six weeks to live, 95% sold out' }, // "I led the digital launch, six weeks from concept to live" / "95% of the product sold out within days"
