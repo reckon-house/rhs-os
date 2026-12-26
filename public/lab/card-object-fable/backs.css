@@ -7,6 +7,6 @@
 .bkp > .bk-foot { position: absolute; left: 0; right: 0; top: 143.3cqw; height: 6.1cqw; background: linear-gradient(transparent, var(--body)); }
 .bkp > i, .bkp > b, .bkp > div { position: absolute; }
 .bkp .cr { background-repeat: no-repeat; background-size: 100cqw auto; }
-.bkp .needle { background: #ff4a1c; box-shadow: 0 0 1.2cqw #ff6a2a; border-radius: 9px; }
+.bkp .needle { background: #cc6324; box-shadow: 0 0 .8cqw rgb(204 99 36 / .7); border-radius: 9px; }
 .bkp .wave { border-radius: 50%; border: .5cqw solid rgb(20 18 16 / .5); }
-.bkp .lamp { border-radius: 50%; background: radial-gradient(circle, #fff 0, #ff7a4a 35%, rgb(232 85 42 / .5) 55%, transparent 72%); }
+.bkp .lamp { border-radius: 50%; background: radial-gradient(circle, #fff 0, #eba06c 34%, rgb(204 99 36 / .5) 55%, transparent 72%); }
