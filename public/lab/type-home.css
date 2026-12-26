@@ -16,7 +16,7 @@ html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(p.sen, p.od-s, .
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.hi-mail > span, .ol-th > b, .dt-tools > .en, .td-wc > .en, .td-wtx b, .dt-ab > .en, .od-fv > b, .ol-fn, .ol-fi > b, .td-k > .en, .td-caps .td-cr > .en) { font-size: var(--ty-copy); font-weight: var(--ty-name); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
 
 /* Label */
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.tile > .hd > .pill:not(.hi-tile .pill), .oc-l > b, .oc-l > em, .oc-w, .ol-ti, .td-cn > span, .td-tb .dt-b > .en, .td-k > .meta, .td-wtx em, .td-wc > em, .td-crd, .hi-li, .l1 > b, .l2) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.tile > .hd > .pill:not(.hi-tile .pill), .tile > .hd > .mk, .oc-l > b, .oc-l > em, .oc-w, .ol-ti, .td-cn > span, .td-tb .dt-b > .en, .td-k > .meta, .td-wtx em, .td-wc > em, .td-crd, .hi-li, .l1 > b, .l2) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.xk-cap > span, .xk-cap .xk-l, .xk-see > a, .sh-foot-see > i, .sh-bar-t, .sh-bar-k, .cvr-n, .hm-cover .by > *) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
 
 /* Small */
