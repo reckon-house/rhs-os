@@ -6,7 +6,7 @@
      Copy       anything read as a sentence, and the names beside it
      Label      card labels, captions, long lists
      Small      letters in circles, the tightest tile
-   Sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word (fitted to its card) and the
+   Statement is always Medium. Below it sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word (fitted to its card) and the
    cover's line (its own 36: at 25 it is hard to read over the film).
 
    Who reads it: lab/type-home.css hands the styles to the homepage's parts; study-bento/sb.css (--t1 to --t3) and the

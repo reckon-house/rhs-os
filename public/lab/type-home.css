@@ -6,10 +6,9 @@
 /* Headline */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-ba .td-aw > .en) { font-size: var(--ty-headline); font-weight: var(--ty-loud); letter-spacing: var(--ty-headline-tr); line-height: var(--ty-headline-lh); }
 
-/* Statement: a sentence, then a name */
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-lead.rw > b, h2.xk-stand, .sh-foot-t.stand) { font-size: var(--ty-statement); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en) { font-size: var(--ty-statement); font-weight: var(--ty-name); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; font-weight: var(--ty-sentence); line-height: .96; } /* the six category links: the weight of a study's opening line (his "can match the 'statement' styling, right?"); six share one card */
+/* Statement: always Medium, a name too (his "let's make these 'statement' too") */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-lead.rw > b, h2.xk-stand, .sh-foot-t.stand, .td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en) { font-size: var(--ty-statement); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; line-height: .96; } /* the six category links share one card */
 
 /* Say hi: all three lines are Statement (his "this was all statement at one point"), held to the width the address needs on its narrow card */
 html.bento-home:not(.tab) #bx .hi-tile :is(.hd > .pill, .hi-mail) { font-size: min(var(--ty-statement), calc(100cqw / 5.76)); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
