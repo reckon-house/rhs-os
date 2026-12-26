@@ -26,7 +26,7 @@
         camp: { cut: ['fr'], put: { cg: [0, 6, 0, 3], sg: [6, 6, 0, 2], say: [6, 6, 2, 1] }, s: ['The team', [[`One ${IH} team made the page, the emails and the signs.`], ['We had a call with Ivy Park every day.', 1]]], f: [['Revisions', 'Turned around overnight']] } } };
   const st = document.createElement('style'); st.textContent = '.sb .sb-say .sb-tx { text-wrap: balance; }'; document.head.appendChild(st);
   /* the opening size is the one the page has in every study; a longer text comes down until it fits */
-  const size = (e, w, h) => { const t = e.querySelector('.sb-tx'); let z = 28 * (parseFloat(getComputedStyle(e).getPropertyValue('--u')) || 1); t.style.fontSize = z + 'px'; while (z > 13 && t.offsetHeight > h - 70) { z -= .25; t.style.fontSize = z + 'px'; } };
+  const size = (e, w, h) => { const t = e.querySelector('.sb-tx'); let z = 25 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); t.style.fontSize = z + 'px'; while (z > 13 && t.offsetHeight > h - 70) { z -= .25; t.style.fontSize = z + 'px'; } };
   B.STORY.flow = true;
   B.STORY.forEach((x) => { const t = v.front[x[0]]; if (t) { x[2] = t; x[3] = ''; } });
   ['os', ...Object.keys(v.pages)].forEach((id) => { const b = B.open[id], c = Object.fromEntries(Object.entries(b.cells).map(([k, x]) => [k, { ...x }])), end = c.next.c[0]; B.open[id] = { ...b, cells: c };

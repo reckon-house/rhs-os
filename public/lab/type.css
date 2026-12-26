@@ -1,0 +1,28 @@
+/* ── THE TYPE LIBRARY (25 Dec 2026, his "is the code setup to read from one type library?" and, on these five, "i like it! i like it!") ──
+   Every shared text style on the homepage, its cards, its shelves and the case study boards reads from here. Change a
+   size once, here, and it changes everywhere it is used.
+     Headline   the five names on the opened About card
+     Statement  the line a shelf, a card or a case study starts with
+     Copy       anything read as a sentence, and the names beside it
+     Label      card labels, captions, long lists
+     Small      letters in circles, the tightest tile
+   Sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word (fitted to its card) and the
+   cover's line (its own 36: at 25 it is hard to read over the film).
+
+   Who reads it: lab/type-home.css hands the styles to the homepage's parts; study-bento/sb.css (--t1 to --t3) and the
+   scripts that fit words to a card there start from the same sizes. The phone keeps its own sizes for now.
+
+   --ty-px is one step of growth: 1px in a 1512 by 861 window, never under .92px or over 1.24px. It follows the boards'
+   own --u (sb.js), held back when a window is narrow. It is registered as a length so a script can read the number. */
+@property --ty-px { syntax: '<length>'; inherits: true; initial-value: 1px; }
+:root {
+  --ty-px: clamp(.92px, min(100vh / 861, 100vw / 1512), 1.24px);
+
+  --ty-headline: 56px;                       --ty-headline-tr: -.065em;   --ty-headline-lh: .95;
+  --ty-statement: calc(25 * var(--ty-px));   --ty-statement-tr: -.032em;  --ty-statement-lh: 1.13;
+  --ty-copy: calc(15 * var(--ty-px));        --ty-copy-tr: -.018em;       --ty-copy-lh: 1.24;
+  --ty-label: 12.5px;                        --ty-label-tr: -.005em;      --ty-label-lh: 1.24;
+  --ty-small: 11px;                          --ty-small-tr: -.02em;       --ty-small-lh: 1.24;
+
+  --ty-sentence: 500; --ty-name: 600; --ty-loud: 800;
+}

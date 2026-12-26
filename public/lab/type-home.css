@@ -1,0 +1,32 @@
+/* ── WHO WEARS WHICH STYLE ON THE HOMEPAGE (25 Dec 2026) ──
+   The five styles are in lab/type.css; this hands them to the cards, the opened cards and the shelves. Loaded last, on a
+   desk only: a phone draws the same cards from the older sheets, so their sizes stay there until the phone has its turn.
+   ?type=old leaves this sheet out, for comparing. To move something to another style, move its selector. */
+
+/* Headline */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-ba .td-aw > .en) { font-size: var(--ty-headline); font-weight: var(--ty-loud); letter-spacing: var(--ty-headline-tr); line-height: var(--ty-headline-lh); }
+
+/* Statement: a sentence, then a name */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-lead.rw > b, h2.xk-stand, .sh-foot-t.stand) { font-size: var(--ty-statement); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en, .hi-tile > .hd > .pill) { font-size: var(--ty-statement); font-weight: var(--ty-name); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; line-height: .96; } /* six of them share one card */
+
+/* Copy: a sentence, then a name */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(p.sen, p.od-s, .ol-fi > em) { font-size: var(--ty-copy); font-weight: var(--ty-sentence); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.hi-mail > span, .ol-th > b, .dt-tools > .en, .td-wc > .en, .td-wtx b, .dt-ab > .en, .od-fv > b, .ol-fn, .ol-fi > b, .td-k > .en, .td-caps .td-cr > .en) { font-size: var(--ty-copy); font-weight: var(--ty-name); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
+
+/* Label */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.tile > .hd > .pill:not(.hi-tile .pill), .oc-l > b, .oc-l > em, .oc-w, .ol-ti, .td-cn > span, .td-tb .dt-b > .en, .td-k > .meta, .td-wtx em, .td-wc > em, .td-crd, .hi-li, .l1 > b, .l2) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.xk-cap > span, .xk-cap .xk-l, .xk-see > a, .sh-foot-see > i, .sh-bar-t, .sh-bar-k, .cvr-n, .hm-cover .by > *) { font-size: var(--ty-label); font-weight: var(--ty-name); letter-spacing: var(--ty-label-tr); line-height: var(--ty-label-lh); }
+
+/* Small */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(i.bu, .dt-tools .dt-b > .en) { font-size: var(--ty-small); font-weight: var(--ty-name); letter-spacing: var(--ty-small-tr); }
+
+/* Room for the words at these sizes */
+html.bento-home:not(.tab) #bx .td-fb .sen { -webkit-line-clamp: none; } /* Figures: the short stories under the boards are never cut */
+html.bento-home:not(.tab) #bx .oc-l > :is(b, em) { white-space: normal; } /* Range: a long caption takes a second line */
+html.bento-home:not(.tab) #bx .td-k .meta { -webkit-line-clamp: 3; }
+html.bento-home:not(.tab) #bx .tile[data-g="about"] .dt-ab > .en { font-size: min(var(--ty-copy), calc((100cqw - 100px) / 29.5)); } /* About at rest: the names stay on one line */
+html.bento-home:not(.tab) #bx .tile[data-g="about"] .dt-ab > .en + .en { margin-left: .4em; }
+@container (max-width: 620px) { html.bento-home:not(.tab) #bx .td-tl { grid-template-columns: 140px minmax(0, 1fr) 162px; gap: 14px; } } /* Tools: a wider middle on a small laptop */
+html.bento-home:not(.tab) #bx .dt-tools > .en { margin-top: 6px; line-height: 1; } /* Tools at rest: the name clear of the list under it */

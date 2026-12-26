@@ -294,6 +294,7 @@
 
      The markup is only the frame; crossref2.js reads everything from
      fragments.js, and crossref2.css holds the look. -->
+<link rel="stylesheet" href="/lab/type.css">
 <link rel="stylesheet" href="/lab/density/density.css">
 <link rel="stylesheet" href="/lab/density/study-panel.css">
 <link rel="stylesheet" href="/lab/density/crossref2.css">
@@ -345,6 +346,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (!M && q.get("accent") !== "0") css.push("/lab/toc-explore/bento/accent.css");
   /* buttons, displays, keys and frames stand a little off the cards, like the rendered backs (25 Dec 2026), a desk only; ?raised=0 for flat */
   if (!M && q.get("raised") !== "0") { H.classList.add("raised"); css.push("/lab/toc-explore/bento/raised.css"); }
+  /* the five type styles from /lab/type.css, handed to the cards and shelves (25 Dec 2026), a desk only; ?type=old for the sizes before */
+  if (!M && q.get("type") !== "old") css.push("/lab/type-home.css");
   css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
   if (!q.has("deck")) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
 })();</script>

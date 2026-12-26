@@ -237,7 +237,7 @@ html.sb-hov :is(#wires, #wiresBack) { opacity: 0; transition: opacity .25s; }
 /* ── his note, 22 Dec: three text sizes, two weights ──
    label 12.5 demi, copy 15 medium, statement 25 medium (copy and statement grow with the window).
    Outside the scale: the giant Sally, and the full copy block, which fills its card. ── */
-.sb { --t1: 12.5px; --t2: calc(15px * var(--u, 1)); --t3: calc(25px * var(--u, 1)); }
+.sb { --t1: var(--ty-label, 12.5px); --t2: var(--ty-copy, 15px); --t3: var(--ty-statement, 25px); } /* lab/type.css */
 .sb h4, .sb-nar h4, .sb-id, .sb-id span, .sb-cap, .sb-ft, .sb-ft em, .sb-bb, .sb-pt b { font-size: var(--t1); font-weight: 600; letter-spacing: -.005em; line-height: 1.24; }
 .sb-id { top: 18px; }
 .sb-ap b, .sb-nar .sb-ap b, .sb-hb-q, .sb-nx .sb-nm, .sb-li, .sb-cv, .sb-cv .ag, .sb-fa[data-f=studio] .sb-st-t { font-size: var(--t2); font-weight: 500; letter-spacing: -.018em; line-height: 1.2; }
