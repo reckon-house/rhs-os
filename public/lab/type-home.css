@@ -9,7 +9,7 @@ html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-ba .td-aw > 
 /* Statement: a sentence, then a name */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.ol-lead.rw > b, h2.xk-stand, .sh-foot-t.stand) { font-size: var(--ty-statement); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(.td-lines .tr-2t > .en, .td-l .td-lh > .en, .td-tt > .en, .hi-tile > .hd > .pill) { font-size: var(--ty-statement); font-weight: var(--ty-name); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
-html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; line-height: .96; } /* six of them share one card */
+html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .en { display: block; width: max-content; font-weight: var(--ty-sentence); line-height: .96; } /* the six category links: the weight of a study's opening line (his "can match the 'statement' styling, right?"); six share one card */
 
 /* Copy: a sentence, then a name */
 html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) :is(p.sen, p.od-s, .ol-fi > em) { font-size: var(--ty-copy); font-weight: var(--ty-sentence); letter-spacing: var(--ty-copy-tr); line-height: var(--ty-copy-lh); }
