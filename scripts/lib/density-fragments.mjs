@@ -381,7 +381,7 @@ await Promise.all(Array.from({ length: Math.max(1, Math.min(6, os.cpus().length 
 fs.rmSync(TMP, { recursive: true, force: true });
 save();
 /* every copy of a picture carries its rung, wherever the fragments name it */
-const tag = (f) => { const r = f && f.src && rungs[f.src]; if (r && r.file && fs.existsSync(path.join(ROOT, "public", r.file))) f.tp = r.file; };
+const tag = (f) => { const r = f && f.src && rungs[f.src]; if (r && r.file && fs.existsSync(path.join(ROOT, "public", r.file))) f.tp = r.file; if (r && r.full && fs.existsSync(path.join(ROOT, "public", r.full))) { f.ta = r.full; f.taw = r.fw; } };
 frags.forEach(tag); studies.forEach((s) => { tag(s.top); tag(s.lead); });
 
 const counts = frags.reduce((m, f) => ((m[f.kind] = (m[f.kind] || 0) + 1), m), {});

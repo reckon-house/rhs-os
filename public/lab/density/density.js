@@ -57,8 +57,12 @@
      scores as the original does at its pixels
      (scripts/lib/density-fragments.mjs). Looked up by file, so every
      copy of a picture finds its rung; a desk gets what it got before */
-  const PR = {};
-  FR.concat(DATA.studies.flatMap((s) => [s.top, s.lead])).forEach((f) => { if (f && f.tp) PR[f.src] = f.tp; });
+  const PR = {}, FA = {};
+  FR.concat(DATA.studies.flatMap((s) => [s.top, s.lead])).forEach((f) => { if (f && f.tp) PR[f.src] = f.tp; if (f && f.ta) FA[f.src] = [f.ta, f.taw]; });
+  /* and the picture itself has a lighter copy, ta: AVIF, taw across (its own width, or 2200 when it is wider). It stands in for the
+     file up to that width; past it the file is drawn, as before (26 Dec 2026, his "make sure the k-weight is decent") */
+  const lightOf = (f, need) => { const a = FA[f.src]; return a && (a[1] >= f.w || need <= a[1]) ? a[0] : f.src; };
+  const fullSet = (f) => { const a = FA[f.src]; return (a ? [[a[0], a[1]]] : []).concat(!a || a[1] < f.w ? [[f.src, f.w]] : []).map(([s, w]) => encodeURI(s) + " " + w + "w"); };
   const phoneRung = (f) => (f && document.documentElement.classList.contains("tab") && PR[f.src]) || null;
   const rungW = (f) => Math.min(1320, f.w || 1320);
   const rung = (f, cssW) => {
@@ -66,7 +70,7 @@
     if (f.t384 && need <= 384) return f.t384;
     if (f.t768 && need <= 768) return f.t768;
     if (p && (need <= 1320 || f.w <= 1320)) return p;
-    return f.src;
+    return lightOf(f, need);
   };
   const img = (f, cssW, o) => {
     const im = el("img"); const opt = o || {};
@@ -75,7 +79,7 @@
     if (f.t384) set.push(encodeURI(f.t384) + " 384w");
     if (f.t768) set.push(encodeURI(f.t768) + " 768w");
     if (p) set.push(encodeURI(p) + " " + rungW(f) + "w");
-    if (!p || f.w > 1320) set.push(encodeURI(f.src) + " " + f.w + "w");
+    if (!p || f.w > 1320) set.push(...fullSet(f));
     im.srcset = set.join(", ");
     im.sizes = Math.max(1, Math.round(cssW || 200)) + "px";
     im.src = encodeURI(rung(f, cssW || 200));
@@ -176,7 +180,7 @@
     byKind: (kind) => FR.filter((f) => f.kind === kind),
     byStudy: (k) => FR.filter((f) => f.k === k),
     title, year, href, words, search, tokens,
-    img, rung, phoneRung, rungW, maxCss, lum, ink, el, esc,
+    img, rung, fullSet, phoneRung, rungW, maxCss, lum, ink, el, esc,
     /* a caption the house would write: the study, then its year in grey */
     cap: (k) => esc(title(k)) + (year(k) ? ' <span class="y">' + year(k) + "</span>" : ""),
   };

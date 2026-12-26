@@ -117,7 +117,7 @@
     "nordstrom-beauty": "/case-studies/nordstrom-beauty/nordstrom-beauty-hub-laptop-homepage-mockup.jpg",
     "hill-country-oak": "/case-studies/hill-country-oak/hill-country-oakworks-billboard-winter-trees-hero.jpg",
     "j-christianson": "/case-studies/j-christianson/j-christianson-storefront-sign-dot-grid-brown.jpg",
-    "cosmo-prof": "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition.jpg",
+    "cosmo-prof": "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition-2253.avif",
     "you-by-sally": "/case-studies/you-by-sally/you-by-sally-street-display-case-hero.jpg",
     "fairview-bedroom": "/case-studies/fairview-bedroom/fairview-suite-bedroom-chandelier-fireplace-windows-wide.jpg",
     "big-bend": "/case-studies/big-bend/hero.jpg",
@@ -864,7 +864,7 @@
   };
   const frameOf = (f) => FRAME[fileOf(f)] || null;
   const COVER_HI = {
-    "ivy-park": { src: "/case-studies/ivy-park/ivy-park-roller-skate-cover.jpg", w: 2868, h: 1912,
+    "ivy-park": { src: "/lab/density/thumbs/ivy-park/ivy-park-roller-skate-cover@2200a.avif", w: 2200, h: 1467,
       t384: "/lab/density/thumbs/ivy-park/ivy-park-roller-skate-cover@384.webp", t768: "/lab/density/thumbs/ivy-park/ivy-park-roller-skate-cover@768.webp" },
   };
   const fileOf = (f) => (f && f.src ? f.src.split("/").pop() : "");
@@ -2055,7 +2055,7 @@
         if (im.w && im.h) { img.width = im.w; img.height = im.h; }
         img.src = im.t768 || im.src;
         const pr = D.phoneRung(im); /* a phone's rung (25 Oct 2026, density.js) */
-        if (im.t384 && im.t768) { img.srcset = im.t384 + " 384w, " + im.t768 + " 768w" + (pr ? ", " + pr + " " + D.rungW(im) + "w" : "") + (im.src && im.w && !(pr && im.w <= 1320) ? ", " + im.src + " " + im.w + "w" : ""); img.sizes = "(max-width: 760px) 92vw, 40vw"; }
+        if (im.t384 && im.t768) { img.srcset = im.t384 + " 384w, " + im.t768 + " 768w" + (pr ? ", " + pr + " " + D.rungW(im) + "w" : "") + (im.src && im.w && !(pr && im.w <= 1320) ? ", " + D.fullSet(im).join(", ") : ""); img.sizes = "(max-width: 760px) 92vw, 40vw"; }
         a.appendChild(img); fig.appendChild(a);
         fig.appendChild(el("figcaption", "sp-spicc", '<a href="#study/' + esc(f.study) + '">' + esc(f.name || st.t) + ' <span aria-hidden="true">→</span></a>' + (st.s ? ' <span class="g">' + esc(st.s) + "</span>" : "")));
         t.appendChild(fig); g2.appendChild(t);
