@@ -117,7 +117,7 @@
     "nordstrom-beauty": "/case-studies/nordstrom-beauty/nordstrom-beauty-hub-laptop-homepage-mockup.jpg",
     "hill-country-oak": "/case-studies/hill-country-oak/hill-country-oakworks-billboard-winter-trees-hero.jpg",
     "j-christianson": "/case-studies/j-christianson/j-christianson-storefront-sign-dot-grid-brown.jpg",
-    "cosmo-prof": "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition.jpg",
+    "cosmo-prof": "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition-2253.avif",
     "you-by-sally": "/case-studies/you-by-sally/you-by-sally-street-display-case-hero.jpg",
     "fairview-bedroom": "/case-studies/fairview-bedroom/fairview-suite-bedroom-chandelier-fireplace-windows-wide.jpg",
     "big-bend": "/case-studies/big-bend/hero.jpg",

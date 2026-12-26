@@ -27,12 +27,12 @@ export const cosmoProfCaseStudy: CaseStudy = {
         caption: "Preview · 6 frames",
         colors: ["#F8F6F2", "#F4D9DC", "#DBC5C8", "#E5D6C9", "#000000"],
         images: [
-          "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition.jpg",
-          "/case-studies/cosmo-prof/cosmo-prof-photography-direction-maria-nila-colour-masque-pink-cream-splatters.jpg",
-          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-shine-zero-lift-tubes-droplet-twin-macro.jpg",
-          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-framar-applicator-brushes-gold-pink-trio.jpg",
-          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-wella-shinefinity-product-tube-box-lineup.jpg",
-          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-hair-color-mask-application.jpg",
+          "/case-studies/cosmo-prof/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition-2253.avif",
+          "/case-studies/cosmo-prof/cosmo-prof-photography-direction-maria-nila-colour-masque-pink-cream-splatters-2000.avif",
+          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-shine-zero-lift-tubes-droplet-twin-macro-2000.avif",
+          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-framar-applicator-brushes-gold-pink-trio-2000.avif",
+          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-wella-shinefinity-product-tube-box-lineup-2000.avif",
+          "/case-studies/cosmo-prof/carousel/cosmo-prof-photography-hair-color-mask-application-2000.avif",
         ],
       },
       title: "Cosmo Prof.",
@@ -57,7 +57,7 @@ export const cosmoProfCaseStudy: CaseStudy = {
     {
       id: "hero",
       type: "hero",
-      image: `${IMG}/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition.jpg`,
+      image: `${IMG}/cosmo-prof-photography-direction-hair-color-brushes-product-detail-quad-composition-2253.avif`,
       alt: "Cosmo Prof photography direction, four-quadrant composition: hair color stroke, color tube detail, product lineup, and Framar applicator brushes",
       pressing: { choreo: { rise: true } },
     },
@@ -112,23 +112,23 @@ export const cosmoProfCaseStudy: CaseStudy = {
       type: "hero-carousel",
       slides: [
         {
-          src: `${IMG}/cosmo-prof-photography-direction-maria-nila-colour-masque-pink-cream-splatters.jpg`,
+          src: `${IMG}/cosmo-prof-photography-direction-maria-nila-colour-masque-pink-cream-splatters-2000.avif`,
           alt: "Maria Nila Colour Masque product photography on cream-and-blush ground with splattered pearl droplets framing the jar",
         },
         {
-          src: `${IMG}/carousel/cosmo-prof-photography-shine-zero-lift-tubes-droplet-twin-macro.jpg`,
+          src: `${IMG}/carousel/cosmo-prof-photography-shine-zero-lift-tubes-droplet-twin-macro-2000.avif`,
           alt: "Shine Zero Lift twin tube macro on pink ground with cream pearl droplets at the seal",
         },
         {
-          src: `${IMG}/carousel/cosmo-prof-photography-framar-applicator-brushes-gold-pink-trio.jpg`,
+          src: `${IMG}/carousel/cosmo-prof-photography-framar-applicator-brushes-gold-pink-trio-2000.avif`,
           alt: "Framar applicator brush trio in gold and rose, fanned across a white frame on pink ground with pastel droplets",
         },
         {
-          src: `${IMG}/carousel/cosmo-prof-photography-wella-shinefinity-product-tube-box-lineup.jpg`,
+          src: `${IMG}/carousel/cosmo-prof-photography-wella-shinefinity-product-tube-box-lineup-2000.avif`,
           alt: "Wella Shinefinity Zero Lift Glaze tube and box lineup arranged on pink ground with pearl droplet accents",
         },
         {
-          src: `${IMG}/carousel/cosmo-prof-photography-hair-color-mask-application.jpg`,
+          src: `${IMG}/carousel/cosmo-prof-photography-hair-color-mask-application-2000.avif`,
           alt: "Copper hair color stroke applied with brush across a white frame on pink ground, framed by pastel droplets",
         },
       ],
@@ -186,11 +186,11 @@ export const cosmoProfCaseStudy: CaseStudy = {
       type: "dual-image",
       native: true,
       left: {
-        src: `${IMG}/cosmo-prof-ui-website-homepage-shinefinity-hero-product-mockup.png`,
+        src: `${IMG}/cosmo-prof-ui-website-homepage-shinefinity-hero-product-mockup-2000.webp`,
         alt: "Cosmo Prof homepage with stripped global header, Shinefinity launch hero, and product mockup at right",
       },
       right: {
-        src: `${IMG}/cosmo-prof-ui-website-homepage-2.png`,
+        src: `${IMG}/cosmo-prof-ui-website-homepage-2-2000.webp`,
         alt: "Cosmo Prof homepage variant showing further down the page with category cards and editorial features",
       },
       pressing: {
@@ -206,7 +206,7 @@ export const cosmoProfCaseStudy: CaseStudy = {
     {
       id: "home-pros",
       type: "image",
-      src: `${IMG}/cosmo-prof-ui-website-for-the-pros-shoppable-video-product-tabs.png`,
+      src: `${IMG}/cosmo-prof-ui-website-for-the-pros-shoppable-video-product-tabs-2400.webp`,
       alt: "For The Pros shoppable video module with tabbed product recommendations: Shop The Video, Featured Products, Bestsellers, Sale",
       aspect: "native",
       padded: true,
@@ -266,7 +266,7 @@ export const cosmoProfCaseStudy: CaseStudy = {
       aspect: "native",
       maxWidth: 558,
       noRadius: true,
-      src: `${IMG}/cosmo-prof-ui-website-homepage-mobile-stand-in.png`,
+      src: `${IMG}/cosmo-prof-ui-website-homepage-mobile-stand-in-1116.webp`,
       alt: "A stand-in made from the homepage comps: the launch image cropped to a vertical frame that keeps the product, the tabs as a swipe row, and the catalog in one column",
     },
 
@@ -324,7 +324,7 @@ export const cosmoProfCaseStudy: CaseStudy = {
           weight: 300,
         },
       ],
-      markImage: `${IMG}/cosmo-prof-ui-website-homepage-shinefinity-hero-product-mockup.png`,
+      markImage: `${IMG}/cosmo-prof-ui-website-homepage-shinefinity-hero-product-mockup-2000.webp`,
       markAlt: "Cosmo Prof homepage as a mark moment, showing the wordmark in context above the global header strip",
     },
 
