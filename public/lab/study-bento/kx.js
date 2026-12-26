@@ -22,7 +22,7 @@
   const wipe = (e, dir, ms, dl) => e.animate([{ clipPath: IN[dir] || IN.up }, { clipPath: dir === 'iris' ? 'circle(72% at 50% 50%)' : 'inset(0 0 0 0)' }], { duration: still() ? 0 : ms || 760, delay: dl || 0, easing: EZ, fill: 'backwards' });
 
   const bind = (k) => {
-    const S = SZ[k] || {}, src = (n) => (n[0] === '/' ? n : `/lab/study-bento/p/${k}/${n}.webp`), ar = (n) => (S[n] ? S[n][0] / S[n][1] : 1.5), img = (n, st) => `<img src="${src(n)}" alt=""${st ? ` style="${st}"` : ''}>`;
+    const S = SZ[k] || {}, src = (n) => (n[0] === '/' ? n : `/lab/study-bento/p/${k}/${n}.${(S[n] && S[n][2]) || 'webp'}`), ar = (n) => (S[n] ? S[n][0] / S[n][1] : 1.5), img = (n, st) => `<img src="${src(n)}" alt=""${st ? ` style="${st}"` : ''}>`;
     /* a picture that fills its card. shots: [x, y, zoom, hold ms], x and y the point of the picture the card is centred on; more than
        one, and it goes from shot to shot in one quick move each */
     const cam = (n, shots, o = {}) => { const A = o.ar || ar(n), Q = shots && shots.length ? (Array.isArray(shots[0]) ? shots : [shots]) : [[.5, .5, 1]], mv = (e) => kid(e, '.kx-mv')[0];
