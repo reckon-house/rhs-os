@@ -33,7 +33,7 @@ button.sx-s:focus-visible { outline: 2px solid currentColor; outline-offset: 5px
 .sx-c { --g: color-mix(in srgb, var(--fg) 50%, transparent); }
 .sx-co .sx-s { min-height: var(--st, auto); padding-bottom: calc(16px * var(--air, 1)); display: flex; flex-direction: column; justify-content: flex-start; }
 .sx-co .sx-s b { margin: calc(15px * var(--air, 1)) 0 calc(6px * var(--air, 1)); }
-.sx-ic { display: block; width: calc(31 * var(--px)); height: calc(31 * var(--px)); flex: none; overflow: visible; fill: #d3d3ce; }
+.sx-ic { display: block; width: calc(31 * var(--px) * var(--n) / 9); height: calc(31 * var(--px)); flex: none; overflow: visible; }
 .sx-ic .x { fill: var(--fg); transform-box: fill-box; transform-origin: 50% 50%; transition: fill .3s; }
 .sx-co .sx-s.on .sx-ic .x { fill: var(--red); animation: sx-ic .42s calc(260ms + var(--c) * 38ms) backwards; }
 @keyframes sx-ic { 0% { fill: var(--fg); } 45% { transform: scale(1.45); } }
