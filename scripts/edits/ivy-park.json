@@ -52,7 +52,7 @@
    },
    "moreTitle": {
     "Nordstrom had six weeks": "The timeline, the freedom, the scope",
-    "The hexagon started": "Shape, type and the CMS components",
+    "The hexagon came from": "Shape, type and the CMS components",
     "The launch page came first": "At any size"
    },
    "facts": []
@@ -82,8 +82,8 @@
       "Weeks five and six | build and ship."
      ]
     },
-    "The hexagon started as a way": {
-     "t": "The page broke the photography's rectangular grid with a hexagon that turned on scroll,",
+    "The hexagon came from the garments": {
+     "t": "The page was built around a hexagon from the garments,",
      "g": "and its custom components powered other Nordstrom launches for two years",
      "li": [
       "The hexagon | its angled edges against the straight photography gave the athlete portraits some tension.",
@@ -106,13 +106,13 @@
    },
    "labels": {
     "Nordstrom had six weeks": "The brief",
-    "The hexagon started as a way": "The launch page",
+    "The hexagon came from the garments": "The launch page",
     "The launch page came first": "The campaign",
     "95% of the product": "In house"
    },
    "decks": {
     "Nordstrom had six weeks": "The brief came in under NDA, and there were daily calls with Ivy Park while the creative direction got locked in.",
-    "The hexagon started as a way": "Headlines like \"Confidence is Strength\" were set in mixed weights, with baselines knocked off the grid.",
+    "The hexagon came from the garments": "Headlines like \"Confidence is Strength\" were set in mixed weights, with baselines knocked off the grid.",
     "The launch page came first": "The hexagon ran from the hero banner through the product carousels into the email headers."
    },
    "lines": {

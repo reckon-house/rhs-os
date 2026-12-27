@@ -164,12 +164,11 @@ window.DENSITY_EDITS = {
      "pic": "arc-app-tablet-kitchen-living-room-lifestyle.jpg"
     },
     "Documenting a 1,168-item home": {
-     "t": "Documenting a 1,168-item home in A.R.C. takes under eight hours,",
+     "t": "Documenting a 1,168-item home in A.R.C. takes about two hours,",
      "g": "compared with an estimated 128 to 192 hours by hand",
      "li": [
-      "In the app | The 73 items in the demo home took under 30 minutes to document.",
-      "By hand | Doing it yourself means walking room to room with a spreadsheet to describe, price and photograph every item, which is why hardly anyone finishes.",
-      "The difference | The app is 16 to 24 times faster."
+      "In the app | You photograph or film each room, then check the list.",
+      "By hand | Doing it yourself means walking room to room with a spreadsheet to describe, price and photograph every item, which is why hardly anyone finishes."
      ],
      "pic": "arc-app-kitchen-project-selection-lifestyle.jpg"
     },
@@ -309,7 +308,7 @@ window.DENSITY_EDITS = {
     "A.R.C. compares what you own": "A.R.C. compares what you own against your policy limit, | and shows the gap room by room.",
     "Ten weeks after the first idea": "I built A.R.C. on my own in ten weeks, | with Claude writing the code.",
     "Every screen here is from": "Every screen shows what you own, | what it's worth and whether it's covered.",
-    "Documenting a 1,168-item home": "A 1,168-item home takes under eight hours in A.R.C., | and an estimated 128 to 192 hours by hand."
+    "Documenting a 1,168-item home": "A 1,168-item home takes about two hours in A.R.C., | and an estimated 128 to 192 hours by hand."
    },
    "labels": {
     "Most homeowners have never": "The problem",
@@ -388,11 +387,10 @@ window.DENSITY_EDITS = {
      "g": "then coverage"
     },
     "Documenting a 1,168-item home": {
-     "t": "A whole home in under eight hours,",
+     "t": "A whole home in about two hours,",
      "li": [
-      "In the app | 73 items in under 30 minutes.",
-      "By hand | a spreadsheet, room by room, describing, pricing, photographing and attaching a receipt for each item.",
-      "The difference | 16 to 24 times faster."
+      "In the app | photograph or film each room, then check the list.",
+      "By hand | a spreadsheet, room by room, describing, pricing, photographing and attaching a receipt for each item."
      ],
      "pic": "arc-app-kitchen-project-selection-lifestyle.jpg",
      "g": "against 128 to 192 by hand"
@@ -1505,7 +1503,7 @@ window.DENSITY_EDITS = {
    },
    "moreTitle": {
     "Nordstrom had six weeks": "The timeline, the freedom, the scope",
-    "The hexagon started": "Shape, type and the CMS components",
+    "The hexagon came from": "Shape, type and the CMS components",
     "The launch page came first": "At any size"
    },
    "facts": []
@@ -1535,8 +1533,8 @@ window.DENSITY_EDITS = {
       "Weeks five and six | build and ship."
      ]
     },
-    "The hexagon started as a way": {
-     "t": "The page broke the photography's rectangular grid with a hexagon that turned on scroll,",
+    "The hexagon came from the garments": {
+     "t": "The page was built around a hexagon from the garments,",
      "g": "and its custom components powered other Nordstrom launches for two years",
      "li": [
       "The hexagon | its angled edges against the straight photography gave the athlete portraits some tension.",
@@ -1559,13 +1557,13 @@ window.DENSITY_EDITS = {
    },
    "labels": {
     "Nordstrom had six weeks": "The brief",
-    "The hexagon started as a way": "The launch page",
+    "The hexagon came from the garments": "The launch page",
     "The launch page came first": "The campaign",
     "95% of the product": "In house"
    },
    "decks": {
     "Nordstrom had six weeks": "The brief came in under NDA, and there were daily calls with Ivy Park while the creative direction got locked in.",
-    "The hexagon started as a way": "Headlines like \"Confidence is Strength\" were set in mixed weights, with baselines knocked off the grid.",
+    "The hexagon came from the garments": "Headlines like \"Confidence is Strength\" were set in mixed weights, with baselines knocked off the grid.",
     "The launch page came first": "The hexagon ran from the hero banner through the product carousels into the email headers."
    },
    "lines": {

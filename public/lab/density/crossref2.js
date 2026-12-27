@@ -529,9 +529,9 @@
      went from half a day to three minutes, the home A.R.C. documents in
      about thirty, then Nordstrom's $3M as the one proof from before the
      AI work. The rest run on in the Figures run. A.R.C.'s is the whole
-     home since 1 Oct (his sixteen rooms, 1,168 items, under eight hours),
+     home since 1 Oct (his sixteen rooms, 1,168 items, about two hours since 26 Dec),
      which replaced the 73-item home's ~30 minutes */
-  const BIGFIG = ["2,000+ stores", "three minutes", "~8 hours", "$3M"];
+  const BIGFIG = ["2,000+ stores", "three minutes", "~2 hours", "$3M"];
   /* the homepage lines (entry-lines.js): one line per entry, written for
      this page, used in place of a sentence pulled from a study */
   const LINES = window.ENTRY_LINES || {};

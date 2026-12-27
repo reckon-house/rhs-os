@@ -58,7 +58,7 @@
       ],
       parts: [{ n: 1, say: "One scrolling brand experience." }],
       figs: [{ value: "95%", pct: 95, say: "95% of the product sold out within days." }],
-      ba: { before: "Every photo came in as a rectangle.", after: "Then the shape was on everything." },
+      ba: { before: "The hexagon came from the garments.", after: "Then the shape was on everything." },
     },
     "nordstrom-framework": {
       parts: [{ n: 4, say: "four named buckets" }],
@@ -144,7 +144,7 @@
         before: "You open a spreadsheet, walk room to room, describe each item, look up what it would cost to replace, photograph it, and attach the receipt.",
         after: "You point it at a room, photo or video, and it identifies what is there, estimates replacement value, and categorizes everything in the same pass.",
       },
-      saves: [{ from: { say: "8-12 hours", lo: 8 / 24, hi: 12 / 24 }, to: { say: "~30 minutes", at: 30 / 1440 } }],
+      saves: [{ from: { say: "128-192 hours", lo: 128 / 24, hi: 192 / 24 }, to: { say: "~2 hours", at: 2 / 24 } }],
     },
     "robert-rodriguez": {
       time: { say: "one day", src: "A spring campaign for Neiman Marcus, shot in one day and run across social, email, the stores, and editorial.", days: 1 },

@@ -301,11 +301,11 @@ window.ENTRY_LINES = {
   "fig/weeks-9-10": "Weeks 9-10 closed out A.R.C.'s build, with the identity, the marketing site, the go-to-market and the launch.",
   /* "Both bars are for the same 1,168-item home. The hours by hand are an
      estimate, and the A.R.C. bar is the app's own pace across the whole
-     home."; "Documenting a 1,168-item home in A.R.C. takes under eight
-     hours." (the study's whole-home figures since 1 Oct 2026, his "73
+     home."; "Documenting a 1,168-item home in A.R.C. takes about two
+     hours." (the study's whole-home figures since 1 Oct 2026, two hours since 26 Dec, his "73
      items per room" across his sixteen rooms) */
-  "fig/128-192-hours": "Documenting a 1,168-item home by hand is an estimated 128 to 192 hours. A.R.C. does it in under eight.",
-  "fig/8-hours": "A.R.C. documents a 1,168-item home in under eight hours. That's 16 to 24 times faster than doing it by hand.",
+  "fig/128-192-hours": "Documenting a 1,168-item home by hand is an estimated 128 to 192 hours. A.R.C. does it in about two.",
+  "fig/2-hours": "A.R.C. documents a 1,168-item home in about two hours. You photograph or film each room and check the list.",
   "fig/10-weeks": "A.R.C. took 10 weeks, in five two-week steps. They were validation, architecture, the interface, the financial layer, and the brand and launch.",
   "fig/2-wks": "Every step of A.R.C.'s build got two weeks. There were five of them, starting with whether the idea worked at all.",
   /* Robert Rodriguez: "One model and four setups stretched into ..."; "The
@@ -431,8 +431,8 @@ window.ENTRY_LINES = {
   "cap/engineering": "Bookings reach Dallas Sport Collective three ways: the owner says them out loud, an athlete's AI requests them, or someone taps the calendar. One engine checks every one for double-bookings, floor space and cancellation rules.",
   /* what it answered: A.R.C.: "I built A.R.C. end to end"; "Claude wrote the code from the start"; "A.R.C. went from concept to live product in ten weeks"; Faux Reel: "Faux Reel took a day to build with Claude Code, most of it spent finessing the timing" */
   "cap/engineering-ai-assisted": "I directed A.R.C. and Claude wrote the code, concept to live product in ten weeks. Faux Reel took a day, and most of that went to the timing.",
-  /* what it answered: Ivy Park: "The polygon, a hexagon, showed up during concepting as a way to break the rectangular grid the photography came in" */
-  "cap/experience-design": "The hexagon on Ivy Park's page was a way out of a rectangular grid. It runs from the hero banner through the product carousels and into the email headers.",
+  /* what it answered: Ivy Park: "The polygon, a hexagon, came from the garments" */
+  "cap/experience-design": "The hexagon in Ivy Park's launch came from the garments. It runs from the hero banner through the product carousels and into the email headers.",
   /* what it answered: Mountain View: "an exterior that disappeared on cloudy days"; "The siding was repainted a gray-brown with a warm undertone and the railings white, and new fixtures light the patio and stairs at night" */
   "cap/exterior-direction": "The Mountain View chalet used to disappear on cloudy days. The siding is now a warm gray-brown, the railings are white, and the patio and stairs are lit at night.",
   /* what it answered: Floor & Decor: "named the studio Designer of the Quarter for choosing the hard surfaces in three residential bathrooms. Every project pulled from the same marble, white oak and classic tile, and each room used them differently" */

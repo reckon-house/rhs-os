@@ -115,7 +115,7 @@ var IVT = { logo: `<svg class="iv-lg" viewBox="0 0 752.4 539.2" role="img" aria-
   const IC = { mail: ic('M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5'), heart: ic('M8 13.6C4.4 10.900 2 8.800 2 6.100A3.100 3.100 0 0 1 8 4.900 3.100 3.100 0 0 1 14 6.100C14 8.800 11.600 10.900 8 13.600Z'), talk: ic('M2 7.700a6 5.500 0 1 1 3 4.800L2.200 13.400 3.100 10.800A5.500 5.500 0 0 1 2 7.700Z'), send: ic('M14 2L1.800 6.500 7 9 9.500 14.200ZM14 2L7 9'), bat: ic('M1 4.500h17v7H1zM20 6.800v2.400M3 6.500h10v3H3z', 22) };
   const CH = {
     story: ['Story', 'o-vest', '51% 0', 'A model in a grey hooded vest', (n) => `<div class="ov"><div class="br"><s></s><s></s><s></s><s></s></div><div class="who"><s class="av"></s>${n}</div><div class="rp"><s></s>${IC.heart}</div></div>`],
-    page: ['Launch page', 'ph-cap', '50% 0', 'A model in a white cap and mesh coat', 0, (n) => `<s class="dt"></s><s class="dt"></s><s class="dt"></s><span class="ad">${n}</span>`],
+    page: ['Website', 'ph-cap', '50% 0', 'A model in a white cap and mesh coat', 0, (n) => `<s class="dt"></s><s class="dt"></s><s class="dt"></s><span class="ad">${n}</span>`],
     mail: ['Email', 'o-arms', '50% 0', 'A model in a white mesh jacket', 0, (n) => `${IC.mail}${n}<s class="ln"></s>`],
     post: ['Social post', 'o-cobalt', '50% 30%', 'A model in cobalt leggings', 0, (n) => `<s class="av"></s>${n}`, () => IC.heart + IC.talk + IC.send],
     phone: ['Phone', 'o-pink', '50% 0', 'A model in a pink sweatshirt', () => '<s class="hm"></s>', (n) => `${n}<s class="gp"></s>${IC.bat}`],
@@ -152,13 +152,13 @@ var IVT = { logo: `<svg class="iv-lg" viewBox="0 0 752.4 539.2" role="img" aria-
 run: (e) => burst(e) },
     launch: { html: () => `<h4>Six weeks</h4><div class="iv-one">${sheet(still() ? 6 : 1)}</div><div class="sb-ft">${still() ? 'Live<em>Weeks five and six</em>' : 'Moodboards<em>Week one</em>'}</div>`,
       run(e) { const g = e.querySelector('.iv-pg'), t = e.querySelector('.sb-ft'); return loop(1500, (i) => { const k = i % 8; if (k > 5) return; g.dataset.s = k + 1; t.innerHTML = `${WEEKS[k][0]}<em>${WEEKS[k][1]}</em>`; }); } },
-    page: { html: () => `<h4>One page</h4><div class="iv-scr">${im('page')}</div>`, run: (e) => tour(e.querySelector('.iv-scr img'), e.querySelector('.iv-scr'), 34000) },
+    page: { html: () => `<h4>Online</h4><div class="iv-scr">${im('page')}</div>`, run: (e) => tour(e.querySelector('.iv-scr img'), e.querySelector('.iv-scr'), 34000) },
     hex: { html: () => `<h4>An outline</h4><div class="iv-hp">${hex('big')}<i>${im('ph-pink', '50% 20%')}</i></div><div class="sb-ft">Behind every portrait<em>Turning as the page scrolled</em></div>` },
     type: { html: () => `<h4>In mixed weights</h4>${LK.join('')}`, run(e) { const L = [...e.querySelectorAll('.iv-lk')]; return loop(4600, (i) => { L.forEach((x, j) => { x.style.visibility = j === i % 2 ? 'visible' : 'hidden'; }); letter(L[i % 2], 1); }); } },
     camp: { html: () => `<h4>One picture</h4>${frame}<div class="sb-ft">Banner<em>Wide and shallow</em></div>`, run: reshape },
 brief: { html: () => contact + '<h4>As supplied</h4>' },
     grid: { html: () => `<div class="iv-hxf">${turnHtml('The hexagon')}</div>`, run: (e) => turnRun(e, 2300) },
-    crop: { html: () => `<h4>On the page</h4><div class="iv-cw"><div>${win(...FENCE, .5, .8, .71)}</div></div>` },
+    crop: { html: () => `<h4>The crop</h4><div class="iv-cw"><div>${win(...FENCE, .5, .8, .71)}</div></div>` },
   };
   const COLOR = { os: [INK, PALE], page: ['#C9D1D5', '#111'], brief: ['rgb(17 17 17)', '#fff'], grid: ['#AEB7BB', '#fff'], hex: ['#AEB7BB', '#111'], crop: ['#F6F6F4', '#111'], type: ['#fff', '#111'], camp: ['#E8D9D5', '#111'], launch: ['#F6F6F4', '#111'] };
 
@@ -232,7 +232,7 @@ brief: { html: () => contact + '<h4>As supplied</h4>' },
       hx: { c: [0, 12, 0, 2], cls: 'iv-spin', html: () => `<canvas class="iv-fld"></canvas><h4>The outline</h4><div class="iv-st7"><img src="${src('h-hex')}" alt="A model with freckles and a pink sweatshirt inside a hexagon, with the Ivy Park logo">${RINGS.map(([a]) => `<span class="iv-rg" style="rotate:${a.toFixed(1)}deg"><svg viewBox="0 0 801 928"><path d="${RING}"/></svg></span>`).join('')}<img class="ov" src="${src('h-hexh')}" alt=""></div>`,
         size(e, w, h) { e.querySelector('.iv-st7').style.setProperty('--h', Math.min(h * .88, w * .8) + 'px'); },
         run: spin },
-      og: { c: [0, 3, 2, 1], cls: 'iv-hexs', html: () => turnHtml('On the page'), run: (e) => turnRun(e, 4300) },
+      og: { c: [0, 3, 2, 1], cls: 'iv-hexs', html: () => turnHtml('Online'), run: (e) => turnRun(e, 4300) },
       ui: at([3, 3, 2, 1], { cls: 'iv-ui', html: () => `<h4>The picker</h4><div class="sb-sh">${im('ui-pick')}</div>` }), say: say([6, 6, 2, 1], 4),
       f1: fact([0, 4, 3, 1], 'It rotates behind the athletes on scroll', 'and gives flat photography some depth.'),
       f2: fact([4, 5, 3, 1], 'With no brand guide in place,', 'repetition did the work of one.'), next: next([9, 3, 3, 1], 'studio') } },
