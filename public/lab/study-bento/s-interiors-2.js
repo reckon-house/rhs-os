@@ -54,7 +54,7 @@ KX.study('chalet', ({ cam, ph, sw, flip, num }) => {
 
 /* Floor & Decor. The point: one set of materials, picked together, made three rooms that don't look alike. */
 KX.study('floor-and-decor', ({ cam, ph, sw, flip, wall, tall }) => {
-  const mats = (o) => sw([{ p: ['shiplap', .3, .8, 2], n: 'Marble', fg: '#25221F' }, { p: ['brick', .22, .82, 4], n: 'White oak' }, { p: ['run', .55, .3, 1.8], n: 'Classic tile', fg: '#25221F' }], { big: 3, ...o });
+  const mats = (o) => sw([{ p: ['hex', .6, .35, 1], n: 'Marble', fg: '#25221F' }, { p: ['oak', .5, .82, 1.5], n: 'White oak' }, { p: ['herring', .5, .3, 1], n: 'Classic tile', fg: '#25221F' }], { big: 3, ...o });
   return {
     name: 'Floor & Decor', sub: 'Interior design, Designer of the Quarter', black: '#23272C', dot: '#D9A766', front: 'e', wipe: ['left', 'right'],
     names: { board: 'One moodboard', south: 'Urban southwest', farm: 'Modern farmhouse', glam: 'Quiet glam' },
@@ -73,7 +73,7 @@ KX.study('floor-and-decor', ({ cam, ph, sw, flip, wall, tall }) => {
     tiles: { board: ['shiplap', .35, .85, 1.6], south: ['brick', .42, .6, 1.6], farm: ['powder', .4, .4, 1.1], glam: ['glam', .5, .18, 1.3] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       board: { main: 'd', cells: {
-        a: at([0, 3, 2, 1], ['shiplap', .2, .82, 2.6, { l: 'Marble' }]), b: at([3, 3, 2, 1], ['brick', .22, .84, 4, { t: 'White oak', w: 1 }]), c: at([6, 2, 2, 1], ['powder', .45, .99, 2.4, { t: 'Classic tile', pl: 1 }]), d: at([0, 7, 0, 2], ['niche', .5, .75, 1]), s: at([7, 5, 0, 2], { bg: '#2B2F35', fg: '#EFEAE2', html: say([0, 0, 0, 0], ...line('board')).html }), e: at([8, 2, 2, 1], ['powder', .35, .35, 2, { t: 'Brass', w: 1 }]), g: at([10, 2, 2, 1], ['glam', .5, .82, 1.6, { t: 'Star tile', w: 1 }]),
+        a: at([0, 3, 2, 1], ['hex', .3, .2, 1, { t: 'Marble', w: 1 }]), b: at([3, 3, 2, 1], ['oak', .5, .6, 1, { t: 'White oak', w: 1 }]), c: at([6, 3, 2, 1], ['herring', .5, .42, 1, { t: 'Classic tile', w: 1 }]), d: at([0, 7, 0, 2], ['tub', .5, .67, 1, { t: 'Star tile', w: 1 }]), s: at([7, 5, 0, 2], { bg: '#2B2F35', fg: '#EFEAE2', html: say([0, 0, 0, 0], ...line('board')).html }), e: at([9, 3, 2, 1], ['brass', .5, .4, 1, { t: 'Brass', w: 1 }]),
         f1: fact([0, 5, 3, 1], 'A matte black tub between brick and warm oak', 'looked risky until we saw them together.'), f2: fact([5, 4, 3, 1], 'Marble beside brick', 'makes a different room from marble beside shiplap.'), next: next([9, 3, 3, 1], 'south') } },
       south: full('brick', 'The urban southwest bath: a matte black tub against exposed brick, white oak cabinets and marble tile', [[.42, .5, 2700]], 'farm'),
       farm: { main: 'b', cells: {
