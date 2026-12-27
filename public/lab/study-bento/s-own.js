@@ -51,7 +51,7 @@ KX.study('black-white-type', ({ cam, ph, on, pair, flip, field, sw, wall, tall, 
   const scale = (o) => dom('<div class="bw-dot"></div>', { bg: '#fff', fg: '#111', ...o, run(e) { const d = e.querySelector('.bw-dot'), t = e.querySelector('.sb-ft'), go = (k) => { const [a, b, s, r] = SC[k]; d.style.setProperty('--s', s + 'px'); d.style.setProperty('--r', r * s + 'px'); if (t) t.innerHTML = `<span>${a}<em>${b}</em></span>`; }; go(1); return loop(2200, (i) => go((i + 1) % 3)); } });
   return {
     name: 'Black & white type', sub: 'Lettering and pattern design', red: '#111111', black: '#0B0B0B', dot: '#FFFFFF', front: 'c', wipe: ['up', 'left', 'down', 'right'],
-    names: { set: 'Six patterns', fancy: 'The fancy', step: 'Highball stepper', jack: 'Jack white', scale: 'Scale', wood: 'In print', gate: 'Outdoors' }, short: { step: 'Stepper' }, host: { wood: 'fancy', gate: 'jack' },
+    names: { set: 'Six patterns', fancy: 'The fancy', step: 'Highball stepper', jack: 'Jack white', scale: 'Scale', wood: 'In print', bench: 'Indoors', gate: 'Outdoors' }, short: { step: 'Stepper' }, host: { wood: 'fancy', bench: 'step', gate: 'jack' },
     open: { word: 'Type', pic: ph('gate', .4, .5, 1, { flat: 1 }), bg: '#fff', wc: '#111', ink: 'none' },
     story: [
       ['os', 'Black & white type', 'I made three prints from six repeating patterns,', 'in black ink on white paper.', ''],
@@ -70,10 +70,14 @@ KX.study('black-white-type', ({ cam, ph, on, pair, flip, field, sw, wall, tall, 
       set: { main: 'a', cells: {
         a: at([0, 12, 0, 2], wall(['fancy', 'stepper', 'white'].map((n) => on(n, { bg: '#E4E4E0', pad: .06 })), { cols: 3, rows: 1, gap: 0, ms: 9e5, bg: '#E4E4E0' })), s: say([0, 7, 2, 1], ...line('set'), 'sb-k'), b: at([7, 5, 2, 1], wall(['p-big', 'p-dense', 'p-dia', 'p-hor', 'p-bar', 'p-diag'].map(sq), { cols: 3, rows: 2, gap: 3, ms: 9e5, bg: '#fff' })),
         f1: fact([0, 5, 3, 1], 'Spacing does the work of color.', 'A tight pattern prints dark and an open one prints light.'), f2: fact([5, 4, 3, 1], 'A few are reversed, white on black,', 'for the darkest tones.'), next: next([9, 3, 3, 1], 'wood') } },
-      wood: full('wood', 'The fancy as a print, lying on a dark wood table', [[.45, .5, 2700]], 'fancy'),
+      wood: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], ['wood', .5, .5, 1]), b: at([0, 6, 2, 1], ph('p-big', .5, .5, 1.4, one)), c: at([6, 6, 2, 1], ph('p-diag', .5, .5, 1, one)),
+        f1: fact([0, 9, 3, 1], '“The fancy” as a print,', 'with its dots and stripes.'), next: next([9, 3, 3, 1], 'fancy') } },
       fancy: { main: 'a', cells: {
         a: at([0, 8, 0, 3], ph('fancy', .5, .5, 1, { bg: '#fff' })), b: at([7, 5, 2, 1], ['fancy', .28, .56, 5]), s: say([7, 5, 0, 2], ...line('fancy')),
-        f1: fact([0, 5, 3, 1], 'Polka dots fill the “a”', 'and stripes cross the “F.”'), f2: fact([5, 4, 3, 1], 'Most of the sheet is empty,', 'with the lettering running off one corner.'), next: next([9, 3, 3, 1], 'step') } },
+        f1: fact([0, 5, 3, 1], 'Polka dots fill the “a”', 'and stripes cross the “F.”'), f2: fact([5, 4, 3, 1], 'Most of the sheet is empty,', 'with the lettering running off one corner.'), next: next([9, 3, 3, 1], 'bench') } },
+      bench: { main: 'a', cells: {
+        a: at([0, 12, 0, 3], ['bench', .5, .5, 1]), f1: fact([0, 9, 3, 1], '“Highball stepper” as a print,', 'the whole sheet.'), next: next([9, 3, 3, 1], 'step') } },
       step: { main: 'a', cells: {
         a: at([0, 8, 0, 3], ph('stepper', .5, .5, 1, { bg: '#fff' })), b: at([8, 4, 2, 1], cam('stepper', [[.62, .75, 2.6, 1800], [.5, .5, 2.2, 1800], [.8, .9, 3, 1600]], { bg: '#fff' })), s: say([8, 4, 0, 2], ...line('step'), 'sb-k'),
         f1: fact([0, 5, 3, 1], 'Blown up this far,', 'a dot is a shape in its own right.'), f2: fact([5, 4, 3, 1], 'One diagonal stripe fills a whole letter,', 'and the angle gives the stack some speed.'), next: next([9, 3, 3, 1], 'gate') } },
@@ -85,7 +89,7 @@ KX.study('black-white-type', ({ cam, ph, on, pair, flip, field, sw, wall, tall, 
         a: at([0, 12, 0, 2], pair('stepper', ['stepper', .66, .8, 1.8])), b: at([7, 5, 2, 1], scale({ t: ['highball stepper', 'A shape in its own right'] })), s: say([0, 7, 2, 1], 'Scale', 'I build brand systems the way I built these,', 'with a few parts and strict rules.', 'sb-k'),
         f1: fact([0, 4, 3, 1], 'A dot that prints as gray in one', 'fills a capital letter in another.'), f2: fact([4, 4, 3, 1], 'The patterns are almost childlike,', 'which left room for the lettering to get complicated.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { set: ['#111111'], wood: ['#5A4330'], fancy: ['#FFFFFF', '#111111', '#111111'], step: ['#111111'], gate: ['#7D746A'], jack: ['#FFFFFF', '#111111', '#111111'], scale: ['#111111'] },
+    hues: { set: ['#111111'], wood: ['#5A4330'], bench: ['#3B3937'], fancy: ['#FFFFFF', '#111111', '#111111'], step: ['#111111'], gate: ['#7D746A'], jack: ['#FFFFFF', '#111111', '#111111'], scale: ['#111111'] },
     keys: { set: ['Pattern Design', 'Branding'], fancy: ['Typography Design'], step: ['Typography Design'], jack: ['Typography Design'], scale: ['Art Direction'] },
     of: [[/pattern|tile|swatch|dot/, 'set'], [/fancy/, 'fancy'], [/stepper/, 'step'], [/jack/, 'jack'], [/typograph|scale|tone|weight/, 'scale']],
   };

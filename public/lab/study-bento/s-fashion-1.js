@@ -48,32 +48,32 @@ KX.study('robert-rodriguez', ({ ph, flip, pair, dom, loop, num }) => {
   const BL = [['#FF2B1A', [38, -8], [-34, 20], [10, -34]], ['#FF9331', [18, 34], [36, -22], [-30, 26]], ['#FFB4D0', [-34, 6], [4, 36], [30, 14]], ['#FFE6EC', [-12, -30], [-30, -26], [34, -30]], ['#FF6A47', [4, 2], [20, 4], [-8, 8]]];
   const mesh = (o = {}) => dom(`<div class="kxm">${BL.map(([c]) => `<div style="--c:${c}"></div>`).join('')}</div>`, { bg: '#FF8C6B', fg: '#fff', ...o, size(e) { const D = [...e.querySelector('.kxm').children]; e._m = (k) => D.forEach((d, i) => { const [x, y] = BL[i][1 + ((k + (o.from || 0)) % 3)]; d.style.transform = `translate(${x}%, ${y}%) scale(${i === 4 ? 1.05 : 1.08})`; }); e._m(e._k || 0); }, run: (e) => loop(o.ms || 2100, (i) => { e._k = i; e._m(i); }) });
   return {
-    name: 'Robert Rodriguez x Neiman’s', sub: 'Creative direction, design', black: '#2A1512', dot: '#FF9FBE', front: 'c', wipe: ['iris', 'up', 'left'],
+    name: 'Robert Rodriguez x Neiman’s', sub: 'Creative direction, design', black: '#2A1512', dot: '#FF9FBE', front: 'a', wipe: ['iris', 'up', 'left'],
     names: { shoot: 'Four setups', layer: 'The double exposure', color: 'Mall glam', type: 'Archer', store: 'As a poster', run: 'Where it ran' }, short: { layer: 'Layered', run: 'Where it ran' }, host: { store: 'run' },
-    open: { word: 'Robert', pic: ph('twirl', .42, .1, 1, { flat: 1 }), cut: ph('twirl-cut', .42, .1, 1, { flat: 1 }), bg: '#E4572C', wc: '#FFC4D6', ink: 'none', y: 0, top: 40 },
+    open: { word: 'Robert', pic: ph('orange', .5, .3, 1, { flat: 1 }), bg: '#E4572C', wc: '#FFC4D6', ink: 'none', y: 0, top: 40 },
     story: [
       ['os', 'Robert Rodriguez', 'I directed Neiman Marcus’s campaign for Robert Rodriguez,', 'shot in one day with one model.', ''],
-      ['shoot', 'Four setups', 'The budget bought one day in the studio,', 'and I planned it as four setups.', ['full', .55, .15]],
       ['layer', 'The double exposure', 'Close-ups sit over wide shots,', 'like film that went through the camera twice.', ['yellow', .65, .3]],
       ['color', 'Mall glam', 'The reference was the ’80s mall portrait,', 'with gradients in coral, orange and pink.', ['logo', .3, .3]],
+      ['shoot', 'Four setups', 'The budget bought one day in the studio,', 'and I planned it as four setups.', ['full', .55, .15]],
       ['type', 'Archer', 'The name is set very thin,', 'with the photograph showing through it.', ['type', .3, .15]],
       ['run', 'Where it ran', 'It ran in email, on social', 'and in Neiman Marcus stores.', ['gallery', .5, .5]],
     ],
     copy: [['', 'Neiman Marcus wanted a full campaign for Robert Rodriguez', 'and had the budget for a single day of shooting.'], ['shoot', 'I put the day into one model and four setups,', 'planned to layer over each other in the layouts.'], ['color', 'The look is a mall portrait studio around 1985,', 'gradients and all.'], ['run', 'We left the studio with the whole campaign', 'and no reason to go back.']],
     notes: [['I wrote the concept, directed the shoot', 'and designed the layouts.'], ['The double exposure was the concept', 'and how we made the budget work.']],
-    scenes: { shoot: flip([ph('full', .5, .5, 1, { flat: 1 }), ph('tight', .5, .3, 1, { flat: 1 }), ph('polka', .5, .25, 1, { flat: 1 }), ph('twirl', .4, .3, 1, { flat: 1 })], { ms: 1100, dir: ['left', 'up'], ink: 'none' }), layer: pair('yellow', [['full', .5, .05], ['tight', .55, .22]], { two: 1, ink: 'none' }), color: pair('orange', mesh({ from: 1 }), { ink: 'none' }), type: pair('logo', ['type', .5, .22], { ink: 'none' }), run: pair('shop', 'gallery', { ink: 'none' }) },
-    face: { os: flip([ph('orange', .68, .32, 1.1), ph('yellow', .6, .25, 1.1), ph('polka', .5, .15, 1)], { ms: 1500, dir: ['iris', 'up'] }), shoot: num(4, { bg: '#FFB4D0', fg: '#3A0F16', t: ['Setups', 'One model, one day'], ms: 900 }), layer: ph('orange', .7, .3, 1.3), color: mesh({ t: 'Coral, orange, pink' }), type: ph('type', .3, .28, 1.2), run: ph('gallery', .5, .5, 1.5) },
-    tiles: { shoot: ['full', .5, .12, 1.3], layer: ['yellow', .6, .25, 1], color: [mesh({ from: 1 })], type: ['type', .3, .22, 1.5], run: ['shop', .45, .45, 1.4] },
+    scenes: { shoot: pair('full', flip([ph('tight', .5, .3, 1, { flat: 1 }), ph('polka', .5, .25, 1, { flat: 1 }), ph('twirl', .4, .3, 1, { flat: 1 })], { ms: 1500, dir: ['left', 'up'] }), { ink: 'none' }), layer: pair('yellow', [['full', .5, .05], ['tight', .55, .22]], { two: 1, ink: 'none' }), color: pair('orange', mesh({ from: 1 }), { ink: 'none' }), type: pair('logo', ['type', .5, .22], { ink: 'none' }), run: pair('shop', 'gallery', { ink: 'none' }) },
+    face: { os: flip([ph('full', .5, .1, 1), ph('polka', .5, .15, 1), ph('twirl', .42, .1, 1)], { ms: 1500, dir: ['iris', 'up'] }), shoot: num(4, { bg: '#FFB4D0', fg: '#3A0F16', t: ['Setups', 'One model, one day'], ms: 900 }), layer: ph('orange', .7, .3, 1.3), color: mesh({ t: 'Coral, orange, pink' }), type: ph('type', .3, .28, 1.2), run: ph('gallery', .5, .5, 1.5) },
+    tiles: { layer: ['yellow', .6, .25, 1], color: [mesh({ from: 1 })], shoot: ['full', .5, .12, 1.3], type: ['type', .3, .22, 1.5], run: ['shop', .45, .45, 1.4] },
     pages: ({ at, say, fact, next, end, line, full }) => ({
-      shoot: { main: 'a', cells: {
-        a: at([0, 3, 0, 2], ['full', .5, .5, 1]), b: at([3, 3, 0, 2], ['tight', .55, .3, 1]), c: at([6, 3, 0, 2], ['polka', .52, .3, 1]), d: at([9, 3, 0, 2], ['twirl', .4, .3, 1]), s: say([0, 12, 2, 1], 'Four setups', 'Each setup was shot to be layered over another,', 'with the layouts already worked out.'),
-        f1: fact([0, 5, 3, 1], 'One model, two looks', 'and two backdrops.'), f2: fact([5, 4, 3, 1], 'We shot what the layouts called for', 'and nothing else.'), next: next([9, 3, 3, 1], 'layer') } },
       layer: { main: 'a', cells: {
         a: at([0, 12, 0, 3], ['yellow', .44, .5, 1]), b: at([6, 3, 2, 1], ['full', .5, .12, 1.5, { t: 'Wide', w: 1 }]), c: at([9, 3, 2, 1], ['tight', .5, .22, 1, { t: 'Tight', w: 1 }]), s: say([0, 6, 2, 1], ...line('layer')),
         f1: fact([0, 5, 3, 1], 'Each pairing gave us a picture', 'we didn’t have time to shoot.'), f2: fact([5, 4, 3, 1], 'The face and the full look', 'share one frame.'), next: next([9, 3, 3, 1], 'color') } },
       color: { main: 'a', cells: {
         a: at([0, 8, 0, 2], ['orange', .5, .4, 1]), b: at([8, 4, 0, 2], mesh()), s: say([0, 12, 2, 1], ...line('color'), ['#FFB4D0', '#3A0F16']),
-        f1: fact([0, 5, 3, 1], 'Soft focus, big hair', 'and a fan running just off camera.'), f2: fact([5, 4, 3, 1], 'Neiman Marcus asked for something current', 'with some romance left in it.'), next: next([9, 3, 3, 1], 'type') } },
+        f1: fact([0, 5, 3, 1], 'Soft focus, big hair', 'and a fan running just off camera.'), f2: fact([5, 4, 3, 1], 'Neiman Marcus asked for something current', 'with some romance left in it.'), next: next([9, 3, 3, 1], 'shoot') } },
+      shoot: { main: 'a', cells: {
+        a: at([0, 3, 0, 2], ['full', .5, .5, 1]), b: at([3, 3, 0, 2], ['tight', .55, .3, 1]), c: at([6, 3, 0, 2], ['twirl', .4, .3, 1]), d: at([9, 3, 0, 2], ['polka', .52, .3, 1]), s: say([0, 12, 2, 1], 'Four setups', 'Each setup was shot to be layered over another,', 'with the layouts already worked out.'),
+        f1: fact([0, 5, 3, 1], 'One model, two looks', 'and two backdrops.'), f2: fact([5, 4, 3, 1], 'We shot what the layouts called for', 'and nothing else.'), next: next([9, 3, 3, 1], 'type') } },
       type: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['logo', .5, .5, 1]), b: at([0, 6, 2, 1], ['type', .5, .25, 1]), c: at([6, 6, 2, 1], ['yellow', .5, .45, 1]), s: say([0, 7, 2, 1], ...line('type')),
         f1: fact([0, 5, 3, 1], 'The letters overlap', 'the way the photographs do.'), f2: fact([5, 4, 3, 1], 'The typeface is Archer,', 'with the small copy in a heavier weight.'), next: next([9, 3, 3, 1], 'store') } },

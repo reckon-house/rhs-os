@@ -138,7 +138,7 @@ window.ZCD = {
     pages: {
       shoot: { s: ['The shoot', [['I planned the day as four setups with one model.']]], f: ['Wardrobe', 'Two looks'] },
       layer: { cut: ['s', 'b', 'c'], f: 'The wide shot and the close-up, layered' },
-      color: { s: ['Mall glam', [['It’s all soft focus, big hair and a fan just off camera.']]], f: ['Backdrops', 'Gray and orange'] },
+      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan just off camera' },
       type: { cut: ['s'], f: 'The designer’s name in Archer, set very thin' },
       run: { s: ['In stores', [['The gradients print as well on a poster as they look on a phone.']]], f: ['Also ran', 'In email and on social'] } } },
   'loved-by-nordstrom': {
@@ -194,6 +194,7 @@ window.ZCD = {
     pages: {
       lived: { s: ['Lived in', [['We didn’t tidy up for the photographs.']]], f: ['The valet stand', 'From an antique shop'] },
       marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Warm marble on the counters, cool in the shower' },
+      morning: { f: 'Her vanity faces the east windows' },
       hers: { s: ['Her vanity', [['The globe sconces light the shiplap behind them.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
       his: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'His vanity, with an antique mirror' },
       house: { s: ['Two rooms over', [['The cabinets are a lighter version of the kitchen’s sage.']]], f: ['In both rooms', 'Shiplap and a wood ceiling'] } } },
@@ -208,9 +209,9 @@ window.ZCD = {
     note: ['Texas Hill Country', 'Interior design and installation'],
     pages: {
       wall: { s: ['The fireplace wall', [['The limestone runs floor to ceiling, with paintings all around it.']]], f: ['The Eisenhower', 'The small one on the right'] },
-      age: { cut: ['s'], put: { a: [0, 3, 0, 3], b: [3, 3, 0, 3], c: [6, 3, 0, 3], d: [9, 3, 0, 3] }, f: 'Limestone, 1950s pine, brass and cognac leather' },
+      age: { cut: ['s'], put: { a: [0, 6, 0, 1.5], b: [6, 6, 0, 1.5], c: [0, 6, 1.5, 1.5], d: [6, 6, 1.5, 1.5] }, f: 'Limestone, 1950s pine, brass and cognac leather' },
       shelf: { cut: ['s'], f: ['The records', 'Sturgill Simpson is out front, with some ZZ Top behind'] },
-      window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The chairs by the window, with a leather stool between them' },
+      window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The side table is a 1930s shoe salesman’s stool' },
       open: { s: ['The kitchen side', [['I designed the two rooms together.']]], f: ['In both rooms', 'Brass and leather'] } } },
   'fairview-bedroom': {
     front: { os: 'I designed the primary suite at The Fairview, from the bed to the copper tub.', violet: 'Every bedroom wall is the same color.', high: 'Wood beams run along the ridge.', texture: 'I picked the furniture for its texture.', bath: 'The tile is charcoal, floor to ceiling.' },
@@ -346,6 +347,8 @@ window.ZCD = {
     note: ['Personal project', 'Lettering and pattern'],
     pages: {
       set: { s: ['The patterns', [['Tight patterns look dark and open ones look light.']]], f: ['Some patterns', 'Reversed, white on black'] },
+      wood: { f: '“The fancy” as a print' },
+      bench: { f: '“Highball stepper” as a print' },
       fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: '“The fancy,” with stripes and polka dots inside the letters' },
       step: { s: ['“Highball stepper”', [['The patterns are blown up very large.']]], f: ['Ink', 'Runs edge to edge'] },
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: '“Jack white,” with calligraphy thin enough to pass for drawing' },
@@ -455,5 +458,5 @@ window.ZCD = {
       oak: { s: ['White oak', [['The island is the first thing you see from the entry.']]], f: ['Island top', 'One slab of marble, eight feet of counter'] },
       brass: { pic: { s: ['hill-country-kitchen/clock', [7, 5, 2, 1], .72, .3, .55] }, f: 'The pantry bolts, the range trim and a sconce' },
       mix: { s: ['Old and new', [['I mixed periods on purpose.']]], f: ['Pendants', 'Schoolhouse'] },
-      dining: { cut: ['s'], pic: { b: ['hill-country-kitchen/wide', [0, 12, 2, 1], .5, .72, 1] }, f: 'The dining end, with a dark stained table and leather chairs' } } },
+      dining: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The dining end, with a dark stained table and leather chairs' } } },
 };
