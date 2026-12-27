@@ -181,7 +181,7 @@ window.ZCD = {
     note: ['Jeffrey New York', 'Art direction and design'],
     pages: {
       leaf: { s: ['The leaves', [['Cropped this large, they make a small studio look bigger.']]], f: ['The set', 'A white studio'] },
-      swap: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'A dress, a color and a crop for each designer' },
+      swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'A dress, a color and a crop for each designer' },
       size: { s: ['Phone and desktop', [['The desktop homepage is the same layout with more room.']]], f: ['The wordmark', 'The only italic in the campaign'] } } },
   'hill-country-bath': {
     front: { os: 'I designed this primary bath and chose the fixtures, art and furniture.', lived: 'The denim jacket belongs to the owners.', marble: 'There are three marbles in the room.', hers: 'Her vanity gets the morning sun.', house: 'It’s designed to go with the kitchen.' },
