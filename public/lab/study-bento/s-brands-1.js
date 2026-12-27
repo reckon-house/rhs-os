@@ -3,8 +3,13 @@ KX.study('capitan-boot-co', ({ cam, ph, on, flip, dom, src, loop, still }) => {
   /* the mark, made one way. it comes down on the card like a stamp */
   const mark = (m, a, c, bg, fg, o = {}) => dom(`<div class="cpt ${c}" style="--m:url(${src(m)});--k:${bg}"><i></i></div>`, { bg, fg, ...o, size(e, w, h) { const d = e.querySelector('.cpt'), W = Math.min(w * (o.z || .66), h * .74 * a); d.style.cssText = `--m:url(${src(m)});--k:${bg};width:${W}px;height:${W / a}px;left:${(w - W) / 2}px;top:${(h - W / a) / 2 - (o.t ? 8 : 0)}px`; },
     run(e) { const i = e.querySelector('.cpt'); let n = null; return { on() { if (still()) return; n = i.animate([{ transform: 'translateY(-34%)', opacity: 0, easing: 'cubic-bezier(.6,0,.3,1)' }, { transform: 'translateY(2.5%)', opacity: 1, offset: .5, easing: 'cubic-bezier(.2,.8,.3,1)' }, { transform: 'none', opacity: 1 }], { duration: 640, delay: 200, fill: 'backwards' }); }, off() { n && n.cancel(); } }; } });
-  const A = 395 / 247, WAYS = [['Stamped', 'st', '#E3D9BF', '#2A2A1A'], ['Embossed', 'em', '#A98F69', '#2A2115'], ['Stitched', 'sw', '#5A5945', '#EFEAD9'], ['Printed', 'pr', '#23231A', '#EFEAD9']];
-  const way = ([n, c, bg, fg], o) => mark('m-buff', A, c, bg, fg, { t: n, ...o });
+  /* the buffalo in leather, thread and ink, rendered in Blender. each one has a picture of the bare material too (its name with a 0), and the mark
+     is pressed or sewn into that. the print holds still */
+  const WAYS = [['Stamped', 'stamp', '#D9C49C', '#2A2A1A'], ['Embossed', 'emboss', '#8F5F35', '#FFF4E2'], ['Stitched', 'stitch', '#5A5945', '#F6F1E2'], ['Printed', 'print', '#23231A', '#EFEAD9']];
+  const way = ([t, n, bg, fg], o = {}) => { const P = (n === 'print' ? [n] : [`${n}0`, n]).map((x) => ph(x, .5, .5, o.z || 1));
+    return dom(P.map((p) => `<div class="cpw">${p.html()}</div>`).join(''), { bg, fg, t, ...o, size(e, w, h) { e.querySelectorAll('.cpw').forEach((x, i) => P[i].size(x, w, h)); },
+      run(e) { const X = [...e.querySelectorAll('.cpw')]; let a = null; return { on() { X.forEach((x) => { x.style.visibility = 'visible'; }); if (still() || !X[1]) return;
+        a = n === 'stitch' ? X[1].animate([{ clipPath: 'inset(0 76% 0 0)' }, { clipPath: 'inset(0 20% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 2000, delay: 250, fill: 'backwards', easing: 'cubic-bezier(.4,0,.3,1)' }) : X[1].animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, delay: 480, fill: 'backwards' }); }, off() { a && a.cancel(); X.forEach((x) => { x.style.visibility = ''; }); } }; } }); };
   /* the skull lockup, from a thumbnail to a banner */
   const SZ = [['Hangtag', .3], ['Label', .6], ['Banner', 1]];
   const sizes = (o) => dom(`<img class="cpt-s" src="${src('m-skull')}" alt="">`, { bg: '#5A5945', fg: '#EFEAD9', t: SZ[0][0], ...o, size(e, w, h) { const i = e.querySelector('.cpt-s'), W = Math.min(w * .86, h * 1.16); e._s = (k) => { const [n, z] = SZ[k % 3], f = e.querySelector('.sb-ft'); const v = W * z; i.style.width = v + 'px'; i.style.left = (w - v) / 2 + 'px'; i.style.top = (h - v * 596 / 1016) / 2 - (o && o.t === '' ? 0 : 8) + 'px'; if (f) f.textContent = n; }; e._s(e._k == null ? 0 : e._k); }, run: (e) => loop(1700, (i) => { e._k = still() ? 2 : i; e._s(e._k); }) });
@@ -21,12 +26,12 @@ KX.study('capitan-boot-co', ({ cam, ph, on, flip, dom, src, loop, still }) => {
     ],
     copy: [['', 'Capitan Boot Co. needed a brand', 'that could take a beating.'], ['stamp', 'I set the rule up front.', 'Every mark had to survive stamping, stitching and embossing, or it was out.'], ['type', 'What passed was a small set of marks, two typefaces', 'and a palette pulled from the desert.'], ['camp', 'The campaign puts them straight onto my photographs', 'of Big Bend.']],
     notes: [['Every color, typeface and mark was tested', 'the way it would be produced.'], ['The heavy sans has a second cut with rounded corners,', 'for softer surfaces.']],
-    scenes: { stamp: flip(WAYS.map((x) => way(x, { t: '' })), { ms: 1700, mv: 560, dir: 'down', ink: 'none' }), skull: cam('skull', [[.5, .5, 1, 1800], [.5, .48, 2]], { ink: 'w', sh: .35 }), type: mark('badge', 1212 / 544, 'cptp', '#EFEAD9', '#2A2A1A', { z: .86, ink: 'none' }), camp: flip([ph('river', .5, .4, 1), ph('frame', .5, .5, 1), ph('buff', .5, .45, 1)], { ms: 2100, dir: 'left', ink: 'none' }) },
-    face: { os: flip(WAYS.map((x) => way(x)), { ms: 1500, mv: 520, dir: ['down', 'left'] }), stamp: cam('buff', [[.52, .5, 1.9, 1700], [.5, .5, 1]]), skull: sizes(), type: ph('type', 0, .3, 1), camp: cam('frame', [[.5, .5, 1, 1700], [.5, .5, 1.3]]) },
+    scenes: { stamp: flip(WAYS.map((x) => way(x, { t: '', z: 1.3 })), { ms: 2900, mv: 560, dir: 'down', ink: 'none' }), skull: cam('skull', [[.5, .5, 1, 1800], [.5, .48, 2]], { ink: 'w', sh: .35 }), type: mark('badge', 1212 / 544, 'cptp', '#EFEAD9', '#2A2A1A', { z: .86, ink: 'none' }), camp: flip([ph('river', .5, .4, 1), ph('frame', .5, .5, 1), ph('buff', .5, .45, 1)], { ms: 2100, dir: 'left', ink: 'none' }) },
+    face: { os: flip(WAYS.map((x) => way(x)), { ms: 2900, mv: 520, dir: ['down', 'left'] }), stamp: cam('buff', [[.52, .5, 1.9, 1700], [.5, .5, 1]]), skull: sizes(), type: ph('type', 0, .3, 1), camp: cam('frame', [[.5, .5, 1, 1700], [.5, .5, 1.3]]) },
     tiles: { stamp: ['buff', .5, .5, 2], skull: ['sys', .5, .5, 1.5], type: ['type', 0, .3, 1.1], camp: ['river', .5, .75, 1] },
     pages: ({ at, say, fact, next, end, line, full }) => ({
       stamp: { main: 'a', cells: {
-        a: at([0, 6, 0, 2], way(WAYS[0], { z: .74 })), b: at([6, 6, 0, 1], way(WAYS[1])), c: at([6, 3, 1, 1], way(WAYS[2])), d: at([9, 3, 1, 1], way(WAYS[3], { z: .4 })), s: say([0, 12, 2, 1], ...line('stamp')),
+        a: at([0, 6, 0, 1.5], way(WAYS[0], { z: 1.1 })), b: at([6, 6, 0, 1.5], way(WAYS[1], { z: 1.1 })), c: at([0, 6, 1.5, 1.5], way(WAYS[2], { z: 1.1 })), d: at([6, 6, 1.5, 1.5], way(WAYS[3], { z: 1.1 })), s: say([0, 12, 2, 1], ...line('stamp')),
         f1: fact([0, 5, 3, 1], 'Stamps blur and embossing flattens,', 'and one solid shape survives both.'), f2: fact([5, 4, 3, 1], 'Scuff the boot', 'and you can still read the brand.'), next: next([9, 3, 3, 1], 'badge') } },
       badge: full('buff', 'The Capitan buffalo in cream over a photograph of mesas and desert brush', [[.5, .5, 2700]], 'skull'),
       skull: { main: 'a', cells: {

@@ -33,7 +33,7 @@ window.ZCD = {
       ['For the campaign I used my own photographs of Big Bend, from a family trip.', 0, 2, 'camp']],
     note: ['Western boots', 'Brand, art direction and photography'],
     pages: {
-      stamp: { s: ['The buffalo', [['It’s one solid shape, simple enough to press into leather.']]], f: ['The other marks', 'A diamond badge and a vintage badge'] },
+      stamp: { cut: ['s'], f: 'It’s one solid shape, simple enough to press into leather' },
       skull: { cut: ['s'], put: { a: [0, 12, 0, 2], b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The bull skull as a drawing, a hangtag and a banner' },
       type: { s: ['The type', [['The name is in Oldman, a rough serif, and the labels are in Northwest, a heavy sans.']]], f: ['Palette', 'Cream, tan, olive and dark olive'] },
       camp: { cut: ['s'], pic: { b: ['capitan-boot-co/diamond', [0, 12, 2, 1], .5, .475, 1] }, f: 'The marks on my photographs of the desert' } } },
@@ -92,7 +92,7 @@ window.ZCD = {
     note: ['Sally Beauty', 'Creative direction'],
     pages: {
       cast: { s: ['The cast', [['“Colored hair makes you feel young, makes you look young.”'], ['Baddie Winkle, who was 92', 1]]], f: ['The CEO', 'Wore a suit to show that colored hair can be professional'] },
-      pair: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Six of the cast, with their shades' },
+      pair: { cut: ['s'], f: 'The cast, with their shades' },
       swatch: { s: ['Oversized swatches', [['We made them large enough to see the color.']]], f: ['The campaign logo', 'Set on a swatch'] },
       grid: { s: ['Phone to store', [['The social pages, the emails and the in⁠-⁠store signs share one design.']]], f: ['Campaign colors', 'Hot pink and cyan, with black'] } } },
   'cosmo-prof': {
@@ -107,7 +107,7 @@ window.ZCD = {
     note: ['Professional beauty', 'Art direction, brand and website'],
     pages: {
       photo: { s: ['The photography', [['I directed the shoot, with high contrast light and hard shadows.']]], f: ['Backgrounds', 'White and pink'] },
-      frame: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'Thumbnails and a full-width photo' },
+      frame: { cut: ['s'], f: 'The product photos on a background of cream swatches' },
       home: { s: ['The homepage', [['What a stylist usually buys comes right after the launch.']]], f: ['Header', 'Cut back to give the pictures more room'] },
       pros: { cut: ['s'], f: 'For The Pros, with the products one tab away' },
       phone: { s: ['On the phone', [['Launch photos are cropped tall to fill the screen.']]], f: ['The catalog', 'One column'] } } },
@@ -240,7 +240,7 @@ window.ZCD = {
       chairs: { s: ['Four chairs', [['The velvet is charcoal, and it picks up the firelight.']]], f: ['Ceiling beams', 'Painted the same charcoal'] },
       fire: { cut: ['s'], f: 'The oak mantel, with a round mirror over it' },
       four: { s: ['Four materials', [['The brass is rubbed by hand to take off the shine.']]], f: ['Behind the chairs', 'One black abstract painting'] },
-      corner: { cut: ['s'], put: { a: [0, 12, 0, 2], b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The corner behind the chairs' } } },
+      corner: { cut: ['s'], f: 'The bar cabinet, the abstract and the pampas grass' } } },
   'fairview-entry': {
     label: { before: 'Secondhand' },
     front: { os: 'I designed the entry at The Fairview around its front doors.', doors: 'The doors are French ironwork.', light: 'The sun reaches right across the floor.', before: 'These are the pieces I found.', bench: 'You can sit here and take your boots off.' },
@@ -267,7 +267,7 @@ window.ZCD = {
     note: ['Built in 1968', 'Interior and exterior design'],
     pages: {
       trees: { s: ['The view', [['I kept the furniture plain so it doesn’t compete with the trees.']]], f: ['The new space', 'Mostly from reworking the deck'] },
-      frame: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'The A-frame, with a sputnik chandelier' },
+      frame: { cut: ['s'], f: 'The A-frame, with a sputnik chandelier' },
       mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['A Malm fireplace stands next to a mid-century dining set.']]], f: ['Walnut', 'The dining set, the coffee table and the ladder shelf'] },
       ext: { cut: ['s'], f: 'The deck and the front of the house' },
       kit: { s: ['The kitchen', [['The cabinets are Shaker, with subway tile.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
@@ -336,7 +336,7 @@ window.ZCD = {
       park: { s: ['Big Bend', [['It’s one of the least visited national parks in the country.']]], f: ['Mountains', 'The Chisos'] },
       canyon: { cut: ['s'], f: 'Santa Elena Canyon' },
       plants: { s: ['Up close', [['I shot the trip on a Fuji X-T30.']]], f: ['Lens', '35mm'] },
-      used: { cut: ['s'], put: { a: [0, 6, 0, 3], b: [6, 6, 0, 3] }, f: 'Before and after the logo went on' } } },
+      used: { cut: ['s'], f: 'The Capitan Boot Co. campaign' } } },
   'black-white-type': {
     front: { os: 'I made three prints from six repeating patterns, in black ink on white paper.', set: 'Each pattern repeats in any direction.', fancy: 'The lettering runs off the edge of the sheet.', step: 'The letters are stacked.', jack: 'It’s thin calligraphy and heavy letters.', scale: 'The patterns change size from print to print.' },
     os: [

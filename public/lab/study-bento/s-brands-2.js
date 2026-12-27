@@ -51,14 +51,29 @@ KX.study('amber-shockey-co', ({ cam, ph, on, flip, wall, dom, src, loop, still, 
 });
 
 /* You By Sally. The point: it began with people. Each shade is somebody, so a block of color opens to the person who wears it. */
-KX.study('you-by-sally', ({ cam, ph, pair: duo, tall, flip, wall, sw, set, dom, loop, still }) => {
-  const S = [['Iroiro Green', '#1F7A3D'], ['ion Brights Sky Blue', '#3377C4'], ['Iroiro Deep Blue', '#1722B5'], ['ion Brights Wintergreen', '#5FA07F'], ['ion Brights Radiant Orchid', '#A7448F'], ['Iroiro Neon Blue', '#2C88B8'], ['ion Brights Lavender', '#5560C4'], ['ion Brights Flamingo', '#CC2C58']], CR = [[.5, .42], [.42, .38], [.52, .34], [.48, .38], [.55, .36], [.5, .42], [.58, .32], [.5, .45]];
-  const who = (i, z = 1, o) => (i ? ph(`c${i + 1}`, ...CR[i], z, o) : ph('face', .53, .5, z, o)), pair = (ids, o = {}) => sw(ids.map((i) => ({ c: S[i][1], n: S[i][0], p: who(i, 1, { w: 1 }) })), { tint: 1, big: 3.6, ms: 1500, ...o });
-  /* the chips on the back of the box, then one of them at the size the campaign used */
-  const chips = (o = {}) => dom(S.map(([n, c]) => `<div class="ybs" style="background:${c}"></div>`).join('') + `<div class="ybs-t"></div>`, { bg: '#F4F1EC', fg: '#141414', ...o,
-    size(e, w, h) { const X = [...e.querySelectorAll('.ybs')], t = e.querySelector('.ybs-t'), z = Math.min(w * .05, 22), g = z * .8, W = 8 * z + 7 * g; e._s = (k) => { const a = k % 4 ? (k - (k >> 2) - 1) % 8 : -1; X.forEach((x, i) => { const up = i === a; if (up) X.forEach((y) => { y.style.zIndex = y === x ? 3 : 1; }); x.style.left = (up ? 0 : (w - W) / 2 + i * (z + g)) + 'px'; x.style.top = (up ? 0 : (h - z) / 2) + 'px'; x.style.width = (up ? w : z) + 'px'; x.style.height = (up ? h : z) + 'px'; }); t.classList.toggle('on', a >= 0); if (a >= 0) t.textContent = S[a][0]; }; e._s(e._k == null ? o.at || 0 : e._k); }, run: (e) => loop(o.ms || 1300, (i) => { e._k = still() ? 1 : i + (o.at || 0); e._s(e._k); }) });
-  /* two of the bio pages on phones, whole */
-  const bios = (b, o = {}) => set([[cam('bio1', [[.5, 0, 1, 1700], [.5, 1, 1, 1500]]), { cx: .27, cy: .5, ar: .43, ph: 1, ...b }], [cam('bio2', [[.5, 1, 1, 1500], [.5, 0, 1, 1700]]), { cx: .73, cy: .5, ar: .43, ph: 1, ...b }]], { bg: '#F7C9DC', ...o });
+KX.study('you-by-sally', ({ cam, ph, pair: duo, tall, flip, wall, set, dom, src, loop, still, EZ }) => {
+  const CR = [[.5, .42], [.42, .38], [.52, .34], [.48, .38], [.55, .36], [.5, .42], [.58, .32], [.5, .45]], who = (i, z = 1, o) => (i ? ph(`c${i + 1}`, ...CR[i], z, o) : ph('face', .53, .5, z, o));
+  /* the cast in the order of the pictures: name, shade, the pale color of their page, what they said */
+  const S = [
+    ['Heather Chelan', 'Iroiro Green', '#E0FFEC', 'I use color to express myself and stay as true to myself as possible.'],
+    ['Marquese Scott', 'ion Brights Sky Blue', '#DBECFF', 'It definitely feels different when you have a lot of colors and everyone’s looking at you.'],
+    ['Grace Kelly', 'Iroiro Deep Blue', '#DFE4FF', 'I think that expressing yourself through colors and fashion lets the world see a little more of who you are.'],
+    ['Glecy', 'ion Brights Wintergreen', '#EDFFF3', 'Color made me just a little more fun and relatable. My color just feels more me.'],
+    ['Christian Brickman', 'ion Brights Radiant Orchid', '#FFDDEE', 'It’s empowering in a way and it just allows you to be yourself.'],
+    ['Charity Grace', 'Iroiro Neon Blue', '#D9F2F4', 'Color is a beautiful way to express yourself and let your personalities shine through.'],
+    ['Baddie Winkle', 'ion Brights Lavender', '#F1E6F8', 'Whatever you want to do, you can do if you want to.'],
+    ['Brian Terada', 'ion Brights Flamingo', '#FFE4EC', 'Having colored hair says to the world that I am open, I am expressive.']];
+  /* the campaign's paint swatch, whole. each new shade is brushed over the last one, which has the same shape. rows: which shades take turns in
+     each row. say: the person's words and name change with the shade */
+  const paint = (rows, o = {}) => dom(`<div class="ybm-bg"></div>${rows.map((r) => `<div class="ybm">${r.map((i) => `<i><img src="${src(`s${i + 1}`)}" alt=""><b>${S[i][1]}</b></i>`).join('')}</div>`).join('')}${o.say ? '<div class="ybm-t"></div>' : ''}`, { bg: '#fff', fg: '#141414', ...o,
+    size(e, w, h) { const X = [...e.querySelectorAll('.ybm')], n = X.length, A = 1700 / 591, H = Math.min(w * .92 / A, h * (o.say ? .5 : .9) / n), W = H * A, top = o.say ? (h - H) * .3 : 0, gap = (h - n * H) / (n + 1);
+      X.forEach((x, i) => { x.style.cssText = `left:${(w - W) / 2}px;top:${o.say ? top : gap + i * (H + gap)}px;width:${W}px;height:${H}px;font-size:${H * .125}px`; });
+      if (!e._at) { e._at = rows.map(() => 0); e._w = (i) => { const t = e.querySelector('.ybm-t'); if (t) t.innerHTML = `“${S[i][3]}”<em>${S[i][0]}</em>`; e.querySelector('.ybm-bg').style.background = o.bg || S[i][2]; }; X.forEach((x) => [...x.children].forEach((y, j) => { y.style.visibility = j ? 'hidden' : 'visible'; })); e._w(rows[0][0]); } },
+    run: (e) => loop(o.ms || 2600, (i) => { if (!i || still()) return; const X = [...e.querySelectorAll('.ybm')], r = (i - 1) % rows.length, Y = [...X[r].children], A = Y[e._at[r]], Z = Y[e._at[r] = (e._at[r] + 1) % Y.length], t = e.querySelector('.ybm-t');
+      Y.forEach((y) => { y.style.zIndex = y === Z ? 2 : 1; if (y !== A && y !== Z) y.style.visibility = 'hidden'; }); Z.style.visibility = 'visible'; const a = Z.animate([{ clipPath: 'inset(-4% 100% -4% -2%)' }, { clipPath: 'inset(-4% -2% -4% -2%)' }], { duration: 1050, easing: EZ }); a.finished.then(() => { if (Y[e._at[r]] !== A) A.style.visibility = 'hidden'; }, () => 0);
+      e._w(rows[r][e._at[r]]); if (t) t.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 900 }); }) });
+  /* one phone, and everyone's page on it in turn */
+  const phone = (b, o = {}) => set([[flip([0, 5, 7, 6, 1, 2, 3, 4].map((i) => [`b${i + 1}`, .5, .5, 1]), { ms: 2100, dir: 'left' }), { cx: .5, cy: .5, ar: .43, ph: 1, ...b }]], { bg: '#F7C9DC', ...o });
   const ALL = [0, 1, 2, 3, 4, 5, 6, 7];
   return {
     name: 'You By Sally', sub: 'Creative direction, national campaign', black: '#141414', dot: '#00B8D4', front: 'c', wipe: ['left', 'up'],
@@ -73,8 +88,8 @@ KX.study('you-by-sally', ({ cam, ph, pair: duo, tall, flip, wall, sw, set, dom, 
     ],
     copy: [['', 'Hair color usually sells from a shelf under fluorescent lights.', 'The brief was to make it something you’d be excited about.'], ['cast', 'The campaign started with a 15-second TikTok by Heather Chelan,', 'who had been turned down for jobs over the color of her hair.'], ['swatch', 'We paired everyone in the cast with a shade,', 'and their portraits set the look for the whole campaign.'], ['grid', 'The same portraits and swatches ran', 'online and in stores.']],
     notes: [['My team handled print, digital, social', 'and the in-store signs.'], ['The campaign colors are hot pink and cyan,', 'grounded with black.']],
-    scenes: { cast: wall(ALL.map((i) => who(i)), { cols: 2, rows: 3, gap: 0, ms: 1300, ink: 'none' }), pair: pair([5, 6, 7, 0, 2], { ax: 'y', big: 9, ink: 'none' }), swatch: cam('bios', [[.25, .27, 2, 1700], [.75, .53, 2, 1700], [.25, .77, 2, 1700]], { ink: 'none' }), grid: duo('case', bios({ h: .84 }), { ink: 'none' }) },
-    face: { os: cam('mosaic', [[.5, .5, 1.05, 1700], [.5, .4, 1.9]]), cast: ph('bios', .25, .885, 2.1), pair: flip([ph('bios', .25, .385, 2.1), ph('bios', .75, .635, 2.1), ph('bios', .75, .885, 2.1)], { ms: 1500, dir: 'left' }), swatch: chips({ at: 1 }), grid: ph('scr', .5, .56, 1) },
+    scenes: { cast: wall(ALL.map((i) => who(i)), { cols: 2, rows: 3, gap: 0, ms: 1300, ink: 'none' }), pair: paint([[5, 0], [7, 3], [6, 4], [2, 1]], { ms: 1500, bg: '#fff', ink: 'none' }), swatch: cam('bios', [[.25, .27, 2, 1700], [.75, .53, 2, 1700], [.25, .77, 2, 1700]], { ink: 'none' }), grid: duo('case', phone({ h: .9 }), { ink: 'none' }) },
+    face: { os: cam('mosaic', [[.5, .5, 1.05, 1700], [.5, .4, 1.9]]), cast: ph('bios', .25, .885, 2.1), pair: flip([ph('bios', .25, .385, 2.1), ph('bios', .75, .635, 2.1), ph('bios', .75, .885, 2.1)], { ms: 1500, dir: 'left' }), swatch: paint([ALL], { ms: 1900 }), grid: ph('scr', .5, .56, 1) },
     tiles: { cast: ['c7', .6, .35, 1.1], pair: ['c6', .5, .42, 1.1], swatch: ['lock', .5, .5, 1.6], grid: ['case', .3, .55, 1.6] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       cast: { main: 'a', cells: {
@@ -82,14 +97,14 @@ KX.study('you-by-sally', ({ cam, ph, pair: duo, tall, flip, wall, sw, set, dom, 
         f1: fact([0, 5, 3, 1], 'The CEO colored his hair blue and orchid and wore a suit', 'to show that colored hair can be professional.'), f2: fact([5, 4, 3, 1], 'The cast is the focus', 'of every layout.'), next: next([9, 3, 3, 1], 'mosaic') } },
       mosaic: full('mosaic', 'A wall of people with colored hair around the You By Sally paint swatch', [[.5, .5, 2700]], 'pair'),
       pair: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], pair([0, 5, 6, 7, 2, 4], { big: 13 })), s: say([0, 7, 2, 1], 'One shade each', 'Each swatch has the name', 'of the shade on it.'), b: at([7, 5, 2, 1], ['bios', .25, .39, 2.75]),
+        a: at([0, 12, 0, 3], paint([ALL], { say: 1, ms: 3400 })), s: say([0, 7, 2, 1], 'One shade each', 'Each swatch has the name', 'of the shade on it.'),
         f1: fact([0, 5, 3, 1], 'The shades are all Iroiro', 'and ion Brights.'), f2: fact([5, 4, 3, 1], 'Most of the wardrobe picks up the hair color,', 'like the blue leather jacket.'), next: next([9, 3, 3, 1], 'swatch') } },
       swatch: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], flip([ph('bios', .25, .385, 1.7), ph('bios', .75, .645, 1.7), ph('lock', .5, .5, 1)], { ms: 1900, dir: ['left', 'up'] })), b: at([7, 5, 2, 1], chips({ at: 1 })), s: say([0, 7, 2, 1], 'Oversized swatches', 'The samples on the back of a hair color box are too small to choose from.', 'We made ours large.', ['#00A9C6', '#04222A']),
+        a: at([0, 12, 0, 2], flip(['k-grace', 'k-heather', 'k-charity'], { ms: 2200, dir: ['left', 'up'] })), b: at([7, 5, 2, 1], ['lock', .5, .5, 1]), s: say([0, 7, 2, 1], 'Oversized swatches', 'The samples on the back of a hair color box are too small to choose from.', 'We made ours large.', ['#00A9C6', '#04222A']),
         f1: fact([0, 5, 3, 1], 'The colors stay in the same order', 'at every size.'), f2: fact([5, 4, 3, 1], 'The campaign logo', 'is a swatch too.'), next: next([9, 3, 3, 1], 'case') } },
       case: full('case', 'You By Sally posters in a display case on an old stone wall', [[.34, .5, 2300], [.72, .5, 2300]], 'grid'),
       grid: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], bios({ w: .43 })), b: at([7, 5, 2, 1], tall('scr', [.04, .5, .97], {})), s: say([7, 5, 0, 2], 'Phone to store', 'Everyone in the cast got their own bio experience', 'where you could shop the exact colors they wore.'),
+        a: at([0, 7, 0, 3], phone({ h: .9 })), b: at([7, 5, 2, 1], tall('scr', [.04, .5, .97], {})), s: say([7, 5, 0, 2], 'Phone to store', 'Everyone in the cast got their own bio experience', 'where you could shop the exact colors they wore.'),
         f1: fact([0, 4, 3, 1], 'You By Sally won the Shorty Award', 'for beauty.'), f2: fact([4, 4, 3, 1], 'The email and the in-store signs', 'used the same design.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { cast: ['#D3185A'], mosaic: ['#D3185A'], pair: ['#2C88B8', '#04202E', '#1722B5'], swatch: ['#00A9C6', '#04222A', '#D3185A'], case: ['#C9A878', '#2A1C08', '#D3185A'], grid: ['#F7C9DC', '#3A0A20', '#D3185A'] },
@@ -99,15 +114,11 @@ KX.study('you-by-sally', ({ cam, ph, pair: duo, tall, flip, wall, sw, set, dom, 
 });
 
 /* Cosmo Prof. The point: photography went first. Every picture has to work as a thumbnail, then edge to edge, so the pictures do both. */
-KX.study('cosmo-prof', ({ num, cam, ph, on, tall, flip, wall, set, dom, src, ar, loop, still, EZ }) => {
+KX.study('cosmo-prof', ({ num, cam, ph, tall, flip, wall, set }) => {
   const P = [['i-stroke', .42, .55], ['i-boxes', .5, .5], ['i-jar', .48, .52], ['i-tubes', .5, .5]];
-  /* a thumbnail lands on the last picture, then opens to the edges. it is a window on the full picture, so nothing is scaled */
-  const grow = (o = {}) => dom(P.map(([n], i) => `<div class="cpf" style="opacity:${i ? 0 : 1}"><div class="kx-mv"><img src="${src(n)}" alt=""></div></div>`).join(''), { bg: '#F4D9DC', ...o,
-    size(e, w, h) { e.querySelectorAll('.cpf').forEach((x, i) => { const p = ph(P[i][0], P[i][1], P[i][2], 1, { flat: 1 }); p.size(x, w, h); }); },
-    run(e) { const X = [...e.querySelectorAll('.cpf')]; let at = 0; return loop(o.ms || 2500, (i) => { if (!i || still()) return; const A = X[at], Z = X[at = (at + 1) % X.length], s = o.s || .34; X.forEach((x) => { x.style.zIndex = x === Z ? 3 : x === A ? 2 : 1; x.style.opacity = x === Z || x === A ? 1 : 0; }); const c = (y) => `inset(${50 * (1 - s) + y}% ${50 * (1 - s)}% ${50 * (1 - s) - y}% round 14px)`; Z.animate([{ clipPath: c(70), easing: 'cubic-bezier(.2,.8,.2,1)' }, { clipPath: c(0), offset: .26, easing: 'linear' }, { clipPath: c(0), offset: .56, easing: EZ }, { clipPath: 'inset(0% 0% 0% round 0px)' }], { duration: 1750 }); }); } });
   return {
     name: 'Cosmo Prof', sub: 'Creative direction, ecommerce', black: '#0E0E0E', dot: '#F0C2C9', front: 'e', wipe: ['up', 'left'],
-    names: { photo: 'Photography first', quad: 'The new pictures', frame: 'Small and large', home: 'The homepage', pros: 'For The Pros', phone: 'On the phone' }, short: { photo: 'Photography', frame: 'The frame', pros: 'The video', phone: 'The phone' }, host: { quad: 'photo' },
+    names: { photo: 'Photography first', quad: 'The new pictures', dollop: 'The background', frame: 'Small and large', home: 'The homepage', pros: 'For The Pros', phone: 'On the phone' }, short: { photo: 'Photography', frame: 'The frame', pros: 'The video', phone: 'The phone' }, host: { quad: 'photo', dollop: 'frame' },
     open: { word: 'Cosmo', pic: ph('i-boxes', .5, .5, 1, { flat: 1 }), bg: '#EBBAC3', wc: '#0A0A0A', ink: 'none' },
     story: [
       ['os', 'Cosmo Prof', 'I led the rebrand and a new website for Cosmo Prof, where working stylists shop.', 'Engagement rose 12% after launch.', ''],
@@ -119,16 +130,17 @@ KX.study('cosmo-prof', ({ num, cam, ph, on, tall, flip, wall, set, dom, src, ar,
     ],
     copy: [['', 'Cosmo Prof’s site did its job', 'and looked dated next to the stylists using it.'], ['photo', 'I led the redesign from the photography up,', 'because no layout was going to save the old pictures.'], ['home', 'We shot a new library, made the homepage personal to each stylist', 'and made the videos shoppable.'], ['frame', 'Promotions, brand campaigns and education all run on one set of templates.', 'A launch no longer starts with a blank page.']],
     notes: [['I directed the photography, the brand and the templates,', 'with an in⁠-⁠house team from first shoot to launch.'], ['The new site also had to stay as fast', 'as the one it replaced.']],
-    scenes: { photo: flip([ph('i-stroke', .42, .55, 1), ph('i-tubes', .5, .5, 1), ph('i-jar', .48, .52, 1)], { ms: 1500, dir: ['left', 'up'], ink: 'none' }), frame: grow({ ink: 'none' }), home: cam('home-r', [[.5, .2, 1, 1800], [.5, .9, 1]], { ink: 'none' }), pros: ph('pros-r', .5, .42, 1, { ink: 'none' }), phone: set([['mobs-r', { cx: .5, y: .09, w: .36, ar: .43, ph: 1 }]], { bg: '#F4D9DC', ink: 'none' }) },
-    face: { os: flip([ph('home2-r', .5, .42, 1), ph('d-brush', .5, .5, 1), ph('d-jar', .5, .5, 1), ph('d-stroke', .5, .5, 1), ph('d-tubes', .5, .5, 1)], { ms: 1400, dir: 'left' }), photo: ph('quad', .5, .3, 1), frame: wall(P.map((x) => x), { cols: 2, rows: 2, gap: 5, ms: 9e5, pad: 0 }), home: ph('home2-r', .5, .42, 1), pros: ph('d-brush', .5, .5, 1), phone: tall('mobs-r', [.02, .5, .95]) },
+    scenes: { photo: flip(['d-stroke', 'i-tubes', 'd-jar', 'i-stroke'], { ms: 1700, dir: ['left', 'up'], ink: 'none' }), frame: flip(['d-tubes', 'i-brush', 'd-boxes', 'i-jar', 'd-brush'], { ms: 1700, dir: ['up', 'left'], ink: 'none' }), home: cam('home-r', [[.5, .2, 1, 1800], [.5, .9, 1]], { ink: 'none' }), pros: ph('pros-r', .5, .42, 1, { ink: 'none' }), phone: set([['mobs-r', { cx: .5, y: .09, w: .36, ar: .43, ph: 1 }]], { bg: '#F4D9DC', ink: 'none' }) },
+    face: { os: flip([ph('home2-r', .5, .42, 1), ph('d-brush', .5, .5, 1), ph('d-jar', .5, .5, 1), ph('d-stroke', .5, .5, 1), ph('d-tubes', .5, .5, 1)], { ms: 1400, dir: 'left' }), photo: ph('dollop', .5, .5, 1), frame: wall(P.map((x) => x), { cols: 2, rows: 2, gap: 5, ms: 9e5, pad: 0 }), home: ph('home2-r', .5, .42, 1), pros: ph('d-brush', .5, .5, 1), phone: tall('mobs-r', [.02, .5, .95]) },
     tiles: { photo: ['i-stroke', .35, .55, 1.3], frame: ['i-brush', .5, .75, 1.5], home: ['home-r', .3, .1, 1.15], pros: ['pros-r', .72, .2, 1.5], phone: ['mobs-r', .5, .3, 1.1] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       photo: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['i-stroke', .5, .56, 1]), b: at([7, 5, 2, 1], ['i-jar', .5, .5, 1]), s: say([0, 7, 2, 1], ...line('photo')),
         f1: fact([0, 5, 3, 1], 'I set the standard for a Cosmo Prof picture,', 'with stronger light and real shadows.'), f2: fact([5, 4, 3, 1], 'Every photo goes into one library,', 'and every template pulls from it.'), next: next([9, 3, 3, 1], 'quad') } },
-      quad: full('quad', 'Four Cosmo Prof product photographs: a brush of hair color, two tubes, boxes of Shinefinity and three brushes', [[.5, .5, 2700]], 'frame'),
+      quad: full('quad', 'Four Cosmo Prof product photographs: a brush of hair color, two tubes, boxes of Shinefinity and three brushes', [[.5, .5, 2700]], 'dollop'),
+      dollop: full('dollop', 'Swatches of cream in peach, lilac, white and pale blue on a pink background', [[.45, .5, 2700]], 'frame'),
       frame: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], grow()), b: at([7, 5, 2, 1], wall(['d-stroke', 'd-jar', 'd-tubes', 'd-boxes'], { cols: 3, rows: 1, gap: 5, ms: 1700 })), s: say([0, 7, 2, 1], ...line('frame'), ['#F0C2C9', '#2A0D13']),
+        a: at([0, 12, 0, 3], flip(['d-brush', 'd-stroke', 'd-jar', 'd-tubes', 'd-boxes'], { ms: 1900, dir: ['left', 'up'] })), s: say([0, 7, 2, 1], ...line('frame'), ['#F0C2C9', '#2A0D13']),
         f1: fact([0, 5, 3, 1], 'A promotion, a brand campaign or a how-to page', 'drops into the same slots.'), f2: fact([5, 4, 3, 1], 'The design sits back', 'and the product brings the color.'), next: next([9, 3, 3, 1], 'home') } },
       home: { main: 'a', cells: {
         a: at([0, 12, 0, 2], cam('home-r', [[.5, .2, 1, 2100], [.5, .9, 1, 1600]])), s: say([7, 5, 2, 1], ...line('home')), b: at([0, 7, 2, 1], ['home2-r', .5, .4, 1]),
@@ -140,7 +152,7 @@ KX.study('cosmo-prof', ({ num, cam, ph, on, tall, flip, wall, set, dom, src, ar,
         a: at([0, 8, 0, 3], set([['mobs-r', { cx: .5, cy: .5, h: .9, ar: .43, ph: 1 }]], { bg: '#F4D9DC' })), b: at([8, 4, 2, 1], num(12, { suf: '%', pre: '+', bg: '#F0C2C9', fg: '#2A0D13', t: 'Engagement, after the redesign' })), s: say([8, 4, 0, 2], 'After the launch', 'Cosmo Prof came away with a new look, its own photo library', 'and one set of templates for everything it publishes.'),
         f1: fact([0, 4, 3, 1], 'The launch image crops to a tall frame', 'and keeps the product in it.'), f2: fact([4, 4, 3, 1], 'Stylists shop from behind the chair,', 'between clients.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { photo: ['#D88F5C', '#2C1506', '#A85B28'], quad: ['#E7B5BE', '#2A0D13', '#9C5763'], frame: ['#F0C2C9', '#2A0D13', '#9C5763'], home: ['#E9AFBB', '#2A0D13', '#9C5763'], pros: ['#0E0E0E'], phone: ['#F4D9DC', '#2A0D13', '#9C5763'] },
+    hues: { photo: ['#D88F5C', '#2C1506', '#A85B28'], quad: ['#E7B5BE', '#2A0D13', '#9C5763'], dollop: ['#F6C6D0', '#2A0D13', '#9C5763'], frame: ['#F0C2C9', '#2A0D13', '#9C5763'], home: ['#E9AFBB', '#2A0D13', '#9C5763'], pros: ['#0E0E0E'], phone: ['#F4D9DC', '#2A0D13', '#9C5763'] },
     keys: { photo: ['Photo Direction', 'Photography'], frame: ['Art Direction'], home: ['Ecommerce', 'Personalization'], pros: ['Ecommerce'], phone: ['Responsive Design'], quad: ['Photography'] },
     of: [[/phone|mobile|swipe|column/, 'phone'], [/video|pros/, 'pros'], [/homepage|logged|recommend|template|header/, 'home'], [/thumbnail|jost|neutral|frame/, 'frame'], [/photo|light|shadow|picture/, 'photo']],
   };

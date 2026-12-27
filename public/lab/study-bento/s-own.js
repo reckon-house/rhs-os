@@ -1,42 +1,47 @@
 /* West Texas. The point: a family trip, and the photographs carry it. Nearly every page is one picture. */
-KX.study('big-bend', ({ cam, ph, flip, wall, reel, set, dom }) => {
-  /* six horizons, one over another */
-  const HZ = [['peak', .42], ['dusk', .5], ['haze', .28], ['range', .42], ['mesa', .3], ['rise', .52]];
-  const horizons = (n) => dom(() => HZ.slice(0, n).map(([p]) => `<div class="kx-bx bb-h">${ph(p).html()}</div>`).join(''), { bg: '#9AA0A2', size(e, w, h) { const g = 5, z = (h - g * (n - 1)) / n; [...e.querySelectorAll('.bb-h')].forEach((x, i) => { x.style.cssText = `left:0;top:${i * (z + g)}px;width:${w}px;height:${z}px`; ph(HZ[i][0], .5, HZ[i][1], 1.05).size(x, w, z); x._w = w; }); }, run(e) { const X = [...e.querySelectorAll('.bb-h')]; return { on() { X.forEach((x, i) => x.animate([{ transform: `translateX(${i % 2 ? 100 : -100}%)` }, { transform: 'none' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1000, delay: i * 90, easing: 'cubic-bezier(.62,0,.12,1)', fill: 'backwards' })); }, off() {} }; } });
+KX.study('big-bend', ({ ph, flip }) => {
+  /* the Capitan campaign, whole: [picture, its shape] */
+  const ads = [['buff', 1700 / 1708], ['river', 1700 / 1787], ['skull', 1700 / 1704], ['diamond', 1700 / 1551], ['frame', 2595 / 2181]].map(([n, ar]) => ph(KXU(`capitan-boot-co/${n}`), .5, .5, 1, { ar }));
   return {
     name: 'West Texas', sub: 'Photography, used in the Capitan campaign', black: '#20211D', dot: '#C7A06A', front: 'a', wipe: ['left'],
-    names: { peak: 'The Chisos', park: 'Big Bend', canyon: 'Santa Elena Canyon', plants: 'Up close', store: 'Prada Marfa', used: 'Put to use', rise: 'Low sun' }, short: { canyon: 'The canyon', plants: 'Up close' }, host: { peak: 'park', store: 'used', rise: 'canyon' },
+    names: { peak: 'The Chisos', park: 'Big Bend', canyon: 'Santa Elena Canyon', plants: 'Up close', store: 'Prada Marfa', used: 'Put to use', rise: 'Low sun', woods: 'Fence line', grid: 'Down the road', road: 'On the road' }, short: { canyon: 'The canyon', plants: 'Up close' }, host: { peak: 'park', store: 'used', rise: 'canyon', woods: 'canyon', grid: 'used', road: 'used' },
     open: { word: 'Texas', pic: ph('peak', .5, .2, 1, { flat: 1 }), bg: '#C9D3D4', wc: '#F4EFE4', ink: 'k' },
     story: [
       ['os', 'West Texas', 'I took these photographs on a family trip through West Texas,', 'and a few of them ended up in a boot campaign.', ''],
       ['park', 'Big Bend', 'Big Bend is one of the least visited national parks in the country.', 'Most of these were taken inside it.', ['range', .3, .4]],
       ['canyon', 'Santa Elena Canyon', 'At Santa Elena Canyon the Rio Grande', 'runs right along the foot of the rock.', ['elena', .88, .3]],
       ['plants', 'Up close', 'Up close, the desert is mostly prickly pear and yucca,', 'and greener than people expect.', ['plants', .2, .85]],
-      ['used', 'Put to use', 'Capitan Boot Co. needed a desert behind its boots.', 'I already had one.', ['dusk', .3, .5]],
+      ['used', 'Put to use', 'Capitan Boot Co. needed a desert behind its boots.', 'I already had one.', ['mesa', .3, .4]],
     ],
     copy: [['', 'This was a family trip,', 'and the camera came along.'], ['park', 'We went through Big Bend and up to Marfa,', 'and I came home with a folder of horizons.'], ['used', 'Later I was designing the brand for Capitan Boot Co.,', 'and the campaign needed a desert.'], ['', 'The logo went straight', 'onto my own photographs.']],
     notes: [['Prada Marfa is in here too,', 'alone on the side of U.S. 90.'], ['The mesas and the river in the Capitan ads', 'are the ones in these photographs.']],
-    scenes: { park: cam('range', [[.3, .5, 1, 1900], [.8, .5, 1]], {}), canyon: ph('cliff', .5, .15, 1, {}), plants: ph('haze', .5, .8, 1.02, {}), used: ph('dusk', .5, .5, 1, {}) },
-    face: { os: horizons(4), park: flip([['mesa', .5, .3], ['haze', .5, .2], ['rise', .8, .4]], { ms: 1800, dir: 'left' }), canyon: ph('river', .7, .6, 1), plants: flip([['plants', .22, .78, 2.1], ['plants', .75, .22, 2.1], ['plants', .25, .25, 2.1], ['plants', .75, .8, 2.1]], { ms: 1500, dir: ['up', 'left'] }), used: ph(KXU('capitan-boot-co/buff'), .5, .5, 1, { ar: 1, t: ['Capitan Boot Co.', 'The campaign'], w: 1 }) },
-    tiles: { park: ['mesa', .3, .2, 1.3], canyon: ['cliff', .5, .4], plants: ['plants', .22, .8, 2], used: ['dusk', .3, .5, 1.6] }, quiet: false,
+    scenes: { park: ph('window', .5, .5, 1, {}), canyon: ph('canyon', .5, .4, 1, {}), plants: ph('range', .5, .5, 1, {}), used: ph('mesa', .5, .5, 1, { ink: 'w', sh: .35 }) },
+    face: { os: flip([['range', .5, .5], ['mesa', .5, .5], ['dusk', .5, .5]], { ms: 1800, dir: 'left' }), park: flip([['mesa', .5, .3], ['haze', .5, .2], ['rise', .8, .4]], { ms: 1800, dir: 'left' }), canyon: ph('river', .7, .6, 1), plants: flip([['plants', .22, .78, 2.1], ['plants', .75, .22, 2.1], ['plants', .25, .25, 2.1], ['plants', .75, .8, 2.1]], { ms: 1500, dir: ['up', 'left'] }), used: ph(KXU('capitan-boot-co/buff'), .5, .5, 1, { ar: 1, t: ['Capitan Boot Co.', 'The campaign'], w: 1 }) },
+    tiles: { park: ['mesa', .3, .2, 1.3], canyon: ['canyon', .7, .4], plants: ['plants', .22, .8, 2], used: ['dusk', .3, .5, 1.6] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       peak: full('peak', 'A sandstone peak in the Chisos Mountains over a field of green brush, with low clouds behind it', [[.55, .5, 3000]], 'park'),
       park: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], horizons(6)), s: say([0, 7, 2, 1], ...line('park')), b: at([7, 5, 2, 1], ['haze', .5, .2, 1.4]),
-        f1: fact([0, 5, 3, 1], 'Stacked up, the horizons', 'read as one long view.'), f2: fact([5, 4, 3, 1], 'They run from the Chisos Mountains', 'to the roadside near Marfa.'), next: next([9, 3, 3, 1], 'rise') } },
-      rise: full('rise', 'The sun on the shoulder of a mountain, with cactus and dry grass in the foreground', [[.7, .5, 3000]], 'canyon'),
+        a: at([0, 12, 0, 2], ['window', .5, .5, 1]), s: say([0, 7, 2, 1], ...line('park')), b: at([7, 5, 2, 1], ['haze', .5, .5, 1]),
+        f1: fact([0, 5, 3, 1], 'These are the Chisos,', 'the mountains in the middle of the park.'), f2: fact([5, 4, 3, 1], 'They run from the Chisos Mountains', 'to the roadside near Marfa.'), next: next([9, 3, 3, 1], 'rise') } },
+      rise: full('rise', 'The sun on the shoulder of a mountain, with cactus and dry grass in the foreground', [[.7, .5, 3000]], 'woods'),
+      woods: { main: 'a', cells: {
+        a: at([0, 12, 0, 3], ['woods', .5, .5, 1]), f1: fact([0, 9, 3, 1], 'Two photographs, one repeated behind the other', ''), next: next([9, 3, 3, 1], 'canyon') } },
       canyon: { main: 'a', cells: {
         a: at([0, 12, 0, 3], ['elena', .5, .47, 1]), s: say([7, 5, 2, 1], ...line('canyon'), ['#7F95A1', '#101A20']),
         f1: fact([0, 5, 3, 1], 'This bend in the river is in the Capitan ads,', 'with “Western Original” set over it.'), f2: fact([5, 4, 3, 1], 'The slope was in shade when we got there,', 'and the top of the rock was gold.'), next: next([9, 3, 3, 1], 'plants') } },
       plants: { main: 'a', cells: {
         a: at([0, 6, 0, 2], ['plants', .22, .78, 2]), b: at([6, 3, 0, 1], ['plants', .77, .2, 2]), c: at([9, 3, 0, 1], ['plants', .2, .22, 2]), d: at([6, 6, 1, 1], ['plants', .77, .82, 2]), s: say([0, 12, 2, 1], ...line('plants'), ['#3F4A2E', '#EEF0DE']),
         f1: fact([0, 5, 3, 1], 'Nearly all of it', 'has thorns.'), f2: fact([5, 4, 3, 1], 'The plants were shot in the same light as the hills,', 'and the two can run side by side.'), next: next([9, 3, 3, 1], 'store') } },
-      store: full('prada', 'Prada Marfa, a small white storefront alone beside U.S. 90 under a wide pale sky', [[.5, .5, 3000]], 'used'),
+      store: full('prada', 'Prada Marfa, a small white storefront alone beside U.S. 90 under a wide pale sky', [[.5, .5, 3000]], 'grid'),
+      grid: full('pgrid', 'A photograph of the empty highway laid over a grid of Prada Marfa, the same storefront repeated', [[.5, .5, 3000]], 'road'),
+      road: { main: 'a', cells: {
+        a: at([0, 7, 0, 3], ['road', .5, .5, 1]), b: at([7, 5, 0, 1.5], ['egrid', .5, .5, 1]), c: at([7, 5, 1.5, 1.5], ['pcrop', .72, .5, 1]),
+        f1: fact([0, 9, 3, 1], 'Collages of the highway and the river, and the store up close', ''), next: next([9, 3, 3, 1], 'used') } },
       used: { main: 'a', cells: {
-        a: at([0, 6, 0, 2], flip([['mesa', .5, .5], ['river', .5, .5]], { ms: 2600, dir: 'left', t: 'The photograph', w: 1 })), b: at([6, 6, 0, 2], flip([ph(KXU('capitan-boot-co/buff'), .5, .5, 1, { ar: 1 }), ph(KXU('capitan-boot-co/river'), .5, .5, 1, { ar: 1 })], { ms: 2600, dir: 'left', t: 'The campaign', w: 1 })), s: say([0, 12, 2, 1], 'Put to use', 'Capitan got its desert', 'without booking a shoot.'),
+        a: at([0, 12, 0, 3], flip(ads, { ms: 2400, dir: 'left' })), s: say([0, 12, 2, 1], 'Put to use', 'Capitan got its desert', 'without booking a shoot.'),
         f1: fact([0, 4, 3, 1], 'Big skies and low hills', 'leave room for a logo.'), f2: fact([4, 4, 3, 1], 'I designed the Capitan brand as well,', 'and it has its own study here.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { peak: ['#B98F4E', '#20180A', '#7A5A2A'], park: ['#9AA0A2', '#14181A', '#56707D'], rise: ['#C7A06A', '#221704', '#7D5C2C'], canyon: ['#7F95A1', '#101A20', '#3F5A68'], plants: ['#3F4A2E'], store: ['#D8D2C6', '#25221D', '#56707D'], used: ['#4D402C'] },
+    hues: { peak: ['#B98F4E', '#20180A', '#7A5A2A'], park: ['#9AA0A2', '#14181A', '#56707D'], rise: ['#C7A06A', '#221704', '#7D5C2C'], canyon: ['#7F95A1', '#101A20', '#3F5A68'], plants: ['#3F4A2E'], store: ['#D8D2C6', '#25221D', '#56707D'], woods: ['#6B6A52'], grid: ['#D8D2C6', '#25221D', '#56707D'], road: ['#8C9AA0', '#14181A', '#56707D'], used: ['#4D402C'] },
     keys: { park: ['Photography', 'Campaigns'], canyon: ['Photography'], plants: ['Photography'], used: ['Campaigns'] },
     of: [[/capitan|campaign|boot|folder/, 'used'], [/canyon|river/, 'canyon'], [/park|big bend|chisos/, 'park']],
   };
