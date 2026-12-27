@@ -23,7 +23,7 @@ KX.study('hill-country-kitchen', ({ cam, ph, sw, flip, num, on }) => {
       green: ph('bolt', .5, .5, 1, { ink: 'w', cap: 'The pantry wall' }),
       marble: ph('sink', .5, .5, 1, { cap: 'Behind the range' }),
       oak: ph('wide', .5, .62, 1, { ink: 'w', sh: .5, cap: '' }),
-      brass: ph('boltc', .5, .5, 1, { ink: 'w', cap: 'One lever locks top and bottom' }),
+      brass: ph('range', .5, .42, 1, { ink: 'w', cap: 'The same brass throughout' }),
       mix: ph('pantry', .5, .5, 1, { ink: 'w', cap: '' }),
     },
     face: {
@@ -31,7 +31,7 @@ KX.study('hill-country-kitchen', ({ cam, ph, sw, flip, num, on }) => {
       green: ph('clock', .5, .2, 1, { t: ['Matte', 'For soft shadows on the Shaker doors'], w: 1 }),
       marble: ph('vase', .45, .3, 1.1, { t: ['Calacatta', 'Gray and gold veining'], fg: '#111' }),
       oak: ph('main', .02, .85, 2.3, { t: 'The open end of the island', w: 1 }),
-      brass: cam('range', [[.12, .35, 2, 1400], [.62, .32, 2.2, 1400], [.12, .8, 2, 1400]], { t: ['Pulls and knobs', 'The same brass throughout'], w: 1 }),
+      brass: ph('boltc', .515, .5, 1, { t: ['Pantry bolts', 'One lever locks top and bottom'], w: 1 }),
       mix: flip([['corner', .5, .32, 1.3, { t: ['Shaker doors', 'Traditional American'], w: 1 }], ['sink', .92, .4, 1.6, { t: ['Steel windows', 'Contemporary'], w: 1 }], ['bolt', .5, .5, 1.7, { t: ['Pantry bolts', 'French'], w: 1 }]], { ms: 2000, dir: ['left'] }),
     },
     tiles: { green: ['bolt', .2, .3, 1.8], marble: ['marble', .5, .1, 1.2], oak: ['main', .55, .86, 2.6], brass: ['boltc', .51, .62, 1.9], mix: ['vase', .8, .3, 1.2], dining: ['chair', .7, .35, 1.2] }, quiet: false,
@@ -55,7 +55,7 @@ KX.study('hill-country-kitchen', ({ cam, ph, sw, flip, num, on }) => {
         s: say([0, 8, 2, 1], 'Old and new', 'The doors are American, the windows contemporary and the hardware French,', 'and four materials make them one room.'), d: at([8, 4, 2, 1], ['leg', .5, .5, 1]),
         f1: fact([0, 5, 3, 1], 'New construction can read flat,', 'and a mix of periods gives it some history.'), f2: fact([5, 4, 3, 1], 'The schoolhouse pendants and safari chairs', 'are there for the same reason.'), next: next([9, 3, 3, 1], 'dining') } },
       dining: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['dining', .5, .4, 1]), b: at([8, 4, 2, 1], ['dining', .4, .4, 1.1]), s: say([0, 8, 2, 1], 'The dining end', 'The dining end is for the hours after the meal,', 'close to the range and finished like a room of its own.', ['#2A211C', '#F2E7DA']),
+        a: at([0, 12, 0, 2], ['dining', .5, .4, 1]), b: at([4, 4, 2, 1], ['chair', .5, .3, 1]), c: at([8, 4, 2, 1], ['leg', .5, .68, 1]), s: say([0, 4, 2, 1], 'The dining end', 'The dining end is for the hours after the meal,', 'close to the range and finished like a room of its own.', ['#2A211C', '#F2E7DA']),
         f1: fact([0, 4, 3, 1], 'The oak and the leather are from the same palette,', 'a few shades darker.'), f2: fact([4, 4, 3, 1], 'The table is close enough to the range', 'to talk to whoever’s cooking.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { room: [GREEN], green: ['#4E5A39'], marble: ['#E3DBCF', '#2A2823', '#6F6655'], oak: ['#D9B27C', '#2A1B0A', '#8C5C22'], brass: ['#C99A45', '#1F1505', '#8A6114'], mix: ['#2F3A2C'], dining: ['#5A3D2B'] },

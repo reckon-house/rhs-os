@@ -33,10 +33,10 @@ window.ZCD = {
       ['For the campaign I used my own photographs of Big Bend, from a family trip.', 0, 2, 'camp']],
     note: ['Western boots', 'Brand, art direction and photography'],
     pages: {
-      stamp: { s: ['The buffalo', [['It’s one solid shape, simple enough to press into leather.']]], f: ['The other marks', 'A diamond badge and a vintage badge'] },
-      skull: { cut: ['s'], put: { a: [0, 12, 0, 2], b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The bull skull as a drawing, a hangtag and a banner' },
+      stamp: { cut: ['s'], f: 'It’s one solid shape, simple enough to press into leather' },
+      skull: { cut: ['s'], f: 'The bull skull on a photograph, and on the brand’s colors' },
       type: { s: ['The type', [['The name is in Oldman, a rough serif, and the labels are in Northwest, a heavy sans.']]], f: ['Palette', 'Cream, tan, olive and dark olive'] },
-      camp: { cut: ['s'], pic: { b: ['capitan-boot-co/diamond', [0, 12, 2, 1], .5, .475, 1] }, f: 'The marks on my photographs of the desert' } } },
+      camp: { cut: ['s'], f: 'The marks on my photographs of the desert' } } },
   'hill-country-oak': {
     front: { os: 'I designed the branding for Hill Country Oakworks, a Texas barrel maker.', ref: 'The oak tree is the main image.', parts: 'The look is made from three parts.', color: 'The colors come from the Texas landscape.', fit: 'The look holds up at any size.', type: 'The name is set very large.' },
     os: [
@@ -48,12 +48,13 @@ window.ZCD = {
     note: ['Whiskey barrels', 'Creative direction and design'],
     pages: {
       ref: { s: ['The poster', [['The main poster shows the land the barrels come from.']]], f: ['Texture', 'Worn, in print and on screen'] },
+      bill: { s: ['By the road', [['The name takes one half of the billboard and the oak takes the other.']]], f: 'The billboard in winter' },
       parts: { cut: ['s'], f: 'The colors, the oak and the type' },
-      color: { s: ['The colors', [['They’re warm and sun-washed, with no red, white and blue.']]], f: ['Paper', 'Cream'] },
-      fit: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'A phone lock screen and the billboard' },
+      color: { cut: ['s'], f: 'They’re warm and sun-washed, with no red, white and blue.' },
+      fit: { cut: ['s'], f: 'A phone lock screen' },
       type: { s: ['The type', [['The billboard, the poster and the shirt all use the same lettering.']]], f: ['On the shirt', 'The name and one line of type'] } } },
   'j-christianson': {
-    front: { os: 'I named and branded J. Christianson, a fashion and home goods label.', mark: 'The circles change color from piece to piece.', tree: 'One drawing was meant for every product.', land: 'Each circle can hold a landscape.', fit: 'The logo is simple enough to be a lit sign.' },
+    front: { os: 'I named and branded J. Christianson, a fashion and home goods label.', mark: 'The circles change color from piece to piece.', tree: 'One drawing was meant for every product.', land: 'The circles can hold a color or a landscape.', fit: 'The logo is simple enough to be a lit sign.' },
     os: [
       ['The brand started without a name.'],
       ['I called it J. Christianson and designed the full identity.'],
@@ -63,23 +64,23 @@ window.ZCD = {
     note: ['Fashion and home goods', 'Naming, logo and product graphics'],
     pages: {
       mark: { s: ['Four circles', [['They work as a logo, a pattern or a frame for a picture.']]], f: ['Wordmark', 'An engraved serif'] },
-      tree: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The tree over the stripes, and on a hangtag' },
-      land: { s: ['Four landscapes', [['Side by side, the four landscapes make the logo.']]], f: ['Shown as', 'Round signs'] },
+      tree: { cut: ['s'], f: 'The tree over the stripes, and on a hangtag' },
+      window: { s: ['Framed', [['The tree and the stripes work as a print without the logo.']]], f: 'The print, framed on the street' },
+      land: { cut: ['s'], f: 'Side by side, the four landscapes make the logo' },
       fit: { cut: ['s'], f: 'Mockups of the sign and the billboard' } } },
   'amber-shockey-co': {
-    front: { os: 'I designed three tableware collections for a startup.', set: 'You can start with one dish.', blue: 'The blue florals are peonies.', black: 'The black linework is the simplest of the three.', red: 'The red dragons are the most ornamental of the three.', mix: 'This is all three together.' },
+    front: { os: 'I designed three tableware collections for a startup.', set: 'All three can share a table.', blue: 'The blue florals are peonies.', black: 'The black linework is the simplest of the three.', red: 'The red dragons are the most ornamental of the three.' },
     os: [
       ['Amber Shockey & Co. is a tableware startup.'],
       ['I designed its first three collections, blue florals, black linework and red dragons.', 0, 1, 'blue'],
-      ['Any piece can go on a table with the others.', 0, 2, 'mix'],
-      ['I designed the patterns, the plates and the colors together.', 1, 0, 'set']],
+      ['Any piece can go on a table with the others.', 0, 0, 'set'],
+      ['I designed the patterns, the plates and the colors together.', 1, 2, 'red']],
     note: ['Tableware', 'Pattern, product and color'],
     pages: {
       set: { s: ['The collections', [['Each one has a main pattern, a second pattern and an accent.']]], f: ['Patterns', 'Peonies, halftone dots, dragons'] },
       blue: { cut: ['s'], f: 'Blue florals, with a geometric pattern at the center' },
       black: { s: ['Black linework', [['It’s plain enough to sit under a brighter plate.']]], f: ['Pattern', 'Grids and halftone dots, white on charcoal'] },
-      red: { cut: ['s'], put: { a: [0, 8, 0, 3], c: [8, 4, 1, 2] }, f: 'Red dragons, with floral filigree' },
-      mix: { s: ['On one table', [['Cream plates keep the blue and the red apart.']]], f: ['Colorways', 'Several in each collection'] } } },
+      red: { cut: ['s'], f: 'Red dragons, with floral filigree' } } },
   'you-by-sally': {
     front: { os: ['I led the in⁠-⁠house team on You By Sally, a national hair color campaign.', 'It drew 79.5 million views in its first week.'], cast: 'The casting covered a wide range.', pair: 'The shades are from Iroiro and ion Brights.', swatch: 'Every layout has a swatch of the shade.', grid: 'You could shop the exact shades each person wore.' },
     os: [
@@ -92,7 +93,7 @@ window.ZCD = {
     note: ['Sally Beauty', 'Creative direction'],
     pages: {
       cast: { s: ['The cast', [['“Colored hair makes you feel young, makes you look young.”'], ['Baddie Winkle, who was 92', 1]]], f: ['The CEO', 'Wore a suit to show that colored hair can be professional'] },
-      pair: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Six of the cast, with their shades' },
+      pair: { cut: ['s'], f: 'The cast, with their shades' },
       swatch: { s: ['Oversized swatches', [['We made them large enough to see the color.']]], f: ['The campaign logo', 'Set on a swatch'] },
       grid: { s: ['Phone to store', [['The social pages, the emails and the in⁠-⁠store signs share one design.']]], f: ['Campaign colors', 'Hot pink and cyan, with black'] } } },
   'cosmo-prof': {
@@ -107,7 +108,7 @@ window.ZCD = {
     note: ['Professional beauty', 'Art direction, brand and website'],
     pages: {
       photo: { s: ['The photography', [['I directed the shoot, with high contrast light and hard shadows.']]], f: ['Backgrounds', 'White and pink'] },
-      frame: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'Thumbnails and a full-width photo' },
+      frame: { cut: ['s'], f: 'The product photos on a background of cream swatches' },
       home: { s: ['The homepage', [['What a stylist usually buys comes right after the launch.']]], f: ['Header', 'Cut back to give the pictures more room'] },
       pros: { cut: ['s'], f: 'For The Pros, with the products one tab away' },
       phone: { s: ['On the phone', [['Launch photos are cropped tall to fill the screen.']]], f: ['The catalog', 'One column'] } } },
@@ -138,7 +139,7 @@ window.ZCD = {
     pages: {
       shoot: { s: ['The shoot', [['I planned the day as four setups with one model.']]], f: ['Wardrobe', 'Two looks'] },
       layer: { cut: ['s', 'b', 'c'], f: 'The wide shot and the close-up, layered' },
-      color: { s: ['Mall glam', [['It’s all soft focus, big hair and a fan just off camera.']]], f: ['Backdrops', 'Gray and orange'] },
+      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan just off camera' },
       type: { cut: ['s'], f: 'The designer’s name in Archer, set very thin' },
       run: { s: ['In stores', [['The gradients print as well on a poster as they look on a phone.']]], f: ['Also ran', 'In email and on social'] } } },
   'loved-by-nordstrom': {
@@ -152,7 +153,7 @@ window.ZCD = {
     note: ['Nordstrom', 'Creative direction and design'],
     pages: {
       heart: { s: ['The heart', [['People already knew what it meant.']]], f: ['Top of each tile', 'The label’s name'] },
-      tile: { cut: ['s'], put: { a: [0, 6, 0, 2], d: [6, 6, 0, 2], b: [0, 3, 2, 1], c: [3, 3, 2, 1], e: [6, 3, 2, 1] }, f: 'Tiles for FRAME, The Great, Helmut Lang, See by Chloé, TIBI and Rag & Bone' },
+      tile: { cut: ['s'], f: 'Tiles for FRAME, The Great, Helmut Lang, See by Chloé, TIBI and Rag & Bone' },
       tier: { s: ['Two tiers', [['“Loved” was the larger tile, reserved for one label at a time.']]], f: ['TIBI', 'A “Loved” tile for the fur coat'] },
       place: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The campaign page on a phone, and a wall of tiles' } } },
   'jeffrey-ecommerce': {
@@ -194,6 +195,7 @@ window.ZCD = {
     pages: {
       lived: { s: ['Lived in', [['We didn’t tidy up for the photographs.']]], f: ['The valet stand', 'From an antique shop'] },
       marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Warm marble on the counters, cool in the shower' },
+      morning: { f: 'Her vanity faces the east windows' },
       hers: { s: ['Her vanity', [['The globe sconces light the shiplap behind them.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
       his: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'His vanity, with an antique mirror' },
       house: { s: ['Two rooms over', [['The cabinets are a lighter version of the kitchen’s sage.']]], f: ['In both rooms', 'Shiplap and a wood ceiling'] } } },
@@ -208,9 +210,9 @@ window.ZCD = {
     note: ['Texas Hill Country', 'Interior design and installation'],
     pages: {
       wall: { s: ['The fireplace wall', [['The limestone runs floor to ceiling, with paintings all around it.']]], f: ['The Eisenhower', 'The small one on the right'] },
-      age: { cut: ['s'], put: { a: [0, 3, 0, 3], b: [3, 3, 0, 3], c: [6, 3, 0, 3], d: [9, 3, 0, 3] }, f: 'Limestone, 1950s pine, brass and cognac leather' },
+      age: { cut: ['s'], put: { a: [0, 6, 0, 1.5], b: [6, 6, 0, 1.5], c: [0, 6, 1.5, 1.5], d: [6, 6, 1.5, 1.5] }, f: 'Limestone, 1950s pine, brass and cognac leather' },
       shelf: { cut: ['s'], f: ['The records', 'Sturgill Simpson is out front, with some ZZ Top behind'] },
-      window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The chairs by the window, with a leather stool between them' },
+      window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The side table is a 1930s shoe salesman’s stool' },
       open: { s: ['The kitchen side', [['I designed the two rooms together.']]], f: ['In both rooms', 'Brass and leather'] } } },
   'fairview-bedroom': {
     front: { os: 'I designed the primary suite at The Fairview, from the bed to the copper tub.', violet: 'Every bedroom wall is the same color.', high: 'Wood beams run along the ridge.', texture: 'I picked the furniture for its texture.', bath: 'The tile is charcoal, floor to ceiling.' },
@@ -239,7 +241,7 @@ window.ZCD = {
       chairs: { s: ['Four chairs', [['The velvet is charcoal, and it picks up the firelight.']]], f: ['Ceiling beams', 'Painted the same charcoal'] },
       fire: { cut: ['s'], f: 'The oak mantel, with a round mirror over it' },
       four: { s: ['Four materials', [['The brass is rubbed by hand to take off the shine.']]], f: ['Behind the chairs', 'One black abstract painting'] },
-      corner: { cut: ['s'], put: { a: [0, 12, 0, 2], b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The corner behind the chairs' } } },
+      corner: { cut: ['s'], f: 'The bar cabinet, the abstract and the pampas grass' } } },
   'fairview-entry': {
     label: { before: 'Secondhand' },
     front: { os: 'I designed the entry at The Fairview around its front doors.', doors: 'The doors are French ironwork.', light: 'The sun reaches right across the floor.', before: 'These are the pieces I found.', bench: 'You can sit here and take your boots off.' },
@@ -266,7 +268,7 @@ window.ZCD = {
     note: ['Built in 1968', 'Interior and exterior design'],
     pages: {
       trees: { s: ['The view', [['I kept the furniture plain so it doesn’t compete with the trees.']]], f: ['The new space', 'Mostly from reworking the deck'] },
-      frame: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'The A-frame, with a sputnik chandelier' },
+      frame: { cut: ['s'], f: 'The A-frame, with a sputnik chandelier' },
       mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['A Malm fireplace stands next to a mid-century dining set.']]], f: ['Walnut', 'The dining set, the coffee table and the ladder shelf'] },
       ext: { cut: ['s'], f: 'The deck and the front of the house' },
       kit: { s: ['The kitchen', [['The cabinets are Shaker, with subway tile.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
@@ -297,19 +299,19 @@ window.ZCD = {
       phone: { s: ['On the phone', [['The same tiles are stacked for a smaller screen.']]], f: ['At the top', 'Still one large picture'] },
       prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Every product on white, from one eye level' } } },
   'nordstrom-framework': {
-    front: { os: ['I designed the framework that sorted Nordstrom’s stories into four sections.', 'Content engagement rose 22% over two years.'], pile: 'The homepage had no sections.', names: 'Each section got a name and an icon.', use: 'The sections run on the site and in email.', plan: 'The teams used the names in meetings before launch.' },
+    front: { os: ['I designed the framework that sorted Nordstrom’s stories into three sections.', 'Content engagement rose 22% over two years.'], pile: 'The homepage had no sections.', names: 'Each section got a name and an icon.', use: 'The sections run on the site and in email.', plan: 'The teams used the names in meetings before launch.' },
     os: [
       ['Nordstrom was publishing more stories than customers could follow.'],
       ['Three teams were filling one homepage.', 1, undefined, 'pile'],
-      ['I designed four named sections, modeled on a magazine, and pitched them to all three teams.', 0, 0, 'names'],
+      ['I designed three named sections, modeled on a magazine, and pitched them to all three teams.', 0, 0, 'names'],
       ['Some landing pages were built around a single section.', 1, 1, 'use'],
       ['Conversion rose 4%, and people stayed longer on the site and in the app.', 0, 2, 'plan']],
     note: ['Nordstrom', 'Strategy and design'],
     pages: {
       pile: { s: ['Before', [['New arrivals, brand launches and seasonal stories all ran at once.']]], f: ['Teams', 'Merchandising, marketing and editorial'] },
-      names: { cut: ['s'], put: { a: [0, 6, 0, 3], c: [6, 6, 1, 1], d: [6, 6, 2, 1] }, f: 'All four names, and three of the icons' },
-      use: { s: ['In use', [['Where to Wear starts with an event, and Wear to Where starts with an outfit.']]], f: ['Typeface', 'The same for all four'] },
-      plan: { cut: ['s'], put: { a: [0, 7, 0, 3], b: [7, 5, 0, 3] }, f: 'Each brief named the section the story would run in' } } },
+      names: { cut: ['s'], put: { a: [0, 6, 0, 3], c: [6, 6, 1, 1], d: [6, 6, 2, 1] }, f: 'The three names, each with its icon' },
+      use: { s: ['In use', [['What’s Now was for new arrivals, On Our List for seasonal picks, and Wear to Where for occasion dressing.']]], f: ['Typeface', 'The same for all three'] },
+      plan: { s: ['Two years on', [['Each brief named the section the story would run in.']]], f: ['On the phone', 'What’s Now, On Our List and Wear to Where'] } } },
   'nordstrom-beauty': {
     front: { os: 'I led the design of a beauty hub where Nordstrom customers could read, try on and buy.', hub: 'The hub is three story templates.', try: 'The shade changes on your face as you drag.', draw: 'You can buy without leaving the story.', num: 'Adds to bag rose 12% over a four-week test.' },
     os: [
@@ -321,7 +323,7 @@ window.ZCD = {
     note: ['Nordstrom', 'Design direction'],
     pages: {
       hub: { s: ['The templates', [['Merchandising swaps the product, and the price, description and picture update.']]], f: ['Stories', '“Lips That Pop” and “Get That Glow”'] },
-      try: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'Every shade you can try on is a lipstick Nordstrom sold' },
+      try: { cut: ['s'], f: 'Every shade you can try on is a lipstick Nordstrom sold' },
       draw: { s: ['The drawer', [['It has the reviews, the price, the sizes and add to bag.']]], f: ['Measured', 'Adds to bag for each story'] } } },
   'big-bend': {
     front: { os: 'I took these photographs on a family trip through West Texas.', park: 'Most of these are from the national park.', canyon: 'This is the Rio Grande.', plants: 'These are prickly pear and yucca.', used: 'This one became an ad.' },
@@ -335,7 +337,7 @@ window.ZCD = {
       park: { s: ['Big Bend', [['It’s one of the least visited national parks in the country.']]], f: ['Mountains', 'The Chisos'] },
       canyon: { cut: ['s'], f: 'Santa Elena Canyon' },
       plants: { s: ['Up close', [['I shot the trip on a Fuji X-T30.']]], f: ['Lens', '35mm'] },
-      used: { cut: ['s'], put: { a: [0, 6, 0, 3], b: [6, 6, 0, 3] }, f: 'Before and after the logo went on' } } },
+      used: { cut: ['s'], f: 'The Capitan Boot Co. campaign' } } },
   'black-white-type': {
     front: { os: 'I made three prints from six repeating patterns, in black ink on white paper.', set: 'Each pattern repeats in any direction.', fancy: 'The lettering runs off the edge of the sheet.', step: 'The letters are stacked.', jack: 'It’s thin calligraphy and heavy letters.', scale: 'The patterns change size from print to print.' },
     os: [
@@ -346,6 +348,8 @@ window.ZCD = {
     note: ['Personal project', 'Lettering and pattern'],
     pages: {
       set: { s: ['The patterns', [['Tight patterns look dark and open ones look light.']]], f: ['Some patterns', 'Reversed, white on black'] },
+      wood: { f: '“The fancy” as a print' },
+      bench: { f: '“Highball stepper” as a print' },
       fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: '“The fancy,” with stripes and polka dots inside the letters' },
       step: { s: ['“Highball stepper”', [['The patterns are blown up very large.']]], f: ['Ink', 'Runs edge to edge'] },
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: '“Jack white,” with calligraphy thin enough to pass for drawing' },
@@ -359,10 +363,10 @@ window.ZCD = {
       ['Some of it was shot on film and some was drawn by hand.', 1, 2, 'window']],
     note: ['Since 2008', 'Graphic design and photography'],
     pages: {
-      sleeve: { s: ['Album covers', [['They had to work on vinyl and as a thumbnail.']]], f: ['The ambient record', 'Landscapes in layers of fine line'] },
+      sleeve: { cut: ['s'], f: 'They had to work on vinyl and as a thumbnail' },
       poster: { cut: ['s'], f: 'Landscapes, and posters made from patterns' },
       window: { s: ['The window', [['It’s a photograph of lights, out of focus.']]], f: ['“Bokeh’s Fall”', 'Orange and pink on black'] },
-      logo: { cut: ['s'], put: { a: [0, 5, 0, 3], c: [5, 3, 0, 3] }, f: 'Spear Collective, Hey SD, J. Christianson, DJ MIA and Okina' } } },
+      logo: { cut: ['s'], f: 'Spear Collective, Hey SD, J. Christianson, DJ MIA and Okina' } } },
   arc: {
     label: { scan: 'Scan', value: 'Value', cover: 'Coverage', time: 'Time', made: 'The build' },
     front: { os: 'I designed and built A.R.C., an iPhone app that tells you whether your insurance would cover what you own.', scan: 'It works on one room at a time.', value: 'The total adds up by room and by category.', cover: 'The app compares the total with your policy.', time: 'It’s a lot faster than typing it all in.', made: 'It’s on the App Store now.' },
@@ -455,5 +459,5 @@ window.ZCD = {
       oak: { s: ['White oak', [['The island is the first thing you see from the entry.']]], f: ['Island top', 'One slab of marble, eight feet of counter'] },
       brass: { pic: { s: ['hill-country-kitchen/clock', [7, 5, 2, 1], .72, .3, .55] }, f: 'The pantry bolts, the range trim and a sconce' },
       mix: { s: ['Old and new', [['I mixed periods on purpose.']]], f: ['Pendants', 'Schoolhouse'] },
-      dining: { cut: ['s'], pic: { b: ['hill-country-kitchen/wide', [0, 12, 2, 1], .5, .72, 1] }, f: 'The dining end, with a dark stained table and leather chairs' } } },
+      dining: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The dining end, with a dark stained table and leather chairs' } } },
 };

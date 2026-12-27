@@ -239,10 +239,10 @@ window.ENTRY_LINES = {
   /* About: "At Nordstrom the new CMS saved $3M over four years. Redesigning the UI and templates cut concept-to-web time 35%". HEAD's wording, kept; "in all" only lets the page split ink from grey after "$3M" */
   "fig/four-years": "Over four years, the new CMS at Nordstrom saved $3M in all. The redesigned UI and templates also cut concept-to-web time 35%.",
   /* Nordstrom framework: "Content engagement lifted 22% over two years,
-     and demand went up with it."; "Four sections sort the stories on the
+     and demand went up with it."; "Three sections sort the stories on the
      homepage, in email, and on landing pages." */
   /* what it answered: Framework: "Nordstrom was producing more digital content than the site had structure for ... Customers got the whole pile and no way through it"; "Content engagement lifted 22% over two years, and demand went up with it" */
-  "fig/22": "Nordstrom was publishing more than its site had structure for. I came up with a framework of four named sections, and over two years content engagement rose 22% and conversion 4% across every digital channel.",
+  "fig/22": "Nordstrom was publishing more than its site had structure for. I came up with a framework of three named sections, and over two years content engagement rose 22% and conversion 4% across every digital channel.",
   "fig/35": "Redesigning Nordstrom's UI and templates cut concept-to-web time 35%. That's the time from an idea to a live page.",
   "fig/27": "At Sally Beauty and CosmoProf I built the in-house creative teams and a new operating model. Execution efficiency went up 27%.",
   "fig/30": "At PetSmart, new site patterns, email templates and AI-assisted product photography lifted creative output 30%.",
@@ -380,8 +380,8 @@ window.ENTRY_LINES = {
   "cap/art-direction": "Neiman Marcus's InSite had no location budget, and blocks of color stood in for the places a bigger production would have flown to. Twelve years later, the Robert Rodriguez campaign borrowed its backdrops from mall portrait studios.",
   /* what it answered: Hill Country living: "an original painting by Dwight D. Eisenhower hangs with landscape pieces in gilded frames" */
   "cap/art-selection": "The limestone wall in the Hill Country living room carries an original by Dwight D. Eisenhower. In the Fairview entry, a slatted wood piece and a dark abstract flank the bench.",
-  /* what it answered: Nordstrom framework: "four named sections, each with its own icon and a typographic mark in one shared typeface"; "All the marks shared one typeface, and each section's icon was unique and recognizable." The too-much-content problem is fig/22's */
-  "cap/brand-design": "Capitan Boot Co. and J. Christianson got whole brands, down to the logos. Nordstrom's content framework got four names, an icon for each and one typeface.",
+  /* what it answered: Nordstrom framework: "three named sections, each with its own icon and a typographic mark in one shared typeface"; "All the marks shared one typeface, and each section's icon was unique and recognizable." The too-much-content problem is fig/22's */
+  "cap/brand-design": "Capitan Boot Co. and J. Christianson got whole brands, down to the logos. Nordstrom's content framework got three names, an icon for each and one typeface.",
   /* what it answered: J. Christianson: "J. Christianson is a fashion and home goods label, and the brand started from nothing: the name first, then the mark, the palette, the type, and the product graphics"; "built from the name outward" */
   "cap/brand-development": "J. Christianson started without a name. That came first, then the mark, the palette, the type and the product graphics.",
   /* what it answered: Capitan Boot Co.: "needed a brand that could take as much wear as they do"; "Every piece of the identity works stamped, stitched, embroidered, or printed" */
@@ -403,8 +403,8 @@ window.ENTRY_LINES = {
      are in the stack of all eight interiors studies. */
   /* what it answered: Hill Country kitchen, Scope: "Interior design, space planning, fixture selection, construction documentation"; Built: "The Hill Country kitchen from the ground up: cabinetry, island, dining area and the full material spec." No problem is stated, so the line stays plain */
   "cap/construction-documentation": "I drew the Hill Country kitchen from the ground up, with the cabinetry, the island, the dining area and the full material spec. Every interiors project here went through AutoCAD and SketchUp.",
-  /* what it answered: Nordstrom framework: "all hit email and the site at the same time, with nothing sorting them"; "Four sections sort the stories on the homepage, in email, and on landing pages"; "The section names showed up in Nordstrom's planning meetings before the framework reached a customer" */
-  "cap/content-strategy": "Four named sections sorted everything Nordstrom was publishing. Planning meetings were using the names before a customer ever saw them.",
+  /* what it answered: Nordstrom framework: "all hit email and the site at the same time, with nothing sorting them"; "Three sections sort the stories on the homepage, in email, and on landing pages"; "The section names showed up in Nordstrom's planning meetings before the framework reached a customer" */
+  "cap/content-strategy": "Three named sections sorted everything Nordstrom was publishing. Planning meetings were using the names before a customer ever saw them.",
   /* what it answered: Ivy Park: "The photography was supplied"; "Typography, layout, copy, animation and interaction were all open"; "The copy got written line by line as the pages took shape, in short present-tense sentences that talked straight to the reader" */
   "cap/copywriting": "Ivy Park's photography came supplied, and the copy didn't. It was written line by line as the pages took shape, in short present-tense sentences.",
   /* what it answered: Robert Rodriguez: "Neiman Marcus wanted the Robert Rodriguez campaign to feel current and still keep the brand's romantic side"; "The campaign's budget covered one day in the studio"; "The campaign mixes '80s mall glam with high fashion" */
@@ -465,8 +465,8 @@ window.ENTRY_LINES = {
   "cap/material-selection": "The Fairview sitting room keeps to stone, velvet, brass and warm oak. It has no accent color and no television.",
   /* what it answered: Hill Country living: "The living room's materials were chosen for how they age"; "Every piece was chosen for how it will age, and none of it came as a set" */
   "cap/material-specification": "The Hill Country living room was specified for how it ages. The limestone, the 1950s pine and the brass are all meant to look better in ten years.",
-  /* what it answered: Nordstrom framework: "Customers got the whole pile and no way through it"; "The four names sound like a magazine's sections" */
-  "cap/naming": "Nordstrom's four content sections are called What's Now, On Our List, Where to Wear and Wear to Where. I wanted them to sound like a magazine's.",
+  /* what it answered: Nordstrom framework: "Customers got the whole pile and no way through it"; "The three names sound like a magazine's sections" */
+  "cap/naming": "Nordstrom's three content sections are called What's Now, On Our List and Wear to Where. I wanted them to sound like a magazine's.",
   /* what it answered: Amber Shockey & Co.: "a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting"; "Three collections are here: blue florals, black linework, red dragons. Each one sets something structured against something organic" */
   "cap/pattern-design": "Every Amber Shockey & Co. collection has a hero pattern, a secondary and an accent. The first three are blue florals, black linework and red dragons.",
   /* Various design: "the pop artist's sleeve has grunge compositing and

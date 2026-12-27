@@ -13736,14 +13736,14 @@
   {
    "slug": "nordstrom-framework",
    "title": "Nordstrom Content Framework",
-   "subtitle": "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. Four sections sort the stories on the homepage, in email, and on landing pages.",
+   "subtitle": "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. Three sections sort the stories on the homepage, in email, and on landing pages.",
    "category": "Digital",
    "href": "/case-studies/nordstrom-framework",
    "year": "2016",
    "summary": [
     {
      "label": "Built",
-     "value": "A content framework from scratch: four named sections, each with its own icon and a typographic mark in one shared typeface."
+     "value": "A content framework from scratch: three named sections, each with its own icon and a typographic mark in one shared typeface."
     },
     {
      "label": "Scope",
@@ -13930,7 +13930,7 @@
      }
     ]
    },
-   "text": "Nordstrom was producing more digital content than the site had structure for. Brand launches, seasonal pushes, occasion guides, and new arrivals all hit email and the site at the same time, with nothing sorting them. Customers got the whole pile and no way through it.\n\nConcepted a content framework that sorted Nordstrom's stories into four named sections: \"What's Now,\" \"On Our List,\" and two for occasion dressing, \"Where to Wear\" and \"Wear to Where.\" Each section got a custom icon and a typographic mark of its own.\n\nPitched the framework to merchandising, marketing, and editorial, and once it shipped it ran homepage modules, email sections, and dedicated landing pages. Content engagement lifted 22% over two years, and demand went up with it.\nNothing on Nordstrom's homepage\nsaid which story was which.\nThe merchandising, marketing and editorial teams each pushed their own stories onto the same homepage.\nNordstrom's email ran on its own cadence and its landing pages on another, and the only thing tying any of it together was the date on the calendar.\nEvery story had to land\nin one of four sections.\nWhat's Now was for new arrivals and trending brands, and On Our List for seasonal picks and staples. Where to Wear and Wear to Where both covered occasion dressing, one starting from the event and the other from the outfit.\nAll the marks shared one typeface, and each section's icon was unique and recognizable. Three of the four lockups are shown below.\nThe four names\nsound like a magazine's sections\nEvery homepage module and email section\ncarried a lockup and icon from the framework.\nWhole landing pages on Nordstrom.com were built around a single section of the framework, so a customer could tell what they were looking at.\nContent calendars mapped stories to sections at the brief stage, and campaigns that used to be one-offs got planned as part of a category.\nEngagement lifted 22%\nover two years.\nThe icons, the typography and the names all changed over time, but the four-section structure stayed the same.\nThe section names showed up in Nordstrom's planning meetings before the framework reached a customer, and they ended up being how everyone who touched digital content talked about the work.",
+   "text": "Nordstrom was producing more digital content than the site had structure for. Brand launches, seasonal pushes, occasion guides, and new arrivals all hit email and the site at the same time, with nothing sorting them. Customers got the whole pile and no way through it.\n\nConcepted a content framework that sorted Nordstrom's stories into three named sections: \"What's Now\" for new arrivals, \"On Our List\" for seasonal picks and \"Wear to Where\" for occasion dressing. Each section got a custom icon and a typographic mark of its own.\n\nPitched the framework to merchandising, marketing, and editorial, and once it shipped it ran homepage modules, email sections, and dedicated landing pages. Content engagement lifted 22% over two years, and demand went up with it.\nNothing on Nordstrom's homepage\nsaid which story was which.\nThe merchandising, marketing and editorial teams each pushed their own stories onto the same homepage.\nNordstrom's email ran on its own cadence and its landing pages on another, and the only thing tying any of it together was the date on the calendar.\nEvery story had to land\nin one of three sections.\nWhat's Now was for new arrivals and trending brands, On Our List for seasonal picks and staples, and Wear to Where for occasion dressing.\nAll the marks shared one typeface, and each section's icon was unique and recognizable. All three lockups are shown below.\nThe three names\nsound like a magazine's sections\nEvery homepage module and email section\ncarried a lockup and icon from the framework.\nWhole landing pages on Nordstrom.com were built around a single section of the framework, so a customer could tell what they were looking at.\nContent calendars mapped stories to sections at the brief stage, and campaigns that used to be one-offs got planned as part of a category.\nEngagement lifted 22%\nover two years.\nThe icons, the typography and the names all changed over time, but the three-section structure stayed the same.\nThe section names showed up in Nordstrom's planning meetings before the framework reached a customer, and they ended up being how everyone who touched digital content talked about the work.",
    "work": [
     {
      "term": "editorial",
@@ -13944,13 +13944,13 @@
      "term": "naming",
      "declared": true,
      "judged": true,
-     "why": "Named the four sections \"What's Now,\" \"On Our List,\" \"Where to Wear,\" \"Wear to Where\""
+     "why": "Named the three sections \"What's Now,\" \"On Our List\" and \"Wear to Where\""
     },
     {
      "term": "design system",
      "declared": true,
      "judged": true,
-     "why": "\"A content framework from scratch: four named sections, each with its own icon and a typographic mark in one shared typeface\" running homepage, email and landing pages"
+     "why": "\"A content framework from scratch: three named sections, each with its own icon and a typographic mark in one shared typeface\" running homepage, email and landing pages"
     },
     {
      "term": "ecommerce",

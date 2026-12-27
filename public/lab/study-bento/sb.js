@@ -59,7 +59,7 @@
   const PIECES = ['s-home', 's-email', 's-poster', 's-story-c'];
   const PAGES = ['123037b030de', '64d01e11e524', '86e8942e069b', 'd9ba2c0a9b44', 'cf283e388c99', '68a98137025f'];
   const APPS = [['Mood Radio', 'radio', '#DC1E35', '#FFEFDF'], ['PDP Copy Studio', 'page', '#EFC9A0', '#2A0509'], ['Voiceover Studio', 'voice', '#140203', '#FFEFDF'], ['Copy Compare', 'two', '#FBDDE3', '#DC1E35'], ['Deck Studio', 'deck', '#B99C8A', '#2A0509'], ['Meeting Recorder', 'clock', '#5F0A14', '#FFEFDF'], ['Team to-do', 'check', '#FFEFDF', '#2A0509'], ['Sizzle Reel', 'reel', '#5F0A14', '#FFEFDF']];
-  const FIND = [['curly hair', ['golden-curls-portrait', 'brunette-curls-cream', 'short-curls-denim']], ['blonde', ['blonde-waves-portrait', 'blonde-outdoor-portrait', 'blonde-waver-styling']], ['vivid color', ['vivid-purple-curls', 'teal-hair-vanity', 'blue-vivid-curls']], ['red lipstick', ['curly-updo-red-lip', 'golden-curls-landscape', 'brunette-waves-red-top']], ['hair color', ['wella-demi-5rr', 'wella-gloss-crimson', 'wella-demi-1n']]];
+  const FIND = [['Show me natural curls on a plain background', ['golden-curls-portrait', 'brunette-curls-cream', 'short-curls-denim']], ['Do we have anyone with long blonde waves?', ['blonde-waves-portrait', 'blonde-outdoor-portrait', 'blonde-waver-styling']], ['Something bright and fun for a summer email', ['vivid-purple-curls', 'teal-hair-vanity', 'blue-vivid-curls']], ['A red lip that could work for the holidays', ['curly-updo-red-lip', 'golden-curls-landscape', 'brunette-waves-red-top']], ['The Wella color boxes on white', ['wella-demi-5rr', 'wella-gloss-crimson', 'wella-demi-1n']]];
 
   /* a card's moving part: returns { on(), off() }; the board starts and stops them */
   const loop = (ms, fn, first) => { let t = 0, i = 0; const step = () => { if (!document.hidden) fn(i++); }; return { on() { if (t || still()) { if (still() && !i) fn(i++); return; } setTimeout(() => { if (t) step(); }, first || 0); t = setInterval(step, ms); }, off() { clearInterval(t); t = 0; } }; };
@@ -82,7 +82,7 @@
   };
   const reels = (n, ar) => `<div class="sb-hb-r" style="--ar:${ar}">${Array.from({ length: n }, (_, j) => `<i style="--j:${j}">${FIND.map(([, f], k) => `<span style="transform:translateY(${k * 104}%)" data-k="${k}"><img src="${HUB}${f[j]}-sq.jpg" alt=""></span>`).join('')}</i>`).join('')}</div>`;
   /* the photos leave room for the words, however narrow the card */
-  const reelFit = (e, w, h) => { const b = e.querySelector('.sb-hb-r'), n = b.children.length, u = parseFloat(getComputedStyle(e).getPropertyValue('--u')) || 1; b.style.setProperty('--ar', Math.min(n > 2 ? .72 : .55, (w - 8 - 16 - 88 * u - 10 - 6 * (n - 1)) / n / (h - 16)).toFixed(3)); };
+  const reelFit = (e, w, h) => { const b = e.querySelector('.sb-hb-r'), n = b.children.length, u = parseFloat(getComputedStyle(e).getPropertyValue('--u')) || 1; const a = Math.min(n > 2 ? .72 : .55, (w - 8 - 16 - 126 * u - 10 - 6 * (n - 1)) / n / (h - 16)); b.style.setProperty('--ar', a.toFixed(3)); e.querySelector('.sb-hb-q').style.width = w - 34 - n * a * (h - 16) - 6 * (n - 1) + 'px'; };
   const runFind = (box, ms) => {
     const w = box.querySelector('.sb-hb-q'); let ty = 0;
     return loop(ms > 0 ? ms : 3400, (i) => { const k = i % FIND.length, t = FIND[k][0]; clearInterval(ty);
@@ -136,7 +136,7 @@
       size(e) { e.querySelectorAll('.sb-ap').forEach((a, i) => { if (!a.querySelector('.sb-gl')) a.appendChild(glyph(25, .74, 'q').set(APPS[i][1])); }); },
       run(e, ms) { const a = [...e.querySelectorAll('.sb-ap')], h = e.querySelector('h4'), c = e.closest('.sb-fa, .sb-c'); return loop(ms > 0 ? ms : 2500, (i) => { const k = i % a.length; if (i) { a.forEach((x, j) => { x.style.zIndex = j === k ? 2 : j === (k + a.length - 1) % a.length ? 1 : 0; }); a[k].style.clipPath = 'none'; a[k].style.visibility = ''; a[k].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: EZ }); setTimeout(() => a.forEach((x, j) => { if (j !== k) x.style.visibility = 'hidden'; }), 660); }
         setTimeout(() => { h.style.color = APPS[k][3]; c.style.setProperty('--fg', APPS[k][3]); c.style.setProperty('--bg', APPS[k][2]); }, i ? 430 : 0); }, ms > 0 ? 200 : 900); } },
-    hub: { c: [6, 6, 3, 1], html: () => `<h4>Asset Hub</h4><div class="sb-hb-q">curly hair</div>${reels(3, .72)}`, size: reelFit, run: runFind },
+    hub: { c: [6, 6, 3, 1], html: () => `<h4>Asset Hub</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(3, .72)}`, size: reelFit, run: runFind },
   };
 
   /* the study's own words, one line at a time. The opening line is new (22 Dec 2026, his "is there a way we can talk it up
@@ -179,7 +179,7 @@
     plan: { html: () => `<h4>Go-to-market</h4><div class="sb-gm" data-s="${still() ? 3 : 0}">${[34, 52, 30, 88, 46, 38, 74, 42, 28, 96, 50, 36].map((h, i) => { const k = [9, 3, 6].indexOf(i); return `<i style="--x:${i};--h:${h}%"${k < 0 ? '' : ` class="up" data-k="${k}"`}>${k < 0 ? '' : `<span>${['Fall blonde', 'Bond repair', 'Gel nails'][k]}</span><b>${tick}</b>`}</i>`; }).join('')}</div><div class="sb-ft">${GTM[still() ? 3 : 0]}</div>`,
       run(e) { const g = e.querySelector('.sb-gm'), f = e.querySelector('.sb-ft'), to = (n) => { g.dataset.s = n; f.innerHTML = GTM[n]; }; return script(async (wait) => { for (;;) { to(0); await wait(1500); to(1); await wait(1250); to(2); await wait(1500); to(3); await wait(4200); } }); } },
     studio: { html: () => `<h4>One brief</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(4)}${track()}`, run: (e) => runBrief(e, 1150) },
-    hub: { html: () => `<h4>Search</h4><div class="sb-hb-q">curly hair</div>${reels(3, .72)}`, run: (e) => runFind(e, 2600) },
+    hub: { html: () => `<h4>Search</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(3, .72)}`, run: (e) => runFind(e, 2600) },
     chat: { html: () => '<h4>One thread</h4><div class="sb-cv"><p>What should we lead with?</p><p class="ag">Fall blonde, up 1,704%</p><p class="me">Write the brief and email</p></div>',
       size(e, w, h) { const c = e.querySelector('.sb-cv'); let z = 15 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); c.style.fontSize = z + 'px'; while (z > 10.5 && (c.offsetHeight > h - 62 || c.firstElementChild.offsetHeight > z * 2.9)) { z -= .25; c.style.fontSize = z + 'px'; } },
       run(e) { const m = [...e.querySelectorAll('.sb-cv p')]; return { on() { if (still()) return; m.forEach((x, i) => { x.getAnimations().forEach((a) => a.cancel()); x.style.visibility = 'visible'; /* Chrome can leave a line it has animated hidden after the card shows again */ x.animate([{ opacity: 0, transform: 'translateY(16px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 480 + i * 950, easing: OUT, fill: 'backwards' }); }); }, off() { m.forEach((x) => { x.style.visibility = ''; }); } }; } },
@@ -324,17 +324,17 @@
       f3: { c: [0, 8, 3, 1], html: () => '<div class="sb-ld sb-run" style="top:15px" data-max="15" data-foot="14">The team had the final say on every piece, <em>and each round was saved as its own version.</em></div>' },
       next: Object.assign({ c: [8, 4, 3, 1] }, nx('team')) } },
     team: { main: 'pic', cells: {
-      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => [['vanity@2000', '50% 40%'], ['teal@1500', '50% 30%'], ['waves@1500', '50% 40%']].map(([f, o], i) => `<div class="sb-sh"${i ? ' style="visibility:hidden"' : ''}><img class="sb-img" src="/lab/sally-sizzle/img/${f}.webp" alt="" style="object-position:${o}"></div>`).join('') + '<div class="sb-cap">The customer</div>', run: rooms },
+      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => [['vanity@2000', '50% 30%'], ['teal@1500', '50% 30%'], ['waves@1500', '50% 40%']].map(([f, o], i) => `<div class="sb-sh"${i ? ' style="visibility:hidden"' : ''}><img class="sb-img" src="/lab/sally-sizzle/img/${f}.webp" alt="" style="object-position:${o}"></div>`).join('') + '<div class="sb-cap">The customer</div>', run: rooms },
       say: { c: [0, 6, 2, 1], html: () => lead('The team', 'The agent took over production,', 'and the team’s week looks very different now.') },
       who: { c: [6, 6, 2, 1], cls: 'sb-k', html: () => `<h4>The agent</h4><h4 class="sb-h2">The team</h4>${jobs(true)}`, size(e, w) { const d = (w - 32) * .46; e.style.setProperty('--jd', d + 'px'); }, run: (e) => runJobs(e) },
       f1: { c: [0, 4, 3, 1], html: () => run('Work we used to send out', 'is back <span style="white-space:nowrap">in-house</span>, concept included.') },
       f2: { c: [4, 4, 3, 1], html: () => run('The digital product team uses it for PDP copy, customer questions and low reviews,', 'and more customers get an answer.') },
       next: Object.assign({ c: [8, 4, 3, 1] }, nx('agent')) } },
     hub: { main: 'pic', cells: {
-      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => `<div class="sb-sh"><img class="sb-img" src="${C}p-monitor.webp" alt=""></div><div class="sb-sh" style="visibility:hidden"><img class="sb-img" src="/lab/study-bento/p-chair.webp" alt="" style="object-position:50% 46%"></div>`, size(e, w, h) { crop(e.querySelector('img'), w, h, 2600, 5363, [.18947, .50504, .61818, .23197], .56, .62); },
+      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => `<div class="sb-sh"><img class="sb-img" src="${C}p-monitor.webp" alt=""></div><div class="sb-sh" style="visibility:hidden"><img class="sb-img" src="/lab/study-bento/p-chair.webp" alt="" style="object-position:50% 46%"></div>`, size(e, w, h) { crop(e.querySelector('img'), w, h, 3299, 5363, [.25541, .50504, .4872, .23197], .49, .42); },
         /* two rooms, one at a time: the next photo rises over the last, the way the laptop's screens do */
         run: rooms },
-      find: { c: [0, 6, 2, 1], html: () => `<h4>Search</h4><div class="sb-hb-q">curly hair</div>${reels(2, .55)}`, size: reelFit, run: runFind },
+      find: { c: [0, 6, 2, 1], html: () => `<h4>Search</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(2, .55)}`, size: reelFit, run: runFind },
       say: { c: [6, 6, 2, 1], html: () => lead('Asset Hub', 'Describe the picture you need and the Asset Hub finds it,', 'approved and ready to use.') },
       f1: { c: [0, 4, 3, 1], html: () => run('Tagging is automatic on upload', 'and sharpens with every correction.') },
       f2: { c: [4, 4, 3, 1], html: () => run('Image Studio fills the gaps in a shoot,', 'working from real product photography.') },
@@ -415,7 +415,7 @@
       const t = ['lines', 'work', 'capabilities', 'about'].map((g) => document.querySelector(`#bx .tile[data-g="${g}"]`)).filter(Boolean), op = document.querySelector('#bx .tile.open, #bx .fo-obj');
       if (t.length === 4 && !op) { const b = t.map((e) => e.getBoundingClientRect()); if (Math.abs(b[0].top - c0) < 2 && Math.abs(b[3].bottom - c0 - H0) < 3 && Math.abs(b[0].height - b[2].height) < 2) { r = b[0].height; l = b[3].height; } }
       if (l < 108) { l = 108; r = Math.max(172, (H0 - 30 - l) / 3); } return [0, r + 10, 2 * r + 20, 3 * r + 30, 3 * r + 40 + l]; };
-    const boxOf = ([c, w, r, h]) => { const u = (W + 10) / 12; return { x: c * u, y: R[r], w: w * u - 10, h: R[r + h] - 10 - R[r] }; };
+    const boxOf = ([c, w, r, h]) => { const u = (W + 10) / 12, y = (n) => { const i = Math.floor(n); return n > i ? R[i] + (R[i + 1] - R[i]) * (n - i) : R[i]; }; return { x: c * u, y: y(r), w: w * u - 10, h: y(r + h) - 10 - y(r) }; };
     const put = (c, b) => { const s = c.el.style; s.left = b.x + 'px'; s.top = b.y + 'px'; s.width = b.w + 'px'; s.height = b.h + 'px'; c.el.classList.toggle('sb-nar', b.w < 172); const n = c.in.style; n.width = b.w + 'px'; n.height = b.h + 'px'; c.box = b; };
     const measure = () => { W = container.clientWidth; V = container.clientHeight; R = rows(); root.style.height = R[4] - 10 + 'px'; root.style.setProperty('--u', Math.max(.92, Math.min(1.24, (R[1] - 10) / 225)).toFixed(3)); };
     const mk = (id, d, host) => { const e = document.createElement('div'); e.className = 'sb-c ' + (d.cls || ''); e.dataset.c = id; const n = el('sb-in'); n.innerHTML = d.html ? d.html() : ''; e.appendChild(n); host.appendChild(e); if (d.app != null) { const a = APPS[d.app]; e.style.setProperty('--ab', a[2]); e.style.setProperty('--af', a[3]); n.appendChild(glyph(34, .74, 'q').set(a[1])); } return { id, d, el: e, in: n }; };

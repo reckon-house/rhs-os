@@ -45,14 +45,14 @@
      more hero images into this one", the five he sent). A word: [line, picture, its backdrop, the word's colour, height of the figure, its middle, how
      far down it starts]. A picture: [line, its class, its html, what it does while it is up]; every one rests in its last state. */
   const INK = '#157CA3', PALE = '#F4F6F6';
-  const SOFT = 'cubic-bezier(.3,.1,.15,1)', FENCE = ['o-fence', 1.497, .755];
+  const SOFT = 'cubic-bezier(.3,.1,.15,1)', SHOT = ['o-pink', .8105, .575, .29, .42];
   const SC = [
     ['os', 'fig-skate', '', PALE, 0, 0, 0],
     ['page', 'im-lap', `<img src="${src('h-laptop')}" alt="">`, () => []],
     /* the whole collection, row by row: "can we use this new one so we can scroll vertically and not have to zoom in?" (23 Dec 2026, 12:03 AM) */
     ['grid', 'im-col', `<img src="${src('h-grid')}" alt="">`, (p) => { const y = (n) => ({ translate: `0 var(--y${n})` }); return [p('img', [y(0), { ...y(0), offset: .25, easing: EZ }, { ...y(1), offset: .38 }, { ...y(1), offset: .5, easing: EZ }, { ...y(2), offset: .63 }, { ...y(2), offset: .77, easing: EZ }, { ...y(3), offset: .9 }, y(3)], { duration: 5000 })]; }],
-    ['crop', 'im-crop', `<img class="un" src="${src('o-fence')}" alt=""><u class="ve"></u><div class="fm"><div></div><s></s><s></s><s></s><s></s></div>`,
-      (p) => [p('.ve', [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 1250, easing: EZ }), p('.fm', [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 850, easing: EZ })]],
+    ['crop', 'im-crop', `<div class="hf"><img class="un" src="${src(SHOT[0])}" alt=""><u class="ve"></u><div class="fm"><div></div><s></s><s></s><s></s><s></s></div></div><div class="ct"></div>`,
+      (p) => [p('.ve', [{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: 1150, easing: EZ }), p('.fm', [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 750, easing: EZ }), p('.ct', [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 950, delay: 1450, easing: EZ })]],
     ['launch', 'im-sign', `<img src="${src('h-sign')}" alt="">`, (p) => [p('img', [{ translate: '0 -7%' }, { translate: '0 -8%', offset: .42, easing: EZ }, { translate: '0 -23%' }], { duration: 2100 })]],
   ];
   const isPic = (x) => typeof x[3] === 'function';
@@ -64,9 +64,10 @@
       + ['Digital', 'Campaigns'].map((x) => `<span class="sb-on sp-line">${x}</span>`).join('') + '<span class="sp-meta"><span class="sp-kk"><span class="sb-on y">2016</span></span></span>',
     size(e, w, h) { e.dataset.s = e.dataset.s || 'os'; { const l = e.closest('.sb-rest'), f = l && l.querySelector('.sb-fa[data-f=os]'); f && burst(f); }
       { const t = e.querySelector('.im-col > img'), k = w / 1754, end = 3914 - h / k; [0, 1222, 1902, 3914].forEach((y, i) => t.style.setProperty('--y' + i, -Math.min(y, end) * k + 'px')); }
-      const [fn, fa, fx] = FENCE, iw = Math.max(w, h * fa), ih = iw / fa, un = e.querySelector('.im-crop .un'), fm = e.querySelector('.im-crop .fm'), top = 54, H = Math.min(h * .8, h - top - 24), W = H * .71, L = Math.min(iw * fx - (iw - w) * .7 - W / 2, w - W - 26);
-      un.style.cssText = `position:absolute;max-width:none;width:${iw}px;height:${ih}px;left:${-(iw - w) * .7}px;top:${-(ih - h) / 2}px`; fm.style.cssText = `left:${L}px;top:${top}px;width:${W}px;height:${H}px;visibility:${fm.style.visibility}`;
-      fm.firstElementChild.innerHTML = win(fn, fa, (L + W / 2 + (iw - w) * .7) / iw, (top + H / 2 + (ih - h) / 2) / ih, H / ih, .71);
+      /* the studio photograph whole on the left half, and the crop made from it on the right */
+      { const [n, a, cx, cy, hf] = SHOT, c = e.querySelector('.im-crop'), un = c.querySelector('.un'), fm = c.querySelector('.fm'), w2 = w / 2 - 2, f = w2 / h, W = Math.max(w2, h * a), H = W / a, L = (w2 - W) / 2, T = Math.min(0, Math.max(h - H, h * .5 - cy * H)), fw = hf * f / a;
+        un.style.cssText = `position:absolute;max-width:none;width:${W}px;height:${H}px;left:${L}px;top:${T}px`; fm.style.cssText = `left:${L + (cx - fw / 2) * W}px;top:${T + (cy - hf / 2) * H}px;width:${fw * W}px;height:${hf * H}px;visibility:${fm.style.visibility}`;
+        c.querySelector('.ct').innerHTML = fm.firstElementChild.innerHTML = win(n, a, cx, cy, hf, f); }
       e.querySelectorAll('.sb-word').forEach((wd, i) => { const sp = wd.firstElementChild; if (!i) { wd.style.fontSize = '100px'; e._f = 100 * (w - 34) / sp.offsetWidth; } const f = Math.min(e._f, (h - 86) / .7); wd.style.fontSize = f + 'px'; wd.style.left = (w - sp.offsetWidth * 1) / 2 - f * .055 + 'px'; wd.style.top = h - f * .7 - 14 + 'px'; });
       e.querySelectorAll('.iv-sc').forEach((s, i) => { if (isPic(SC[i])) return; const [, , bg, , k, x, d] = SC[i], g = s.querySelector('.iv-fig'), m = g.firstElementChild, fit = () => { const a = m.naturalWidth / m.naturalHeight || .6;
           if (!bg) { const W = Math.max(w, h * a) * 1.02, H = W / a, st = `left:${(w - W) * .5}px;top:${(h - H) * .42}px;width:${W}px;height:${H}px`; g.style.cssText = st; s.querySelector('.iv-wall').style.cssText = st; return; }
@@ -131,7 +132,7 @@ var IVT = { logo: `<svg class="iv-lg" viewBox="0 0 752.4 539.2" role="img" aria-
   const chanRun = (e) => { const m = e.querySelector('.iv-chs'), S = [...m.children]; return script(async (w) => { S.forEach((x) => { x.className = x.className.replace(/ p\d/g, ''); }); m.classList.remove('dn'); await w(350); for (let k = 0; ; k ^= 1) { const a = S[k], b = S[k ^ 1]; a.classList.add('p1'); await w(1700); a.classList.add('p2'); await w(5200); m.classList.toggle('dn', !k); await w(450); b.classList.add('p1'); await w(750); a.classList.remove('p1', 'p2'); } }); };
 
   /* ── the photographs as they came, and the crop that was made from each: [picture, its shape, the crop's middle, the crop's height] ── */
-  const CROPS = [['o-fence', 1.497, .755, .5, .92], ['o-pink', .8105, .575, .27, .42], ['o-skate', 1.608, .52, .5, .94], ['o-vest', .8223, .49, .3, .5], ['o-duo', .8291, .53, .22, .38]];
+  const CROPS = [['o-vest', .8223, .43, .3, .5], ['o-pink', .8105, .575, .27, .42], ['o-duo', .8291, .36, .27, .48], ['o-arms', .8108, .38, .31, .54]];   /* the studio pictures: the ones on location ran as they were shot */
 
   /* ── one picture, every shape it had to go in ── */
   const SHAPES = [['Banner', 'Wide and shallow'], ['Email', 'Tall enough to scroll'], ['Social post', 'Square'], ['Store sign', 'Head to toe']];
@@ -158,7 +159,7 @@ run: (e) => burst(e) },
     camp: { html: () => `<h4>One picture</h4>${frame}<div class="sb-ft">Banner<em>Wide and shallow</em></div>`, run: reshape },
 brief: { html: () => contact + '<h4>As supplied</h4>' },
     grid: { html: () => `<div class="iv-hxf">${turnHtml('The hexagon')}</div>`, run: (e) => turnRun(e, 2300) },
-    crop: { html: () => `<h4>The crop</h4><div class="iv-cw"><div>${win(...FENCE, .5, .8, .71)}</div></div>` },
+    crop: { html: () => `<h4>The crop</h4><div class="iv-cw"><div>${win('o-duo', .8291, .36, .24, .46, .71)}</div></div>` },
   };
   const COLOR = { os: [INK, PALE], page: ['#C9D1D5', '#111'], brief: ['rgb(17 17 17)', '#fff'], grid: ['#AEB7BB', '#fff'], hex: ['#AEB7BB', '#111'], crop: ['#F6F6F4', '#111'], type: ['#fff', '#111'], camp: ['#E8D9D5', '#111'], launch: ['#F6F6F4', '#111'] };
 
@@ -224,8 +225,8 @@ brief: { html: () => contact + '<h4>As supplied</h4>' },
       f2: fact([5, 4, 3, 1], 'Nordstrom’s CMS couldn’t do the motion we wanted,', 'and we wrote new components for it.'), next: next([9, 3, 3, 1], 'wall') } },
     wall: photoPage(src('f-wall'), 'The campaign lead in an Ivy Park bodysuit, walking out of the shadow of a tall concrete wall', 1.5, [[(v) => Math.min(.3815, .267 - .1875 * Math.min(1, v / .6) + v / 2), .5, 2800]], nx('grid', NAMES), { html: `<div class="iv-ov wl">${IVT.logo}</div>`, play: logoIn }),
     grid: { main: 'gd', cells: {
-      gd: { c: [0, 8, 0, 3], cls: 'iv-board', html: channels, run: chanRun },
-      ph: at([8, 4, 0, 2], pic('o-mesh', '44% 50%')), say: at([8, 4, 2, 1], { html: () => lead('The grid', 'The page became the system', 'for email, social and <span style="white-space:nowrap">in-store</span> signage.') }),
+      gd: { c: [0, 7, 0, 3], cls: 'iv-board', html: channels, run: chanRun },
+      ph: at([7, 5, 0, 2], pic('o-mesh', '48% 50%')), say: at([7, 5, 2, 1], { html: () => lead('The grid', 'The page became the system', 'for email, social and <span style="white-space:nowrap">in-store</span> signage.') }),
       f1: fact([0, 5, 3, 1], 'No two rows share a layout.', 'The spacing is identical throughout.'),
       f2: fact([5, 4, 3, 1], 'Each channel took its own crop,', 'from the widest banner to a phone.'), next: next([9, 3, 3, 1], 'hex') } },
     hex: { main: 'hx', cells: {
@@ -236,32 +237,35 @@ brief: { html: () => contact + '<h4>As supplied</h4>' },
       ui: at([3, 3, 2, 1], { cls: 'iv-ui', html: () => `<h4>The picker</h4><div class="sb-sh">${im('ui-pick')}</div>` }), say: say([6, 6, 2, 1], 4),
       f1: fact([0, 4, 3, 1], 'It rotates behind the athletes on scroll', 'and gives flat photography some depth.'),
       f2: fact([4, 5, 3, 1], 'With no brand guide in place,', 'repetition did the work of one.'), next: next([9, 3, 3, 1], 'studio') } },
-    studio: photoPage(src('f-sign'), 'An Ivy Park poster on a lit sign in a train station, a model in a gray hooded vest with the words Confidence is Strength down its sides', .6667, [[.5, .53, 2600]], nx('crop', NAMES)),
+    studio: { main: 'sg', cells: {
+      sg: at([0, 8, 0, 3], { cls: 'iv-pic', html: () => `<div class="sb-sh"><img class="sb-img" src="${src('f-sign')}" alt="An Ivy Park poster on a lit sign in a train station, a model in a gray hooded vest with the words Confidence is Strength down its sides" style="object-position:50% 60%"></div>` }), say: say([8, 4, 0, 3], 7),
+      f1: fact([0, 9, 3, 1], 'The poster and the launch page', 'came from the same layouts.'), next: next([9, 3, 3, 1], 'crop') } },
     crop: { main: 'cr', cells: {
-      cr: { c: [0, 8, 0, 2], cls: 'iv-orig', html: () => `<h4>The photograph</h4>${CROPS.map(([n, a], i) => `<div class="iv-or" data-i="${i}"${i ? ' style="visibility:hidden"' : ''}><img src="${src(n)}" alt=""><u class="ve"></u><div class="fm"><div></div><s></s><s></s><s></s><s></s></div></div>`).join('')}`,
-        size(e, w, h) { const f = (w - 10) / 2 / h; e.querySelectorAll('.iv-or').forEach((o, i) => { const [n, a, cx, cy, hf] = CROPS[i], W = Math.max(w, h * a), H = W / a; o.style.cssText = `left:${-Math.min(Math.max(cx * W - w * .56, 0), W - w)}px;top:${-Math.min(Math.max(cy * H - h * .5, 0), H - h)}px;width:${W}px;height:${H}px;visibility:${o.style.visibility}`; const m = o.querySelector('.fm'), fw = hf * f / a; m.style.cssText = `left:${(cx - fw / 2) * 100}%;top:${(cy - hf / 2) * 100}%;width:${fw * 100}%;height:${hf * 100}%`; m.firstElementChild.innerHTML = win(n, a, cx, cy, hf, f); }); },
+      cr: { c: [0, 6, 0, 2], cls: 'iv-orig', html: () => `<h4>The photograph</h4>${CROPS.map(([n, a], i) => `<div class="iv-or" data-i="${i}"${i ? ' style="visibility:hidden"' : ''}><img src="${src(n)}" alt=""><u class="ve"></u><div class="fm"><div></div><s></s><s></s><s></s><s></s></div></div>`).join('')}`,
+        size(e, w, h) { const f = w / h; e.querySelectorAll('.iv-or').forEach((o, i) => { const [n, a, cx, cy, hf] = CROPS[i], W = Math.max(w, h * a), H = W / a; o.style.cssText = `left:${-Math.min(Math.max(cx * W - w * .56, 0), W - w)}px;top:${-Math.min(Math.max(cy * H - h * .5, 0), H - h)}px;width:${W}px;height:${H}px;visibility:${o.style.visibility}`; const m = o.querySelector('.fm'), fw = hf * f / a; m.style.cssText = `left:${(cx - fw / 2) * 100}%;top:${(cy - hf / 2) * 100}%;width:${fw * 100}%;height:${hf * 100}%`; m.firstElementChild.innerHTML = win(n, a, cx, cy, hf, f); }); },
         run(e) { const O = [...e.querySelectorAll('.iv-or')]; let k = 0; return loop(4600, (i) => { const C = e.closest('.sb').querySelector('.iv-cut'), K = C ? [...C.querySelectorAll('.iv-ci')] : []; if (K.length && !K[0].innerHTML) K.forEach((x, j) => { const [n, a, cx, cy, hf] = CROPS[j]; x.innerHTML = win(n, a, cx, cy, hf, C.offsetWidth / C.offsetHeight); });
           const was = k; k = i % O.length; O.forEach((o, j) => { o.style.visibility = j === k ? 'visible' : 'hidden'; }); K.forEach((x, j) => { x.style.zIndex = j === k ? 2 : 1; x.style.visibility = j === k || j === was ? 'visible' : 'hidden'; }); if (still()) return;
           const o = O[k]; o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: OUT }); o.querySelector('.ve').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 900, easing: EZ, fill: 'backwards' }); o.querySelector('.fm').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 600, easing: EZ, fill: 'backwards' });
           if (K[k]) { K[k].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 950, delay: 1350, easing: EZ, fill: 'backwards' }); } }); } },
-      ct: { c: [8, 4, 0, 2], cls: 'iv-cut', html: () => `${CROPS.map((_, i) => `<div class="iv-ci"${i ? ' style="visibility:hidden"' : ''}></div>`).join('')}<h4>As framed</h4>` }, say: say([0, 6, 2, 1], 5), sh: { c: [6, 6, 2, 1], cls: 'iv-sheet', html: () => contact + '<h4>As supplied</h4>' },
+      ct: { c: [6, 6, 0, 2], cls: 'iv-cut', html: () => `${CROPS.map((_, i) => `<div class="iv-ci"${i ? ' style="visibility:hidden"' : ''}></div>`).join('')}<h4>As framed</h4>` }, say: say([0, 12, 2, 1], 5),
       f1: fact([0, 5, 3, 1], 'The photography was supplied,', 'and the drama came from the crop.'),
       f2: fact([5, 4, 3, 1], 'Product runs in full color', 'against black-and-white portraiture.'), next: next([9, 3, 3, 1], 'type') } },
     type: { main: 'ty', cells: {
-      /* the rain photograph on the next page says Courage is Power, so this one opens on the other line of the launch */
-      ty: { c: [0, 12, 0, 2], cls: 'iv-type', html: () => `<h4>In mixed weights</h4><div class="iv-ts ev"><img src="${src('f-duo')}" alt="Two models back to back, one in a black mesh top and one in a hooded bra top">${EVERY}</div><div class="iv-ts" style="visibility:hidden">${LK[1]}${hex('big')}<div class="iv-tp"><img src="${src('ph-cobalt')}" alt=""></div></div>`,
-        run(e) { const T = [...e.querySelectorAll('.iv-ts')]; return loop(6200, (i) => { const k = i % 2; T.forEach((x, j) => { x.style.visibility = j === k || (i && !still()) ? 'visible' : 'hidden'; x.style.zIndex = j === k ? 2 : 1; }); if (still()) return; /* the last one stays under the new one until it has covered it, so the card is never blank */ if (i) setTimeout(() => { if (T[k].style.zIndex === '2') T[1 - k].style.visibility = 'hidden'; }, 1100); const up = [{ clipPath: 'inset(100% 0 0 0)', translate: '0 6%' }, { clipPath: 'inset(0 0 0 0)', translate: '0 0' }], o = { duration: 1050, easing: EZ };
-          if (!k) { T[0].animate(up, o); return everyIn(T[0]); }
-          T[1].animate([up[0], up[1]].map(({ clipPath }) => ({ clipPath })), o); letter(T[1].querySelector('.iv-lk'), 1); const p = T[1].querySelector('.iv-tp'); p.animate(up, o); }); } },
-      p1: { c: [0, 7, 2, 1], cls: 'iv-run', html: () => `<img class="ph" src="${src('o-skate')}" alt="The campaign lead leaning down to lace a roller skate"><div class="tk"><img src="${I + 'w-physical.svg'}" alt="Physical accomplishment sharpens mental focus"><img src="${I + 'w-physical.svg'}" alt=""></div>`,
-        run(e) { let A = null; return { on() { if (still()) return; if (A) { A.forEach((a) => a.play()); return; } const t = e.querySelector('.tk'), go = () => { const W = t.firstElementChild.offsetWidth, S = W + parseFloat(getComputedStyle(t).columnGap), w = e.clientWidth, v = 105; A = [t.animate([{ transform: `translateX(${w}px)` }, { transform: 'none' }], { duration: w / v * 1000 }), t.animate([{ transform: 'none' }, { transform: `translateX(${-S}px)` }], { duration: S / v * 1000, delay: w / v * 1000, iterations: Infinity })]; }, m = t.firstElementChild; m.complete && m.naturalWidth ? go() : m.addEventListener('load', go, { once: true }); }, off() { A && A.forEach((a) => a.pause()); } }; } }, say: say([7, 5, 2, 1], 6),
+      /* two headlines, one at a time over the whole page. the rain photograph on the next page says Courage is Power */
+      ty: { c: [0, 12, 0, 3], cls: 'iv-type', html: () => `<h4>In mixed weights</h4><div class="iv-ts ev"><img src="${src('f-duo')}" alt="Two models back to back, one in a black mesh top and one in a hooded bra top">${EVERY}</div><div class="iv-ts pk" style="visibility:hidden"><img src="${src('o-skate')}" alt="The campaign lead leaning down to lace a roller skate"><div class="tk"><img src="${I + 'w-physical.svg'}" alt="Physical accomplishment sharpens mental focus"><img src="${I + 'w-physical.svg'}" alt=""></div></div>`,
+        run(e) { const T = [...e.querySelectorAll('.iv-ts')], h4 = e.querySelector('h4'), t = e.querySelector('.tk'); let A = null, on = false;
+          const go = () => { if (!on || A || still()) return; const S = t.firstElementChild.offsetWidth + parseFloat(getComputedStyle(t).columnGap); A = t.animate([{ transform: 'none' }, { transform: `translateX(${-S}px)` }], { duration: S / 120 * 1000, iterations: Infinity }); }, m = t.firstElementChild; m.addEventListener('load', go, { once: true });
+          const L = loop(6200, (i) => { const k = i % 2; T.forEach((x, j) => { x.style.visibility = j === k || (i && !still()) ? 'visible' : 'hidden'; x.style.zIndex = j === k ? 2 : 1; }); if (still()) return; /* the last one stays under the new one until it has covered it, so the card is never blank */ if (i) setTimeout(() => { if (T[k].style.zIndex === '2') T[1 - k].style.visibility = 'hidden'; }, 1100);
+            if (i) T[k].animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1050, easing: EZ }); if (!k) everyIn(T[0]); else if (A) A.currentTime = 0; });
+          return { on() { on = true; L.on(); if (A) A.play(); else if (m.complete && m.naturalWidth) go(); }, off() { on = false; L.off(); if (A) A.pause(); } }; } }, say: say([7, 5, 2, 1], 6),
       f1: fact([0, 5, 3, 1], 'We wrote the headlines as we designed them,', 'line by line.'),
       f2: fact([5, 4, 3, 1], '“Confidence is Strength” and “Courage is Power”', 'ended up carrying the campaign.'), next: next([9, 3, 3, 1], 'rain') } },
-    /* the whole picture goes by: the court and the rope skippers first, then her, then the far side of the rain */
-    rain: photoPage(src('f-rain'), 'The campaign lead with arms folded on a wet basketball court, women skipping rope in the rain behind', 1.6835, [[(v) => Math.min(.57, .633 - .333 * Math.min(1, Math.max(.84, v / .54)) + v / 2), .5, 3000], [1, .5, 1700], [0, .5, 1900]], nx('camp', NAMES), { from: [0, .5], html: `<div class="iv-ov rn">${IVT.courage}</div>`, play: courageIn }),
+    rain: { main: 'rn', cells: {
+      rn: { c: [0, 12, 0, 2], cls: 'iv-pic iv-rain', html: () => `<div class="sb-sh"><img class="sb-img" src="${src('f-rain')}" alt="The campaign lead with arms folded on a wet basketball court, women skipping rope in the rain behind"></div><div class="iv-ov rn">${IVT.courage.replace('<svg ', '<svg preserveAspectRatio="xMidYMin slice" ')}</div>`, run: (e) => ({ on() { if (!still()) courageIn(e); }, off() {} }) },
+      say: say([0, 12, 2, 1], 6), f1: fact([0, 9, 3, 1], 'We wrote the headlines as we designed them,', 'line by line.'), next: next([9, 3, 3, 1], 'camp') } },
     camp: { main: 'cg', cells: {
-      sg: at([8, 4, 0, 3], pic('m-sign', '50% 46%')), cg: at([0, 8, 0, 2], pic('f-rings', '14% 50%')),
-      say: { c: [0, 5, 2, 1], html: () => lead('The launch', '95% of the product sold out within days,', 'and Beyoncé sent the team a video to say thank you.') }, fr: { c: [5, 3, 2, 1], cls: 'iv-shape', html: () => `<h4>One picture</h4>${frame}<div class="iv-st">Banner</div>`, run: reshape },
+      cg: at([0, 12, 0, 2], pic('f-rings')),
+      say: { c: [0, 8, 2, 1], html: () => lead('The launch', '95% of the product sold out within days,', 'and Beyoncé sent the team a video to say thank you.') }, fr: { c: [8, 4, 2, 1], cls: 'iv-shape', html: () => `<h4>One picture</h4>${frame}<div class="iv-st">Banner</div>`, run: reshape },
       f1: fact([0, 4, 3, 1], 'The creative direction was settled on daily calls', 'with the Ivy Park team.'),
       f2: fact([4, 4, 3, 1], 'Ivy Park never had a master design file.', 'The look held because one team built all of it.'), next: { c: [8, 4, 3, 1], cls: 'sb-nx sb-go sb-wp', study: true } } },
   };

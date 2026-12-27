@@ -1,7 +1,7 @@
 /* Nordstrom, personalized homepages. The point: three tile shapes, strict enough to run for millions. So the tiles themselves do the
    moving: the same six pictures, laid out again for the next shopper. */
 KX.study('nordstrom-personalization', ({ cam, ph, pair, on, flip, set, dom, src, loop, tall, wall }) => {
-  const IT = [['savvy', .45, .5], ['drama', .5, .25], ['t-bowl-c', .7, .4], ['mac', .5, .4], ['bag'], ['heel'], ['pashli'], ['moto'], ['sling']];
+  const IT = [['savvy', .6, 0], ['drama', .5, .25], ['t-bowl-c', .7, .4], ['mac', .5, .4], ['bag'], ['heel'], ['pashli'], ['moto'], ['sling']];
   const WIDE = [6, 3, [[0, 0, 3, 2], [3, 0, 1, 2], [4, 0, 2, 2], [0, 2, 1, 1], [1, 2, 1, 1], [2, 2, 1, 1], [3, 2, 1, 1], [4, 2, 1, 1], [5, 2, 1, 1]], [[3, 1, 3, 2], [0, 0, 1, 2], [1, 0, 2, 2], [3, 0, 1, 1], [0, 2, 1, 1], [4, 0, 1, 1], [1, 2, 1, 1], [5, 0, 1, 1], [2, 2, 1, 1]], [[1, 0, 3, 2], [5, 1, 1, 2], [3, 2, 2, 1], [0, 0, 1, 1], [4, 0, 1, 1], [0, 1, 1, 1], [5, 0, 1, 1], [4, 1, 1, 1], [0, 2, 3, 1]]];
   const TALL = [4, 5, [[0, 0, 4, 2], [0, 2, 2, 3], [2, 3, 2, 2], [2, 2, 1, 1], [3, 2, 1, 1]], [[0, 3, 4, 2], [2, 0, 2, 3], [0, 0, 2, 2], [0, 2, 1, 1], [1, 2, 1, 1]], [[1, 0, 3, 2], [2, 2, 2, 3], [0, 2, 2, 3], [0, 0, 1, 1], [0, 1, 1, 1]]];
   const restack = ([C, R, ...L], o = {}) => dom(() => IT.slice(0, L[0].length).map(([n, x = .5, y = .5]) => `<div class="kxt-i" style="background-image:url(${src(n)});background-position:${x * 100}% ${y * 100}%"></div>`).join(''), { bg: '#ECEAE6', fg: '#111', ...o,
@@ -20,9 +20,9 @@ KX.study('nordstrom-personalization', ({ cam, ph, pair, on, flip, set, dom, src,
     ],
     copy: [['', 'Nordstrom had millions of customers to personalize for,', 'and the pages couldn’t look machine-made.'], ['tiles', 'I set three tile shapes, the rules for combining them', 'and the photography that fills them.'], ['shop', 'Merchandisers could build a page in an afternoon.', 'The personalized pages added $1.7 million in demand.'], ['prod', 'Email and the category pages', 'moved onto the system next.']],
     notes: [['I directed Nordstrom’s ecommerce design team,', 'across the site, email and the apps.'], ['A shoe could lead a Saturday story', 'and turn up in Sunday’s clearance.']],
-    scenes: { tiles: restack(WIDE, { ink: 'none' }), shop: flip([ph('savvy', .5, .5, 1, { flat: 1 }), ph('women', .56, .18, 1.12, { flat: 1 }), ph('men', .56, .18, 1.12, { flat: 1 })], { ms: 1500, dir: ['left', 'up'], ink: 'none' }), phone: pair('daisy', 'grass', { ink: 'none' }), prod: set([['heel', { x: 0, y: 0, w: .5, h: 1 }], ['pashli', { x: .5, y: 0, w: .5, h: 1 }]], { bg: '#fff', ink: 'k' }) },
+    scenes: { tiles: restack(WIDE, { ink: 'none' }), shop: pair(['savvy', .5, 0, 1], ['women', 'men'], { two: 1, ink: 'none' }), phone: pair('daisy', 'grass', { ink: 'none' }), prod: set([['heel', { x: 0, y: 0, w: .5, h: 1 }], ['pashli', { x: .5, y: 0, w: .5, h: 1 }]], { bg: '#fff', ink: 'k' }) },
     face: { os: restack(WIDE), tiles: set([[ph('t-hero', .5, .5, 1, { t: 'Hero', w: 1, flat: 1 }), { x: 0, y: 0, w: .5, h: 1 }], [ph('drama', .5, .3, 1, { t: 'Vertical', w: 1, flat: 1 }), { x: .515, y: 0, w: .2, h: 1 }], [ph('bag', .5, .5, 1, { t: 'Square', flat: 1 }), { x: .73, y: 0, w: .27, h: 1 }]], { bg: '#ECEAE6' }), shop: flip([ph('women', .5, .2, 1.2), ph('young', .5, .2, 1.2)], { ms: 1700, dir: 'left' }), phone: restack(TALL), prod: flip([['varsity'], ['bag'], ['sling'], ['moto']], { ms: 1100, dir: ['up', 'left'], bg: '#fff', fg: '#111', t: 'One shadow throughout' }) },
-    tiles: { tiles: ['beauty', .5, .75, 1.4], shop: ['savvy', .4, .6], phone: ['grass', .5, .4, 1.2], prod: ['heel', .5, .55, 1.5, { t: '' }] }, quiet: false,
+    tiles: { tiles: ['beauty', .5, .75, 1.4], shop: ['savvy', .6, 0], phone: ['grass', .5, .4, 1.2], prod: ['heel', .5, .55, 1.5, { t: '' }] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       
       tiles: { main: 'a', cells: {
@@ -53,35 +53,37 @@ KX.study('nordstrom-framework', ({ ph, flip, pair, wall, num, dom, src, loop, st
       X.forEach((x, n) => { const [cx, cy, z] = BITS[n].c; x.style.width = x.style.height = s + 'px'; x.style.backgroundSize = `${s * z}px auto`; x.style.backgroundPosition = `${-(cx * s * z - s / 2)}px ${-(cy * s * z * A - s / 2)}px`; });
       e._s = (k) => { b.classList.toggle('in', !!k); X.forEach((x, n) => { const { j, i } = BITS[n]; x.style.transitionDelay = k ? n * 14 + 'ms' : (n % 7) * 18 + 'ms'; x.style.transform = k ? `translate(${16 + i * (s + g)}px, ${T + j * rh + lb}px)` : `translate(${rnd(n) * (w + s * .4) - s * .5}px, ${rnd(n + 90) * (h + s * .2) - s * .4}px)`; }); }; e._s(e._k == null ? 1 : e._k); },
     run: (e) => loop(o.ms || 2500, (i) => { e._k = still() ? 1 : i % 2; e._s(e._k); }) });
+  /* the phone on the turntable, one photograph with each section's cover on the screen in turn */
+  const turn = () => flip(['turn-now', 'turn', 'turn-where'].map((x) => ph(x, .54, .5, 1, { flat: 1 })), { ms: 2400, mv: 900, dir: 'left' });
   return {
     name: 'Nordstrom framework', sub: 'Content strategy, naming, design', black: '#2B2623', dot: '#D9B48C', front: 'c', wipe: ['left', 'right'],
-    names: { pile: 'Before', names: 'Four names', use: 'In use', plan: 'Two years on' }, short: { pile: 'Before', names: 'The names', use: 'In use', plan: 'The result' }, 
-    open: { word: 'Sorted', pic: ph('hand', .52, .5, 1, { flat: 1 }), bg: '#6E706E', wc: '#FFFFFF', ink: 'none' },
+    names: { pile: 'Before', names: 'Three names', use: 'In use', plan: 'Two years on' }, short: { pile: 'Before', names: 'The names', use: 'In use', plan: 'The result' }, 
+    open: { word: 'Sorted', pic: turn(), bg: '#6E706E', wc: '#FFFFFF', ink: 'none' },
     story: [
       ['os', 'Nordstrom framework', 'Nordstrom was publishing more stories than customers could follow.', 'I designed the framework that sorted them.', ''],
       ['pile', 'Before', 'New arrivals, brand launches and seasonal stories', 'were all fighting for one homepage.', ['wall', .47, .2]],
-      ['names', 'Four names', 'I sorted everything into four sections', 'and gave each one a name and an icon.', ['now', .15, .4]],
+      ['names', 'Three names', 'I sorted everything into three sections', 'and gave each one a name and an icon.', ['now', .15, .4]],
       ['use', 'In use', 'Homepage and email stories ran under a section’s name and icon,', 'and customers knew what they were opening.', ['typing', .3, .5]],
       ['plan', 'Two years on', 'Content engagement rose 22% over two years,', 'and conversion 4% across every digital channel.', ['turn', .5, .4]],
     ],
-    copy: [['', 'Three teams were filling one homepage,', 'with no structure for any of it.'], ['names', 'I designed a framework of four named sections, modeled on a magazine,', 'and pitched it to merchandising, marketing and editorial.'], ['use', 'Every story went under one of the four,', 'on the homepage, in email and on landing pages.'], ['plan', 'Over two years, engagement with the content rose 22%', 'and conversion rose 4%.']],
+    copy: [['', 'Three teams were filling one homepage,', 'with no structure for any of it.'], ['names', 'I designed a framework of three named sections, modeled on a magazine,', 'and pitched it to merchandising, marketing and editorial.'], ['use', 'Every story went under one of the three,', 'on the homepage, in email and on landing pages.'], ['plan', 'Over two years, engagement with the content rose 22%', 'and conversion rose 4%.']],
     notes: [['I came up with it, pitched it', 'and designed it.'], ['Each team kept its own stories', 'and gave up its own way of filing them.']],
     scenes: { pile: sort({ top: 40, ink: 'none' }), names: wall(['now', 'list', 'where'].map((n) => ph(n, .5, .5, 1, { flat: 1 })), { cols: 1, rows: 2, ms: 2000, dir: ['left', 'right'], ink: 'none' }), use: pair('typing', 'hand', { ink: 'none' }), plan: pair('lap', 'list', { ink: 'none' }) },
-    face: { os: flip([['now', .5, .46, 1.15], ['list', .5, .5, 1.15], ['where', .48, .48, 1.15]], { ms: 1500, dir: ['left', 'right'] }), pile: ph('wall', .35, .75, 1.5), names: list(['What’s Now', 'On Our List', 'Where to Wear', 'Wear to Where'], { big: 1, ms: 1200, bg: '#D9B48C', fg: '#2B1D0E' }), use: ph('hand', .5, .4, 1.3), plan: num(22, { suf: '%', pre: '+', bg: '#D9B48C', fg: '#2B1D0E', t: 'Content engagement, over two years' }) },
+    face: { os: flip([['now', .5, .46, 1.15], ['list', .5, .5, 1.15], ['where', .48, .48, 1.15]], { ms: 1500, dir: ['left', 'right'] }), pile: ph('wall', .35, .75, 1.5), names: list(['What’s Now', 'On Our List', 'Wear to Where'], { big: 1, ms: 1200, bg: '#D9B48C', fg: '#2B1D0E' }), use: ph('hand', .5, .4, 1.3), plan: num(22, { suf: '%', pre: '+', bg: '#D9B48C', fg: '#2B1D0E', t: 'Content engagement, over two years' }) },
     tiles: { pile: ['wall', .47, .2, 2.4], names: ['now', .35, .42, 1.2], use: ['typing', .35, .5, 1.3], plan: ['list', .6, .35, 1.2] },
     pages: ({ at, say, fact, next, end, line, full }) => ({
       pile: { main: 'a', cells: {
         a: at([0, 12, 0, 2], sort()), s: say([0, 8, 2, 1], ...line('pile')), b: at([8, 4, 2, 1], ['wall', .5, .3, 1]),
         f1: fact([0, 5, 3, 1], 'Merchandising, marketing and editorial each had stories to run,', 'and a case for going first.'), f2: fact([5, 4, 3, 1], 'Email ran on one calendar and landing pages on another.', 'Customers got both.'), next: next([9, 3, 3, 1], 'names') } },
       names: { main: 'a', cells: {
-        a: at([0, 6, 0, 2], list(['What’s Now', 'On Our List', 'Where to Wear', 'Wear to Where'], { big: 1, ms: 1200, bg: '#D9B48C', fg: '#2B1D0E' })), b: at([6, 6, 0, 1], ['list', .53, .4, 1]), c: at([6, 3, 1, 1], ['now', .5, .42, 1]), d: at([9, 3, 1, 1], ['where', .55, .45, 1]), s: say([0, 12, 2, 1], ...line('names')),
-        f1: fact([0, 5, 3, 1], 'The names read like a contents page,', 'What’s Now and On Our List among them.'), f2: fact([5, 4, 3, 1], 'Where to Wear starts with the event.', 'Wear to Where starts with the outfit.'), next: next([9, 3, 3, 1], 'use') } },
+        a: at([0, 6, 0, 2], list(['What’s Now', 'On Our List', 'Wear to Where'], { big: 1, ms: 1200, bg: '#D9B48C', fg: '#2B1D0E' })), b: at([6, 6, 0, 1], ['list', .53, .4, 1]), c: at([6, 3, 1, 1], ['now', .5, .42, 1]), d: at([9, 3, 1, 1], ['where', .55, .45, 1]), s: say([0, 12, 2, 1], ...line('names')),
+        f1: fact([0, 5, 3, 1], 'The names read like a contents page,', 'What’s Now and On Our List among them.'), f2: fact([5, 4, 3, 1], 'Wear to Where', 'covered occasion dressing.'), next: next([9, 3, 3, 1], 'use') } },
       
       use: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['typing', .5, .5, 1]), b: at([7, 5, 2, 1], ['hand', .5, .5, 1]), s: say([0, 7, 2, 1], ...line('use')),
-        f1: fact([0, 5, 3, 1], 'Some sections earned', 'landing pages of their own.'), f2: fact([5, 4, 3, 1], 'All four share one typeface,', 'and the icons tell them apart.'), next: next([9, 3, 3, 1], 'plan') } },
+        f1: fact([0, 5, 3, 1], 'Some sections earned', 'landing pages of their own.'), f2: fact([5, 4, 3, 1], 'All three share one typeface,', 'and the icons tell them apart.'), next: next([9, 3, 3, 1], 'plan') } },
       plan: { main: 'a', cells: {
-        a: at([0, 7, 0, 2], num(22, { suf: '%', pre: '+', bg: '#D9B48C', fg: '#2B1D0E', t: 'Content engagement, over two years' })), b: at([7, 5, 0, 2], ['turn', .5, .55, 1]), s: say([0, 12, 2, 1], 'Two years on', 'The framework changed how the teams planned,', 'with every story assigned a section in the brief.'),
+        a: at([0, 8, 0, 3], turn()), b: at([8, 4, 2, 1], num(22, { suf: '%', pre: '+', bg: '#D9B48C', fg: '#2B1D0E', t: 'Content engagement, over two years' })), s: say([8, 4, 0, 2], 'Two years on', 'The framework changed how the teams planned,', 'with every story assigned a section in the brief.'),
         f1: fact([0, 4, 3, 1], 'The names were in use in meetings', 'before customers ever saw them.'), f2: fact([4, 4, 3, 1], 'People also spent longer', 'on the site and in the app.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { pile: ['#E5DCD3', '#2B2521', '#7A5B44'], names: ['#1F3A56'], turn: ['#4A4E40'], use: ['#6B5A4C'], plan: ['#D9B48C', '#2B1D0E', '#96683A'] },
@@ -94,9 +96,12 @@ KX.study('nordstrom-framework', ({ ph, flip, pair, wall, num, dom, src, loop, st
 KX.study('nordstrom-beauty', ({ cam, ph, on, flip, tall, num, set, dom, src, ar, loop, still, script }) => {
   const SH = [[.1, .36, '#F0913A'], [.3, .5, '#E4522E'], [.5, .62, '#C92A40'], [.7, .4, '#CC3A74'], [.9, .6, '#7E2680']];
   /* the card is the shade you are on: it walks through them by itself, and a pointer on it picks the nearest one */
-  const shade = (o = {}) => dom('<div class="kxg"></div><div class="kxg-b"><div class="kxg-d"></div></div>', { bg: '#E4522E', fg: '#fff', ...o, size(e, w, h) { const b = e.querySelector('.kxg-b'), T = o.l ? h * .5 : 16, F = o.t ? 60 : 16; b.style.top = Math.max(T, h - F - Math.min(h * .5, 190)) + 'px'; b.style.bottom = F + 'px'; e._g = (k) => { const [x, y, c] = SH[k % SH.length], d = b.firstElementChild; d.style.left = x * 100 + '%'; d.style.top = y * 100 + '%'; d.style.background = c; e.querySelector('.kxg').style.background = c; }; e._g(e._k == null ? (o.q || [0])[0] : e._k); }, run(e) { let hold = 0;
+  const shade = (o = {}) => dom('<div class="kxg"></div><div class="kxg-b"><div class="kxg-d"></div></div>', { bg: '#E4522E', fg: '#fff', ...o, size(e, w, h) { const b = e.querySelector('.kxg-b'), T = o.l ? h * .5 : 16, F = o.t ? 60 : 16; b.style.top = Math.max(T, h - F - Math.min(h * .5, 190)) + 'px'; b.style.bottom = F + 'px'; e._g = (k) => { const [x, y, c] = SH[k % SH.length], d = b.firstElementChild; d.style.left = x * 100 + '%'; d.style.top = y * 100 + '%'; d.style.background = c; e.querySelector('.kxg').style.background = c; if (o.wear) wear(k); }; e._g(e._k == null ? (o.q || [0])[0] : e._k); }, run(e) { let hold = 0;
     e.addEventListener('pointermove', (ev) => { const r = e.querySelector('.kxg-b').getBoundingClientRect(), px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height; if (px < -.05 || px > 1.05 || py < -.1 || py > 1.1) return; let b = 0, m = 9; SH.forEach(([x, y], j) => { const d = Math.hypot(x - px, (y - py) * .6); if (d < m) { m = d; b = j; } }); hold = performance.now() + 2500; if (e._k !== b) { e._k = b; e._g(b); } });
     const Q = o.q || SH.map((_, i) => i); let qi = -1; return loop(o.ms || 1500, () => { if (performance.now() < hold) return; qi = (qi + 1) % Q.length; e._k = Q[qi]; e._g(e._k); }); } });
+  /* the lipstick and the selfie, each photographed once and tinted in all five shades. they follow the shade card, whoever moves it */
+  let cur = 2; const worn = new Set(), wear = (k) => { cur = k % SH.length; worn.forEach((f) => f(cur)); };
+  const tint = (n, x, y, o = {}) => { const P = SH.map((_, i) => ph(n + i, x, y, 1, { flat: 1 })); return dom(() => P.map((p) => `<div class="kx-f kxg-t">${p.html()}</div>`).join(''), { ...o, size(e, w, h) { const X = [...e.querySelectorAll('.kxg-t')]; X.forEach((x, i) => P[i].size(x, w, h)); e._t = (k) => X.forEach((x, i) => x.classList.toggle('on', i === k)); e._t(cur); }, run: (e) => ({ on() { worn.add(e._t); e._t(cur); }, off() { worn.delete(e._t); } }) }); };
   /* the product comes in from the side and the story stays where it was */
   const draw = (o = {}) => { const base = ph('hub', .5, .38, 1, { flat: 1 }); return dom(() => `<div class="kxd-p">${base.html()}</div><div class="kxd-d"><img src="${src('drawer')}" alt=""></div>`, { bg: '#fff', fg: '#111', ...o, size(e, w, h) { const p = e.querySelector('.kxd-p'), d = e.querySelector('.kxd-d'); base.size(p, w, h); d.style.width = Math.min(w * .5, h * ar('drawer')) + 'px'; d.style.height = h + 'px'; d.firstElementChild.style.marginTop = '44px'; }, run: (e) => { const p = e.querySelector('.kxd-p'); return loop(o.ms || 2300, (i) => p.classList.toggle('in', still() || i % 2 === 0)); } }); };
   /* the stories as the phone showed them, side by side and running off the foot of the card */
@@ -104,7 +109,7 @@ KX.study('nordstrom-beauty', ({ cam, ph, on, flip, tall, num, set, dom, src, ar,
   return {
     name: 'Nordstrom beauty', sub: 'Product, UX and visual design', black: '#2B1714', dot: '#F08A5B', front: 'f', wipe: ['up', 'left'],
     names: { table: 'The hub', hub: 'The templates', selfie: 'The try-on', try: 'Every shade', draw: 'The drawer' }, short: { hub: 'The stories', try: 'The try-on' }, host: { table: 'hub', selfie: 'try', num: 'draw' },
-    open: { word: 'Beauty', pic: ph('table', .5, .5, 1, { flat: 1 }), cut: ph('table-cut', .5, .5, 1, { flat: 1 }), bg: '#8C8B8A', wc: '#D9542F', ink: 'none', y: 0, top: 60 },
+    open: { word: 'Beauty', pic: ph('table', .5, .5, 1, { flat: 1 }), bg: '#8C8B8A', wc: '#D9542F', ink: 'none', y: 0, top: 60 },
     story: [
       ['os', 'Nordstrom beauty', 'I led the design of a beauty hub for Nordstrom', 'where customers could read a story, try on a shade and buy it on one page.', ''],
       ['hub', 'The templates', 'I handed merchandising three templates,', 'and they ran the hub for three seasons before anyone asked for a layout change.', ['hub', .2, .4]],
@@ -124,7 +129,7 @@ KX.study('nordstrom-beauty', ({ cam, ph, on, flip, tall, num, set, dom, src, ar,
         f1: fact([0, 5, 3, 1], 'Merchandising changes the product,', 'and the price, the copy and the photo update with it.'), f2: fact([5, 4, 3, 1], 'Each story gets its own headline and photography', 'on top of the template.'), next: next([9, 3, 3, 1], 'selfie') } },
       selfie: full('tryon', 'The try-on open on a phone, with a selfie, the color gradient and the lipstick under it', [[.56, .5, 2700]], 'try'),
       try: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], cam('lips', [[.26, .5, 1, 2300], [.8, .5, 1, 2300]], { bg: '#F2F2F2' })), b: at([7, 5, 0, 2], shade({ l: 'Select your color', q: [2] })), s: say([7, 5, 2, 1], ...line('try')),
+        a: at([0, 6, 0, 2], tint('bul', .5, .5, { bg: '#fff' })), b: at([6, 6, 0, 2], tint('lip', .5, .5)), c: at([0, 12, 2, 1], shade({ l: 'Select your color', q: [2, 3, 4, 0, 1], ms: 2000, wear: 1 })), s: say([0, 12, 2, 1], ...line('try')),
         f1: fact([0, 5, 3, 1], 'Customers drag across a color gradient,', 'and every shade on it is a lipstick Nordstrom sold.'), f2: fact([5, 4, 3, 1], 'We launched it for lips', 'and built it to take eyes, cheeks and nails next.'), next: next([9, 3, 3, 1], 'draw') } },
       draw: { main: 'a', cells: {
         a: at([0, 12, 0, 2], draw()), s: say([0, 7, 2, 1], 'The drawer', 'Products open in a drawer,', 'and the story stays on screen.'), n: at([7, 5, 2, 1], num(12, { suf: '%', bg: '#D9542F', fg: '#fff', t: 'More adds to bag, over four weeks' })),

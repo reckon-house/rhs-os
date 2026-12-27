@@ -85,13 +85,13 @@
 
   /* the land under a landing: how long before the loader may start, and when the move is over */
   X.move = ({ container, rest, k, W, V, cells }) => {
-    look(rest); if (mist) { mist.remove(); mist = null; }     if (X.replay) { X.replay = false; return { wait: 80, done: null }; } const M = MOVES[X.g]; if (!M || still()) return null;
+    if (X.fly && X.fly.land) X.fly.land(); look(rest); if (mist) { mist.remove(); mist = null; }     if (X.replay) { X.replay = false; return { wait: 80, done: null }; } let M = MOVES[X.g]; if (!M || still()) return null;
     const room = [...container.parentNode.children].filter((n) => n !== container && n.classList.contains('roomc') && n.style.visibility !== 'hidden' && n.querySelector('.sb')).pop();
     const N = { room: container, rest, W, V, acc: SB.ACCENT[k] || '#111', cards: cells.map((c) => ({ el: c.el, in: c.in, id: c.id, ...c.box })), solid() { container.style.background = ''; } }; rail(N.cards, V); N.hero = big(N.cards);
     let O = null; if (room) { const root = room.querySelector('.sb'), cards = boardOf(room); if (cards.length) { rail(cards, V); O = { room, root, cards }; room.style.overflow = 'hidden'; const x = root.querySelector(':scope > .sb-x'); if (x) x.style.visibility = 'hidden'; } }
-    container.style.overflow = 'hidden'; if (O) container.style.background = 'transparent'; const ms = M.f(N, O, X.dir); X.dir = 1; X.ms = ms;
-    const done = wait(ms + 30).then(() => { container.style.overflow = ''; container.style.background = ''; [container, rest, ...N.cards.flatMap((c) => [c.el, c.in])].forEach((e) => e.getAnimations().forEach((a) => { if (a instanceof CSSTransition) return; try { a.finish(); a.cancel(); } catch (x) {} })); });
-    return { wait: Math.max(60, ms - 260), done };
+    container.style.overflow = 'hidden'; if (O) container.style.background = 'transparent'; if (X.fly && X.fly.ready(N, O, X.dir)) M = X.fly; /* fly/fly.js */ const ms = M.f(N, O, X.dir); X.dir = 1; X.ms = ms;
+    const done = (M.done || wait(ms + 30)).then(() => { container.style.overflow = ''; container.style.background = ''; [container, rest, ...N.cards.flatMap((c) => [c.el, c.in])].forEach((e) => e.getAnimations().forEach((a) => { if (a instanceof CSSTransition) return; try { a.finish(); a.cancel(); } catch (x) {} })); });
+    return { wait: M.wait ? M.wait(ms) : Math.max(60, ms - 260), done };
   };
 
   /* where every picture of the opening photo sits, read before anything moves: Pixels, Lamps and Swatches take their colors from it */
@@ -102,7 +102,7 @@
   /* ══ the hero: its loader, and how the photo takes over from it ══ */
   X.load = (c) => {
     const L = LOADS[X.h]; [...c.rest.classList].forEach((n) => /^hx/.test(n) && c.rest.classList.remove(n)); c.hero.querySelectorAll('.tx-fx').forEach((n) => n.remove()); if (!L || still()) return null;
-    const sc = c.wd.parentNode; if (c.k === 'sizzle') sc.classList.add('kx-gone'); /* its photo is the letters themselves, on a white sheet that covers the word */
+    const sc = c.wd.parentNode;
     const plates = [...c.hero.querySelectorAll('.sb-plate')].slice(0, 2), gone = sc.classList.contains('kx-gone'), cs = getComputedStyle(c.wd), ink = cs.color, bgOf = (e) => { for (; e; e = e.parentNode) { const b = getComputedStyle(e).backgroundColor; if (b && !/, 0\)$|transparent/.test(b)) return b; if (e === c.hero.parentNode) return '#eee'; } };
     c.rest.classList.add('hx', 'hx' + X.h); c.hero.style.setProperty('--gone', '9s'); c.hero.style.setProperty('--slow', 1 / X.spd); if (L.bare) { c.rest.classList.add('hxs'); const sh = sc.querySelector(':scope > .kx-shd'), v = (n, x) => c.hero.style.setProperty(n, x); v('--fin', c.wd.style.color || 'var(--red)'); v('--bl', c.wd.style.mixBlendMode || 'normal'); v('--shd', (sh && sh.style.opacity) || 1); v('--lab', '#F3EDE4'); c.hero.style.background = ''; }
     const S = { ...c, sc, plates, gone, ink, bg: bgOf(sc), fx: (cls, css) => mk('tx-fx ' + (cls || ''), css, L.bare ? c.hero : sc) }; if (L.bare) bare(S);
@@ -132,8 +132,6 @@
     const ready = () => { const p = spots.filter((s) => s.i); return p.length && p.every((s) => s.i.complete && s.i.naturalWidth); };
     S.snap = (n) => { if (!ready()) return null; const s = S.w / n, m = Math.ceil(S.h / s), k = Math.max(1, Math.round(160 / n)), v = document.createElement('canvas'); v.width = n * k; v.height = m * k; const g = v.getContext('2d', { willReadFrequently: true }), z = v.width / S.w; g.scale(z, z); g.fillStyle = S.bg; g.fillRect(0, 0, S.w, S.h + s); g.imageSmoothingQuality = 'high';
       spots.forEach(({ i, at, clip, fit, bg }) => { g.save(); g.beginPath(); g.rect(clip[0], clip[1], clip[2] - clip[0], clip[3] - clip[1]); g.clip(); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, S.w, S.h); } else { let [x, y, x1, y1] = at, w = x1 - x, h = y1 - y; if (fit) { const f = Math.max(w / i.naturalWidth, h / i.naturalHeight), W = i.naturalWidth * f, Q = i.naturalHeight * f; x += (w - W) / 2; y += (h - Q) / 2; w = W; h = Q; } try { g.drawImage(i, x, y, w, h); } catch (e) {} } g.restore(); });
-      const tx = S.hero.querySelector('.fxr-k text'); /* the Faux Reel shows its pictures through the letters of a white sheet */
-      if (tx) { const o = document.createElement('canvas'), q = o.getContext('2d'), t = getComputedStyle(tx); o.width = v.width; o.height = v.height; q.scale(z, z); q.fillStyle = '#fff'; q.fillRect(0, 0, S.w, S.h + s); q.globalCompositeOperation = 'destination-out'; q.font = `${t.fontWeight} ${t.fontSize} ${t.fontFamily}`; q.letterSpacing = t.letterSpacing; q.fillText(tx.textContent, +tx.getAttribute('x'), +tx.getAttribute('y')); g.drawImage(o, 0, 0, S.w, v.height / z); }
       const d = g.getImageData(0, 0, v.width, v.height).data, C = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { let R = 0, G = 0, B = 0; for (let y = 0; y < k; y++) for (let x = 0; x < k; x++) { const o = ((j * k + y) * v.width + i * k + x) * 4; R += d[o]; G += d[o + 1]; B += d[o + 2]; } C.push([R / k / k, G / k / k, B / k / k]); } return { n, m, s, C, at: (i, j) => C[Math.min(m - 1, j) * n + Math.min(n - 1, i)] }; };
     /* the photo's own colors, the ones that differ most among those there is enough of */
     S.palette = (n) => { const q = S.snap(28); if (!q) return null; const B = new Map(); q.C.forEach((c) => { const k = c.map((x) => Math.round(x / 36)).join(), b = B.get(k) || { n: 0, c: [0, 0, 0] }; b.n++; c.forEach((x, i) => { b.c[i] += x; }); B.set(k, b); }); const L = [...B.values()].map((b) => ({ n: b.n / q.C.length, c: b.c.map((x) => x / b.n) })).filter((b) => b.n > .012), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), out = [], sat = (c) => (Math.max(...c) - Math.min(...c)) / 255;
