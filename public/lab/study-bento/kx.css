@@ -45,10 +45,10 @@
 .sb-load .kx-os > .sb-in[data-ink] :is(.sb-id, .sb-cap) { text-shadow: none; } .sb-load .kx-os > .sb-in[data-ink] .sb-id { color: #111; } .sb-load .kx-os > .sb-in[data-ink] .sb-id span { color: rgba(17, 17, 17, .5); } .sb-load .kx-os > .sb-in[data-ink] .sb-cap { color: rgba(17, 17, 17, .5); top: calc(20px + 2.9 * var(--t1, 12.5px)); bottom: auto; }
 
 /* the last row */
-.kx-pt .kx-th { position: absolute; inset: 0; overflow: hidden; background: #cfccc6; } .kx-pt .kx-th > * { filter: grayscale(1); transition: filter .5s ease, scale .8s cubic-bezier(.62, 0, .12, 1); }
+.kx-pt .kx-th { position: absolute; inset: 0; overflow: hidden; background: #cfccc6; } .kx-pt .kx-th > * { filter: grayscale(1); transition: filter .5s ease; }
 .kx-pt:not(.flat) .kx-th::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(rgba(14, 12, 10, 0), rgba(14, 12, 10, .3) 45%, rgba(14, 12, 10, .72)); }
 .kx-pt b { left: 14px; right: auto; bottom: 12px; white-space: nowrap; color: #fff; z-index: 2; } .kx-pt.flat b { color: var(--tf); }
-.kx-pt:is(.now, :hover) .kx-th > *, .kx-pt.lively .kx-th > * { filter: none; } .kx-pt.lively.now .kx-th > * { scale: 1.05; }
+.kx-pt:is(.now, :hover) .kx-th > *, .kx-pt.lively .kx-th > * { filter: none; }
 .sb-load .kx-pt .kx-th > * { transition: opacity .5s ease; } .sb-load .kx-pt:not(.lit) .kx-th > * { opacity: 0; }
 /* the plus steps aside for the close button on whichever card is at the top right */
 .kx-top > .sb-in > .sb-pl { right: 44px; background: rgba(246, 246, 244, .92); color: #111; } .sb-os.kx-low > .sb-in > .sb-pl { right: 12px; }
@@ -95,7 +95,7 @@
 .cpt { position: absolute; } .cpt i { position: absolute; inset: 0; -webkit-mask: var(--m) 50% 50% / contain no-repeat; mask: var(--m) 50% 50% / contain no-repeat; background: currentColor; }
 .cpt.st i { background: radial-gradient(circle at 30% 40%, rgba(42, 42, 26, .82), #2A2A1A 60%); } .cpt.em i { background: color-mix(in srgb, var(--k) 88%, #3a2a14); } .cpt.em { filter: drop-shadow(0 -1.6px .6px rgba(40, 24, 6, .62)) drop-shadow(0 1.8px .6px rgba(255, 240, 210, .6)); }
 .cpt.sw i { background: repeating-linear-gradient(64deg, #EFEAD9 0 2.2px, #D8CFB2 2.2px 3.2px, #5A5945 3.2px 4px); } .cpt.sw { filter: drop-shadow(0 0 .6px #EFEAD9) drop-shadow(0 1.5px 1px rgba(0, 0, 0, .45)); } .cpt.pr i { background: #EFEAD9; } .cpt.cptp i { -webkit-mask: none; mask: none; background: var(--m) 50% 50% / contain no-repeat; }
-.cpt-s { position: absolute; max-width: none; transition: transform .8s cubic-bezier(.62, 0, .12, 1); }
+.cpt-s { position: absolute; max-width: none; transition: width .8s cubic-bezier(.62, 0, .12, 1), left .8s cubic-bezier(.62, 0, .12, 1), top .8s cubic-bezier(.62, 0, .12, 1); }
 /* oakworks: one frame, laid out again for each piece */
 .okw { position: absolute; overflow: hidden; background: #ECE2C5; box-shadow: 0 0 0 var(--b, 0px) #17120B, 0 18px 30px -18px rgba(56, 39, 19, .6); } .okw, .okw > div { transition: all .85s cubic-bezier(.62, 0, .12, 1); } .okw > div { position: absolute; }
 /* j. christianson: circles that change with the setting */

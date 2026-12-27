@@ -268,7 +268,7 @@
   /* photos one at a time: the next rises over the last, the way the laptop's screens do */
   const rooms = (e) => { const S = [...e.querySelectorAll('.sb-sh')]; let at = 0;
           return loop(6400, (i) => { if (!i) return; const A = S[at], Z = S[at = (at + 1) % S.length], t = { duration: 1150, easing: EZ }; S.forEach((x) => { x.style.zIndex = x === Z ? 2 : 1; x.style.visibility = x === A || x === Z ? 'visible' : 'hidden'; });
-            Z.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], t); Z.firstElementChild.animate([{ translate: '0 22%', scale: 1.08 }, { translate: '0 0', scale: 1 }], t); A.firstElementChild.animate([{ translate: '0 0' }, { translate: '0 -20%' }], t).finished.then(() => { if (S[at] !== A) A.style.visibility = 'hidden'; }, () => {}); }); };
+            Z.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], t); Z.firstElementChild.animate([{ translate: '0 22%' }, { translate: '0 0' }], t); A.firstElementChild.animate([{ translate: '0 0' }, { translate: '0 -20%' }], t).finished.then(() => { if (S[at] !== A) A.style.visibility = 'hidden'; }, () => {}); }); };
   /* the opened boards. main = the card the clicked one grows into */
   const nx = (id, N = NAMES) => ({ cls: 'sb-nx sb-go', go: id, html: () => `<h4>Next</h4><div class="sb-nm">${N[id]}</div><div class="sb-ar">${arr(0)}</div>` });
   /* the whole copy block, each sentence a way into its part */
@@ -456,8 +456,8 @@
     const play1 = (on) => { if (!cells.os.loop) cells.os.loop = cells.os.d.run(cells.os.in, B); on ? (cells.os.loop.on(), T.on()) : (T.off(), cells.os.loop.off()); };
     const runs = (set, on) => (set === cells ? play1(on) : 0) || Object.values(set === cells ? {} : set).forEach((c) => { if (!c.d.run) return; if (!c.loop) { if (!on) return; c.loop = c.d.run(c.in, B); } on ? c.loop.on() : c.loop.off(); });
     const dist = (a, b) => Math.hypot(a.x + a.w / 2 - b.x - b.w / 2, a.y + a.h / 2 - b.y - b.h / 2);
-    const deal = (set, src, skip, wait) => { if (still()) return; Object.values(set).forEach((c) => { if (c === skip) return; const dl = wait + dist(c.box, src) * .32; c.el.animate([{ opacity: 0, transform: 'translateY(16px) scale(.965)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: dl, easing: OUT, fill: 'backwards' }); }); };
-    const sink = (set, src, skip) => Promise.all(Object.values(set).filter((c) => c !== skip).map((c) => c.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.955)' }], { duration: still() ? 0 : 240, delay: still() ? 0 : Math.min(90, dist(c.box, src) * .09), easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }).finished.catch(() => {})));
+    const deal = (set, src, skip, wait) => { if (still()) return; Object.values(set).forEach((c) => { if (c === skip) return; const dl = wait + dist(c.box, src) * .32; c.el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: dl, easing: OUT, fill: 'backwards' }); }); };
+    const sink = (set, src, skip) => Promise.all(Object.values(set).filter((c) => c !== skip).map((c) => c.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still() ? 0 : 240, delay: still() ? 0 : Math.min(90, dist(c.box, src) * .09), easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }).finished.catch(() => {})));
 
     /* one card becomes another: the box itself moves, so neither face is stretched on the way */
     const grow = (c, a, b, ghost, back) => {
@@ -481,7 +481,7 @@
     const open = async (id, src) => {
       if (dead || at === id) return; const t = ++busy, was = ch; at = id; tint(k, id); hover(null); B.now(null); container.scrollTop = 0;
       if (was) { runs(was.set, false); const n = build(id); ch = n; tops(); const dir = D.order.indexOf(id) > D.order.indexOf(was.id) ? 1 : -1;
-        if (!still()) { Object.values(was.set).forEach((c) => { c.el.style.pointerEvents = 'none'; c.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-46 * dir}px) scale(.97)` }], { duration: 260, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }); });
+        if (!still()) { Object.values(was.set).forEach((c) => { c.el.style.pointerEvents = 'none'; c.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-46 * dir}px)` }], { duration: 260, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }); });
           Object.values(n.set).forEach((c) => c.el.animate([{ opacity: 0, transform: `translateX(${70 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 170 + (dir > 0 ? c.box.x : W - c.box.x - c.box.w) * .16 + c.box.y * .1, easing: OUT, fill: 'backwards' })); }
         runs(n.set, true); await wait(still() ? 0 : 620); was.host.remove(); if (t === busy) live(n); return; }
       const c = src || cells[id] || cells[HOST[id]] || cells.os; from = c; fromAt = id; runs(cells, false); const n = build(id); ch = n; tops(); sink(cells, c.box, c); c.el.style.visibility = 'hidden'; deal(n.set, n.main.box, n.main, 250); setTimeout(() => { if (ch === n) runs(n.set, true); }, still() ? 0 : 420);

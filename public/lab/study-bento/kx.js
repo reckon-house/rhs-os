@@ -26,13 +26,13 @@
 
   const bind = (k) => {
     const S = SZ[k] || {}, src = (n) => (n[0] === '/' ? n : url(`${k}/${n}`)), ar = (n) => (S[n] ? S[n][0] / S[n][1] : 1.5), img = (n, st) => `<img src="${src(n)}" alt=""${st ? ` style="${st}"` : ''}>`;
-    /* a picture that fills its card. shots: [x, y, zoom, hold ms], x and y the point of the picture the card is centred on; more than
-       one, and it goes from shot to shot in one quick move each */
-    const cam = (n, shots, o = {}) => { const A = o.ar || ar(n), Q = shots && shots.length ? (Array.isArray(shots[0]) ? shots : [shots]) : [[.5, .5, 1]], mv = (e) => kid(e, '.kx-mv')[0];
+    /* a picture that fills its card. shots: [x, y, zoom, hold ms], x and y the point of the picture the card is centred on. A picture never
+       changes size while it is up, since the zoom made it fuzzy: more than one shot slides along the picture at the widest of their zooms, and
+       shots that come to the same place hold still. The zoom is in the picture's own width, so it stays sharp */
+    const cam = (n, shots, o = {}) => { const A = o.ar || ar(n), Q = shots && shots.length ? (Array.isArray(shots[0]) ? shots : [shots]) : [[.5, .5, 1]], z = Math.min(...Q.map((q) => q[2] || 1)), mv = (e) => kid(e, '.kx-mv')[0], px = (v) => Math.round(v * 2) / 2;
       return part(o, { html: () => `<div class="kx-mv">${img(n)}${o.over || ''}</div>${lab(o)}`,
-        size(e, w, h) { const m = mv(e), W = Math.max(w, h * A), HH = W / A, cl = (v, lo) => Math.min(0, Math.max(lo, v)); m._at = ([x, y, z = 1]) => `translate(${cl(w / 2 - x * W * z, w - W * z).toFixed(2)}px, ${cl(h / 2 - y * HH * z, h - HH * z).toFixed(2)}px) scale(${z})`; m.style.width = W + 'px'; m.style.height = HH + 'px'; m.style.transform = m._at(Q[0]); if (m._go) m._go(); },
-        run(e) { const m = mv(e); let a = null, up = false; const go = m._go = () => { if (a) a.cancel(); a = null; if (!up || still()) return;
-            if (Q.length < 2) { if (!o.flat) a = m.animate([{ transform: m._at([Q[0][0], Q[0][1], (Q[0][2] || 1) * 1.06]) }, { transform: m._at(Q[0]) }], { duration: 1000, easing: OUT }); return; }
+        size(e, w, h) { const m = mv(e), W = Math.max(w, h * A) * z, HH = W / A, cl = (v, lo) => Math.min(0, Math.max(lo, v)); m._at = ([x, y]) => `translate(${px(cl(w / 2 - x * W, w - W))}px, ${px(cl(h / 2 - y * HH, h - HH))}px)`; m.style.width = W + 'px'; m.style.height = HH + 'px'; m.style.transform = m._at(Q[0]); if (m._go) m._go(); },
+        run(e) { const m = mv(e); let a = null, up = false; const go = m._go = () => { if (a) a.cancel(); a = null; if (!up || still() || Q.every((q) => m._at(q) === m._at(Q[0]))) return;
             const M = o.move || 780, T = Q.reduce((n, x) => n + (x[3] || o.hold || 1700) + M, 0), f = []; let t = 0; Q.forEach((x) => { const s = { transform: m._at(x) }; f.push({ ...s, offset: t / T, easing: 'linear' }, { ...s, offset: (t += x[3] || o.hold || 1700) / T, easing: EZ }); t += M; }); f.push({ transform: m._at(Q[0]), offset: 1 }); a = m.animate(f, { duration: T, iterations: Infinity }); };
           return { on() { up = true; m.classList.add('go'); seen([m], true); go(); }, off() { up = false; m.classList.remove('go'); seen([m], false); if (a) a.pause(); } }; } }); };
     const ph = (n, x = .5, y = .5, z = 1, o = {}) => (typeof x === 'object' ? cam(n, null, x) : cam(n, [[x, y, z]], o));
@@ -41,7 +41,7 @@
     /* a whole picture with room around it: a product, a logo, a poster. pad = share of the card left empty */
     const on = (n, o = {}) => part({ bg: '#F6F6F4', ...o }, { html: () => `${o.mul ? `<div class="kx-bk" style="background:${o.bg || '#F6F6F4'}"></div>` : ''}<div class="kx-on${o.mul ? ' mul' : ''}">${img(n)}</div>${lab(o)}`,
       size(e, w, h) { const b = kid(e, '.kx-on')[0], a = o.ar || ar(n), p = o.pad == null ? .12 : o.pad, top = o.l ? 40 : 0, ft = o.t ? 48 : 0, bw = w * (1 - 2 * p), bh = (h - top - ft) * (1 - 2 * (o.pv == null ? p : o.pv)), W = Math.min(bw, bh * a), HH = W / a, x = o.x == null ? .5 : o.x, y = o.y == null ? .5 : o.y; b.style.cssText = `width:${W}px;height:${HH}px;left:${w * x - W / 2}px;top:${top + (h - top - ft) * y - HH / 2}px;visibility:${b.style.visibility}`; },
-      run(e) { const b = kid(e, '.kx-on')[0]; let a = null; return { on() { seen([b], true); if (!still() && !o.flat) a = b.animate([{ transform: 'translateY(9%) scale(.95)' }, { transform: 'none' }], { duration: 900, easing: OUT }); }, off() { seen([b], false); a && a.cancel(); } }; } });
+      run(e) { const b = kid(e, '.kx-on')[0]; let a = null; return { on() { seen([b], true); if (!still() && !o.flat) a = b.animate([{ transform: 'translateY(9%)' }, { transform: 'none' }], { duration: 900, easing: OUT }); }, off() { seen([b], false); a && a.cancel(); } }; } });
     const pc = (x) => (typeof x === 'string' ? ph(x) : Array.isArray(x) ? ph(...x) : x);
     /* one part after another in the same card */
     const flip = (list, o = {}) => { const I = list.map(pc), D = [].concat(o.dir || 'up');
