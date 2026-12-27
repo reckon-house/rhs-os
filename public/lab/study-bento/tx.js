@@ -85,13 +85,13 @@
 
   /* the land under a landing: how long before the loader may start, and when the move is over */
   X.move = ({ container, rest, k, W, V, cells }) => {
-    look(rest); if (mist) { mist.remove(); mist = null; }     if (X.replay) { X.replay = false; return { wait: 80, done: null }; } const M = MOVES[X.g]; if (!M || still()) return null;
+    if (X.fly && X.fly.land) X.fly.land(); look(rest); if (mist) { mist.remove(); mist = null; }     if (X.replay) { X.replay = false; return { wait: 80, done: null }; } let M = MOVES[X.g]; if (!M || still()) return null;
     const room = [...container.parentNode.children].filter((n) => n !== container && n.classList.contains('roomc') && n.style.visibility !== 'hidden' && n.querySelector('.sb')).pop();
     const N = { room: container, rest, W, V, acc: SB.ACCENT[k] || '#111', cards: cells.map((c) => ({ el: c.el, in: c.in, id: c.id, ...c.box })), solid() { container.style.background = ''; } }; rail(N.cards, V); N.hero = big(N.cards);
     let O = null; if (room) { const root = room.querySelector('.sb'), cards = boardOf(room); if (cards.length) { rail(cards, V); O = { room, root, cards }; room.style.overflow = 'hidden'; const x = root.querySelector(':scope > .sb-x'); if (x) x.style.visibility = 'hidden'; } }
-    container.style.overflow = 'hidden'; if (O) container.style.background = 'transparent'; const ms = M.f(N, O, X.dir); X.dir = 1; X.ms = ms;
-    const done = wait(ms + 30).then(() => { container.style.overflow = ''; container.style.background = ''; [container, rest, ...N.cards.flatMap((c) => [c.el, c.in])].forEach((e) => e.getAnimations().forEach((a) => { if (a instanceof CSSTransition) return; try { a.finish(); a.cancel(); } catch (x) {} })); });
-    return { wait: Math.max(60, ms - 260), done };
+    container.style.overflow = 'hidden'; if (O) container.style.background = 'transparent'; if (X.fly && X.fly.ready(N, O, X.dir)) M = X.fly; /* fly/fly.js */ const ms = M.f(N, O, X.dir); X.dir = 1; X.ms = ms;
+    const done = (M.done || wait(ms + 30)).then(() => { container.style.overflow = ''; container.style.background = ''; [container, rest, ...N.cards.flatMap((c) => [c.el, c.in])].forEach((e) => e.getAnimations().forEach((a) => { if (a instanceof CSSTransition) return; try { a.finish(); a.cancel(); } catch (x) {} })); });
+    return { wait: M.wait ? M.wait(ms) : Math.max(60, ms - 260), done };
   };
 
   /* where every picture of the opening photo sits, read before anything moves: Pixels, Lamps and Swatches take their colors from it */
