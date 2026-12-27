@@ -1938,7 +1938,7 @@ window.DENSITY_EDITS = {
  },
  "nordstrom-framework": {
   "index": {
-   "note": "Flow opens the room: what the content framework is, with content engagement up 22% and demand with it (his answer, 8 Oct 2026), then two chapters that are also the section titles; the problem keeps its own statement; the four sections are back in chapter 1, its section line says three of the four are shown and its row names two of them in his caption words plus the one typeface every mark shared (his answers: four sections, three shown, one typeface, an icon each; On Our List stays out of the strings because check.mjs reads its Our as a we/our/us), and the closing carries the names becoming the team's language.",
+   "note": "Flow opens the room: what the content framework is, with content engagement up 22% and demand with it (his answer, 8 Oct 2026), then two chapters that are also the section titles; the problem keeps its own statement; the three sections are back in chapter 1, its section line says all three are shown and its row names two of them in his caption words plus the one typeface every mark shared (his answers: three sections, one typeface, an icon each; On Our List stays out of the strings because check.mjs reads its Our as a we/our/us), and the closing carries the names becoming the team's language.",
    "stand": "Nordstrom.com's content framework was built from scratch, with its own names, icons, and typographic marks. | Content engagement lifted 22% over two years, and demand went up with it.",
    "abs": [
     "Concepted the framework and pitched it to merchandising, marketing, and editorial."
@@ -1953,7 +1953,7 @@ window.DENSITY_EDITS = {
    "didTitle": "Role",
    "chapters": {
     "Every story had to land": {
-     "t": "Every story had to land in one of four sections,",
+     "t": "Every story had to land in one of three sections,",
      "g": "from new arrivals and trending brands to occasion dressing",
      "pic": "nordstrom-content-framework-lockup-whats-now.jpg",
      "li": [
@@ -1984,7 +1984,7 @@ window.DENSITY_EDITS = {
    },
    "decks": {
     "Nothing on Nordstrom's homepage": "Email ran on its own cadence and landing pages on another, and the only thing tying any of it together was the date on the calendar.",
-    "Every story had to land": "Three of the four are shown here.",
+    "Every story had to land": "All three are shown here.",
     "Every homepage module and email section": "Every homepage module and email section carried a lockup and icon from the framework."
    },
    "lines": {

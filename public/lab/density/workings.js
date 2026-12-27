@@ -61,7 +61,7 @@
       ba: { before: "The hexagon came from the garments.", after: "Then the shape was on everything." },
     },
     "nordstrom-framework": {
-      parts: [{ n: 4, say: "four named buckets" }],
+      parts: [{ n: 3, say: "three named buckets" }],
       figs: [{ value: "22%", pct: 22, say: "Engagement lifted 22% over two years." }],
       order: { src: "Pitched it to merchandising, marketing, and editorial, and it was organizing the teams before it reached a customer.", steps: ["Pitched it to merchandising, marketing, and editorial", "it was organizing the teams", "it reached a customer"] },
     },

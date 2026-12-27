@@ -7,7 +7,7 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
   title: "Nordstrom Content Framework",
   category: { label: "Digital", href: "/category/digital" },
   subtitle:
-    "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. | Four sections sort the stories on the homepage, in email, and on landing pages.",
+    "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. | Three sections sort the stories on the homepage, in email, and on landing pages.",
   field: "Content Strategy\nBrand Design\nNaming\nEcommerce Design",
   author: "Jeremy Prasatik",
   published: "2016",
@@ -35,20 +35,20 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
       },
       title: "Nordstrom\nContent Framework",
       subtitle:
-        "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. | Four sections sort the stories on the homepage, in email, and on landing pages.",
+        "A content framework for Nordstrom.com, built from scratch with its own names, icons, and typographic marks. | Three sections sort the stories on the homepage, in email, and on landing pages.",
       field: "Content Strategy  Brand Design  Naming",
       author: "Jeremy Prasatik",
       published: "2016",
       status: "Complete",
       classification: ["Content Strategy", "Brand Design", "Naming", "Design Systems"],
       summary: [
-        { label: "Built", value: "A content framework from scratch: four named sections, each with its own icon and a typographic mark in one shared typeface." },
+        { label: "Built", value: "A content framework from scratch: three named sections, each with its own icon and a typographic mark in one shared typeface." },
         { label: "Scope", value: "Content strategy, brand design, naming, design systems." },
         { label: "Tools", value: "One shared typeface and a custom icon set." },
         { label: "Angle", value: "Sort a store's worth of stories into sections, the way a magazine does." },
       ],
       abstract:
-        "Nordstrom was producing more digital content than the site had structure for. Brand launches, seasonal pushes, occasion guides, and new arrivals all hit email and the site at the same time, with nothing sorting them. Customers got the whole pile and no way through it.\n\nConcepted a content framework that sorted Nordstrom's stories into four named sections: \"What's Now,\" \"On Our List,\" and two for occasion dressing, \"Where to Wear\" and \"Wear to Where.\" Each section got a custom icon and a typographic mark of its own.\n\nPitched the framework to merchandising, marketing, and editorial, and once it shipped it ran homepage modules, email sections, and dedicated landing pages. Content engagement lifted 22% over two years, and demand went up with it.",
+        "Nordstrom was producing more digital content than the site had structure for. Brand launches, seasonal pushes, occasion guides, and new arrivals all hit email and the site at the same time, with nothing sorting them. Customers got the whole pile and no way through it.\n\nConcepted a content framework that sorted Nordstrom's stories into three named sections: \"What's Now\" for new arrivals, \"On Our List\" for seasonal picks and \"Wear to Where\" for occasion dressing. Each section got a custom icon and a typographic mark of its own.\n\nPitched the framework to merchandising, marketing, and editorial, and once it shipped it ran homepage modules, email sections, and dedicated landing pages. Content engagement lifted 22% over two years, and demand went up with it.",
     },
 
         // ── HERO ──
@@ -116,12 +116,12 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
       // The study's one crossing, on the move that solved the problem.
       //
       // Pinned as well as crossing, which is PRESSING.md's brief form of
-      // the gesture: the four-bucket argument is the longest column in
+      // the gesture: the three-bucket argument is the longest column in
       // the study, so the headline holds and the column travels past it
       // rather than sharing one screen with it.
       pressing: {
-        mark: { n: "03", name: "Four Sections" },
-        heldLine: "in one of four sections.",
+        mark: { n: "03", name: "Three Sections" },
+        heldLine: "in one of three sections.",
         choreo: { pin: true, crossing: true },
       },
     },
@@ -130,7 +130,7 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "What's Now was for new arrivals and trending brands, and On Our List for seasonal picks and staples. Where to Wear and Wear to Where both covered occasion dressing, one starting from the event and the other from the outfit.",
+        "What's Now was for new arrivals and trending brands, On Our List for seasonal picks and staples, and Wear to Where for occasion dressing.",
     },
     {
       id: "framework-footnote",
@@ -138,14 +138,14 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "All the marks shared one typeface, and each section's icon was unique and recognizable. Three of the four lockups are shown below.",
+        "All the marks shared one typeface, and each section's icon was unique and recognizable. All three lockups are shown below.",
     },
 
     // Editorial palate cleanser
     {
       id: "headline-language",
       type: "editorial-headline",
-      text: "The four names\nsound like a magazine's sections",
+      text: "The three names\nsound like a magazine's sections",
     },
 
     // ── The 3 lockups, DEALT ─────────────────────────────────────────
@@ -166,8 +166,8 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
     // by juxtaposition; a stack compares by SUBSTITUTION — each mark
     // lands in the rectangle the last one held, so the one shared face
     // and three different icons are compared in one place instead of
-    // across two gaps. (8 Oct 2026, his answer: the framework has four
-    // sections and the study shows three; every mark shares one typeface
+    // across two gaps. (8 Oct 2026, his answer: the framework has three
+    // sections and the study shows all of them; every mark shares one typeface
     // and each section has its own icon. An earlier note here said no two
     // lockups share a face, which was wrong.)
     {
@@ -336,7 +336,7 @@ export const nordstromFrameworkCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "The icons, the typography and the names all changed over time, but the four-section structure stayed the same.",
+        "The icons, the typography and the names all changed over time, but the three-section structure stayed the same.",
     },
     {
       id: "closing",

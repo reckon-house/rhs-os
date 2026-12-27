@@ -10,26 +10,22 @@ KX.study('amber-shockey-co', ({ cam, ph, on, flip, wall, dom, src, loop, still, 
   const M = ['circ', 'dot', 'dragon', 'dia', 'cross', 'rdia'];
   return {
     name: 'Amber Shockey & Co.', sub: 'Product line, pattern design', black: '#1F2434', dot: '#7FA5C9', cream: '#F2EEE4', front: 'e', wipe: ['left', 'up'],
-    names: { set: 'How a collection works', table: 'Blue florals, laid out', blue: 'Blue florals', black: 'Black linework',  red: 'Red dragons', mix: 'On one table' }, short: { set: 'The patterns', mix: 'Mixed' }, host: { table: 'blue' },
+    names: { set: 'How a collection works', table: 'Blue florals, laid out', blue: 'Blue florals', black: 'Black linework',  red: 'Red dragons' }, short: { set: 'The patterns' }, host: { table: 'blue' },
     open: { word: 'Amber', pic: ph('rack', .5, .5, 1, { flat: 1 }), bg: '#8E877C', wc: '#F1EBDD', ink: 'w' },
     story: [
       ['os', 'Amber Shockey & Co.', 'I designed the first tableware line for a startup called Amber Shockey & Co.', 'It has one rule, that every collection can share a table with the others.', ''],
-      ['set', 'How a collection works', 'A collection starts with one dish', 'and builds to a full setting.', ['circ', .5, .5]],
       ['blue', 'Blue florals', 'Blue florals puts peonies at the rim', 'and a geometric pattern at the center.', ['peony', .5, .5]],
       ['black', 'Black linework', 'Black linework has no flowers and no bright color,', 'which makes it the one that goes with everything.', ['dot', .5, .5]],
       ['red', 'Red dragons', 'Some people only want one great plate.', 'Red dragons was designed for them.', ['m-dragon', .5, .3]],
-      ['mix', 'On one table', 'Red dragons and black linework', 'were designed to be stacked.', ['pl-blue-mid', .5, .5]],
+      ['set', 'How a collection works', 'A collection starts with one dish', 'and builds to a full setting.', ['circ', .5, .5]],
     ],
-    copy: [['', 'Amber Shockey & Co. wanted three collections', 'that worked as one dish or a whole table.'], ['set', 'I wrote the rule before the patterns.', 'Each new collection has to sit beside the ones before it.'], ['blue', 'Blue florals, black linework and red dragons', 'stack and swap in any combination.'], ['mix', 'Someone can buy one cobalt dish now', 'and add a full red dragons setting two seasons later.']],
+    copy: [['', 'Amber Shockey & Co. wanted three collections', 'that worked as one dish or a whole table.'], ['set', 'I wrote the rule before the patterns.', 'Each new collection has to sit beside the ones before it.'], ['blue', 'Blue florals, black linework and red dragons', 'stack and swap in any combination.'], ['red', 'Someone can buy one cobalt dish now', 'and add a full red dragons setting two seasons later.']],
     notes: [['I designed the patterns, the products and the colors', 'as one job.'], ['The table can go quiet or very loud,', 'depending on what’s stacked.']],
-    scenes: { set: three({ gap: 0, ink: 'none' }), blue: ph('blue', .5, .5, 1, { ink: 'none' }), black: ph('black', .5, .36, 1, { ink: 'none' }), red: ph('red', .5, .5, 1, { ink: 'none' }), mix: stack({ D: .94, at: 3, ink: 'none' }) },
-    face: { os: stack({ D: .9 }), set: flip([ph('m-circ', .5, .5, 1), ph('m-dot', .5, .5, 1), ph('m-dragon', .5, .5, 1)], { ms: 1600, dir: ['left', 'up'] }), blue: ph('peony', .55, .5, 1.5), black: ph('m-dot', .5, .3, 1.7), red: ph('m-dragon', .3, .3, 2), mix: flip([ph('blue', .38, .5, 1), ph('black', .37, .45, 1), ph('red', .38, .52, 1)], { ms: 1700, dir: 'left' }) },
-    tiles: { set: ['circ', .5, .5, 1.2], blue: ['peony', .5, .5, 1.3], black: ['m-dot', .5, .3, 1.4], red: ['m-dragon', .5, .28, 1.4], mix: ['blue', .7, .45, 1.6] }, quiet: false,
+    scenes: { set: three({ gap: 0, ink: 'none' }), blue: ph('blue', .5, .5, 1, { ink: 'none' }), black: ph('black', .5, .36, 1, { ink: 'none' }), red: ph('red', .5, .5, 1, { ink: 'none' }) },
+    face: { os: stack({ D: .9 }), set: flip([ph('m-circ', .5, .5, 1), ph('m-dot', .5, .5, 1), ph('m-dragon', .5, .5, 1)], { ms: 1600, dir: ['left', 'up'] }), blue: ph('peony', .55, .5, 1.5), black: ph('m-dot', .5, .3, 1.7), red: ph('m-dragon', .3, .3, 2) },
+    tiles: { set: ['circ', .5, .5, 1.2], blue: ['peony', .5, .5, 1.3], black: ['m-dot', .5, .3, 1.4], red: ['m-dragon', .5, .28, 1.4] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
-      set: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], three({ gap: 5 })), s: say([0, 7, 2, 1], ...line('set')), b: at([7, 5, 2, 1], wall(M.map((n) => ph(n, .5, .5, 1)), { cols: 3, rows: 2, gap: 0, ms: 9e5 })),
-        f1: fact([0, 5, 3, 1], 'Each has a bold pattern for the plate', 'and a small accent to go with it.'), f2: fact([5, 4, 3, 1], 'Peonies, halftone dots and dragons', 'shouldn’t work together, and do.'), next: next([9, 3, 3, 1], 'table') } },
-      table: full('blue', 'Blue floral plates in three sizes laid out on the peony pattern', [[.4, .5, 2700]], 'blue'),
+      table: full('blue', 'Blue floral plates in three sizes laid out on the peony pattern', [[.27, .5, 2600], [.73, .5, 2600]], 'blue'),
       blue: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['rack', .5, .5, 1]), b: at([0, 7, 2, 1], cam('peony', [[.4, .5, 1, 1900], [.6, .4, 1.8, 1600]])), c: at([7, 5, 2, 1], ['circ', .5, .5, 1]), s: say([0, 12, 2, 1], ...line('blue'), ['#1F4D78', '#EEF3F6']),
         f1: fact([0, 5, 3, 1], 'Printed large,', 'the peonies turn into wallpaper.'), f2: fact([5, 4, 3, 1], 'One of the small dishes drops the flowers', 'and keeps the geometry.'), next: next([9, 3, 3, 1], 'black') } },
@@ -38,15 +34,15 @@ KX.study('amber-shockey-co', ({ cam, ph, on, flip, wall, dom, src, loop, still, 
         f1: fact([0, 5, 3, 1], 'The pattern is grids and halftone dots,', 'white on near black.'), f2: fact([5, 4, 3, 1], 'Black linework goes underneath,', 'and the brighter plate keeps its color.'), next: next([9, 3, 3, 1], 'red') } },
       
       red: { main: 'a', cells: {
-        a: at([0, 8, 0, 2], ['red', .375, .5, 1]), b: at([8, 4, 0, 1], ['dragon', .5, .5, 1]), c: at([8, 4, 1, 1], ['rdia', .5, .5, 1]), s: say([0, 12, 2, 1], ...line('red'), ['#8E3F40', '#F7E9E2']),
-        f1: fact([0, 5, 3, 1], 'The dragons curl through floral filigree,', 'the most ornate pattern of the three.'), f2: fact([5, 4, 3, 1], 'It’s the loudest plate in the line,', 'and black linework is what quiets it.'), next: next([9, 3, 3, 1], 'mix') } },
-      mix: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], stack({ D: .94, at: 4 })), b: at([8, 4, 2, 1], on('pl-blue-mid', { ar: 1, pad: .08, bg: '#1F4D78' })), s: say([8, 4, 0, 2], 'On one table', 'I designed the three collections', 'and the rule for making a fourth.'),
-        f1: fact([0, 4, 3, 1], 'Cream or black goes between the loud ones.', 'Cobalt and burgundy fight without it.'), f2: fact([4, 4, 3, 1], 'Each collection runs in several colorways,', 'which multiplies the combinations.'), next: end([8, 4, 3, 1]) } },
+        a: at([0, 12, 0, 2], cam('red', [[.3, .5, 1.3, 2600], [.7, .5, 1.3, 2600]], { move: 1100 })), b: at([0, 6, 2, 1], ['dragon', .5, .5, 1]), c: at([6, 6, 2, 1], ['rdia', .5, .5, 1]), s: say([0, 12, 2, 1], ...line('red'), ['#8E3F40', '#F7E9E2']),
+        f1: fact([0, 5, 3, 1], 'The dragons curl through floral filigree,', 'the most ornate pattern of the three.'), f2: fact([5, 4, 3, 1], 'It’s the loudest plate in the line,', 'and black linework is what quiets it.'), next: next([9, 3, 3, 1], 'set') } },
+      set: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], three({ gap: 5 })), s: say([0, 7, 2, 1], ...line('set')), b: at([7, 5, 2, 1], wall(M.map((n) => ph(n, .5, .5, 1)), { cols: 3, rows: 2, gap: 0, ms: 9e5 })),
+        f1: fact([0, 4, 3, 1], 'Each has a bold pattern for the plate', 'and a small accent to go with it.'), f2: fact([4, 4, 3, 1], 'Peonies, halftone dots and dragons', 'shouldn’t work together, and do.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { set: ['#8E9BA0', '#10181B', '#4F6066'], table: ['#1F4D78'], blue: ['#1F4D78'], black: ['#1F2434'], spread: ['#8E3F40'], red: ['#8E3F40'], mix: ['#ECE6D5', '#1F2434', '#1F4D78'] },
-    keys: { set: ['Pattern Design'], blue: ['Pattern Design', 'Branding'], black: ['Pattern Design'], red: ['Pattern Design'], mix: ['Branding'], table: ['Pattern Design'], spread: ['Pattern Design'] },
-    of: [[/dragon|burgundy|red/, 'red'], [/black|linework|dot|halftone/, 'black'], [/blue|peon|floral|cobalt/, 'blue'], [/table|cream|buyer|layer/, 'mix'], [/pattern|collection|accent/, 'set']],
+    hues: { set: ['#8E9BA0', '#10181B', '#4F6066'], table: ['#1F4D78'], blue: ['#1F4D78'], black: ['#1F2434'], spread: ['#8E3F40'], red: ['#8E3F40'] },
+    keys: { set: ['Pattern Design'], blue: ['Pattern Design', 'Branding'], black: ['Pattern Design'], red: ['Pattern Design'], table: ['Pattern Design'], spread: ['Pattern Design'] },
+    of: [[/dragon|burgundy|red/, 'red'], [/black|linework|dot|halftone/, 'black'], [/blue|peon|floral|cobalt/, 'blue'], [/table|cream|buyer|layer|pattern|collection|accent/, 'set']],
   };
 });
 

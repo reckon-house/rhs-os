@@ -1,19 +1,27 @@
-/* Loved by Nordstrom. The point: a heart everybody already knew did the work of a campaign. So the hearts light up. */
-KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall }) => {
+/* Loved by Nordstrom. The point: a heart everybody already knew did the work of a campaign. So the hearts fill in, in the black they are drawn in. */
+KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) => {
   const HRT = 'M12 21.2S3.1 15.600 1.300 10.300C.1 6.600 2.300 3.200 5.900 3c2.500-.1 4.700 1.300 6.100 3.600C13.400 4.300 15.600 2.900 18.100 3c3.600.2 5.800 3.600 4.600 7.300C20.900 15.600 12 21.200 12 21.200z';
+  const INK = '#111111';
   /* where the heart sits on each tile, in shares of the tile */
-  const AT = { fur: [.4955, .8, .072], port: [.494, .8, .064], helmut: [.496, .806, .066], red: [.495, .795, .068], chloe: [.489, .795, .068], great: [.487, .775, .068], moto: [.489, .774, .068], saddle: [.494, .770, .068], tibi: [.494, .775, .068], frame: [.492, .772, .068] };
+  const AT = { fur: [0.496, 0.8011, 0.0772], port: [0.4945, 0.7979, 0.0761], helmut: [0.497, 0.7989, 0.0704], red: [0.496, 0.792, 0.0726], chloe: [0.49, 0.792, 0.0704], great: [0.487, 0.7745, 0.0704], moto: [0.489, 0.7737, 0.0704], saddle: [0.496, 0.7691, 0.0726], tibi: [0.495, 0.7745, 0.0704], frame: [0.493, 0.7714, 0.0704] };
   /* the scans carry the edge of Instagram's own circle at the very top; a strip of the tile's white covers it */
-  const like = (n) => { const [x, y, w] = AT[n]; return `<i style="position:absolute;left:0;top:0;width:100%;height:5%;background:#fff"></i><svg class="kxh-t" viewBox="0 0 24 24" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%"><path d="${HRT}" fill="#E5394F"/></svg>`; };
+  const like = (n) => { const [x, y, w] = AT[n]; return `<i style="position:absolute;left:0;top:0;width:100%;height:5%;background:#fff"></i><svg class="kxh-t" viewBox="0 0 24 24" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%"><path d="${HRT}" fill="${INK}"/></svg>`; };
   const tile = (n, o = {}) => ph(n, .5, .5, 1, { over: like(n), bg: '#fff', fg: '#111', flat: 1, ...o });
-  /* the whole tile on white in a card of any shape, so the label's name and Nordstrom's are never cut. bare = without the red heart */
+  /* the whole tile on white in a card of any shape, so the label's name and Nordstrom's are never cut. bare = without the filled heart */
   const SHAPE = { fur: 1000 / 1398, port: 1000 / 1398 };
   const whole = (n, bare) => { const A = SHAPE[n] || 500 / 654; return set([[bare ? ph(n, .5, .5, 1, { bg: '#fff', flat: 1 }) : tile(n), (w, h) => ({ w: Math.min(w, h * A) / w, ar: A, cx: .5, cy: .5 })]], { bg: '#fff', fg: '#111', in: false }); };
   const hearts = (o = {}) => svg((w, h) => { const z = o.px || 46, c = Math.ceil(w / z) + 1, r = Math.ceil(h / z) + 1, s = z * .6 / 24; let t = ''; for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) t += `<g transform="translate(${(x * z - (y % 2 ? z / 2 : 0) + z * .2 - z * .5).toFixed(1)} ${(y * z + z * .2 - z * .3).toFixed(1)}) scale(${s.toFixed(4)})"><path d="${HRT}" data-x="${x}" data-y="${y}" stroke-width="1.6"/></g>`; return t; },
-    { bg: '#fff', fg: '#111', cls: 'kxh', ms: 1500, ...o, go(s, k) { const m = (o.on || ['#E5394F', '#D8D3CC']); [...s.querySelectorAll('path')].forEach((p) => { const x = +p.dataset.x, y = +p.dataset.y, a = [(x + y) % 5 === 0, (x * 2 + y) % 4 === 0 || (x + y) % 5 === 0, (x + y) % 2 === 0, true, (x - y + 40) % 3 === 0][k % 5]; p.style.transitionDelay = (x + y) * 26 + 'ms'; p.style.fill = a ? m[0] : 'transparent'; p.style.stroke = a ? m[0] : m[1]; p.style.transform = a ? 'scale(1.08)' : 'none'; }); } });
+    { bg: '#fff', fg: '#111', cls: 'kxh', ms: 1500, ...o, go(s, k) { const m = (o.on || [INK, '#D8D3CC']); [...s.querySelectorAll('path')].forEach((p) => { const x = +p.dataset.x, y = +p.dataset.y, a = [(x + y) % 5 === 0, (x * 2 + y) % 4 === 0 || (x + y) % 5 === 0, (x + y) % 2 === 0, true, (x - y + 40) % 3 === 0][k % 5]; p.style.transitionDelay = (x + y) * 26 + 'ms'; p.style.fill = a ? m[0] : 'transparent'; p.style.stroke = a ? m[0] : m[1]; p.style.transform = a ? 'scale(1.08)' : 'none'; }); } });
+  /* the small tiles as one dense pattern, since most of them are too low in resolution to run large. the hearts fill in across it. cols = tiles across */
+  const HN = (n, x, y) => { const [a, b, w] = AT[n]; return `<svg class="kxh-n" viewBox="0 0 24 24" data-x="${x}" data-y="${y}" style="left:${a * 100}%;top:${b * 100}%;width:${w * 100}%"><path d="${HRT}" fill="${INK}"/></svg>`; };
+  const pattern = (o = {}) => dom('<div class="kxh-w"></div>', { bg: '#fff', fg: '#111', ...o,
+    size(e, w, h) { const b = e.querySelector('.kxh-w'), A = 500 / 654, c = o.cols || 7, W = w / c, H = W / A, r = Math.ceil(h / H), k = `${c}x${r}`; if (b._k !== k) { b._k = k; b.innerHTML = Array.from({ length: c * r }, (_, i) => { const x = i % c, y = Math.floor(i / c), n = T[(x + y * 3) % T.length]; return `<div><b><img src="${src(n)}" alt=""><i></i>${HN(n, x, y)}</b></div>`; }).join(''); }
+      [...b.children].forEach((d, i) => { d.style.cssText = `width:${W}px;height:${H}px;left:${(i % c) * W}px;top:${Math.floor(i / c) * H}px`; });
+      e._s = (s) => b.querySelectorAll('.kxh-n').forEach((v) => { const x = +v.dataset.x, y = +v.dataset.y; v.style.transitionDelay = (x + y) * 45 + 'ms'; v.classList.toggle('on', [(x + y) % 3 === 0, (x + y) % 3 !== 2, true, (x + y) % 2 === 0][s % 4]); }); e._s(e._n || 0); },
+    run: (e) => loop(o.ms || 1900, (i) => { e._n = i; e._s(i); }) });
   const T = ['great', 'chloe', 'helmut', 'moto', 'red', 'saddle', 'frame', 'tibi'];
   return {
-    name: 'Loved by Nordstrom', sub: 'Creative direction, campaign system', black: '#2A272B', dot: '#E5394F', front: 'c', wipe: ['iris', 'up', 'left'],
+    name: 'Loved by Nordstrom', sub: 'Creative direction, campaign system', black: '#2A272B', dot: '#FFFFFF', front: 'c', wipe: ['iris', 'up', 'left'],
     names: { heart: 'The heart', tile: 'One tile', tier: 'Liked and loved', feed: 'In the feed', place: 'Everywhere it ran' }, short: { heart: 'The heart', tile: 'The tile', tier: 'Loved', place: 'Everywhere' }, host: { feed: 'place' },
     open: { word: 'Loved', pic: ph('tablet', .5, .5, 1, { flat: 1 }), bg: '#6B5636', wc: '#FFFFFF', ink: 'w' },
     story: [
@@ -25,15 +33,15 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall }) => {
     ],
     copy: [['', 'Nordstrom wanted its smaller designer labels noticed,', 'in the stores and online.'], ['heart', 'I borrowed the heart from Instagram and built a campaign on it,', 'with one tile and two tiers.'], ['tile', 'Merchandisers added brands every week', 'without writing a creative brief.'], ['place', 'It posted the second-highest engagement', 'in Nordstrom’s CRM program.']],
     notes: [['Creative direction, the tile', 'and the two tiers were mine.'], ['The idea didn’t change for two years,', 'whichever label was in the tile.']],
-    scenes: { heart: flip([whole('fur')], { ink: 'none', bg: '#fff' }), tile: flip([whole('great'), whole('chloe'), whole('helmut'), whole('saddle')], { ms: 1900, dir: ['left', 'up'], ink: 'none', bg: '#fff' }), tier: flip([whole('fur'), whole('port')], { ms: 2200, dir: 'left', ink: 'none', bg: '#fff' }), place: ph('trench-r', .54, .5, 1, { ink: 'none' }) },
+    scenes: { heart: flip([whole('fur')], { ink: 'none', bg: '#fff' }), tile: pattern({ cols: 5, ink: 'none' }), tier: flip([whole('fur'), whole('port')], { ms: 1800, dir: 'left', ink: 'none', bg: '#fff' }), place: ph('trench-r', .54, .5, 1, { ink: 'none' }) },
     face: { os: ph('trench-r', .57, .45, 1.25), heart: hearts({ px: 38 }), tile: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 1100, bg: '#fff' }), tier: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 900, bg: '#fff', order: [4, 1, 3, 0, 5, 2] }), place: ph('tablet', .5, .62, 1.15) },
     tiles: { heart: ['port', .5, .81, 2.6], tile: ['chloe', .5, .4, 1.2], tier: ['port', .5, .4, 1.1], place: ['trench-r', .57, .45, 1.6] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       heart: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], whole('fur')), b: at([7, 5, 0, 2], hearts({ px: 50 })), s: say([7, 5, 2, 1], ...line('heart'), ['#E5394F', '#fff']),
+        a: at([0, 7, 0, 3], whole('fur')), b: at([7, 5, 0, 2], hearts({ px: 50 })), s: say([7, 5, 2, 1], ...line('heart'), [INK, '#fff']),
         f1: fact([0, 5, 3, 1], 'Customers were already tapping it all day', 'without thinking about it.'), f2: fact([5, 4, 3, 1], 'We ran the tiles on Instagram too,', 'back where the heart came from.'), next: next([9, 3, 3, 1], 'tile') } },
       tile: { main: 'a', cells: {
-        a: at([0, 6, 0, 2], flip([whole('frame'), whole('red'), whole('chloe'), whole('moto')], { ms: 2000, dir: ['left', 'up'], bg: '#fff' })), b: at([6, 3, 0, 1], whole('helmut', 1)), c: at([9, 3, 0, 1], whole('saddle', 1)), d: at([6, 3, 1, 1], whole('great', 1)), e: at([9, 3, 1, 1], whole('tibi', 1)), m: at([9, 3, 2, 1], whole('moto', 1)), s: say([0, 12, 2, 1], ...line('tile')),
+        a: at([0, 12, 0, 3], pattern()), s: say([0, 12, 2, 1], ...line('tile')),
         f1: fact([0, 5, 3, 1], 'Helmut Lang shoots cold and minimal, The Great shoots warm,', 'and the tile suits both.'), f2: fact([5, 4, 3, 1], 'A small label could be in the campaign', 'without paying for a shoot.'), next: next([9, 3, 3, 1], 'tier') } },
       tier: { main: 'a', cells: {
         a: at([0, 6, 0, 2], whole('fur')), b: at([6, 6, 0, 2], whole('port')), c: at([7, 5, 2, 1], wall(T.map((n) => whole(n, 1)), { cols: 2, rows: 1, gap: 4, ms: 1100, bg: '#fff' })), s: say([0, 7, 2, 1], ...line('tier')),
@@ -43,17 +51,19 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall }) => {
         a: at([0, 12, 0, 2], ['cord', .5, .5, 1]), s: say([0, 7, 2, 1], 'Everywhere it ran', 'The heart ran everywhere a customer might look,', 'and only one CRM program at Nordstrom had higher engagement.'), b: at([7, 5, 2, 1], wall(T.map((n) => whole(n, 1)), { cols: 4, rows: 1, gap: 4, ms: 1200, bg: '#fff' })),
         f1: fact([0, 4, 3, 1], 'I set the rules once,', 'and the merchandising team ran it for two years.'), f2: fact([4, 4, 3, 1], 'Helmut Lang, The Great, See by Chloé and TIBI', 'all went out with a heart on them.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { heart: ['#E5394F', '#FFFFFF', '#E5394F'], tile: ['#D9C7B4', '#2A2119', '#8A6A4C'], tier: ['#BBAA8B', '#241D10', '#7C6A45'], feed: ['#B69A78', '#241A0E', '#83633D'], place: ['#605C66'] },
+    hues: { heart: [INK, '#FFFFFF', INK], tile: ['#D9C7B4', '#2A2119', '#8A6A4C'], tier: ['#BBAA8B', '#241D10', '#7C6A45'], feed: ['#B69A78', '#241A0E', '#83633D'], place: ['#605C66'] },
     keys: { heart: ['Campaigns', 'Social Media'], tile: ['Design Systems'], tier: ['Merchandising'], place: ['Omnichannel', 'Email Design'] },
     of: [[/heart|instagram/, 'heart'], [/tile|template|grid|icon/, 'tile'], [/tier|tibi|priority/, 'tier'], [/window|feed|social|email|channel/, 'place']],
   };
 });
 
 /* Jeffrey, the first online store. The point: the homepage changed as often as the store floor, inside a frame that never moved. */
-KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel, wall }) => {
+KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel }) => {
+  /* the phone holds still and the screens go by in it, one at a time */
+  const phone = () => set([[flip(['s-home', 's-shoes', 's-rtw', 's-story', 's-bag'].map((n) => ph(n, .5, 0, 1, { flat: 1, bg: '#fff' })), { ms: 2100, dir: 'left', bg: '#fff' }), { ph: 1, sh: 1, cx: .5, cy: .5, h: .88, ar: 566 / 1354 }]], { bg: '#F1F1EE' });
   const HP = [['dries', 'Dries Van Noten'], ['val', 'Valentino'], ['vet', 'Vetements'], ['candy', 'Candy Crush'], ['summer', 'Summer shoes'], ['loewe', 'Loewe']];
-  const take = (o = {}) => { const m = flip(HP.slice(o.from || 0).concat(HP.slice(0, o.from || 0)).map(([n]) => ph(n, .5, .5, 1, { flat: 1 })), { ms: o.ms || 1700, dir: o.dir || ['left', 'up'] }); return dom(() => `<div class="kxj"><img src="${src('mast')}" alt=""><div class="kx-f kxj-m">${m.html()}</div><img src="${src('foot')}" alt=""></div>`, { bg: '#fff', fg: '#111', ...o,
-    size(e, w, h) { const b = e.querySelector('.kxj'), [a, z] = b.querySelectorAll(':scope > img'), T = w / ar('mast') * .9, F = w / ar('foot'); a.style.top = '0'; z.style.top = h - F + 'px'; const f = b.querySelector(':scope > .kxj-m'); f.style.cssText = `top:${T}px;left:0;width:${w}px;height:${h - T - F + 1}px`; m.size(f, w, h - T - F + 1); }, run: (e) => m.run(e.querySelector('.kxj-m')) }); };
+  const take = (o = {}) => { const m = flip(HP.slice(o.from || 0).concat(HP.slice(0, o.from || 0)).map(([n]) => ph(n, .5, .5, 1, { flat: 1 })), { ms: o.ms || 1700, dir: o.dir || ['left', 'up'] }); return dom(() => `<div class="kxj"><img src="${src('mast')}" alt=""><div class="kx-f kxj-m">${m.html()}</div></div>`, { bg: '#fff', fg: '#111', ...o,
+    size(e, w, h) { const b = e.querySelector('.kxj'), a = b.querySelector(':scope > img'), T = w / ar('mast') * .9; a.style.top = '0'; const f = b.querySelector(':scope > .kxj-m'); f.style.cssText = `top:${T}px;left:0;width:${w}px;height:${h - T}px`; m.size(f, w, h - T); }, run: (e) => m.run(e.querySelector('.kxj-m')) }); };
   return {
     name: 'Jeffrey NYC', sub: 'Digital strategy, brand, ecommerce', black: '#111111', dot: '#FFFF40', cream: '#FFFF40', front: 'a', wipe: ['left', 'up'],
     names: { home: 'The homepage', daisy: 'The Valentino takeover', floor: 'The store floor', pdp: 'Product pages', mark: 'What stayed fixed' }, short: { home: 'The homepage', floor: 'The floor', pdp: 'Product pages', mark: 'The frame' }, host: { daisy: 'home' },
@@ -68,7 +78,7 @@ KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel, wall }
     copy: [['', 'Jeffrey had never sold online,', 'and the store was closer to a gallery than a shop.'], ['home', 'I built the strategy with the buying team and pitched it to Jeffrey himself,', 'with the stories ahead of the selling.'], ['floor', 'Then came the brand, the site and a set of templates', 'that let merchandising rebuild the store with new photos and copy.'], ['mark', 'New stories went up every week from then on,', 'and the design underneath never had to change.']],
     notes: [['The buying team walked me through how the floor worked', 'before we drew a page.'], ['Every piece in the store was placed by hand,', 'and the site had to look just as considered.']],
     scenes: { home: take({ ink: 'none' }), floor: flip([ph('candy', 0, .5, 1, { flat: 1 }), ph('summer', .54, .5, 1, { flat: 1 })], { ms: 1900, dir: ['up', 'left'], ink: 'none' }), pdp: ph('pdp', .5, .1, 1, { ink: 'none' }), mark: ph('phone', .5, .5, 1, { ink: 'none' }) },
-    face: { os: take({ ms: 1500 }), home: flip([['dries', .5, .5, 1], ['vet', .5, .55, 1.2], ['loewe', .5, .4, 1.2], ['val', .67, .5, 1]], { ms: 1500, dir: ['up', 'left'] }), floor: reel(['loewe', 'val', 'dries', 'vet'], { ms: 1300, gap: 6, bg: '#fff' }), pdp: ph('pdp', .5, .14, 1.6), mark: ph('logo', .5, .5, 1.25) },
+    face: { os: take({ ms: 1500 }), home: flip([['dries', .5, .5, 1], ['vet', .5, .5, 1], ['loewe', .5, .4, 1.2], ['val', .67, .5, 1]], { ms: 1500, dir: ['up', 'left'] }), floor: reel(['loewe', 'val', 'dries', 'vet'], { ms: 1300, gap: 6, bg: '#fff' }), pdp: ph('pdp', .5, .14, 1.6), mark: ph('logo', .5, .5, 1.25) },
     tiles: { home: ['dries', .72, .4, 1.1], floor: ['candy', .5, .6, 1.1], pdp: ['loewe', .55, .5, 1.1], mark: ['logo', .5, .5, 1.3] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       home: { main: 'a', cells: {
@@ -76,10 +86,10 @@ KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel, wall }
         f1: fact([0, 5, 3, 1], 'Dries Van Noten, Valentino, Vetements and Loewe', 'each had the homepage to themselves.'), f2: fact([5, 4, 3, 1], 'Between launches the homepage ran its own stories,', 'a Candy Crush shoe story among them.'), next: next([9, 3, 3, 1], 'daisy') } },
       daisy: full('daisy', 'The Valentino homepage on a laptop in long grass and daisies', [[.5, .5, 2700]], 'floor'),
       floor: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['candy', 0, .5, 1]), b: at([0, 4, 2, 1], ['val', .67, .5, 1]), c: at([4, 4, 2, 1], ['summer', .27, .5, 1]), e: at([8, 4, 2, 1], ['loewe', .45, .5, 1]), s: say([0, 7, 2, 1], ...line('floor'), ['#FFFF40', '#111111']),
+        a: at([0, 12, 0, 2], ['candy', 0, .5, 1]), b: at([0, 4, 2, 1], ['/lab/study-bento/p/jeffrey-spring/sim.avif', .5, .5, 1, { ar: 1 }]), c: at([4, 4, 2, 1], ['summer', .27, .5, 1]), e: at([8, 4, 2, 1], ['loewe', .45, .5, 1]), s: say([0, 7, 2, 1], ...line('floor'), ['#FFFF40', '#111111']),
         f1: fact([0, 5, 3, 1], 'Culture gets a place in the main menu,', 'right beside Women.'), f2: fact([5, 4, 3, 1], 'Merchandising laid out each new season', 'with fresh photographs and copy.'), next: next([9, 3, 3, 1], 'pdp') } },
       pdp: { main: 'a', cells: {
-        a: at([0, 6, 0, 3], tall('pdp', [0, .55, 1])), b: at([6, 6, 0, 2], ['sys', .5, .5, 1]), s: say([6, 6, 2, 1], ...line('pdp')),
+        a: at([0, 6, 0, 3], tall('pdp', [0, .55, 1])), b: at([6, 6, 0, 2], phone()), s: say([6, 6, 2, 1], ...line('pdp')),
         f1: fact([0, 5, 3, 1], 'Products are grouped the way the buyers grouped them', 'on the store floor.'), f2: fact([5, 4, 3, 1], 'We prototyped every interaction', 'before the development partners built it.'), next: next([9, 3, 3, 1], 'mark') } },
       mark: { main: 'b', cells: {
         a: at([7, 5, 0, 2], ['logo', .5, .5, 1]), b: at([0, 7, 0, 3], ['phone', .5, .5, 1]), s: say([7, 5, 2, 1], 'What stayed fixed', 'The logo, the type and the grid held still,', 'and every new story already looked like Jeffrey.', 'sb-k'),
@@ -119,9 +129,9 @@ KX.study('jeffrey-spring', ({ ph, on, flip, set, wall, tall }) => {
       swap: { main: 'a', cells: {
         a: at([0, 8, 0, 3], frame({ ix: .17, iy: .18 })), b: at([8, 4, 2, 1], frame({ ms: 2300 })), s: say([8, 4, 0, 2], ...line('swap'), ['#E3A6C4', '#2B0F1D']),
         f1: fact([0, 5, 3, 1], 'We’d swap the dress and move the leaves,', 'and the next story was ready.'), f2: fact([5, 4, 3, 1], 'The palette comes from the clothes,', 'like JW Anderson’s blue stripes or Simone Rocha’s florals.'), next: next([9, 3, 3, 1], 'lap') } },
-      lap: full('dark', 'The Valentino homepage open on a laptop in the dark', [[.52, .5, 2700]], 'size'),
+      lap: full('dark', 'The Valentino homepage open on a laptop in the dark', [[.57, .5, 2700]], 'size'),
       size: { main: 'a', cells: {
-        a: at([0, 4, 0, 3], on('mob', { pad: .07, pv: .03, bg: '#E3A6C4' })), b: at([4, 8, 0, 2], flip(['hpv', 'hps', 'grid'].map((n) => on(n, { pad: .035, bg: '#C9D8BC', flat: 1 })), { ms: 2200, dir: ['left'] })), s: say([4, 8, 2, 1], 'Phone and desktop', 'One studio shoot supplied the whole spring,', 'in email, on the homepage and on social.'),
+        a: at([0, 4, 0, 3], on('mob', { pad: .07, pv: .03, bg: '#E3A6C4', r: 14 })), b: at([4, 8, 0, 2], flip(['hpv', 'hps', 'grid'].map((n) => on(n, { pad: .035, bg: '#C9D8BC', flat: 1, r: 10 })), { ms: 2200, dir: ['left'] })), s: say([4, 8, 2, 1], 'Phone and desktop', 'One studio shoot supplied the whole spring,', 'in email, on the homepage and on social.'),
         f1: fact([0, 4, 3, 1], 'Each designer’s story', 'had a turn on the homepage.'), f2: fact([4, 4, 3, 1], 'The leaves are in every piece,', 'whatever the screen.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { leaf: ['#1F3A20'], swap: ['#E3A6C4', '#2B0F1D', '#A64E7C'], lap: ['#2C2C2E'], size: ['#C9D8BC', '#17230F', '#3E5A39'] },

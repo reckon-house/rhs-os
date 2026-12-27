@@ -38,9 +38,9 @@
     const ph = (n, x = .5, y = .5, z = 1, o = {}) => (typeof x === 'object' ? cam(n, null, x) : cam(n, [[x, y, z]], o));
     /* a tall page going by, n stops down it */
     const tall = (n, stops, o = {}) => cam(n, (Array.isArray(stops) ? stops : Array.from({ length: stops }, (_, i) => i / (stops - 1))).map((y) => [.5, y, 1]), { hold: 1200, ...o });
-    /* a whole picture with room around it: a product, a logo, a poster. pad = share of the card left empty */
+    /* a whole picture with room around it: a product, a logo, a poster. pad = share of the card left empty, r = rounded corners in px */
     const on = (n, o = {}) => part({ bg: '#F6F6F4', ...o }, { html: () => `${o.mul ? `<div class="kx-bk" style="background:${o.bg || '#F6F6F4'}"></div>` : ''}<div class="kx-on${o.mul ? ' mul' : ''}">${img(n)}</div>${lab(o)}`,
-      size(e, w, h) { const b = kid(e, '.kx-on')[0], a = o.ar || ar(n), p = o.pad == null ? .12 : o.pad, top = o.l ? 40 : 0, ft = o.t ? 48 : 0, bw = w * (1 - 2 * p), bh = (h - top - ft) * (1 - 2 * (o.pv == null ? p : o.pv)), W = Math.min(bw, bh * a), HH = W / a, x = o.x == null ? .5 : o.x, y = o.y == null ? .5 : o.y; b.style.cssText = `width:${W}px;height:${HH}px;left:${w * x - W / 2}px;top:${top + (h - top - ft) * y - HH / 2}px;visibility:${b.style.visibility}`; },
+      size(e, w, h) { const b = kid(e, '.kx-on')[0], a = o.ar || ar(n), p = o.pad == null ? .12 : o.pad, top = o.l ? 40 : 0, ft = o.t ? 48 : 0, bw = w * (1 - 2 * p), bh = (h - top - ft) * (1 - 2 * (o.pv == null ? p : o.pv)), W = Math.min(bw, bh * a), HH = W / a, x = o.x == null ? .5 : o.x, y = o.y == null ? .5 : o.y; b.style.cssText = `width:${W}px;height:${HH}px;left:${w * x - W / 2}px;top:${top + (h - top - ft) * y - HH / 2}px;${o.r ? `border-radius:${o.r}px;overflow:hidden;` : ''}visibility:${b.style.visibility}`; },
       run(e) { const b = kid(e, '.kx-on')[0]; let a = null; return { on() { seen([b], true); if (!still() && !o.flat) a = b.animate([{ transform: 'translateY(9%)' }, { transform: 'none' }], { duration: 900, easing: OUT }); }, off() { seen([b], false); a && a.cancel(); } }; } });
     const pc = (x) => (typeof x === 'string' ? ph(x) : Array.isArray(x) ? ph(...x) : x);
     /* one part after another in the same card */

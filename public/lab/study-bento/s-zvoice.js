@@ -6,9 +6,9 @@
   const B = window.SB && window.SB.BOARDS['ivy-park']; if (!B || !window.ZC) return;
   const IS = 'in\u2060-\u2060store', IH = 'in\u2060-\u2060house', { big, small, mix } = window.ZC;
   /* pictures only: the words come out of the middle of the page and the pictures take their room */
-  const PIC = { page: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, grid: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, hex: { cut: ['say'], put: { og: [0, 6, 2, 1], ui: [6, 6, 2, 1] } }, crop: { cut: ['say'], put: { sh: [0, 12, 2, 1] } }, type: { cut: ['say'], put: { p1: [0, 12, 2, 1] } }, camp: { cut: ['say', 'fr'], put: { cg: [0, 8, 0, 3] } } };
+  const PIC = { page: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, grid: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, hex: { cut: ['say'], put: { og: [0, 6, 2, 1], ui: [6, 6, 2, 1] } }, type: { cut: ['say'] } };
   const v = { names: { page: 'The launch experience', crop: 'Creative direction' },
-      front: { os: 'I led the creative for the US launch of Ivy Park, Beyoncé’s first activewear line.', page: 'It ran on desktop and on the phone.', grid: 'The look is one grid and one hexagon.', crop: 'We cropped the photos ourselves.', launch: '95% of the product sold out within days.' },
+      front: { os: 'I led the creative for the US launch of Ivy Park, Beyoncé’s first activewear line.', page: 'It ran on desktop and on the phone.', grid: 'The look is one grid and one hexagon.', crop: 'We cropped the studio photos ourselves.', launch: '95% of the product sold out within days.' },
       os: { mix: [
         ['In 2016 Beyoncé launched Ivy Park, her first activewear line, with Nordstrom as the exclusive US partner.'],
         [`I led creative direction at Nordstrom with a small ${IH} team.`],
@@ -19,11 +19,13 @@
       notes: [['Nordstrom, 2016', 'Creative direction and design']],
       pages: {
         page: { ...PIC.page, f: ['This is how Nordstrom introduced Ivy Park to the US. It was a brand story and a shoppable lookbook in one.'] },
-        grid: { put: { ph: [8, 4, 0, 1], say: [8, 4, 1, 2] }, s: ['The grid', [['A tight grid holds the whole launch together across every channel.']]], f: [['Photos', 'Cropped again for each channel']] },
+        grid: { s: ['The grid', [['A tight grid holds the whole launch together across every channel.']]], f: [['Studio photos', 'Cropped again for each channel']] },
         hex: { ...PIC.hex, f: ['The hexagon came from the garments, and we used it as a brand element throughout.'] },
         crop: { s: ['Creative direction', [['The design, copy and motion mix luxury fashion with athletic performance.']]], f: [['Presented to', 'Beyoncé’s creative team']] },
-        type: { ...PIC.type, f: ['Headlines like “Courage is Power” run large, with the same confidence as the brand.'] },
-        camp: { cut: ['fr'], put: { cg: [0, 6, 0, 3], sg: [6, 6, 0, 2], say: [6, 6, 2, 1] }, s: ['The campaign', [['The launch experience set the look for the emails, social posts and store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
+        type: { ...PIC.type, f: ['The headlines run large, with the same confidence as the brand.'] },
+        studio: { s: ['The station', [['The headline runs down both sides of the poster.']]], f: [['Headline', '“Confidence is Strength”']] },
+        rain: { s: ['The rain', [['We wrote the headlines as we designed them.']]], f: [['Headline', '“Courage is Power”']] },
+        camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for the emails, social posts and store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
   const st = document.createElement('style'); st.textContent = '.sb .sb-say .sb-tx { text-wrap: balance; } .sb .iv-pt b { right: 10px; white-space: normal; }'; document.head.appendChild(st);
   /* the opening size is the one the page has in every study; a longer text comes down until it fits */
   const size = (e, w, h) => { const t = e.querySelector('.sb-tx'); let z = 25 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); t.style.fontSize = z + 'px'; while (z > 13 && t.offsetHeight > h - 70) { z -= .25; t.style.fontSize = z + 'px'; } };

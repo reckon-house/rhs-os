@@ -101,8 +101,8 @@ KX.study('black-white-type', ({ cam, ph, on, pair, flip, field, sw, wall, tall, 
 });
 
 /* Various design. The point: every piece looks like who it was for, so nothing on this board matches. */
-KX.study('branding-graphics', ({ cam, ph, flip, on, reel, wall, set, sw }) => {
-  const VN = [['blue', '#F6DE9A'], ['cast', '#E8DDC8'], ['mia', '#F0AFD3'], ['mvp', '#71A08C']], v = (n, x) => ph(n, .5, .5, 1, x), lg = (n, bg, o) => on(n, { bg, fg: '#111', pad: .22, ...o });
+KX.study('branding-graphics', ({ ph, flip, on, reel, wall, set }) => {
+  const VN = [['blue', '#F6DE9D'], ['cast', '#E2D7C3'], ['mia', '#EFADD1'], ['mvp', '#729D8A']], one = (n, bg, pad) => on(n, { bg, pad }), lg = (n, bg, o) => on(n, { bg, fg: '#111', pad: .22, ...o });
   return {
     name: 'Covers, posters and logos', sub: 'Art direction and design since 2008', black: '#1C2322', dot: '#F0AFD3', front: 'e', wipe: ['left', 'up', 'right', 'down'],
     names: { sleeve: 'Album covers', poster: 'Posters and prints', window: 'The window', logo: 'Logos', okina: 'Okina' }, short: { poster: 'Posters' }, host: { okina: 'logo' },
@@ -110,28 +110,28 @@ KX.study('branding-graphics', ({ cam, ph, flip, on, reel, wall, set, sw }) => {
     story: [
       ['os', 'Covers, posters and logos', 'I’ve made covers, posters and logos for musicians and small brands since 2008.', 'I do the type, the photography and the drawing myself.', ''],
       ['sleeve', 'Album covers', 'Every sleeve had to read at vinyl size', 'and survive as a thumbnail.', ['blue', .3, .4]],
-      ['poster', 'Posters and prints', 'The landscapes are double exposures,', 'two photographs printed as one.', ['balloon', .65, .4]],
+      ['poster', 'Posters and prints', 'The landscapes are double exposures,', 'two photographs printed as one.', ['balloon', .72, .5]],
       ['window', 'The window', 'I took a 4 by 6 film photograph', 'up to the size of a storefront window.', ['bokeh', .4, .6]],
       ['logo', 'Logos', 'A fashion collective, a DJ and a lifestyle brand', 'each got a logo drawn from scratch.', ['okina', .5, .5]],
     ],
     copy: [['', 'Most of this was for musicians and small brands,', 'and some was for friends starting something new.'], ['sleeve', 'The folk, pop, ambient and DJ covers have nothing in common,', 'right down to how each name is drawn.'], ['logo', 'Five clients got logos,', 'and no two could trade.'], ['window', 'Some of it was shot on film', 'and some was drawn by hand.']],
     notes: [['Hey SD got a bird on a monogram.', 'Okina got a planet and its orbit.'], ['Some had a client and a deadline.', 'Others I made for myself.']],
-    scenes: { sleeve: flip(VN.map(([n]) => v(n)), { ms: 1500, dir: ['left', 'up'], ink: 'none' }), poster: ph('balloon', .5, .5, 1, { ink: 'k' }), window: ph('shop', .4, .45, 1, { ink: 'w' }), logo: ph('okina', .5, .5, 1, { ink: 'k' }) },
+    scenes: { sleeve: flip(VN.map(([n, bg]) => one(n, bg, .07)), { ms: 1700, dir: ['left', 'up'], ink: 'none' }), poster: ph('balloon', .5, .5, 1, { ink: 'k' }), window: ph('shop', .5, .5, 1, { ink: 'w' }), logo: ph('okina', .5, .5, 1, { ink: 'k' }) },
     face: { os: flip([['ribbon', .5, .5, 1.05], ['candy', .5, .5, 1.15], ['vines', .5, .5, 1.05], ['verse', .5, .5, 1.1]], { ms: 1400, dir: ['up', 'left', 'down', 'right'] }), sleeve: set(VN.map(([n], i) => [ph(n, .32, .5, 1.6, { flat: 1 }), { x: .035 + i * .24, cy: .5, w: .21, ar: 1, r: 4, sh: 1 }]), { bg: '#1C2322', fg: '#fff', t: 'The same sleeves as thumbnails' }), poster: reel(['lake', 'candy', 'sky', 'ribbon', 'green', 'vines'], { ms: 1300, gap: 6, bg: '#E4E1DB' }), window: ph('bokeh', .4, .6, 1.1, { t: ['Shot on film', 'A 4x6 print'], w: 1 }), logo: flip([lg('lspear', '#D9E6DC'), lg('lsd', '#F2E6DA'), lg('lmia', '#fff'), lg('ljc', '#E8D9C4'), lg('lok', '#D9D4EA')], { ms: 1300, dir: ['left'] }) },
     tiles: { sleeve: ['mia', .5, .5, 1.1], poster: ['candy', .5, .5, 1.3], window: ['bokeh', .4, .6], logo: ['okina', .5, .5, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       sleeve: { main: 'a', cells: {
-        a: at([0, 6, 0, 1], v('blue')), b: at([6, 6, 0, 1], v('mia')), c: at([0, 6, 1, 1], v('mvp')), d: at([6, 6, 1, 1], v('cast')), s: say([0, 8, 2, 1], ...line('sleeve')), e: at([8, 4, 2, 1], set(VN.map(([n], i) => [ph(n, .32, .5, 1.6, { flat: 1 }), { x: .1 + (i % 2) * .42, y: .1 + Math.floor(i / 2) * .42, h: .38, ar: 1, r: 3 }]), { bg: '#E4E1DB' })),
+        a: at([0, 12, 0, 3], flip(VN.map(([n, bg]) => one(n, bg, .13)), { ms: 2400, dir: ['left', 'up'] })), s: say([0, 12, 2, 1], ...line('sleeve')),
         f1: fact([0, 5, 3, 1], 'Folk is woodgrain and halftone,', 'and pop is hand-drawn type.'), f2: fact([5, 4, 3, 1], 'The ambient record got landscapes', 'drawn in layers of fine line.'), next: next([9, 3, 3, 1], 'poster') } },
       poster: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['balloon', .5, .5, 1]), b: at([0, 5, 2, 1], ['lake', .5, .5, 1]), c: at([5, 4, 2, 1], ['ribbon', .5, .5, 1]), d: at([9, 3, 2, 1], ['verse', .5, .5, 1]), s: say([0, 9, 2, 1], ...line('poster')),
+        a: at([0, 12, 0, 3], flip(['balloon-t', 'lake-t', 'abc', 'sky-t', 'ribbon', 'candy-t', 'vines', 'verse-t'].map((n) => ph(n, .5, .5, 1, { flat: 1 })), { ms: 2400, dir: ['left', 'up'] })), s: say([0, 9, 2, 1], ...line('poster')),
         f1: fact([0, 5, 3, 1], 'Other posters drop the photograph', 'and run on pattern alone.'), f2: fact([5, 4, 3, 1], 'None of the posters had a brief,', 'which made them the place to try things.'), next: next([9, 3, 3, 1], 'window') } },
       
       window: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['shop', .45, .5, 1]), b: at([8, 4, 2, 1], ['bokeh', .4, .6, 1, { t: 'The original', w: 1 }]), s: say([0, 8, 2, 1], ...line('window'), ['#24130C', '#F9E3C8']),
+        a: at([0, 12, 0, 2], ['shop', .5, .5, 1]), b: at([8, 4, 2, 1], ['bokeh', .4, .6, 1, { t: 'The original', w: 1 }]), s: say([0, 8, 2, 1], ...line('window'), ['#24130C', '#F9E3C8']),
         f1: fact([0, 5, 3, 1], 'The photograph is “Bokeh’s Fall,”', 'orange and pink lights on black.'), f2: fact([5, 4, 3, 1], 'Nothing in it is in focus,', 'and at that size it doesn’t need to be.'), next: next([9, 3, 3, 1], 'logo') } },
       logo: { main: 'a', cells: {
-        a: at([0, 5, 0, 2], lg('lspear', '#D9E6DC', { pad: .14 })), b: at([8, 4, 0, 1], lg('ljc', '#E8D9C4', { pad: .18 })), c: at([5, 3, 0, 2], lg('lsd', '#F2E6DA', { pad: .16 })), d: at([8, 4, 1, 1], lg('lmia', '#fff', { pad: .1 })), s: say([0, 8, 2, 1], ...line('logo')), e: at([8, 4, 2, 1], lg('lok', '#D9D4EA', { pad: .1 })),
+        a: at([0, 12, 0, 3], flip([['lspear', '#D9E6DC', .31], ['lsd', '#F2E6DA', .34], ['ljc', '#E8D9C4', .27], ['lmia', '#fff', .33], ['lok', '#D9D4EA', .32]].map(([n, bg, pad]) => lg(n, bg, { pad })), { ms: 2400, dir: ['left', 'up'] })), s: say([0, 12, 2, 1], ...line('logo')),
         f1: fact([0, 4, 3, 1], 'DJ Mia’s logo sits on three rows of dots,', 'and they run across the record sleeve too.'), f2: fact([4, 4, 3, 1], 'J. Christianson grew into a full brand,', 'with its own study here.'), next: end([8, 4, 3, 1]) } },
       
     }),

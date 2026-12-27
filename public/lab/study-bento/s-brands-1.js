@@ -13,6 +13,8 @@ KX.study('capitan-boot-co', ({ cam, ph, on, flip, dom, src, loop, still }) => {
   /* the skull lockup, from a thumbnail to a banner */
   const SZ = [['Hangtag', .3], ['Label', .6], ['Banner', 1]];
   const sizes = (o) => dom(`<img class="cpt-s" src="${src('m-skull')}" alt="">`, { bg: '#5A5945', fg: '#EFEAD9', t: SZ[0][0], ...o, size(e, w, h) { const i = e.querySelector('.cpt-s'), W = Math.min(w * .86, h * 1.16); e._s = (k) => { const [n, z] = SZ[k % 3], f = e.querySelector('.sb-ft'); const v = W * z; i.style.width = v + 'px'; i.style.left = (w - v) / 2 + 'px'; i.style.top = (h - v * 596 / 1016) / 2 - (o && o.t === '' ? 0 : 8) + 'px'; if (f) f.textContent = n; }; e._s(e._k == null ? 0 : e._k); }, run: (e) => loop(1700, (i) => { e._k = still() ? 2 : i; e._s(e._k); }) });
+  /* the skull on the photograph, then on the two brand colors. both pictures have it in the same place, so it holds still while the ground changes */
+  const skull = (o = {}) => flip([ph('skull', .5, .5, 1, { flat: 1 }), ph('block', .5, .5, 1, { flat: 1 })], { ms: 2600, mv: 1000, dir: ['up', 'left'], ...o });
   return {
     name: 'Capitan Boot Co.', sub: 'Branding, design', black: '#2A2A1A', dot: '#C4B594', front: 'a', wipe: ['down', 'left'],
     names: { stamp: 'The buffalo', badge: 'Over the desert', skull: 'The bull skull', type: 'The type', river: 'Western original', camp: 'The campaign' }, short: { stamp: 'The buffalo', skull: 'The skull', type: 'The type', camp: 'The campaign' }, host: { badge: 'stamp', river: 'camp' },
@@ -26,7 +28,7 @@ KX.study('capitan-boot-co', ({ cam, ph, on, flip, dom, src, loop, still }) => {
     ],
     copy: [['', 'Capitan Boot Co. needed a brand', 'that could take a beating.'], ['stamp', 'I set the rule up front.', 'Every mark had to survive stamping, stitching and embossing, or it was out.'], ['type', 'What passed was a small set of marks, two typefaces', 'and a palette pulled from the desert.'], ['camp', 'The campaign puts them straight onto my photographs', 'of Big Bend.']],
     notes: [['Every color, typeface and mark was tested', 'the way it would be produced.'], ['The heavy sans has a second cut with rounded corners,', 'for softer surfaces.']],
-    scenes: { stamp: flip(WAYS.map((x) => way(x, { t: '', z: 1.3 })), { ms: 2900, mv: 560, dir: 'down', ink: 'none' }), skull: cam('skull', [[.5, .5, 1, 1800], [.5, .48, 2]], { ink: 'w', sh: .35 }), type: mark('badge', 1212 / 544, 'cptp', '#EFEAD9', '#2A2A1A', { z: .86, ink: 'none' }), camp: flip([ph('river', .5, .4, 1), ph('frame', .5, .5, 1), ph('buff', .5, .45, 1)], { ms: 2100, dir: 'left', ink: 'none' }) },
+    scenes: { stamp: flip(WAYS.map((x) => way(x, { t: '', z: 1.3 })), { ms: 2900, mv: 560, dir: 'down', ink: 'none' }), skull: skull({ ink: 'none' }), type: mark('badge', 1212 / 544, 'cptp', '#EFEAD9', '#2A2A1A', { z: .86, ink: 'none' }), camp: flip([ph('river', .5, .4, 1), ph('frame', .5, .5, 1), ph('buff', .5, .45, 1)], { ms: 2100, dir: 'left', ink: 'none' }) },
     face: { os: flip(WAYS.map((x) => way(x)), { ms: 2900, mv: 520, dir: ['down', 'left'] }), stamp: cam('buff', [[.52, .5, 1.9, 1700], [.5, .5, 1]]), skull: sizes(), type: ph('type', 0, .3, 1), camp: cam('frame', [[.5, .5, 1, 1700], [.5, .5, 1.3]]) },
     tiles: { stamp: ['buff', .5, .5, 2], skull: ['sys', .5, .5, 1.5], type: ['type', 0, .3, 1.1], camp: ['river', .5, .75, 1] },
     pages: ({ at, say, fact, next, end, line, full }) => ({
@@ -35,14 +37,14 @@ KX.study('capitan-boot-co', ({ cam, ph, on, flip, dom, src, loop, still }) => {
         f1: fact([0, 5, 3, 1], 'Stamps blur and embossing flattens,', 'and one solid shape survives both.'), f2: fact([5, 4, 3, 1], 'Scuff the boot', 'and you can still read the brand.'), next: next([9, 3, 3, 1], 'badge') } },
       badge: full('buff', 'The Capitan buffalo in cream over a photograph of mesas and desert brush', [[.5, .5, 2700]], 'skull'),
       skull: { main: 'a', cells: {
-        s: say([0, 7, 2, 1], ...line('skull')), a: at([0, 7, 0, 2], cam('skull', [[.5, .5, 1, 1900], [.5, .48, 1.7]])), b: at([7, 5, 0, 2], ['sys', .5, .5, 1]), c: at([7, 5, 2, 1], sizes()),
+        a: at([0, 12, 0, 3], skull()), s: say([0, 12, 2, 1], ...line('skull')),
         f1: fact([0, 5, 3, 1], 'It’s drawn on a geometric grid,', 'which holds the proportions at any size.'), f2: fact([5, 4, 3, 1], '“Western Original” starts here', 'and carries into the campaign.'), next: next([9, 3, 3, 1], 'type') } },
       type: { main: 'a', cells: {
         a: at([0, 12, 0, 2], mark('badge', 1212 / 544, 'cptp', '#EFEAD9', '#2A2A1A', { z: .86 })), b: at([7, 5, 2, 1], cam('type', [[.5, .2, 1, 1900], [.5, .62, 1, 1700]])), s: say([0, 7, 2, 1], ...line('type'), ['#5A5945', '#F1ECDC']),
         f1: fact([0, 5, 3, 1], 'The palette is the desert,', 'in tan, olive and a brown that’s almost black.'), f2: fact([5, 4, 3, 1], 'The rough edges are drawn into the letters,', 'and the name arrives already broken in.'), next: next([9, 3, 3, 1], 'river') } },
       river: full('river', 'Western Original set in cream over a photograph of a river bending through desert hills', [[.5, .5, 2700]], 'camp'),
       camp: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], cam('frame', [[.506, .51, 1.45]])), b: at([7, 5, 2, 1], ['diamond', .5, .52, 1.9]), s: say([0, 7, 2, 1], 'The campaign', 'I drew the marks and shot the desert behind them,', 'and Capitan had its labels and its ads.'),
+        a: at([0, 12, 0, 3], flip(['frame', 'diamond', 'river', 'buff'], { ms: 2400, mv: 900, dir: ['left', 'up'] })), s: say([0, 12, 2, 1], 'The campaign', 'I drew the marks and shot the desert behind them,', 'and Capitan had its labels and its ads.'),
         f1: fact([0, 4, 3, 1], 'The mark goes right on the photograph.', 'The ad needs nothing else.'), f2: fact([4, 4, 3, 1], 'I’d already photographed the desert on a family trip.', 'There was no shoot to wait for.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { stamp: ['#A98F69', '#211809', '#7A6240'], badge: ['#5A5945'], skull: ['#5A5945'], type: ['#EFEAD9', '#2A2A1A', '#7A6A46'], river: ['#8A9AA2', '#14191C', '#4E6069'], camp: ['#C4B594', '#2A2A1A', '#7A6A46'] },
@@ -64,7 +66,7 @@ KX.study('hill-country-oak', ({ cam, ph, on, flip, sw, dom, src, loop }) => {
   const shape = (o = {}) => dom(`<div class="okw">${L.map(([k, c]) => `<div data-k="${k}" style="background:${c[0] === '#' ? c : `url(${src(c)}) 50% 50% / 100% 100% no-repeat`}"></div>`).join('')}</div>`, { bg: C.must, fg: C.brown, t: ['Billboard', ''], ...o,
     size(e, w, h) { const f = e.querySelector('.okw'), t = e.querySelector('.sb-ft'), X = [...f.children], P = o.pad || 26, B = o.t === '' ? P : 56; e._s = (k) => { const [n, s, a, r, G] = F[k % 3], W = Math.min(w - 2 * P, (h - P - B) * a), H = W / a; f.style.width = W + 'px'; f.style.height = H + 'px'; f.style.left = (w - W) / 2 + 'px'; f.style.top = P + (h - P - B - H) / 2 + 'px'; f.style.borderRadius = r * W + 'px'; f.style.setProperty('--b', r ? '5px' : '0px'); X.forEach((x) => { const [l, y, ww, hh, c, op] = G[x.dataset.k]; x.style.left = l + '%'; x.style.top = y + '%'; x.style.width = ww + '%'; x.style.height = hh + '%'; x.style.borderRadius = c + '%'; x.style.opacity = op == null ? 1 : op; }); if (t) t.innerHTML = `${n}<em>${s}</em>`; }; e._s(e._k || 0); },
     run: (e) => loop(o.ms || 2100, (i) => { e._k = i + (o.at || 0); e._s(e._k); }) });
-  const tree = (bg, o = {}) => on('m-tree', { ar: 1000 / 832, pad: .08, bg, flat: 1, ...o });
+  const tone = (t, bg, fg = C.brown) => dom('', { t, bg, fg });
   return {
     name: 'Hill Country Oakworks', sub: 'Campaign direction, branding', black: '#2E2113', dot: C.must, cream: '#F3EBD3', front: 'a', wipe: ['left', 'up'],
     names: { ref: 'The brief', bill: 'By the road', parts: 'Three parts', color: 'The colors', fit: 'Every size', man: 'On a shirt', type: 'The type' }, short: { fit: 'Every size' }, host: { bill: 'fit', man: 'type' },
@@ -79,26 +81,28 @@ KX.study('hill-country-oak', ({ cam, ph, on, flip, sw, dom, src, loop }) => {
     ],
     copy: [['', 'Hill Country Oakworks wanted to look like Texas heritage', 'and nothing like the brands already doing it.'], ['ref', 'Our references were mid-century travel posters', 'and the signs along old highways.'], ['parts', 'I cut the campaign down to three parts,', 'flat color, one oak and heavy type.'], ['fit', 'Every piece in the campaign rearranges them', 'for wherever it has to run.']],
     notes: [['I designed every piece of it,', 'down to the shirt.'], ['The shapes in the artwork', 'echo a whiskey barrel.']],
-    scenes: { ref: ph('poster', .5, .57, 1, { ink: 'none' }), parts: flip([tree(C.teal, { pad: .05 }), ph('mark', .5, .8, 1), tree(C.org, { pad: .05 })], { ms: 1900, dir: ['left', 'up'], ink: 'none' }), color: cam('land', [[.5, .8, 1, 1900], [.5, .3, 1]], { ink: 'none' }), fit: ph('phone', .5, .47, 1, { ink: 'none' }), type: ph('word', .5, .56, 1, { ink: 'none' }) },
+    scenes: { ref: ph('poster', .5, .57, 1, { ink: 'none' }), parts: flip([ph('oak', .5, .5, 1), ph('mark', .5, .8, 1), ph('oakt', .5, .5, 1)], { ms: 1900, dir: ['left', 'up'], ink: 'none' }), color: cam('land', [[.5, .8, 1, 1900], [.5, .3, 1]], { ink: 'none' }), fit: ph('phone', .5, .47, 1, { ink: 'none' }), type: ph('word', .5, .5, 1, { ink: 'none' }) },
     face: { os: ph('man', .55, .62, 1), ref: ph('land', .5, .6, 1), parts: ph('sun', .45, .5, 1.1), color: sw([{ c: C.must }, { c: C.org }, { c: C.brick }, { c: C.teal }, { c: C.brown }], { big: 3, ms: 1100 }), fit: shape({ t: '', pad: 14 }), type: on('tagt', { pad: .12, pv: .12, bg: '#E7D8AD' }) },
     tiles: { ref: ['poster', .6, .4, 1.2], parts: ['sun', .3, .7, 1.2], color: ['land', .4, .7], fit: ['phone', .5, .5, 1.5], type: ['word', .25, .55, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       ref: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['poster', .5, .57, 1]), s: say([0, 12, 2, 1], ...line('ref'), [C.brick, '#FFF3DC']),
         f1: fact([0, 5, 3, 1], 'Big blocks of color, and type', 'you can read from a truck.'), f2: fact([5, 4, 3, 1], 'A worn texture goes over everything,', 'and a phone screen looks as printed as the poster.'), next: next([9, 3, 3, 1], 'bill') } },
-      bill: full('bill', 'The Hill Country Oakworks billboard in front of bare winter trees', [[.375, .5, 2300], [.68, .5, 2000]], 'parts'),
+      bill: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], ['bill', .5, .5, 1]), s: say([0, 12, 2, 1], 'By the road', 'The name takes one half of the billboard', 'and the tree takes the other.'),
+        f1: fact([0, 9, 3, 1], 'The billboard', 'in winter.'), next: next([9, 3, 3, 1], 'parts') } },
       parts: { main: 'a', cells: {
-        a: at([0, 7, 0, 2], tree(C.teal)), b: at([7, 5, 0, 2], on('tagt', { pad: .13, pv: .13, bg: '#E7D8AD' })), c: at([0, 12, 2, 1], sw([{ c: C.must }, { c: C.org }, { c: C.brick }, { c: C.teal }], { big: 2.4, ms: 1200 })), s: say([0, 12, 2, 1], ...line('parts')),
+        a: at([0, 7, 0, 2], ['oak', .5, .5, 1]), b: at([7, 5, 0, 2], on('tagt', { pad: .13, pv: .13, bg: '#E7D8AD' })), c: at([0, 12, 2, 1], sw([{ c: C.must }, { c: C.org }, { c: C.brick }, { c: C.teal }], { big: 2.4, ms: 1200 })), s: say([0, 12, 2, 1], ...line('parts')),
         f1: fact([0, 5, 3, 1], 'Once the three parts were set,', 'every new piece was a question of layout.'), f2: fact([5, 4, 3, 1], 'The oak is always one flat silhouette,', 'recognizable from the road.'), next: next([9, 3, 3, 1], 'color') } },
       color: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], cam('land', [[.5, .84, 1, 2000], [.5, .52, 1, 1700]])), s: say([0, 7, 2, 1], ...line('color')), b: at([7, 5, 2, 1], sw([{ c: C.must, fg: C.brown, n: 'Mustard' }, { c: C.org, fg: C.brown, n: 'Orange' }, { c: C.brick, fg: '#FFF3DC', n: 'Brick' }, { c: C.teal, fg: C.brown, n: 'Teal' }], { big: 2.6, ms: 1500 })),
+        a: at([0, 12, 0, 2], cam('land', [[.5, .84, 1, 2000], [.5, .52, 1, 1700]])), s: say([0, 12, 2, 1], ...line('color')), b: at([0, 3, 2, 1], tone('Mustard', C.must)), c: at([3, 3, 2, 1], tone('Orange', C.org)), d: at([6, 3, 2, 1], tone('Brick', C.brick, '#FFF3DC')), e: at([9, 3, 2, 1], tone('Teal', C.teal)),
         f1: fact([0, 5, 3, 1], 'Teal is the sky, brick is the hills', 'and mustard is the fields.'), f2: fact([5, 4, 3, 1], 'The oak stays dark enough', 'to read against any of them.'), next: next([9, 3, 3, 1], 'fit') } },
       fit: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], ['phone', .5, .5, 1]), b: at([8, 4, 2, 1], shape({ t: '', pad: 14 })), s: say([8, 4, 0, 2], ...line('fit'), 'sb-k'),
+        a: at([0, 12, 0, 3], ['phone', .5, .5, 1]), s: say([0, 12, 2, 1], ...line('fit'), 'sb-k'),
         f1: fact([0, 5, 3, 1], 'On the billboard the name takes one half', 'and the tree takes the other.'), f2: fact([5, 4, 3, 1], 'On a lock screen the tree drops to the bottom', 'and leaves the middle open.'), next: next([9, 3, 3, 1], 'man') } },
       man: full('man', 'A man in a white cowboy hat wearing a white shirt with the Hill Country Oakworks wordmark', [[.58, .5, 2700]], 'type'),
       type: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['word', .5, .56, 1]), s: say([0, 7, 2, 1], 'The type', 'I kept the rules short enough', 'for the next designer to work without me.', [C.must, C.brown]), b: at([7, 5, 2, 1], on('tagt', { pad: .1, pv: .14, bg: '#E7D8AD' })),
+        a: at([0, 12, 0, 2], ['word', .5, .5, 1]), s: say([0, 7, 2, 1], 'The type', 'I kept the rules short enough', 'for the next designer to work without me.', [C.must, C.brown]), b: at([7, 5, 2, 1], on('tagt', { pad: .1, pv: .14, bg: '#E7D8AD' })),
         f1: fact([0, 4, 3, 1], 'The lettering holds up on cotton', 'and at the side of the road.'), f2: fact([4, 4, 3, 1], 'On the shirt, the name', 'is enough.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { ref: [C.brick], bill: ['#6B5F45'], parts: [C.org, '#2A1606', '#B9602A'], color: [C.teal, '#12241D', '#3F7765'], fit: [C.must, '#2A1C05', '#B07A16'], man: ['#A9C4DA', '#10202C', '#3F6B8C'], type: [C.must, '#2A1C05', '#C1512F'] },
@@ -108,13 +112,14 @@ KX.study('hill-country-oak', ({ cam, ph, on, flip, sw, dom, src, loop }) => {
 });
 
 /* J. Christianson. The point: a shape simple enough that only its colors have to change. Four circles, and everything they turn into. */
-KX.study('j-christianson', ({ cam, ph, on, flip, wall, field, svg }) => {
+KX.study('j-christianson', ({ ph, on, flip, field, svg }) => {
   const Y = '#E5D443', O = '#E19D3F', R = '#D4602F', T = '#85B5AE', B = '#593D19', V = '#B6B548', W = '#FBF4E4';
   const CO = [[W, [T, O, R, B]], [B, [Y, O, R, T]], [T, [W, Y, B, R]], [V, [B, W, O, R]], [R, [W, Y, O, B]], [Y, [B, R, T, O]]];
   const mark = (o = {}) => svg((w, h) => { const r = Math.min(w, h) * (o.z || .19), g = r * 1.07, x = w / 2, y = h / 2; return `<rect class="jcn" width="${w}" height="${h}"/>${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<circle class="jcn" cx="${x + a * g}" cy="${y + b * g}" r="${r}"/>`).join('')}`; }, { bg: W, go: (s, k) => { const [b, c] = CO[(k + (o.at || 0)) % CO.length]; s.querySelector('rect').style.fill = b; s.querySelectorAll('circle').forEach((x, i) => { x.style.fill = c[i]; x.style.transitionDelay = i * 70 + 'ms'; }); }, ms: 1500, ...o });
+  /* the palette on its own: four plain stripes that change the way the logo does */
+  const stripes = (o = {}) => svg((w, h) => [0, 1, 2, 3].map((i) => `<rect class="jcn" x="${w * i / 4 - .5}" width="${w / 4 + 1}" height="${h}"/>`).join(''), { bg: W, go: (s, k) => { const c = CO[k % CO.length][1]; s.querySelectorAll('rect').forEach((x, i) => { x.style.fill = c[i]; x.style.transitionDelay = i * 70 + 'ms'; }); }, ms: 1500, ...o });
   /* the dot pattern: four colours in one cluster, the rest brown or olive */
   const dots = (cols, o = {}) => field((x, y, k, c, r) => { const P = [[c - 3, r - 2], [Math.max(0, Math.floor(c / 4)), 0], [Math.floor(c / 2), Math.floor(r / 2)], [0, r - 2]], [a, b] = P[k % 4], i = x - a, j = y - b, on = i >= 0 && i < 2 && j >= 0 && j < 2; return { bg: on ? [[Y, R], [O, T]][j][i] : k % 2 ? V : B, sc: .88, br: '50%' }; }, { cols, bg: '#FFFFFF', ms: 1700, wave: (x, y) => (x + y) * 26, ...o });
-  const L = [['Teal', .246, .187], ['Gold', .752, .187], ['Rust', .246, .585], ['Brown', .752, .585]], land = ([n, x, y], z, o) => ph('trees', x, y, z, { bg: '#fff', t: n, w: 1, ...o });
   return {
     name: 'J. Christianson', sub: 'Brand development, design', black: '#2D2418', dot: O, cream: '#FAF2E2', front: 'f', wipe: ['up', 'left'],
     names: { mark: 'Four circles', shop: 'On the street', tree: 'One tree', window: 'Framed', land: 'Four landscapes', fit: 'Signs and billboards' }, short: { mark: 'Four circles', land: 'Landscapes', fit: 'Signs' }, host: { shop: 'mark', window: 'tree' },
@@ -128,20 +133,22 @@ KX.study('j-christianson', ({ cam, ph, on, flip, wall, field, svg }) => {
     ],
     copy: [['', 'This label started', 'without a name.'], ['mark', 'I named it, then designed a four-circle logo, one tree', 'and a palette of mid-century earth tones.'], ['land', 'The logo works as a pattern, a frame', 'or a storefront sign without being redrawn.'], ['fit', 'I designed everything else from those parts,', 'candle labels and billboards included.']],
     notes: [['I led the naming, the logo, the colors', 'and the product graphics.'], ['I kept it to one version of the logo,', 'which is why it can go anywhere.']],
-    scenes: { mark: mark({ z: .13, at: 1, ink: 'none' }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: wall(L.map((x) => land(x, 2.7, { t: '' })), { cols: 4, rows: 1, gap: 0, ms: 9e5, ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
+    scenes: { mark: mark({ z: .13, at: 1, ink: 'none' }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: stripes({ ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
     face: { os: ph('stripe', .5, .3, 1, { bg: '#fff' }), mark: flip([ph('brown', .5, .4, 1, { flat: 1, bg: '#fff' }), ph('olive', .5, .4, 1, { flat: 1, bg: '#fff' })], { ms: 2300, dir: ['up', 'left'] }), tree: ph('stripe', .5, .72, 1.25, { bg: '#fff' }), land: ph('sign', .52, .45, 1.3), fit: ph('pat', .5, .5, 1, { bg: W }) },
     tiles: { mark: ['pat', .5, .5, 1.4], tree: ['stripe', .55, .72, 1.1], land: ['trees', .752, .19, 1.3], fit: ['shop', .67, .55, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
+      shop: full('shop', 'Someone walking past a J. Christianson sign with the dot pattern on a sunlit storefront', [[.55, .5, 2700]], 'mark'),
       mark: { main: 'a', cells: {
         a: at([0, 7, 0, 3], mark({ z: .13, at: 1 })), b: at([7, 5, 0, 2], flip(['brown', 'olive'].map((n) => on(n, { pad: .08, bg: '#fff', flat: 1 })), { ms: 2300, dir: ['up', 'left'] })), s: say([7, 5, 2, 1], ...line('mark')),
-        f1: fact([0, 5, 3, 1], 'The logo stays recognizable on cream, brown,', 'teal or rust.'), f2: fact([5, 4, 3, 1], 'Repeated, it becomes a pattern,', 'with the brand colors gathered in one corner.'), next: next([9, 3, 3, 1], 'shop') } },
-      shop: full('shop', 'Someone walking past a J. Christianson sign with the dot pattern on a sunlit storefront', [[.55, .5, 2700]], 'tree'),
+        f1: fact([0, 5, 3, 1], 'The logo stays recognizable on cream, brown,', 'teal or rust.'), f2: fact([5, 4, 3, 1], 'Repeated, it becomes a pattern,', 'with the brand colors gathered in one corner.'), next: next([9, 3, 3, 1], 'tree') } },
       tree: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], on('stripe', { pad: .05, bg: '#fff', flat: 1 })), b: at([7, 5, 2, 1], ['tag', .5, .5, 1, { bg: '#fff' }]), s: say([7, 5, 0, 2], ...line('tree'), [R, '#FFF1DF']),
+        a: at([0, 12, 0, 3], flip(['stripe', 'tag'].map((n) => on(n, { pad: .04, bg: '#fff', flat: 1 })), { ms: 2600, dir: ['up', 'left'], bg: '#fff' })), s: say([0, 12, 2, 1], ...line('tree'), [R, '#FFF1DF']),
         f1: fact([0, 5, 3, 1], 'The branches run off the stripes,', 'which keeps it from looking like a badge.'), f2: fact([5, 4, 3, 1], 'The stripes carry the label’s colors,', 'even with the name left off.'), next: next([9, 3, 3, 1], 'window') } },
-      window: full('window', 'The tree and stripe graphic framed in a shop window above a wooden bench', [[.55, .5, 2700]], 'land'),
+      window: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], ['window', .5, .5, 1]), s: say([0, 12, 2, 1], 'Framed', 'The tree and stripes work as a print', 'without the logo.'),
+        f1: fact([0, 9, 3, 1], 'The print,', 'framed on the street.'), next: next([9, 3, 3, 1], 'land') } },
       land: { main: 'a', cells: {
-        a: at([0, 5, 0, 3], on('trees', { bg: '#fff', pad: .05 })), b: at([5, 4, 0, 2], land(L[0], 2.7, { w: 0, pl: 1 })), c: at([9, 3, 0, 1], land(L[2], 2.7, { w: 0, pl: 1 })), d: at([9, 3, 1, 1], land(L[1], 2.7, { w: 0, pl: 1 })), s: say([5, 7, 2, 1], ...line('land')),
+        a: at([0, 12, 0, 3], on('trees', { bg: '#fff', pad: .07 })), s: say([0, 12, 2, 1], ...line('land')),
         f1: fact([0, 5, 3, 1], 'Set together, the four landscapes', 'are the logo again.'), f2: fact([5, 4, 3, 1], 'The landscapes give the label a second set of graphics', 'without a second logo.'), next: next([9, 3, 3, 1], 'fit') } },
       fit: { main: 'a', cells: {
         s: say([7, 5, 2, 1], 'Signs and billboards', 'The logo works as small as a hangtag', 'and as large as a billboard.'), a: at([0, 12, 0, 2], ['bill', .5, .4, 1]), b: at([0, 7, 2, 1], ['sign', .52, .47, 1]), c: at([7, 5, 2, 1], mark({ z: .1, at: 2 })),
