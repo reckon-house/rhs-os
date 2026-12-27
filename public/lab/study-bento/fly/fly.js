@@ -1,7 +1,8 @@
-/* LAB: from one case to the next through the reel's city (his "how cool would it be to utilize 3d like we're doing with the reel", 27 Dec 2026).
+/* From one case to the next through the reel's city (his "how cool would it be to utilize 3d like we're doing with the reel", 27 Dec 2026).
    The city is drawn once in Blender (cross.py) with two empty lots. The page's own cards, live, stand up in the lot we leave and lie down
    flat in the lot we land in, so no study has to hold still for this: any board, any order. Going back plays the same trip the other way.
-   Only with ?fly=1. Without the clip, or on a window of another shape, tx.js keeps the Shuffle flip.
+   The standard move since 27 Dec 2026 (his pick). tx.js keeps the Shuffle flip for when the clips aren't in yet, the window is another
+   shape, or the browser won't play them. ?fly=0 turns this off, ?fly=1 adds a bar to play it, slow it and compare it with the flip.
    path() and the numbers under it are the same sums as cross.py: change both together. */
 (() => {
   const X = window.SBTX, SB = window.SB; if (!X || !SB || SB.kit.still()) return;
@@ -13,9 +14,15 @@
     return { wd, dist: d0 * (DIST / d0) ** wd, pitch: lerp(90, PITCH, wd), yaw: lerp(YAW[0], YAW[1], ease(u, 1.5)) * wd, x: lerp(LA[0], LB[0], mv), y: lerp(LA[1], LB[1], mv) + 420 * wd }; };
   const rise = (u, da, db, r) => ease((u - .03 - .045 * da - .05 * r) / .32, 2.2) * (1 - ease((u - .60 - .04 * (3 - db) - .04 * r) / .30, 2.2));
 
-  /* ── the clips: one there, one back ── */
-  const clip = (n) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = DIR + n; return v; };
-  const there = FRAMES ? null : clip('there.mp4'), back = FRAMES ? null : clip('back.mp4');
+  /* ── the clips: one there, one back, 1.4 MB each. Fetched whole once a study has opened and settled, never with the homepage.
+     Each is played for a moment out of sight first: a browser that refuses is found out then, and the flip stays. Safari refuses a Mac that
+     is hot or saving power until something on the page is clicked or a key is pressed, so that asks once more ── */
+  const clip = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.ok = false; return v; };
+  const there = clip(), back = clip(), both = [there, back], saver = navigator.connection && navigator.connection.saveData;
+  const get = async (v, n) => { const r = await fetch(DIR + n); if (!r.ok) throw 0; v.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' })); };
+  const rehearse = (v) => { if (v.ok || !v.src) return; v.play().then(() => { v.pause(); v.currentTime = 0; v.ok = true; }).catch(() => {}); };
+  const again = () => { both.forEach(rehearse); if (both.every((v) => v.ok)) ['pointerup', 'keydown'].forEach((t) => removeEventListener(t, again, true)); };
+  let asked = false; const load = () => { if (asked || FRAMES || saver) return; asked = true; setTimeout(async () => { try { await get(there, 'there.mp4'); rehearse(there); await get(back, 'back.mp4'); rehearse(back); ['pointerup', 'keydown'].forEach((t) => addEventListener(t, again, true)); } catch (e) {} }, 1200); };
   const good = (W, V) => V / W > .8 && V / W < 1.17 && innerWidth >= 1240;
 
   /* one board as blocks. Each card keeps its own live face; its body is drawn on a small canvas under it, and cards go back to front,
@@ -40,10 +47,10 @@
         if ((gx > -2 && gx < 30 && ny > 4) || (gy > -2 && gy < 30 && nx > 4)) b.sh.push([a, add(b.c.el, 'i', `left:${a.c.x - b.c.x}px;top:${a.c.y - b.c.y}px;width:${a.c.w}px;height:${a.c.h}px;border-radius:18px;background:rgba(18,17,15,.34);box-shadow:0 0 7px rgba(18,17,15,.34);z-index:9;opacity:0`)]); })); };
     const pose = (u, P) => { const a = P.yaw * rad, p = P.pitch * rad, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p), z = [sa * cp, -ca * cp, sp], x = [ca, sa, 0], y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], D = P.dist / S / k;
       const o = [(L[0] - P.x) / k - W / 2 - z[0] * D, (L[1] - P.y) / k + V / 2 - z[1] * D, -z[2] * D], dot = (q) => q[0] * o[0] + q[1] * o[1] + q[2] * o[2], T = [dot(x), dot(y), dot(z)];
-      /* a point of the board (its own px, w above the flat wall) on the glass, and the same as a css matrix */
+      /* a point of the board (its own px, w above the flat wall) on the glass, and the same as a css matrix, its last number 1 */
       const at = (X0, Y0, w) => { const c = x[0] * X0 - x[1] * Y0 + x[2] * w + T[0], d = y[0] * X0 - y[1] * Y0 + y[2] * w + T[1], q = -f / (z[0] * X0 - z[1] * Y0 + z[2] * w + T[2]); return [W / 2 + c * q, V / 2 - d * q]; };
       const mat = (X0, Y0, w, ox, oy) => { const H = [-z[0] / f, z[1] / f, -(z[0] * X0 - z[1] * Y0 + z[2] * w + T[2]) / f], cx = W / 2 - ox, cy = V / 2 - oy, c0 = x[0] * X0 - x[1] * Y0 + x[2] * w + T[0], d0 = y[0] * X0 - y[1] * Y0 + y[2] * w + T[1];
-        return `matrix3d(${[x[0] + cx * H[0], -y[0] + cy * H[0], 0, H[0], -x[1] + cx * H[1], y[1] + cy * H[1], 0, H[1], 0, 0, 1, 0, c0 + cx * H[2], -d0 + cy * H[2], 0, H[2]].map((n) => +n.toFixed(9)).join()})`; };
+        return `matrix3d(${[x[0] + cx * H[0], -y[0] + cy * H[0], 0, H[0], -x[1] + cx * H[1], y[1] + cy * H[1], 0, H[1], 0, 0, 1, 0, c0 + cx * H[2], -d0 + cy * H[2], 0, H[2]].map((n) => +(n / H[2]).toFixed(10)).join()})`; };
       const flat = Math.min(1, P.wd * 5), eye = [P.x + z[0] * P.dist / S, P.y + z[1] * P.dist / S], low = (SLAB - REF) / k * flat;
       floors.forEach((e) => { e.style.transform = mat(0, 0, low - .6, 0, 0); e.style.opacity = Math.max(0, 1 - P.wd * 9).toFixed(3); });
       plinth.forEach(([e, y0]) => { e.style.transform = mat(0, y0, low - .8, 0, y0); e.style.opacity = Math.min(1, P.wd * 12).toFixed(3); });
@@ -66,26 +73,33 @@
     return { init, pose, clear: () => undo.reverse().forEach((q) => q()) };
   };
 
-  let last = null;
-  X.fly = { n: 'Fly', ready: (N, O, d) => !!O && good(N.W, N.V) && (FRAMES || (d > 0 ? there : back).readyState >= 3),
+  let last = null, flying = false;
+  /* a card still opening or closing in the study we leave has no place in the lot yet: that once, the flip */
+  const moving = (e) => e.getAnimations().filter((a) => a.playState === 'running' && !(a instanceof CSSTransition));
+  const settled = (O) => { const n = O.root.querySelectorAll(':scope > .sb-ch'); return !n.length || (n.length === 1 && O.cards.every((c) => n[0].contains(c.el) && !moving(c.el).some((a) => a.effect.getComputedTiming().progress < .97))); };
+  /* the arrows wait for the landing, or the study still in the air is sent off again */
+  addEventListener('keydown', (e) => { if (flying && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  X.fly = { n: 'Fly', clips: both, ready: (N, O, d) => !!O && settled(O) && good(N.W, N.V) && (FRAMES || (d > 0 ? there : back).ok),
     f(N, O, d) {
       const W = N.W, V = N.V, host = N.room.parentNode, H = Math.round(W * ASP), cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.className = 'fly-c'; cv.width = 1200; cv.height = 1430;
       const box = document.createElement('div'); box.className = 'fly'; box.style.cssText = `width:${W}px;height:${V}px`; cv.style.cssText = `width:${W}px;height:${H}px;top:${(V - H) / 2}px`; box.appendChild(cv); host.appendChild(box);
-      const a = stand(O.cards, d > 0 ? LA : LB, d > 0), b = stand(N.cards, d > 0 ? LB : LA, d < 0); a.init(W, V, O.room, O.root); b.init(W, V, N.room, N.rest.parentNode);
+      O.cards.forEach((c) => moving(c.el).forEach((m) => { try { m.finish(); } catch (e) {} })); const a = stand(O.cards, d > 0 ? LA : LB, d > 0), b = stand(N.cards, d > 0 ? LB : LA, d < 0); a.init(W, V, O.room, O.root); b.init(W, V, N.room, N.rest.parentNode);
       const pose = (u) => { const P = path(u); a.pose(u, P); b.pose(u, P); box.style.opacity = Math.min(1, P.wd * 14).toFixed(3); };
-      let over = false, ok; X.fly.done = new Promise((r) => { ok = r; }); const end = () => { if (over) return; over = true; O.room.style.visibility = 'hidden'; b.clear(); a.clear(); O.room.style.visibility = 'hidden'; box.remove(); last = null; ok(); };
+      flying = true; let over = false, ok; X.fly.done = new Promise((r) => { ok = r; }); const end = () => { if (over) return; over = true; flying = false; O.room.style.visibility = 'hidden'; b.clear(); a.clear(); O.room.style.visibility = 'hidden'; box.remove(); last = null; X.fly.land = null; ok(); }; X.fly.land = end; /* another move before this one is over: tx.js sets it down first */
       pose(d > 0 ? 0 : 1); const ms = NF / FPS * 1000; /* at full speed: tx.js and sb.js divide by the deck's speed themselves */
       if (FRAMES) { last = { end, show: async (i) => { const im = new Image(); im.src = `${FRAMES}/x_${String(i).padStart(3, '0')}.jpg`; await im.decode().catch(() => {}); g.drawImage(im, 0, 0, 1200, 1430); pose(i / (NF - 1)); } }; X.fly.last = last; return ms; }
       const v = d > 0 ? there : back; v.playbackRate = X.spd; v.currentTime = 0;
-      const show = (t) => { const i = Math.min(NF - 1, Math.round(t * FPS)), u = i / (NF - 1); g.drawImage(v, 0, 0, 1200, 1430); pose(d > 0 ? u : 1 - u); };
+      let seen = performance.now(), idle = 0; const show = (t) => { seen = performance.now(); idle = 0; const i = Math.min(NF - 1, Math.round(t * FPS)), u = i / (NF - 1); g.drawImage(v, 0, 0, 1200, 1430); pose(d > 0 ? u : 1 - u); };
       if (v.requestVideoFrameCallback) { const step = (_, m) => { if (over) return; show(m.mediaTime); v.requestVideoFrameCallback(step); }; v.requestVideoFrameCallback(step); } else { const step = () => { if (over) return; show(v.currentTime); requestAnimationFrame(step); }; requestAnimationFrame(step); }
-      v.onended = () => { pose(d > 0 ? 1 : 0); requestAnimationFrame(end); }; /* a heavy board takes a breath to build: the clip starts once it has, so no part of the trip is lost to it */ let n = 0; const go = () => { if (over) return; if (++n < 4) { requestAnimationFrame(go); return; } v.play().catch(end); }; requestAnimationFrame(go); setTimeout(end, ms / X.spd * 2 + 1500);
+      v.onended = () => { pose(d > 0 ? 1 : 0); requestAnimationFrame(end); }; /* a heavy board takes a breath to build: the clip starts once it has, so no part of the trip is lost to it */ let n = 0; const go = () => { if (over) return; if (++n < 4) { requestAnimationFrame(go); return; } v.play().catch(end); }; requestAnimationFrame(go);
+      /* a clip that stops arriving never holds the page: the next study is simply there */ const guard = () => { if (over) return; if (++idle > 12 && performance.now() - seen > 900) { end(); return; } requestAnimationFrame(guard); }; requestAnimationFrame(guard); setTimeout(end, ms / X.spd * 2 + 1500);
       return ms; } };
   /* the study on stage, for the lab's own buttons and checks */
-  const SP = window.StudyPanel, r0 = SP.render; SP.render = function (c, k) { const r = r0.apply(this, arguments); X.fly.room = r; X.fly.k = k; return r; };
-  X.fly.wait = (ms) => (FRAMES && X.spd === 1 ? 200 : ms * .3);
-  /* ── the lab's bar: play it on demand, slow it, compare it with today's flip. ?flydeck=0 hides it ── */
-  if (Q.get('flydeck') !== '0') { let on = true, busy = false; const ready = X.fly.ready; X.fly.ready = (N, O, d) => on && ready(N, O, d);
+  const SP = window.StudyPanel, r0 = SP.render; SP.render = function (c, k) { const r = r0.apply(this, arguments); X.fly.room = r; X.fly.k = k; load(); return r; };
+  /* the lamps light the next study's photo on the way in; Safari has less to spare, so there they start as it lands */
+  const SAFARI = 'GestureEvent' in window; X.fly.wait = (ms) => (FRAMES && X.spd === 1 ? 200 : ms * (SAFARI ? .9 : .3));
+  /* ── the lab's bar: play it on demand, slow it, compare it with today's flip. Only with ?fly=1; ?flydeck=0 hides it ── */
+  if (Q.get('fly') === '1' && Q.get('flydeck') !== '0') { let on = true, busy = false; const ready = X.fly.ready; X.fly.ready = (N, O, d) => on && ready(N, O, d);
     const bar = document.createElement('div'); bar.className = 'fly-bar'; bar.innerHTML = '<button data-a="next">Next study</button><button data-a="back">Back</button><i></i><button data-s="1" class="on">Full speed</button><button data-s=".5">Half</button><button data-s=".25">Quarter</button><i></i><button data-m="1" class="on">3D</button><button data-m="0">Today\u2019s flip</button>';
     bar.addEventListener('click', async (ev) => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); const one = (a) => bar.querySelectorAll(`[data-${a}]`).forEach((x) => x.classList.toggle('on', x === b));
       if (b.dataset.s) { X.spd = +b.dataset.s; one('s'); return; } if (b.dataset.m) { on = b.dataset.m === '1'; one('m'); return; }
