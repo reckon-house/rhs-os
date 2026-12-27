@@ -16,7 +16,7 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
   get tell() { return this.story.filter((x) => x[0] !== 'his'); },
     copy: [['', 'Four hundred square feet of stone, wood and metal', 'can easily end up looking like a showroom.'], ['marble', 'I chose three marbles for the counters, the shower and the floor,', 'far enough apart in tone to keep the room from going flat.'], ['lived', 'The rest is antiques, vintage rugs', 'and things the owners already had.'], ['house', 'The kitchen I designed is two rooms away,', 'in a darker version of this palette.']],
     notes: [['The olive tree leans toward the window,', 'and nobody has corrected it.'], ['The shower bench is cut from the same slab as the walls', 'and matched at the corner.']],
-  scenes: { lived: cam('his', [[.06, .5, 1.9, 2600], [.06, .62, 1.6]], { ink: 'w', sh: .5 }), marble: cam('niche', [[.5, .2, 1, 1700], [.5, .8, 1]], { ink: 'k' }), hers: cam('main', [[.32, .5, 1, 1900], [.75, .5, 1]], { ink: 'none' }), house: cam('her', [[.5, .3, 1, 1900], [.5, .85, 1.1]], { ink: 'w', sh: .5 }) },
+  scenes: { lived: ph('his', .3, .5, 1, { ink: 'w', sh: .5 }), marble: cam('niche', [[.5, .2, 1, 1700], [.5, .8, 1]], { ink: 'k' }), hers: cam('main', [[.32, .5, 1, 1900], [.75, .5, 1]], { ink: 'none' }), house: cam('her', [[.5, .3, 1, 1900], [.5, .85, 1.1]], { ink: 'w', sh: .5 }) },
   face: {
     os: flip([['clay', .6, .5, 1], ['fauc', .4, .7, 1.2], ['vase', .5, .4, 1]], { ms: 1900, dir: ['up', 'left'] }),
     lived: ph('his', .1, .5, 3, { t: 'The owners’ own jacket', w: 1 }),
@@ -27,7 +27,7 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
   tiles: { lived: ['clay', .7, .4], marble: ['niche', .4, .5], hers: ['main', .3, .35, 1.6], his: ['his', .5, .3, 1.6], house: ['tub', .35, .5, 1.4] }, quiet: false,
   pages: ({ at, say, fact, next, end, line, full }) => ({
     lived: { main: 'a', cells: {
-      s: say([8, 4, 0, 3], ...line('lived')), a: at([0, 8, 0, 2], ['his', .1, .42, 1.12]), b: at([0, 4, 2, 1], ['his', .45, .97, 1.5]), c: at([4, 4, 2, 1], ['tub', .4, .42, 2.6, { t: 'Older than the house', w: 1 }]),
+      s: say([8, 4, 0, 2], ...line('lived')), a: at([0, 8, 0, 3], ['his', .3, .5, 1]), c: at([8, 4, 2, 1], ['tub', .4, .42, 2.6, { t: 'Older than the house', w: 1 }]),
       f1: fact([0, 5, 3, 1], 'The rugs are vintage,', 'and one is fraying at the edge.'), f2: fact([5, 4, 3, 1], 'Nobody straightened the room up', 'for the photographs.'), next: next([9, 3, 3, 1], 'marble') } },
     marble: { main: 'a', cells: {
       a: at([0, 4, 0, 2], ['sink', .85, .2, 1.7, { t: 'Counters', w: 1 }]), b: at([4, 4, 0, 2], ['shower', .62, .6, 1.25, { t: 'Shower walls', w: 1 }]), c: at([8, 4, 0, 2], ['niche', .75, .3, 2.6, { t: 'The niche', w: 1 }]),
@@ -66,7 +66,7 @@ KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
     ],
     copy: [['', 'This is the room everyone ends up in,', 'and it had to hold up to that.'], ['age', 'I kept it to four materials,', 'stone, reclaimed pine, brass and leather.'], ['wall', 'The furniture was collected over time around a fireplace wall', 'with an original Eisenhower on it.'], ['open', 'Each piece was picked for how it will look in ten years.', 'Nobody has to be careful in here.']],
     notes: [['I designed it, planned it with the builder and saw it through installation,', 'down to where the paintings hang.'], ['Family heirlooms sit beside the new pieces.', 'Nothing was bought as a set.']],
-    scenes: { wall: cam('sym', [[.5, .2, 1, 1900], [.5, .85, 1.02]], { ink: 'none' }), age: cam('kit', [[.5, .8, 1.05, 1900], [.5, .1, 1.05]], { ink: 'k' }), shelf: cam('player', [[.45, .32, 1, 1700], [.42, .82, 1.15]], { ink: 'none' }), window: cam('tweed', [[.5, .85, 1, 2000], [.5, .2, 1]], { ink: 'none' }), open: ph('kit', .5, .35, 1, { ink: 'w', sh: .5 }) },
+    scenes: { wall: cam('sym', [[.5, .2, 1, 1900], [.5, .85, 1.02]], { ink: 'none' }), age: cam('kit', [[.5, .8, 1.05, 1900], [.5, .1, 1.05]], { ink: 'k' }), shelf: ph('player', .45, .62, 1, { ink: 'none' }), window: ph('tweed', .5, .66, 1, { ink: 'none' }), open: ph('kit', .5, .35, 1, { ink: 'w', sh: .5 }) },
     face: {
       os: flip([['pampas', .45, .5], ['ladder', .4, .35], ['entry', .5, .5], ['chair', .7, .6, 1.2]], { ms: 1800, dir: ['left', 'up'] }),
       wall: ph('sym', .62, .31, 3, { t: 'The Eisenhower', w: 1 }),
@@ -86,13 +86,13 @@ KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
         s: say([0, 12, 2, 1], ...line('age'), ['#8B4F32', '#F6EADB']),
         f1: fact([0, 5, 3, 1], 'The pine is from the 1950s,', 'on the floor and in the beams.'), f2: fact([5, 4, 3, 1], 'I chose the leather and the brass', 'because they darken with age.'), next: next([9, 3, 3, 1], 'shelf') } },
       shelf: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], cam('player', [[.4, .5, 1, 2200], [.42, .47, 1.7, 1500], [.42, .8, 1.7, 1500]])), b: at([8, 4, 2, 1], disc({})), s: say([8, 4, 0, 2], ...line('shelf'), ['#EFE6D6', '#241A14']),
+        a: at([0, 8, 0, 3], ['player', .45, .5, 1]), b: at([8, 4, 2, 1], disc({})), s: say([8, 4, 0, 2], ...line('shelf'), ['#EFE6D6', '#241A14']),
         f1: fact([0, 5, 3, 1], 'The shelf is mid-century,', 'wood boards on dark metal.'), f2: fact([5, 4, 3, 1], 'There’s some ZZ Top', 'in there too.'), next: next([9, 3, 3, 1], 'window') } },
       window: { main: 'a', cells: {
         s: say([7, 5, 2, 1], ...line('window')), a: at([0, 7, 0, 3], cam('tweed', [[.5, .8, 1, 2000], [.5, .15, 1, 1700]])), b: at([7, 5, 0, 2], ['ladder', .55, .75, 1.05]),
         f1: fact([0, 5, 3, 1], 'A leather stool sits between the two chairs,', 'with the Hill Country outside.'), f2: fact([5, 4, 3, 1], 'They’re the quietest seats', 'in a large room.'), next: next([9, 3, 3, 1], 'open') } },
       open: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], cam('kit', [[.5, .45, 1, 2200], [.6, .4, 1.8, 1600]])), b: at([8, 4, 2, 1], ['entry', .5, .4]), s: say([0, 8, 2, 1], 'The kitchen side', 'Brass and leather run from this room', 'into the kitchen.'),
+        a: at([0, 12, 0, 2], ['kit', .5, .45, 1]), b: at([8, 4, 2, 1], ['entry', .5, .4]), s: say([0, 8, 2, 1], 'The kitchen side', 'Brass and leather run from this room', 'into the kitchen.'),
         f1: fact([0, 4, 3, 1], 'You can see one room from the other,', 'and every choice had to work in both.'), f2: fact([4, 4, 3, 1], 'The painted walls stay plain in both rooms,', 'and the texture comes from the materials.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { room: ['#2C1E16'], wall: ['#DDD2BB', '#2A2117', '#8B6B3E'], age: ['#8B4F32'], shelf: ['#1D1A17'], window: ['#6E6A62'], open: ['#4E5A39'] },
@@ -115,7 +115,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
   ],
     copy: [['', 'The suite is 600 square feet,', 'a bedroom and a bath that had to work together.'], ['violet', 'I put charcoal violet on every bedroom wall', 'and worked out from there.'], ['high', 'The ceiling peaks at fourteen feet,', 'with exposed beams along the ridge.'], ['bath', 'It’s a dark, glamorous suite', 'that still works on a Monday morning.']],
     notes: [['I picked every finish and fixture in it,', 'the claw feet on the tub included.'], ['Few floor plans have room', 'for a copper tub and a bouclé ottoman.']],
-  scenes: { violet: cam('wide', [[.3, .5, 1, 2000], [.85, .5, 1]], { ink: 'w' }), high: cam('slip', [[.5, .05, 1, 1900], [.5, .95, 1]], { ink: 'w', sh: .4 }), texture: cam('nook', [[.5, .85, 1, 1900], [.6, .55, 1.3]], { ink: 'w' }), bath: cam('door', [[.57, .5, 1, 1900], [.6, .62, 1.9]], { ink: 'w' }) },
+  scenes: { violet: ph('wide', 1, .5, 1, { ink: 'w' }), high: cam('slip', [[.5, .05, 1, 1900], [.5, .95, 1]], { ink: 'w', sh: .4 }), texture: ph('nook', .5, .6, 1, { ink: 'w' }), bath: ph('door', .57, .5, 1, { ink: 'w' }) },
   face: {
     os: ph('tub', .5, .6, 1.05, { t: 'The copper tub', w: 1 }),
     violet: sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1500, big: 3 }),
@@ -127,7 +127,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
   pages: ({ at, say, fact, next, end, line, full }) => ({
     suite: full('wide', 'The Fairview suite: charcoal violet walls, a brass and crystal chandelier, and steel windows looking into the trees', [[.42, .5, 2700], [.8, .5, 1900]], 'violet'),
     violet: { main: 'a', cells: {
-      a: at([0, 7, 0, 2], ['sofa', .4, .62, 1]), b: at([7, 5, 2, 1], sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1600, big: 3 })), c: at([7, 5, 0, 2], ['wide', .95, .6, 1.5]), s: say([0, 7, 2, 1], ...line('violet'), ['#34313F', '#F0E9DE']),
+      a: at([0, 7, 0, 2], ['sofa', .4, .4, 1]), b: at([7, 5, 2, 1], sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1600, big: 3 })), c: at([7, 5, 0, 2], ['wide', 1, .5, 1]), s: say([0, 7, 2, 1], ...line('violet'), ['#34313F', '#F0E9DE']),
       f1: fact([0, 5, 3, 1], 'I chose the velvet headboard and the faux fur', 'against the wall color.'), f2: fact([5, 4, 3, 1], 'The stone, the ceiling and the rug stay pale,', 'which keeps the dark walls from closing in.'), next: next([9, 3, 3, 1], 'high') } },
     high: { main: 'a', cells: {
       a: at([0, 6, 0, 3], cam('slip', [[.5, .08, 1.02, 2200], [.5, .95, 1.02, 1700]])), n: at([6, 6, 1, 1], num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the ridge' })), b: at([6, 6, 0, 1], ['sofa', .45, .22, 1.7]), s: say([6, 6, 2, 1], ...line('high')),
@@ -136,7 +136,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
       a: at([0, 4, 0, 2], ['table', .75, .5, 1, { t: 'Marble', w: 1 }]), b: at([8, 4, 0, 1], ['nook', .2, .7, 1.9, { t: 'Bouclé', w: 1 }]), c: at([4, 4, 0, 2], ['throw', .5, .75, 1, { t: 'A knit throw on velvet', w: 1 }]), d: at([8, 4, 1, 1], ['slip', .555, .83, 2.2, { t: 'Hammered brass', w: 1 }]), s: say([0, 12, 2, 1], ...line('texture')),
       f1: fact([0, 5, 3, 1], 'The side table is solid marble at the base,', 'beside an ottoman in bouclé.'), f2: fact([5, 4, 3, 1], 'The colors stay close together', 'and the textures don’t.'), next: next([9, 3, 3, 1], 'bath') } },
     bath: { main: 'a', cells: {
-      a: at([0, 12, 0, 2], cam('door', [[.5, .5, 1, 2200], [.6, .6, 2, 1700]])), b: at([8, 4, 2, 1], ['tub', .5, .6, 1.05]), s: say([0, 8, 2, 1], 'Through the doors', 'I designed the bedroom and the bath as one room', 'with a pair of doors in the middle.', ['#B06A45', '#1C120C']),
+      a: at([0, 12, 0, 2], ['door', .5, .5, 1]), b: at([6, 6, 2, 1], ['tub', .5, .67, 1]), c: at([0, 6, 2, 1], ['chand', .5, .2, 1]), s: say([0, 8, 2, 1], 'Through the doors', 'I designed the bedroom and the bath as one room', 'with a pair of doors in the middle.', ['#B06A45', '#1C120C']),
       f1: fact([0, 4, 3, 1], 'The copper is on the inside.', 'Outside it’s matte black, on cast iron claw feet.'), f2: fact([4, 4, 3, 1], 'The charcoal tile runs floor to ceiling', 'on every wall around the tub.'), next: end([8, 4, 3, 1]) } },
   }),
   hues: { suite: ['#34313F'], violet: ['#474152'], high: ['#D9D3C8', '#23212B', '#4A4659'], texture: ['#58635A'], bath: ['#B06A45', '#1C120C', '#8A4A2A'] },
@@ -163,22 +163,22 @@ KX.study('fairview-sitting', ({ cam, ph, sw, flip, svg, on }) => {
     ],
     copy: [['', 'Most sitting rooms are arranged around a television.', 'This one is arranged around a fire and four chairs.'], ['fire', 'The fire takes the main wall,', 'in stacked stone up to the ceiling.'], ['chairs', 'The chairs turn to it or to each other,', 'which suits two people or a full house.'], ['four', 'I finished the room in brass and warm oak', 'and left most of the walls bare.']],
     notes: [['I picked the stone, the oak beam and the chairs,', 'and I was there when they went in.'], ['The beams overhead are painted charcoal', 'to match the velvet.']],
-    scenes: { chairs: cam('rear', [[.3, .5, 1, 1900], [.85, .5, 1]], { ink: 'none' }), fire: cam('mantel', [[.5, .9, 1, 1700], [.5, .1, 1]], { ink: 'w', sh: .5 }), four: cam('coffee', [[.5, .8, 1, 1900], [.5, .15, 1]], { ink: 'w' }), corner: cam('arch', [[.35, .1, 1, 1900], [.35, .6, 1.7]], { ink: 'k' }) },
+    scenes: { chairs: cam('rear', [[.3, .5, 1, 1900], [.85, .5, 1]], { ink: 'none' }), fire: ph('arch', .55, .6, 1.35, { ink: 'k' }), four: ph('main', .5, .8, 1, { ink: 'w' }), corner: ph('arch', .5, .5, 1, { ink: 'k' }) },
     face: { os: ph('coffee', .5, .75, 1), chairs: turn({ t: 'Turned to each other' }), fire: cam('stone', [[.3, .3, 1, 1500], [.6, .8, 1.2, 1500]], { t: 'Ledgestone', w: 1 }), four: sw([{ p: ['stone', .2, .3, 1.8], n: 'Stone' }, { p: ['rear', .33, .6, 3.4], n: 'Velvet' }, { p: ['front', .62, .82, 5], n: 'Brass' }, { p: ['mantel', .5, .42, 5], n: 'Oak' }]), corner: ph('front', .26, .25, 1.6, { t: 'The bar cabinet', w: 1 }) },
     tiles: { chairs: ['rear', .32, .6, 1.5], fire: ['mantel', .5, .8, 1.5], four: ['coffee', .5, .7, 1.2], corner: ['front', .26, .2, 1.8] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       room: full('arch', 'The sitting room under black box beams, with four charcoal swivel chairs around a brass table in front of a stone fireplace', [[.55, .5, 2700]], 'chairs'),
       chairs: { main: 'b', cells: {
-        a: at([7, 5, 0, 2], turn({ t: 'Turned to each other' })), b: at([0, 7, 0, 3], cam('main', [[.72, .6, 1, 2000], [.35, .75, 1, 1700]])), s: say([7, 5, 2, 1], ...line('chairs')),
+        a: at([7, 5, 2, 1], turn({ t: 'Turned to each other' })), b: at([0, 12, 0, 2], ['rear', .35, .5, 1]), s: say([0, 7, 2, 1], ...line('chairs')),
         f1: fact([0, 5, 3, 1], 'The velvet has enough sheen', 'to catch the firelight.'), f2: fact([5, 4, 3, 1], 'The brass table is within reach', 'of all four.'), next: next([9, 3, 3, 1], 'fire') } },
       fire: { main: 'a', cells: {
-        a: at([0, 6, 0, 3], cam('mantel', [[.5, .85, 1, 2000], [.5, .12, 1, 1700]])), b: at([6, 6, 0, 2], ['stone', .55, .55, 1]), s: say([6, 6, 2, 1], ...line('fire'), ['#C9572B', '#1E0D05']),
+        a: at([0, 8, 0, 3], ['mantel', .5, .5, 1]), b: at([8, 4, 0, 3], ['stone', .3, .55, 1]), s: say([6, 6, 2, 1], ...line('fire'), ['#C9572B', '#1E0D05']),
         f1: fact([0, 5, 3, 1], 'Every chair sits close enough', 'to feel the heat.'), f2: fact([5, 4, 3, 1], 'A round mirror hangs over the beam,', 'the only curve on a wall of rectangles.'), next: next([9, 3, 3, 1], 'four') } },
       four: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], sw([{ p: ['stone', .2, .3, 1.3], n: 'Stone', s: 'Floor to ceiling' }, { p: ['rear', .33, .6, 2], n: 'Velvet', s: 'On the chairs' }, { p: ['coffee', .5, .82, 1.6], n: 'Brass', s: 'On the coffee table' }, { p: ['arch', .22, .9, 3], n: 'Oak', s: 'Underfoot' }], { big: 3.2, ms: 1900 })), s: say([0, 8, 2, 1], ...line('four')), b: at([8, 4, 2, 1], ['coffee', .5, .55, 1.3]),
+        a: at([0, 12, 0, 2], ['front', .5, .9, 1]), b: at([7, 5, 2, 1], sw([{ p: ['stone', .2, .3, 1.3], n: 'Stone', s: 'Floor to ceiling' }, { p: ['rear', .33, .6, 2], n: 'Velvet', s: 'On the chairs' }, { p: ['coffee', .5, .82, 1.6], n: 'Brass', s: 'On the coffee table' }, { p: ['arch', .22, .9, 3], n: 'Oak', s: 'Underfoot' }], { big: 3.2, ms: 1900 })), s: say([0, 7, 2, 1], ...line('four')),
         f1: fact([0, 5, 3, 1], 'I left out an accent color', 'and let the brass do that job.'), f2: fact([5, 4, 3, 1], 'The brass is antiqued and rubbed by hand,', 'which takes the shine off.'), next: next([9, 3, 3, 1], 'corner') } },
       corner: { main: 'a', cells: {
-        s: say([8, 4, 0, 3], 'The corner', 'After dinner it’s the fire, a drink', 'and whoever’s in the chairs.', ['#23201C', '#EDE4D4']), a: at([0, 8, 0, 2], cam('front', [[.3, .3, 1.2, 1900], [.6, .7, 1.1, 1700]])), b: at([0, 4, 2, 1], ['pampas', .45, .35, 1]), c: at([4, 4, 2, 1], ['arch', .3, .55, 2.6]),
+        s: say([8, 4, 0, 3], 'The corner', 'After dinner it’s the fire, a drink', 'and whoever’s in the chairs.', ['#23201C', '#EDE4D4']), a: at([0, 8, 0, 2], ['main', 0, .35, 1.15]), b: at([0, 4, 2, 1], ['pampas', .45, .15, 1]), c: at([4, 4, 2, 1], ['front', .1, .1, 1.3]),
         f1: fact([0, 4, 3, 1], 'The cabinet keeps the bar out of sight', 'until somebody wants a drink.'), f2: fact([4, 4, 3, 1], 'The abstract behind the chairs is black,', 'like the bar cabinet next to it.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { room: ['#875C33'], chairs: ['#4B5257'], fire: ['#C9572B', '#1E0D05', '#A8431C'], four: ['#B4ACA0', '#23201C', '#875C33'], corner: ['#23201C'] },
@@ -205,7 +205,7 @@ KX.study('fairview-entry', ({ cam, ph, flip, tall, svg, wall }) => {
     ],
     copy: [['', 'The Fairview is a house with two stories of iron and glass', 'where most homes have a front door.'], ['doors', 'I lined up the runner and the pendant with the doors', 'and moved anything tall to the sides.'], ['before', 'The rug, the bench and the art came secondhand.', 'A formal entry could use some wear.'], ['bench', 'People come through here with their hands full,', 'and the bench was planned for that.']],
     notes: [['The palm and the coat tree share the corner', 'that gets the morning sun.'], ['The white oak starts at the front door', 'and runs through the house.']],
-    scenes: { doors: cam('up', [[.5, .95, 1, 1900], [.5, .05, 1]], {}), light: cam('palm', [[.4, .8, 1, 1900], [.6, .5, 1.25]], { ink: 'w', sh: .4 }), before: cam('art', [[.75, .4, 1, 1900], [.3, .4, 1]], { ink: 'none' }), bench: cam('bench', [[.6, .9, 1, 1900], [.6, .1, 1]], { ink: 'none' }) },
+    scenes: { doors: cam('up', [[.5, .95, 1, 1900], [.5, .05, 1]], {}), light: cam('palm', [[.4, .8, 1, 1900], [.6, .5, 1.25]], { ink: 'w', sh: .4 }), before: ph('art', .35, .5, 1, { ink: 'none' }), bench: ph('bench', .8, .5, 1, { ink: 'none' }) },
     face: { os: ph('palm', .4, .85, 1.1), doors: doors({ t: 'Morning' }), light: ph('main', .3, .92, 2, { t: 'The floor, mid-morning' }), before: flip([['main', .55, .95, 2, { t: 'The rug', w: 1 }], ['bench', .6, .85, 1.3, { t: 'The bench', w: 1 }], ['art', .88, .42, 1.9, { t: 'The abstract', w: 1 }]], { ms: 1600, dir: ['left'] }), bench: ph('bench', .65, .95, 1.8, { t: 'Sheepskin, leather, steel', w: 1 }) },
     tiles: { doors: ['up', .5, .5, 1.2], light: ['palm', .4, .85], before: ['art', .6, .4, 1.3], bench: ['bench', .6, .85, 1.2] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
@@ -214,13 +214,13 @@ KX.study('fairview-entry', ({ cam, ph, flip, tall, svg, wall }) => {
         a: at([0, 7, 0, 3], cam('up', [[.5, .92, 1.04, 2000], [.5, .05, 1.04, 1700]])), b: at([7, 5, 0, 2], doors({ l: 'The front doors through a day', t: 'Morning' })), s: say([7, 5, 2, 1], ...line('doors')),
         f1: fact([0, 5, 3, 1], 'The runner, the pendant and the doors', 'all sit on one center line.'), f2: fact([5, 4, 3, 1], 'The alabaster pendant is oversized', 'for a ceiling two stories up.'), next: next([9, 3, 3, 1], 'light') } },
       light: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], cam('main', [[.4, .9, 1, 2200], [.4, .2, 1, 1700]])), b: at([8, 4, 2, 1], ['palm', .35, .9, 1.4]), s: say([0, 8, 2, 1], ...line('light'), ['#E9CF9B', '#2A1E08']),
+        a: at([0, 12, 0, 2], ['main', .5, .5, 1]), b: at([8, 4, 2, 1], ['palm', .35, .9, 1]), c: at([8, 4, 2, 1], ['doors', .5, .6, 1]), s: say([0, 8, 2, 1], ...line('light'), ['#E9CF9B', '#2A1E08']),
         f1: fact([0, 5, 3, 1], 'The walls are a soft limestone cream,', 'which takes the light without glare.'), f2: fact([5, 4, 3, 1], 'A dark runner keeps the pale floor', 'from washing out.'), next: next([9, 3, 3, 1], 'before') } },
       before: { main: 'b', cells: {
-        s: say([5, 7, 2, 1], ...line('before')), a: at([5, 7, 0, 2], cam('art', [[.85, .4, 1.15, 1900], [.52, .45, 1.15, 1700]])), b: at([0, 5, 0, 3], ['run', .5, .95, 1.5]),
+        s: say([5, 7, 2, 1], ...line('before')), a: at([5, 7, 0, 2], ['art', 1, .5, 1]), b: at([0, 5, 0, 3], ['run', .5, .95, 1.5]),
         f1: fact([0, 5, 3, 1], 'The wool runner is vintage,', 'and it’s the first thing you step on.'), f2: fact([5, 4, 3, 1], 'The slatted wood piece over the bench', 'was somebody else’s first.'), next: next([9, 3, 3, 1], 'bench') } },
       bench: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], cam('art', [[.62, .5, 1, 2200], [.55, .75, 1.6, 1700]])), b: at([8, 4, 2, 1], ['bench', .68, .85, 1.7]), s: say([8, 4, 0, 2], 'The bench', 'People notice the doors', 'and then look for somewhere to take their boots off.', ['#2A2724', '#EFE7DA']),
+        a: at([0, 8, 0, 3], ['art', .45, .5, 1]), b: at([8, 4, 2, 1], ['bench', .72, .9, 1.1]), s: say([8, 4, 0, 2], 'The bench', 'People notice the doors', 'and then look for somewhere to take their boots off.', ['#2A2724', '#EFE7DA']),
         f1: fact([0, 4, 3, 1], 'The frame is thin metal like the doors,', 'with a basket underneath for whatever gets dropped.'), f2: fact([4, 4, 3, 1], 'Past here are the sitting room and the primary suite,', 'which I designed as well.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { run: ['#4B4A52'], doors: ['#A9CDE2', '#12242E', '#3E6B84'], light: ['#E9CF9B', '#2A1E08', '#9A7430'], before: ['#5A4A3A'], bench: ['#2A2724'] },

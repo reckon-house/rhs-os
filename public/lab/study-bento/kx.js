@@ -65,6 +65,12 @@
         run(e) { const X = kid(e, '.kx-wl'); X.forEach((x, i) => { if (x._n == null) x._n = i % I.length; }); let nxt = C.length % I.length, at = 0; const D = [].concat(o.dir || ['up', 'left', 'down', 'right']);
           const order = o.order || C.map((_, i) => (i * (C.length > 4 ? (C.length % 5 ? 5 : 3) : 1)) % C.length);
           return loop(o.ms || 1300, (i) => { if (!i || I.length <= C.length) return; for (let j = 0; j < (o.n || 1); j++) { const x = X[order[at++ % order.length]], old = x.lastElementChild; let n = nxt, t = 0; while (X.some((y) => y._n === n) && t++ < I.length) n = (n + 1) % I.length; nxt = (n + 1) % I.length; x._n = n; const d = fill(x, I[n]); wipe(d, D[at % D.length], 680).finished.then(() => old.remove(), () => old.remove()); } }); } }); };
+    /* a picture at its own shape, uncut, and one or two more in what's left of the card: under it in an upright card, beside it in a wide one.
+       with nothing to speak of left over, the picture takes the card */
+    const pair = (a, rest, o = {}) => { const A = o.ar || ar(Array.isArray(a) ? a[0] : a), R = o.two ? rest : [rest], g = 6;
+      const place = (i) => (w, h) => { const wide = w / h > A, L = wide ? h * A : w / A, S = wide ? w : h, big = S - L < S * .16 ? S : L; if (!i) return wide ? { x: 0, y: 0, w: big / w, h: 1 } : { x: 0, y: 0, w: 1, h: big / h };
+        const at = big + g, len = Math.max(1, S - at), k = i - 1, n = R.length, across = wide ? h : w, one = (across - g * (n - 1)) / n, off = k * (one + g); return wide ? { x: at / w, y: off / h, w: len / w, h: one / h } : { x: off / w, y: at / h, w: one / w, h: len / h }; };
+      return set([a, ...R].map((p, i) => [Array.isArray(p) ? ph(p[0], p[1], p[2], p[3], { flat: 1, ...p[4] }) : typeof p === 'string' ? ph(p, .5, .5, 1, { flat: 1 }) : p, place(i)]), { bg: '#E9E9E5', in: false, ...o }); };
     /* a line of pictures that steps along, one at a time, for as long as the card is up. ax = x or y */
     const reel = (names, o = {}) => { const I = names.map(pc), V = o.ax === 'y', g = o.gap == null ? 8 : o.gap, shape = (i) => { const n = names[i]; return o.ar || ar(Array.isArray(n) ? n[0] : typeof n === 'string' ? n : n.n); };
       return part({ bg: '#F6F6F4', ...o }, { html: () => `<div class="kx-rl">${[0, 1].map(() => I.map((p) => `<div class="kx-f" style="background:${p.bg || '#ddd'}">${p.html()}</div>`).join('')).join('')}</div>${lab(o)}`,
@@ -104,7 +110,7 @@
     const demo = (url, vw, o = {}) => part({ bg: '#fff', ...o }, { html: () => `<div class="kx-de${o.use ? ' use' : ''}">${o.poster ? `<img src="${src(o.poster)}" alt="">` : ''}</div>${lab(o)}`,
       size(e, w, h) { const d = kid(e, '.kx-de')[0]; d._f = () => { const f = d.querySelector('iframe'); if (!f) return; const s = Math.max(w / vw, o.vh ? h / o.vh : 0); f.style.cssText = `width:${vw}px;height:${h / s + (o.up || 0)}px;transform:scale(${s});left:${(w - vw * s) / 2}px;top:${-(o.up || 0) * s}px`; }; d._f(); },
       run(e) { const d = kid(e, '.kx-de')[0]; return { on() { if (d.querySelector('iframe') || still()) return; const f = document.createElement('iframe'); f.title = o.title || ''; if (!o.use) { f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); } f.addEventListener('load', () => setTimeout(() => d.classList.add('live'), 450)); f.src = url; d.appendChild(f); d._f(); }, off() {} }; } });
-    return { k, src, ar, img, cam, ph, tall, on, flip, set, wall, reel, sw, num, big, list, deck, field, svg, dom, demo, pc, lab, part, loop, script, still, EZ, OUT, wipe, seen, kid };
+    return { k, src, ar, img, cam, ph, tall, on, flip, set, pair, wall, reel, sw, num, big, list, deck, field, svg, dom, demo, pc, lab, part, loop, script, still, EZ, OUT, wipe, seen, kid };
   };
 
   /* ── the fronts: where the picture, the words and the live card go. The picture always leads and the rest follow from largest to smallest
