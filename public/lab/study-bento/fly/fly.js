@@ -1,0 +1,96 @@
+/* LAB: from one case to the next through the reel's city (his "how cool would it be to utilize 3d like we're doing with the reel", 27 Dec 2026).
+   The city is drawn once in Blender (cross.py) with two empty lots. The page's own cards, live, stand up in the lot we leave and lie down
+   flat in the lot we land in, so no study has to hold still for this: any board, any order. Going back plays the same trip the other way.
+   Only with ?fly=1. Without the clip, or on a window of another shape, tx.js keeps the Shuffle flip.
+   path() and the numbers under it are the same sums as cross.py: change both together. */
+(() => {
+  const X = window.SBTX, SB = window.SB; if (!X || !SB || SB.kit.still()) return;
+  const Q = new URLSearchParams(location.search), DIR = '/lab/study-bento/fly/', FRAMES = Q.get('flyframes');
+  const NF = 96, FPS = 60, FOV = 17, ASP = 1430 / 1200, S = .01, PW = 710, HP = 520, LW = 1380, LH = 1520, REF = 240, SLAB = 70, DIST = 100, PITCH = 34, YAW = [-13, 11];
+  const lot = (c) => [(c[0] + .5) * PW, (c[1] + 1) * HP], LA = lot([0, 0]), LB = lot([2, 4]), rad = Math.PI / 180, TAN = Math.tan(FOV / 2 * rad);
+  const lerp = (a, b, k) => a + (b - a) * k, ease = (x, p) => { x = Math.min(Math.max(x, 0), 1); return x ** p / (x ** p + (1 - x) ** p); };
+  const path = (u) => { const wd = ease(u / .46, 2.5) * (1 - ease((u - .52) / .48, 2.7)), mv = ease((u - .10) / .78, 1.7), d0 = LW * S / 2 / TAN;
+    return { wd, dist: d0 * (DIST / d0) ** wd, pitch: lerp(90, PITCH, wd), yaw: lerp(YAW[0], YAW[1], ease(u, 1.5)) * wd, x: lerp(LA[0], LB[0], mv), y: lerp(LA[1], LB[1], mv) + 420 * wd }; };
+  const rise = (u, da, db, r) => ease((u - .03 - .045 * da - .05 * r) / .32, 2.2) * (1 - ease((u - .60 - .04 * (3 - db) - .04 * r) / .30, 2.2));
+
+  /* ── the clips: one there, one back ── */
+  const clip = (n) => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = DIR + n; return v; };
+  const there = FRAMES ? null : clip('there.mp4'), back = FRAMES ? null : clip('back.mp4');
+  const good = (W, V) => V / W > .8 && V / W < 1.17 && innerWidth >= 1240;
+
+  /* one board as blocks. Each card keeps its own live face; its body is drawn on a small canvas under it, and cards go back to front,
+     so a tall one covers what stands behind it. The light is the city's: from the back left, soft */
+  const SUN = [-.74, .67], CUT = 58, LINE = 5, R = 18;
+  /* the colour a card shows: its own, or that of whatever inside covers it */
+  const skin = (e, c) => { let col = getComputedStyle(e).backgroundColor; for (const n of [...e.querySelectorAll('*')].slice(0, 60)) { if (n.offsetWidth < c.w * .97 || n.offsetHeight < c.h * .97) continue; const s = getComputedStyle(n), b = s.backgroundColor; if (s.visibility !== 'hidden' && +s.opacity > .5 && !/, 0\)$|transparent/.test(b)) col = b; } return col; };
+  const stand = (cards, L, near) => {
+    const undo = [], set = (e, o) => { const was = {}; Object.keys(o).forEach((k) => { was[k] = e.style.getPropertyValue(k); e.style.setProperty(k, o[k]); }); undo.push(() => Object.keys(o).forEach((k) => { was[k] ? e.style.setProperty(k, was[k]) : e.style.removeProperty(k); })); };
+    let W = 0, V = 0, k = 1, f = 1, floors = [], plinth = [], B = []; const dpr = Math.min(2, devicePixelRatio || 1), add = (host, tag, css) => { const e = document.createElement(tag); e.className = 'fly-f'; e.style.cssText = css; host.appendChild(e); undo.push(() => e.remove()); return e; };
+    const init = (w, v, room, root) => { W = w; V = v; k = LW / W; f = W / 2 / TAN;
+      set(room, { 'pointer-events': 'none', background: 'transparent', overflow: 'hidden', 'z-index': near ? '8' : '7', 'border-radius': '18px' }); const x = root.querySelector(':scope > .sb-x'); if (x) set(x, { opacity: '0' });
+      new Set(cards.map((c) => c.el.parentNode)).forEach((p) => floors.push(add(p, 'i', `left:0;top:0;width:${W}px;height:${V}px;border-radius:18px;background:var(--ground, #E6E6E4);transform-origin:0 0;z-index:0`)));
+      /* a window whose board is shorter than the lot: the plinth shows round it */
+      const spare = LH / k - V; if (spare > 24) new Set(cards.map((c) => c.el.parentNode)).forEach((p) => { const e = add(p, 'i', `left:0;top:${-spare / 2}px;width:${W}px;height:${LH / k}px;border-radius:20px;background:#a8a7a2;overflow:hidden;transform-origin:0 0;z-index:0`); e.innerHTML = `<i style="position:absolute;left:0;top:${spare / 2 + 6}px;width:100%;height:${V}px;background:#151514;box-shadow:0 0 16px 6px rgba(21,21,20,.5)"></i>`; plinth.push([e, -spare / 2]); });
+      B = cards.map((c, i) => { const e = c.el; undo.push(() => { e.style.transform = ''; e.style.zIndex = ''; }); const pic = [...e.querySelectorAll('img, video, iframe, canvas')].some((n) => { const q = n.getBoundingClientRect(); return q.width > c.w * .85 && q.height > c.h * .85; }), m = (skin(e, c).match(/[\d.]+/g) || [0, 0, 0]).map(Number), rgb = pic || m[3] === 0 ? [32, 32, 31] : m.slice(0, 3);
+        set(e, { 'will-change': 'transform', 'transform-origin': '0 0', 'box-shadow': 'none', transition: 'none' });
+        const cv = add(e.parentNode, 'canvas', 'left:0;top:0;transform-origin:0 0'), rim = []; [[c.w - R, c.h - R, 0], [R, c.h - R, 1], [R, R, 2], [c.w - R, R, 3]].forEach(([x, y, q]) => { for (let j = 0; j <= 5; j++) { const t = (q + j / 5) * Math.PI / 2; rim.push([c.x + x + Math.cos(t) * R, c.y + y + Math.sin(t) * R]); } });
+        return { c, cv, g: cv.getContext('2d'), rgb, rim, h: 165 + 210 * (1 - (c.y + c.h / 2) / V) + 105 * ((i * .618) % 1), da: Math.hypot((c.x + c.w / 2) / W - .5, (c.y + c.h / 2) / V - .5), r: (i * .382) % 1, sh: [] }; });
+      /* who can throw a shadow on whom: a neighbour behind or to the left */
+      B.forEach((b) => B.forEach((a) => { if (a === b) return; const gx = b.c.x - (a.c.x + a.c.w), gy = b.c.y - (a.c.y + a.c.h), nx = Math.min(a.c.x + a.c.w, b.c.x + b.c.w) - Math.max(a.c.x, b.c.x), ny = Math.min(a.c.y + a.c.h, b.c.y + b.c.h) - Math.max(a.c.y, b.c.y);
+        if ((gx > -2 && gx < 30 && ny > 4) || (gy > -2 && gy < 30 && nx > 4)) b.sh.push([a, add(b.c.el, 'i', `left:${a.c.x - b.c.x}px;top:${a.c.y - b.c.y}px;width:${a.c.w}px;height:${a.c.h}px;border-radius:18px;background:rgba(18,17,15,.34);box-shadow:0 0 7px rgba(18,17,15,.34);z-index:9;opacity:0`)]); })); };
+    const pose = (u, P) => { const a = P.yaw * rad, p = P.pitch * rad, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p), z = [sa * cp, -ca * cp, sp], x = [ca, sa, 0], y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], D = P.dist / S / k;
+      const o = [(L[0] - P.x) / k - W / 2 - z[0] * D, (L[1] - P.y) / k + V / 2 - z[1] * D, -z[2] * D], dot = (q) => q[0] * o[0] + q[1] * o[1] + q[2] * o[2], T = [dot(x), dot(y), dot(z)];
+      /* a point of the board (its own px, w above the flat wall) on the glass, and the same as a css matrix */
+      const at = (X0, Y0, w) => { const c = x[0] * X0 - x[1] * Y0 + x[2] * w + T[0], d = y[0] * X0 - y[1] * Y0 + y[2] * w + T[1], q = -f / (z[0] * X0 - z[1] * Y0 + z[2] * w + T[2]); return [W / 2 + c * q, V / 2 - d * q]; };
+      const mat = (X0, Y0, w, ox, oy) => { const H = [-z[0] / f, z[1] / f, -(z[0] * X0 - z[1] * Y0 + z[2] * w + T[2]) / f], cx = W / 2 - ox, cy = V / 2 - oy, c0 = x[0] * X0 - x[1] * Y0 + x[2] * w + T[0], d0 = y[0] * X0 - y[1] * Y0 + y[2] * w + T[1];
+        return `matrix3d(${[x[0] + cx * H[0], -y[0] + cy * H[0], 0, H[0], -x[1] + cx * H[1], y[1] + cy * H[1], 0, H[1], 0, 0, 1, 0, c0 + cx * H[2], -d0 + cy * H[2], 0, H[2]].map((n) => +n.toFixed(9)).join()})`; };
+      const flat = Math.min(1, P.wd * 5), eye = [P.x + z[0] * P.dist / S, P.y + z[1] * P.dist / S], low = (SLAB - REF) / k * flat;
+      floors.forEach((e) => { e.style.transform = mat(0, 0, low - .6, 0, 0); e.style.opacity = Math.max(0, 1 - P.wd * 9).toFixed(3); });
+      plinth.forEach(([e, y0]) => { e.style.transform = mat(0, y0, low - .8, 0, y0); e.style.opacity = Math.min(1, P.wd * 12).toFixed(3); });
+      B.forEach((b) => { b.t = (b.h - REF) * (L === LA ? rise(u, b.da * .7, 3, b.r) : rise(u, 2, b.da * .7, b.r)) / k; });
+      /* back to front, as the lens sees them */
+      const ex = (eye[0] - L[0]) / k + W / 2, todo = B.slice(), out = [], hides = (m, n) => (m.c.y >= n.c.y + n.c.h - 1 ? true : n.c.y >= m.c.y + m.c.h - 1 ? false : m.c.x >= n.c.x + n.c.w - 1 ? ex > m.c.x : n.c.x >= m.c.x + m.c.w - 1 ? ex < m.c.x + m.c.w : false);
+      while (todo.length) { let i = todo.findIndex((n) => todo.every((m) => m === n || !hides(n, m))); if (i < 0) i = 0; out.push(todo.splice(i, 1)[0]); }
+      out.forEach((b, i) => { const { c, g, cv } = b; c.el.style.transform = mat(c.x, c.y, b.t, c.x, c.y); c.el.style.zIndex = 2 * i + 2; cv.style.zIndex = 2 * i + 1;
+        b.sh.forEach(([s, e]) => { const dh = s.t - b.t; e.style.opacity = dh > .5 ? Math.min(1, dh * k / 24).toFixed(2) : 0; if (dh > .5) e.style.transform = `translate(${(dh * .62).toFixed(1)}px, ${(dh * .56).toFixed(1)}px)`; });
+        const top = b.rim.map((q) => at(q[0], q[1], b.t)), foot = b.rim.map((q) => at(q[0], q[1], Math.min(low, b.t))); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; [...top, ...foot].forEach(([X1, Y1]) => { x0 = Math.min(x0, X1); y0 = Math.min(y0, Y1); x1 = Math.max(x1, X1); y1 = Math.max(y1, Y1); });
+        x0 = Math.floor(Math.max(x0 - 2, -4)); y0 = Math.floor(Math.max(y0 - 2, -4)); x1 = Math.min(x1 + 2, W + 4); y1 = Math.min(y1 + 2, V + 4); const show = x1 - x0 > 1 && y1 - y0 > 1 && P.wd > .0005; cv.style.visibility = show ? '' : 'hidden'; if (!show) return;
+        const w = Math.ceil((x1 - x0) / 96) * 96, h = Math.ceil((y1 - y0) / 96) * 96; if (cv._w !== w || cv._h !== h) { cv._w = w; cv._h = h; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; } cv.style.transform = `translate(${x0}px, ${y0}px)`;
+        g.setTransform(dpr, 0, 0, dpr, -x0 * dpr, -y0 * dpr); g.clearRect(x0, y0, w, h); const n = b.rim.length, high = b.t - Math.min(low, b.t), ink = (m) => `rgb(${b.rgb.map((v) => Math.round(Math.min(255, v * m)))})`;
+        for (let j = 0; j < n; j++) { const j1 = (j + 1) % n, A = top[j], C = top[j1], E = foot[j1], F = foot[j]; if ((C[0] - A[0]) * (F[1] - A[1]) - (C[1] - A[1]) * (F[0] - A[0]) >= 0) continue; /* turned away */
+          const nx = b.rim[j1][1] - b.rim[j][1], ny = b.rim[j1][0] - b.rim[j][0], nl = Math.hypot(nx, ny) || 1, lit = .68 + .2 * Math.max(0, (nx * SUN[0] + ny * SUN[1]) / nl) - .05 * Math.max(0, nx / nl), mx = (A[0] + C[0]) / 2, my = (A[1] + C[1]) / 2, gr = g.createLinearGradient(mx, my, (E[0] + F[0]) / 2, (E[1] + F[1]) / 2), hc = high * k;
+          const quad = (p0, p1, q1, q0, st) => { g.fillStyle = g.strokeStyle = st; g.lineWidth = .7; g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(q1[0], q1[1]); g.lineTo(q0[0], q0[1]); g.closePath(); g.fill(); g.stroke(); };
+          gr.addColorStop(0, ink(lit * 1.04)); gr.addColorStop(1, ink(lit * .74)); quad(A, C, E, F, gr); if (hc < 8) continue;
+          /* the turned edge at the top, and the parting line, as on every block in the city */
+          const p = b.rim[j], r = b.rim[j1], band = (v0, v1, st) => quad(at(p[0], p[1], b.t - v0 / k), at(r[0], r[1], b.t - v0 / k), at(r[0], r[1], b.t - v1 / k), at(p[0], p[1], b.t - v1 / k), st); band(0, 4, ink(lit * 1.2)); if (hc > CUT + LINE + 6) band(CUT, CUT + LINE, ink(lit * .6)); } }); };
+    return { init, pose, clear: () => undo.reverse().forEach((q) => q()) };
+  };
+
+  let last = null;
+  X.fly = { n: 'Fly', ready: (N, O, d) => !!O && good(N.W, N.V) && (FRAMES || (d > 0 ? there : back).readyState >= 3),
+    f(N, O, d) {
+      const W = N.W, V = N.V, host = N.room.parentNode, H = Math.round(W * ASP), cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.className = 'fly-c'; cv.width = 1200; cv.height = 1430;
+      const box = document.createElement('div'); box.className = 'fly'; box.style.cssText = `width:${W}px;height:${V}px`; cv.style.cssText = `width:${W}px;height:${H}px;top:${(V - H) / 2}px`; box.appendChild(cv); host.appendChild(box);
+      const a = stand(O.cards, d > 0 ? LA : LB, d > 0), b = stand(N.cards, d > 0 ? LB : LA, d < 0); a.init(W, V, O.room, O.root); b.init(W, V, N.room, N.rest.parentNode);
+      const pose = (u) => { const P = path(u); a.pose(u, P); b.pose(u, P); box.style.opacity = Math.min(1, P.wd * 14).toFixed(3); };
+      let over = false, ok; X.fly.done = new Promise((r) => { ok = r; }); const end = () => { if (over) return; over = true; O.room.style.visibility = 'hidden'; b.clear(); a.clear(); O.room.style.visibility = 'hidden'; box.remove(); last = null; ok(); };
+      pose(d > 0 ? 0 : 1); const ms = NF / FPS * 1000; /* at full speed: tx.js and sb.js divide by the deck's speed themselves */
+      if (FRAMES) { last = { end, show: async (i) => { const im = new Image(); im.src = `${FRAMES}/x_${String(i).padStart(3, '0')}.jpg`; await im.decode().catch(() => {}); g.drawImage(im, 0, 0, 1200, 1430); pose(i / (NF - 1)); } }; X.fly.last = last; return ms; }
+      const v = d > 0 ? there : back; v.playbackRate = X.spd; v.currentTime = 0;
+      const show = (t) => { const i = Math.min(NF - 1, Math.round(t * FPS)), u = i / (NF - 1); g.drawImage(v, 0, 0, 1200, 1430); pose(d > 0 ? u : 1 - u); };
+      if (v.requestVideoFrameCallback) { const step = (_, m) => { if (over) return; show(m.mediaTime); v.requestVideoFrameCallback(step); }; v.requestVideoFrameCallback(step); } else { const step = () => { if (over) return; show(v.currentTime); requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      v.onended = () => { pose(d > 0 ? 1 : 0); requestAnimationFrame(end); }; /* a heavy board takes a breath to build: the clip starts once it has, so no part of the trip is lost to it */ let n = 0; const go = () => { if (over) return; if (++n < 4) { requestAnimationFrame(go); return; } v.play().catch(end); }; requestAnimationFrame(go); setTimeout(end, ms / X.spd * 2 + 1500);
+      return ms; } };
+  /* the study on stage, for the lab's own buttons and checks */
+  const SP = window.StudyPanel, r0 = SP.render; SP.render = function (c, k) { const r = r0.apply(this, arguments); X.fly.room = r; X.fly.k = k; return r; };
+  X.fly.wait = (ms) => (FRAMES && X.spd === 1 ? 200 : ms * .3);
+  /* ── the lab's bar: play it on demand, slow it, compare it with today's flip. ?flydeck=0 hides it ── */
+  if (Q.get('flydeck') !== '0') { let on = true, busy = false; const ready = X.fly.ready; X.fly.ready = (N, O, d) => on && ready(N, O, d);
+    const bar = document.createElement('div'); bar.className = 'fly-bar'; bar.innerHTML = '<button data-a="next">Next study</button><button data-a="back">Back</button><i></i><button data-s="1" class="on">Full speed</button><button data-s=".5">Half</button><button data-s=".25">Quarter</button><i></i><button data-m="1" class="on">3D</button><button data-m="0">Today\u2019s flip</button>';
+    bar.addEventListener('click', async (ev) => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); const one = (a) => bar.querySelectorAll(`[data-${a}]`).forEach((x) => x.classList.toggle('on', x === b));
+      if (b.dataset.s) { X.spd = +b.dataset.s; one('s'); return; } if (b.dataset.m) { on = b.dataset.m === '1'; one('m'); return; }
+      const r = X.fly.room; if (!r || busy) return; busy = true; setTimeout(() => { busy = false; }, 1200); if (b.dataset.a === 'back') { r.at ? r.home() : r.prev(); return; }
+      const L = SB.BOARDS[X.fly.k].order, end = L[L.length - 1]; if (r.at !== end) { r.open(end); await new Promise((ok) => setTimeout(ok, 1150)); } r.next(); });
+    const up = () => document.body.appendChild(bar); document.body ? up() : addEventListener('DOMContentLoaded', up); }
+  const st = document.createElement('style'); st.textContent = '.fly{position:absolute;left:0;top:0;overflow:hidden;border-radius:18px;z-index:6;pointer-events:none}.fly-c{position:absolute;left:0}.fly-f{position:absolute;display:block;pointer-events:none}.fly-bar{position:fixed;left:25vw;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:rgba(17,17,17,.94);box-shadow:0 8px 24px rgba(0,0,0,.25)}.fly-bar button{all:unset;cursor:pointer;padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:600;color:#f3ede4;white-space:nowrap}.fly-bar button.on{background:#f3ede4;color:#111}.fly-bar button:focus-visible{outline:2px solid #f3ede4}.fly-bar i{width:1px;height:16px;background:rgba(255,255,255,.22);margin:0 4px}'; document.head.appendChild(st);
+})();
