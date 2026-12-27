@@ -13,6 +13,7 @@ html.bento-home:not(.tab) :is(#idx, #stage, #focus, #field) .td-lines .tr-2t > .
 /* The cover (his "i dont think we ever updated this"): crossref2.js writes a size on the line itself, so this one insists */
 html.bento-home:not(.tab) :is(#stage, #focus) .hm-cover .say { font-size: var(--ty-statement) !important; font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr) !important; line-height: var(--ty-statement-lh) !important; }
 html.bento-home:not(.tab) :is(#stage, #focus) .hm-cover .say > .g { display: block; } /* the first line stays on its own */
+html.bento-home:not(.tab) :is(#stage, #focus) .hm-cover :is(.say .g, .prac) { color: rgba(255, 255, 255, .74); } /* a lighter grey than elsewhere (.46), to read over the film */
 
 /* Say hi: all three lines are Statement (his "this was all statement at one point"), held to the width the address needs on its narrow card */
 html.bento-home:not(.tab) #bx .hi-tile :is(.hd > .pill, .hi-mail) { font-size: min(var(--ty-statement), calc(100cqw / 5.76)); font-weight: var(--ty-sentence); letter-spacing: var(--ty-statement-tr); line-height: var(--ty-statement-lh); }
