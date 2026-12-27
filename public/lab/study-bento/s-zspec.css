@@ -1,7 +1,7 @@
 /* the tech spec page of a case study (s-zspec.js), in the boards' own sizes: Copy 15, Label 12.5 */
 /* the page's own card holds two of ours, so it has no card of its own */
 .sb-c.zs-x { background: none; box-shadow: none; overflow: visible; border-radius: 0; }
-.sx { --t2: calc(15 * var(--px)); --t3: 12.5px; --paper: #F6F6F4; --ez: cubic-bezier(.62, 0, .12, 1); position: relative; font-family: 'Avenir Next', Avenir, 'Nunito Sans', 'Helvetica Neue', sans-serif; font-weight: 500; line-height: 1.24; letter-spacing: -.018em; color: #111; -webkit-font-smoothing: antialiased; text-align: left; }
+.sx { --t2: var(--ty-copy, calc(15 * var(--px))); --t3: var(--ty-label, 12.5px); --paper: #F6F6F4; --ez: cubic-bezier(.62, 0, .12, 1); position: relative; font-family: 'Avenir Next', Avenir, 'Nunito Sans', 'Helvetica Neue', sans-serif; font-weight: 500; line-height: 1.24; letter-spacing: -.018em; color: #111; -webkit-font-smoothing: antialiased; text-align: left; }
 .sx *, .sx *::before, .sx *::after { box-sizing: border-box; }
 .sx b { font-weight: 600; }
 .sx-c { --fg: #111; --g: #6f6f6c; --bg: var(--paper); position: absolute; overflow: hidden; border-radius: 18px; background: var(--bg); color: var(--fg); box-shadow: 0 12px 22px -20px rgb(28 22 16/.28); }
@@ -25,27 +25,34 @@ button.sx-s:focus-visible { outline: 2px solid currentColor; outline-offset: 5px
 /* the board, the steps and their parts */
 .sx-led { position: absolute; left: 14px; right: 14px; top: 46px; bottom: calc(24 * var(--px)); padding: 7px; border-radius: 9px; background: #15120f; box-shadow: 0 0 0 3px #2c2825, 0 0 0 4px #000, inset 0 2px 8px #000, 0 1px 0 4px rgb(255 255 255/.08); overflow: hidden; }
 .sx-led canvas { display: block; border-radius: 4px; }
-.sx-cap { position: absolute; left: 96px; right: 122px; top: 18px; font-size: var(--t3); font-weight: 500; line-height: 1.2; color: #fff; white-space: nowrap; }
+.sx-cap { position: absolute; left: 96px; right: 122px; top: 18px; font-size: var(--t3); font-weight: 600; letter-spacing: -.005em; line-height: 1.2; color: rgb(246 241 233/.6); white-space: nowrap; }
 .sx-cs { position: absolute; left: 16px; right: 6px; top: calc(22 * var(--px)); bottom: calc(60 * var(--px)); display: flex; }
 .sx-cs:last-child { bottom: calc(16 * var(--px)); }
 .sx-co { padding-right: 12px; min-width: 0; }
-.sx-co .sx-s { font-size: var(--t3); letter-spacing: -.008em; min-height: var(--st, auto); padding-bottom: calc(16px * var(--air, 1)); display: flex; flex-direction: column; justify-content: flex-start; }
-.sx-co .sx-s b { font-size: var(--t2); line-height: 1.12; margin: calc(15px * var(--air, 1)) 0 calc(6px * var(--air, 1)); }
+/* two of the site's styles and no others (lab/type.css): Label on the board's bar, Copy for all of this. DemiBold is the step's name, once a column; the rest is Medium, grey for what a thing is and black for what it's made with */
+.sx-c { --g: color-mix(in srgb, var(--fg) 50%, transparent); }
+.sx-co .sx-s { min-height: var(--st, auto); padding-bottom: calc(16px * var(--air, 1)); display: flex; flex-direction: column; justify-content: flex-start; }
+.sx-co .sx-s b { margin: calc(15px * var(--air, 1)) 0 calc(6px * var(--air, 1)); }
 .sx-ic { display: block; width: calc(31 * var(--px)); height: calc(31 * var(--px)); flex: none; overflow: visible; fill: #d3d3ce; }
 .sx-ic .x { fill: var(--fg); transform-box: fill-box; transform-origin: 50% 50%; transition: fill .3s; }
 .sx-co .sx-s.on .sx-ic .x { fill: var(--red); animation: sx-ic .42s calc(260ms + var(--c) * 38ms) backwards; }
 @keyframes sx-ic { 0% { fill: var(--fg); } 45% { transform: scale(1.45); } }
 @media (prefers-reduced-motion: reduce) { .sx-co .sx-s.on .sx-ic .x { animation: none; } }
-.sx-co .sx-s span { display: block; line-height: 1.3; }
+.sx-co .sx-s span { display: block; }
 .sx-p { font-size: var(--t3); line-height: 1.2; letter-spacing: -.008em; }
 .sx-p span { display: block; color: var(--g); }
 .sx-p b { display: block; color: var(--fg); transition: color .3s; }
 .sx-co { position: relative; }
-.sx-co .sx-p { font-size: var(--pz); line-height: 1.26; padding: calc(13px * var(--air, 1)) 0 calc(17px * var(--air, 1)); border-top: 1px solid rgb(17 17 17/.12); }
-.sx-co .sx-p span { font-size: var(--t3); line-height: 1.2; margin-bottom: calc(6px * var(--air, 1)); }
+.sx-co .sx-p, .sx-ba .sx-p { font-size: var(--t2); letter-spacing: -.018em; line-height: 1.24; }
+.sx-co .sx-p b, .sx-ba .sx-p b { font-weight: 500; }
+.sx-co .sx-p { padding: calc(13px * var(--air, 1)) 0 calc(17px * var(--air, 1)); border-top: 1px solid rgb(17 17 17/.12); }
+.sx-co .sx-p span { margin-bottom: calc(4px * var(--air, 1)); }
+/* a window too small for that: the parts go down to Label, never to a size in between */
+.sx-cs.lb .sx-p { font-size: var(--t3); letter-spacing: -.005em; }
+.sx-cs.lb .sx-p :is(span, b) { font-weight: 600; }
 .sx-co .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 .sx-p.on b { color: var(--red); }
 .sx-ba { position: absolute; left: 16px; right: 16px; bottom: 0; height: calc(58 * var(--px)); border-top: 1px solid rgb(17 17 17/.12); display: flex; align-items: center; gap: 26px; }
-.sx-ba .sx-p span { margin-bottom: 4px; }
-.sx-ba em { font: inherit; font-size: var(--t3); font-weight: 600; margin-right: auto; }
+.sx-ba .sx-p span { margin-bottom: 2px; }
+.sx-ba em { font-style: normal; font-size: var(--t2); font-weight: 600; margin-right: auto; }
 @media (prefers-reduced-motion: reduce) { .sx *, .sx-live .w, .sx-live circle { animation-duration: .01s !important; transition-duration: .01s !important; animation-delay: 0s !important; transition-delay: 0s !important; } }
