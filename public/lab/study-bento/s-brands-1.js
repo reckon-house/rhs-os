@@ -123,12 +123,12 @@ KX.study('j-christianson', ({ cam, ph, on, flip, wall, field, svg }) => {
     ],
     copy: [['', 'This label started', 'without a name.'], ['mark', 'I named it, then designed a four-circle logo, one tree', 'and a palette of mid-century earth tones.'], ['land', 'The logo works as a pattern, a frame', 'or a storefront sign without being redrawn.'], ['fit', 'I designed everything else from those parts,', 'candle labels and billboards included.']],
     notes: [['I led the naming, the logo, the colors', 'and the product graphics.'], ['I kept it to one version of the logo,', 'which is why it can go anywhere.']],
-    scenes: { mark: mark({ z: .21, at: 1, ink: 'none' }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: wall(L.map((x) => land(x, 2.7, { t: '' })), { cols: 4, rows: 1, gap: 0, ms: 9e5, ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
+    scenes: { mark: mark({ z: .13, at: 1, ink: 'none' }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: wall(L.map((x) => land(x, 2.7, { t: '' })), { cols: 4, rows: 1, gap: 0, ms: 9e5, ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
     face: { os: ph('stripe', .5, .3, 1, { bg: '#fff' }), mark: flip([ph('brown', .5, .4, 1, { flat: 1, bg: '#fff' }), ph('olive', .5, .4, 1, { flat: 1, bg: '#fff' })], { ms: 2300, dir: ['up', 'left'] }), tree: ph('stripe', .5, .72, 1.25, { bg: '#fff' }), land: ph('sign', .52, .45, 1.3), fit: ph('pat', .5, .5, 1, { bg: W }) },
     tiles: { mark: ['pat', .5, .5, 1.4], tree: ['stripe', .55, .72, 1.1], land: ['trees', .752, .19, 1.3], fit: ['shop', .67, .55, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       mark: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], mark({ z: .225, at: 1 })), b: at([7, 5, 0, 2], flip(['brown', 'olive'].map((n) => on(n, { pad: .08, bg: '#fff', flat: 1 })), { ms: 2300, dir: ['up', 'left'] })), s: say([7, 5, 2, 1], ...line('mark')),
+        a: at([0, 7, 0, 3], mark({ z: .13, at: 1 })), b: at([7, 5, 0, 2], flip(['brown', 'olive'].map((n) => on(n, { pad: .08, bg: '#fff', flat: 1 })), { ms: 2300, dir: ['up', 'left'] })), s: say([7, 5, 2, 1], ...line('mark')),
         f1: fact([0, 5, 3, 1], 'The logo stays recognizable on cream, brown,', 'teal or rust.'), f2: fact([5, 4, 3, 1], 'Repeated, it becomes a pattern,', 'with the brand colors gathered in one corner.'), next: next([9, 3, 3, 1], 'shop') } },
       shop: full('shop', 'Someone walking past a J. Christianson sign with the dot pattern on a sunlit storefront', [[.55, .5, 2700]], 'tree'),
       tree: { main: 'a', cells: {
@@ -139,7 +139,7 @@ KX.study('j-christianson', ({ cam, ph, on, flip, wall, field, svg }) => {
         a: at([0, 5, 0, 3], on('trees', { bg: '#fff', pad: .05 })), b: at([5, 4, 0, 2], land(L[0], 2.7, { w: 0, pl: 1 })), c: at([9, 3, 0, 1], land(L[2], 2.7, { w: 0, pl: 1 })), d: at([9, 3, 1, 1], land(L[1], 2.7, { w: 0, pl: 1 })), s: say([5, 7, 2, 1], ...line('land')),
         f1: fact([0, 5, 3, 1], 'Set together, the four landscapes', 'are the logo again.'), f2: fact([5, 4, 3, 1], 'The landscapes give the label a second set of graphics', 'without a second logo.'), next: next([9, 3, 3, 1], 'fit') } },
       fit: { main: 'a', cells: {
-        s: say([7, 5, 2, 1], 'Signs and billboards', 'The logo works as small as a hangtag', 'and as large as a billboard.'), a: at([0, 12, 0, 2], ['bill', .5, .4, 1]), b: at([0, 7, 2, 1], ['sign', .52, .47, 1]), c: at([7, 5, 2, 1], mark({ at: 2 })),
+        s: say([7, 5, 2, 1], 'Signs and billboards', 'The logo works as small as a hangtag', 'and as large as a billboard.'), a: at([0, 12, 0, 2], ['bill', .5, .4, 1]), b: at([0, 7, 2, 1], ['sign', .52, .47, 1]), c: at([7, 5, 2, 1], mark({ z: .1, at: 2 })),
         f1: fact([0, 4, 3, 1], 'The sign carries the landscapes,', 'and the billboard is the four circles, very large.'), f2: fact([4, 4, 3, 1], 'The name runs small on both.', 'The circles have already introduced it.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { mark: [T, '#12211F', '#3C7A72'], shop: ['#593D19'], tree: [R, '#FFF1DF', '#D4602F'], window: ['#D8C9A6', '#2D2418', '#8A5A12'], land: [O, '#2A1804', '#B06F12'], fit: [Y, '#2B2604', '#8F7F0C'] },

@@ -109,7 +109,7 @@ KX.study('jeffrey-spring', ({ ph, on, flip, set, wall, tall }) => {
     ],
     copy: [['', 'It was one of Jeffrey’s first spring launches,', 'with a studio-sized budget.'], ['leaf', 'I brought the location inside,', 'with monstera and palm leaves cropped very large.'], ['swap', 'We photographed the leaves once and built a template around them,', 'with a story each for JW Anderson, Valentino and Simone Rocha.'], ['size', 'That covered the whole season.', 'Nobody booked a flight.']],
     notes: [['Crops this extreme', 'make a small studio look large.'], ['The wordmark is the only italic', 'in the whole campaign.']],
-    scenes: { leaf: flip([ph('leaf', .5, .5, 1, { flat: 1 }), ph('palm', .5, .5, 1, { flat: 1 }), ph('l-val', .5, .3, 1, { flat: 1 })], { ms: 1500, dir: ['left', 'right'], ink: 'none' }), swap: frame({ ink: 'none', iy: .07 }), size: ph('pink', .5, .5, 1, { ink: 'none' }) },
+    scenes: { leaf: flip([ph('leaf', .5, .5, 1, { flat: 1 }), ph('palm', .5, .5, 1, { flat: 1 }), ph('l-val', .5, .3, 1, { flat: 1 })], { ms: 1500, dir: ['left', 'right'], ink: 'none' }), swap: frame({ ink: 'none', ix: .14, iy: .14 }), size: ph('pink', .5, .5, 1, { ink: 'none' }) },
     face: { os: frame({ iy: .1 }), leaf: ph('l-val', .5, .2, 1), swap: flip([ph('leaf', .6, .5, 1.3), ph('palm', .4, .6, 1.3)], { ms: 1900, dir: 'right' }), size: tall('mob', [0, .5, 1]) },
     tiles: { leaf: ['palm', .5, .5, 1.1], swap: ['d-val', .8, .4, 1.1], size: ['dark', .55, .45, 1.4] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
@@ -117,7 +117,7 @@ KX.study('jeffrey-spring', ({ ph, on, flip, set, wall, tall }) => {
         a: at([0, 5, 0, 3], ['l-val', .5, .5, 1]), b: at([5, 7, 0, 1], ['palm', .5, .55, 1]), c: at([5, 7, 1, 1], ['leaf', .5, .45, 1]), s: say([5, 7, 2, 1], ...line('leaf'), ['#1F3A20', '#E9F2DF']),
         f1: fact([0, 5, 3, 1], 'Crop the leaves this tight', 'and a white studio could be anywhere warm.'), f2: fact([5, 4, 3, 1], 'The leaves frame the dress', 'and stay out of its way.'), next: next([9, 3, 3, 1], 'swap') } },
       swap: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], frame()), b: at([8, 4, 2, 1], frame({ ms: 2300 })), s: say([8, 4, 0, 2], ...line('swap'), ['#E3A6C4', '#2B0F1D']),
+        a: at([0, 8, 0, 3], frame({ ix: .17, iy: .18 })), b: at([8, 4, 2, 1], frame({ ms: 2300 })), s: say([8, 4, 0, 2], ...line('swap'), ['#E3A6C4', '#2B0F1D']),
         f1: fact([0, 5, 3, 1], 'We’d swap the dress and move the leaves,', 'and the next story was ready.'), f2: fact([5, 4, 3, 1], 'The palette comes from the clothes,', 'like JW Anderson’s blue stripes or Simone Rocha’s florals.'), next: next([9, 3, 3, 1], 'lap') } },
       lap: full('dark', 'The Valentino homepage open on a laptop in the dark', [[.52, .5, 2700]], 'size'),
       size: { main: 'a', cells: {

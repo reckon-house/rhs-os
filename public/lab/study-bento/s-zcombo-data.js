@@ -431,7 +431,7 @@ window.ZCD = {
     note: ['Sally Beauty', 'Creative strategy and design system'],
     pages: {
       ideas: { s: ['Education and expertise', [['A licensed colorist will help you pick a shade for free.']]], f: ['In the store', 'More than 8,000 shades'] },
-      frame: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The Lookbook, Colorfest and a sale' },
+      frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'The Lookbook, Colorfest and a sale' },
       mail: { words: { b: [['A drop sold in big type', 'One giant line, two looks']], c: [['Loud on purpose', '48 hours, one code']] }, s: ['The emails', [['The Gloss has a masthead and pull quotes, and the sale email starts with the discount.']]], f: ['All three', 'Built from the same blocks'] },
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'We changed the typeface partway through without redoing a layout' },
       ai: { s: ['One request', [['The request comes from the Sally Marketing OS.'], ['A plugin places the photography and writes in the copy.', 1]]], f: ['Banners', 'A hundred at a time from one template'] } },
