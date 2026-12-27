@@ -42,7 +42,7 @@ KX.study('hill-country-kitchen', ({ cam, ph, sw, flip, num, on }) => {
         s: say([5, 4, 2, 1], ...line('green')), c: at([9, 3, 2, 1], ph('clock', .5, .3, 1.15, { t: 'The matte finish', w: 1 })),
         f1: fact([0, 5, 3, 1], 'There’s enough gray in the green for it to recede,', 'which brings the marble and the brass forward.'), f2: fact([5, 4, 3, 1], 'Satin would have read too contemporary,', 'and gloss would have competed with the oak.'), next: next([9, 3, 3, 1], 'marble') } },
       marble: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], ['sink', .5, .5, 1]), s: say([0, 5, 2, 1], ...line('marble')), b: at([9, 3, 2, 1], ['vase', .2, .28, 1.5]), c: at([5, 4, 2, 1], ['marble', .5, .7, 1]),
+        a: at([0, 12, 0, 2], ['sink', .5, .5, 1]), s: say([0, 5, 2, 1], ...line('marble')), b: at([9, 3, 2, 1], ['vase', .5, .42, 1]), c: at([5, 4, 2, 1], ['marble', .5, .7, 1]),
         f1: fact([0, 5, 3, 1], 'The gold in the veining', 'picks up the brass.'), f2: fact([5, 4, 3, 1], 'The island top is a single slab', 'with no seam.'), next: next([9, 3, 3, 1], 'oak') } },
       oak: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['wide', .5, .62, 1]), n: at([8, 4, 2, 1], ['main', .02, .85, 2.3]), s: say([0, 8, 2, 1], ...line('oak'), ['#2B2115', '#F6EAD6']),

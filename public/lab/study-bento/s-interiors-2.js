@@ -76,8 +76,8 @@ KX.study('floor-and-decor', ({ cam, ph, sw, flip, wall, tall }) => {
         a: at([0, 3, 2, 1], ['shiplap', .2, .82, 2.6, { l: 'Marble' }]), b: at([3, 3, 2, 1], ['brick', .22, .84, 4, { t: 'White oak', w: 1 }]), c: at([6, 2, 2, 1], ['powder', .45, .99, 2.4, { t: 'Classic tile', pl: 1 }]), d: at([0, 7, 0, 2], ['niche', .5, .75, 1]), s: at([7, 5, 0, 2], { bg: '#2B2F35', fg: '#EFEAE2', html: say([0, 0, 0, 0], ...line('board')).html }), e: at([8, 2, 2, 1], ['powder', .35, .35, 2, { t: 'Brass', w: 1 }]), g: at([10, 2, 2, 1], ['glam', .5, .82, 1.6, { t: 'Star tile', w: 1 }]),
         f1: fact([0, 5, 3, 1], 'A matte black tub between brick and warm oak', 'looked risky until we saw them together.'), f2: fact([5, 4, 3, 1], 'Marble beside brick', 'makes a different room from marble beside shiplap.'), next: next([9, 3, 3, 1], 'south') } },
       south: full('brick', 'The urban southwest bath: a matte black tub against exposed brick, white oak cabinets and marble tile', [[.42, .5, 2700]], 'farm'),
-      farm: { main: 'a', cells: {
-        a: at([0, 6, 2, 1], ['powder', .4, .75, 1]), b: at([0, 12, 0, 2], ['shiplap', .5, .5, 1]), c: at([6, 6, 2, 1], ['vanity', .5, .8, 1]), s: say([5, 7, 2, 1], ...line('farm')),
+      farm: { main: 'b', cells: {
+        b: at([0, 12, 0, 3], ['shiplap', .5, .5, 1]), s: say([5, 7, 2, 1], ...line('farm')),
         f1: fact([0, 5, 3, 1], 'The patterned floor is busy on purpose,', 'with plain shiplap to calm it.'), f2: fact([5, 4, 3, 1], 'The brass turns up again', 'in the glam bath.'), next: next([9, 3, 3, 1], 'glam') } },
       glam: { main: 'a', cells: {
         a: at([0, 8, 0, 3], ['glam', .5, .5, 1]), b: at([8, 4, 2, 1], ['run', .4, .1, 1.2]), s: say([8, 4, 0, 2], 'Quiet glam', 'The Designer of the Quarter feature came with a video interview,', 'and all three rooms ran in the summer catalog.', ['#C9A46A', '#231808']),

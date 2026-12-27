@@ -10,7 +10,7 @@ KX.study('big-bend', ({ cam, ph, flip, wall, reel, set, dom }) => {
     story: [
       ['os', 'West Texas', 'I took these photographs on a family trip through West Texas,', 'and a few of them ended up in a boot campaign.', ''],
       ['park', 'Big Bend', 'Big Bend is one of the least visited national parks in the country.', 'Most of these were taken inside it.', ['range', .3, .4]],
-      ['canyon', 'Santa Elena Canyon', 'At Santa Elena Canyon the Rio Grande', 'runs right along the foot of the rock.', ['elena', .6, .3]],
+      ['canyon', 'Santa Elena Canyon', 'At Santa Elena Canyon the Rio Grande', 'runs right along the foot of the rock.', ['elena', .88, .3]],
       ['plants', 'Up close', 'Up close, the desert is mostly prickly pear and yucca,', 'and greener than people expect.', ['plants', .2, .85]],
       ['used', 'Put to use', 'Capitan Boot Co. needed a desert behind its boots.', 'I already had one.', ['dusk', .3, .5]],
     ],
@@ -26,7 +26,7 @@ KX.study('big-bend', ({ cam, ph, flip, wall, reel, set, dom }) => {
         f1: fact([0, 5, 3, 1], 'Stacked up, the horizons', 'read as one long view.'), f2: fact([5, 4, 3, 1], 'They run from the Chisos Mountains', 'to the roadside near Marfa.'), next: next([9, 3, 3, 1], 'rise') } },
       rise: full('rise', 'The sun on the shoulder of a mountain, with cactus and dry grass in the foreground', [[.7, .5, 3000]], 'canyon'),
       canyon: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], ['elena', 0, .5, 1.08]), b: at([8, 4, 0, 3], ['river', .9, .65, 1]), s: say([7, 5, 2, 1], ...line('canyon'), ['#7F95A1', '#101A20']),
+        a: at([0, 12, 0, 3], ['elena', .5, .47, 1]), s: say([7, 5, 2, 1], ...line('canyon'), ['#7F95A1', '#101A20']),
         f1: fact([0, 5, 3, 1], 'This bend in the river is in the Capitan ads,', 'with “Western Original” set over it.'), f2: fact([5, 4, 3, 1], 'The slope was in shade when we got there,', 'and the top of the rock was gold.'), next: next([9, 3, 3, 1], 'plants') } },
       plants: { main: 'a', cells: {
         a: at([0, 6, 0, 2], ['plants', .22, .78, 2]), b: at([6, 3, 0, 1], ['plants', .77, .2, 2]), c: at([9, 3, 0, 1], ['plants', .2, .22, 2]), d: at([6, 6, 1, 1], ['plants', .77, .82, 2]), s: say([0, 12, 2, 1], ...line('plants'), ['#3F4A2E', '#EEF0DE']),

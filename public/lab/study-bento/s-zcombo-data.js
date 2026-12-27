@@ -209,7 +209,7 @@ window.ZCD = {
     pages: {
       wall: { s: ['The fireplace wall', [['The limestone runs floor to ceiling, with paintings all around it.']]], f: ['The Eisenhower', 'The small one on the right'] },
       age: { cut: ['s'], put: { a: [0, 3, 0, 3], b: [3, 3, 0, 3], c: [6, 3, 0, 3], d: [9, 3, 0, 3] }, f: 'Limestone, 1950s pine, brass and cognac leather' },
-      shelf: { s: ['The records', [['Sturgill Simpson is out front, with some ZZ Top behind.']]], f: ['The shelf', 'Mid-century, wood boards on dark metal'] },
+      shelf: { cut: ['s'], f: ['The records', 'Sturgill Simpson is out front, with some ZZ Top behind'] },
       window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The chairs by the window, with a leather stool between them' },
       open: { s: ['The kitchen side', [['I designed the two rooms together.']]], f: ['In both rooms', 'Brass and leather'] } } },
   'fairview-bedroom': {
@@ -254,7 +254,7 @@ window.ZCD = {
       doors: { s: ['The doors', [['The runner and the pendant line up with them.']]], f: ['Floor', 'White oak, from the doors through the house'] },
       light: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'Morning sun on limestone cream walls' },
       before: { s: ['The runner', [['It’s vintage wool, dark against a pale floor.']]], f: ['Over the bench', 'Slatted wood art'] },
-      bench: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'The leather bench, with a basket underneath' } } },
+      bench: { cut: ['s'], f: 'The leather bench, with a basket underneath' } } },
   chalet: {
     front: { os: 'I redesigned this 1968 chalet around its view of the trees.', trees: 'Every seat has the view.', frame: 'The ceiling is wood plank all the way up.', mix: 'Antlers hang over the sofa.', ext: 'The siding is dark and the railings are white.', kit: 'The kitchen is white, with the timber post left in.' },
     os: [
@@ -333,7 +333,7 @@ window.ZCD = {
     note: ['West Texas', 'Photography'],
     pages: {
       park: { s: ['Big Bend', [['It’s one of the least visited national parks in the country.']]], f: ['Mountains', 'The Chisos'] },
-      canyon: { cut: ['s'], f: 'Santa Elena Canyon, and a bend in the river' },
+      canyon: { cut: ['s'], f: 'Santa Elena Canyon' },
       plants: { s: ['Up close', [['I shot the trip on a Fuji X-T30.']]], f: ['Lens', '35mm'] },
       used: { cut: ['s'], put: { a: [0, 6, 0, 3], b: [6, 6, 0, 3] }, f: 'Before and after the logo went on' } } },
   'black-white-type': {
