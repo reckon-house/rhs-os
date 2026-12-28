@@ -347,7 +347,7 @@
     apps: { main: 'pic', cells: {
       pic: { c: [0, 12, 0, 2], cls: 'sb-k', html: () => `<div class="sb-plate"><img src="/lab/study-bento/p-console-wide.webp" alt=""><div class="sb-scr" style="left:28.602%;top:31.372%;width:42.796%;height:38.953%">${demo('apps.html?framed=1&fill=1&speed=1.6', 'apps-grid')}</div><div class="sb-notch" style="left:47.36%;top:31.2%;width:5.45%;height:1.68%"></div></div>`,
         size(e, w, h) { const pw = Math.max(w, Math.min(h * .94, w * .66) / .51527), ph = pw * 2983 / 4000; e.querySelector('.sb-plate').style.cssText = `left:${(w - pw) / 2 - pw * .0095}px;top:${h - ph * .992}px;width:${pw}px;height:${ph}px`; } },
-      a1: { c: [0, 3, 2, 1], cls: 'sb-tl', app: 4, html: () => run('Deck Studio', 'turns a brief into a finished leadership deck.') },
+      a1: { c: [0, 3, 2, 1], cls: 'sb-tl', app: 4, html: () => run('WAM', 'plans the weekly meeting, records it and follows every decision until it’s done.') },
       a2: { c: [3, 3, 2, 1], cls: 'sb-tl', app: 1, html: () => run('PDP Copy Studio', 'audits a product page and looks for the angle competitors missed.') },
       a3: { c: [6, 3, 2, 1], cls: 'sb-tl', app: 0, html: () => run('Mood Radio', 'writes the 15-second spots that play in stores.') },
       a4: { c: [9, 3, 2, 1], cls: 'sb-tl', app: 7, html: () => run('Sizzle Reel', 'turns a campaign into a short film without a video shoot.') },
