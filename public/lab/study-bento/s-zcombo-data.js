@@ -9,7 +9,7 @@ window.ZCD = {
       ['My strategy was to have AI do the drafting so people could focus on the decisions.', 0, 0],
       ['Then I built the platform the marketing org is now structured around.'],
       ['One AI agent carries a campaign from market research to finished creative.', 1, 1, 'studio'],
-      ['The creative team now spends its time on concepts, and the work has elevated the brand.', 0, 2, 'team'],
+      ['The whole department now has time for strategy and concepts, and the work has elevated the brand.', 0, 2, 'team'],
       ['Sally now produces five times as much and saves more than $1.5 million a year.']],
     note: ['Sally Beauty', 'Strategy, product, design and engineering'],
     pages: {
