@@ -418,12 +418,12 @@ window.ZCD = {
     os: [
       ['Motion gets attention, but a sizzle reel usually takes a shoot, an editor and a video to host.'],
       ['Most teams already have good images, and Faux Reel turns those into a reel.', 0, 0, 'beat'],
-      ['It’s built to be flexible, and the colors, headline and speed can all change without an editing program.', 0, 1, 'photos'],
+      ['The colors, the headline and the speed are all easy to change, and no two reels have to look alike.', 0, 1, 'photos'],
       ['It runs live on a website, and it saves as a GIF or an MP4 for everywhere else.', 1, 2, 'code'],
       ['I built it in a day with Claude Code and made it open source, so it’s free for anyone to use.']],
     note: ['Open source', 'Product, motion design and engineering'],
     pages: {
-      beat: { s: ['The timing', [['Faux Reel holds on an image and then speeds up, creating the push and pull a sizzle needs.']]], f: ['Plays in', 'The browser, with no video to edit or host'] },
+      beat: { s: ['The timing', [['The reel lingers on one image and races past the next, which gives it the energy of a real edit.']]], f: ['Plays in', 'The browser, with no video to edit or host'] },
       cuts: { cut: ['s'], put: { a: [0, 12, 0, 3] }, f: 'Fourteen cuts let a team make very different reels from the same images' },
       photos: { s: ['The images', [['You can try Faux Reel on your own images before adding it to a site.'], ['Nothing is uploaded, so unreleased work is safe to try.', 1]]], f: ['Click any cut', 'To see how it changes the feel'] },
       code: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Faux Reel adds almost nothing to what the images already weigh' } },
@@ -431,11 +431,11 @@ window.ZCD = {
       path: [['The images', 'Two to eight of them'], ['The palette', 'Five colors pulled from the images'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
       rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Images stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
   'sally-design-system': {
-    front: { os: 'The design system brings Sally Beauty’s expertise, inspiration and value together in its emails and homepage.', ideas: 'The strategy is to make Sally a place to learn as well as shop.', frame: 'The homepage lets Sally react to the business quickly, from a big campaign or brand launch to a promotion.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'Every homepage and email is built from the same set of blocks, so changing direction doesn’t mean a new design.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
+    front: { os: 'The design system brings Sally Beauty’s expertise, inspiration and value together in its emails and homepage.', ideas: 'The strategy is to make Sally a place to learn as well as shop.', frame: 'The homepage can move from a campaign to a brand launch to a promotion as quickly as the business does.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'Every homepage and email is built from the same set of blocks, so changing direction doesn’t mean a new design.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
     os: [
       ['What sets Sally Beauty apart is how much its stores know about beauty, from hair color to nails.'],
       ['My strategy was to bring that expertise into the emails and homepage, so customers come for advice and ideas as well as a good price.', 0, undefined, 'ideas'],
-      ['A campaign, a brand launch, a promotion and a how-to each need their own look.', 1, 1, 'frame'],
+      ['Selling, launching and teaching each call for a different look.', 1, 1, 'frame'],
       ['One design system makes room for all of them and keeps the brand recognizable.', 0, 0, 'kit'],
       ['AI handles the production, so work that took weeks now takes minutes.', 1, 2, 'ai']],
     note: ['Sally Beauty', 'Creative strategy and design system'],
@@ -444,7 +444,7 @@ window.ZCD = {
       frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Sections can be swapped or reordered as priorities change' },
       mail: { words: { a: [['A magazine in the inbox', 'Inspiration for the next color']], b: [['A drop sold in big type', 'Makes a new color feel like an event']], c: [['Loud on purpose', 'Makes the deal clear in seconds']] }, s: ['The emails', [['The design system is flexible enough to teach and inspire as well as sell, which keeps Sally in touch with customers who aren’t ready to buy yet.']]], f: ['All three', 'The same blocks keep them recognizable as Sally'] },
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Type and color are set once, so the brand can evolve without redesigning every layout' },
-      ai: { s: ['One request', [['The system scales with AI and doesn’t need much hand-holding, which leaves more time for new concepts.']]], f: ['Banners', 'One template carries a campaign to every size, with no resizing by hand'] } },
+      ai: { s: ['One request', [['The system builds the everyday work with very little help, which gives the team more time to develop new concepts.']]], f: ['Banners', 'One template carries a campaign to every size, with no resizing by hand'] } },
     spec: { to: 'ai', card: 'Design tokens, 35 blocks, a Figma plugin', foot: ['Used by', 'People and AI, on the same templates'],
       path: [['A request', 'Campaign, sale or new product'], ['Sally Marketing OS', 'Finds the photography and the products'], ['AI', 'Writes the copy'], ['The template', 'Flexible blocks, fixed type and color'], ['Figma', 'The plugin builds it for the team']],
       rows: [['Email', '14 blocks'], ['Homepage', '21 blocks, 11 concepts'], ['Banners', 'Five shapes, from square to 3:1'], ['Type', 'Satoshi, set as tokens'], ['Color', 'Tokens, checked for accessibility'], ['Templates', 'HTML, CSS and JavaScript'], ['Figma', 'A plugin that fills the templates'], ['Copy', 'Claude']] } },
