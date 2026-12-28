@@ -133,14 +133,14 @@ window.ZCD = {
     os: [
       ['Neiman Marcus wanted a full campaign for Robert Rodriguez, with only an afternoon to shoot it.'],
       ['My idea came from the mall portrait studios of the ’80s.', 0, 1, 'color'],
-      ['We took the glamour seriously and made it current.', 1],
+      ['It’s a little tongue-in-cheek, and the clothes still look like high fashion.', 1],
       ['Every layout was settled before anyone got to the studio.', 0, 0, 'shoot'],
       ['The same few pictures carried the whole campaign.', 0, 2, 'run']],
     note: ['Neiman Marcus', 'Concept, art direction and design'],
     pages: {
       shoot: { s: ['The shoot', [['Each portrait was shot for a layout we’d already designed.']]], f: ['On set', 'One model and two backdrops'] },
       layer: { cut: ['s', 'b', 'c'], f: 'The wide shot shows the outfit, and the close-up brings in the attitude' },
-      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan give the collection some nostalgia without turning it into a costume' },
+      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan let the campaign have some fun with the era' },
       type: { cut: ['s'], f: 'Archer, set very thin, keeps the mood of the pictures soft' },
       run: { s: ['In stores', [['The posters put the layered portraits in front of customers as they shopped.']]], f: ['Online', 'The email used the same portraits'] } } },
   'loved-by-nordstrom': {

@@ -2084,7 +2084,7 @@ window.DENSITY_EDITS = {
      ],
      "li": [
       "The reference | Glamour Shots and the other mall portrait studios, with their oversaturated close-ups, soft-focus backgrounds and a fan going somewhere off camera.",
-      "The brief | take mall glam seriously, without irony, and rebuild its confidence and color with contemporary craft.",
+      "The brief | have some fun with mall glam, a little tongue in cheek, and rebuild its confidence and color with contemporary craft.",
       "The backdrops | smooth mesh color fields replaced the airbrushed ones and kept their warmth."
      ],
      "pic": "neiman-marcus-robert-rodriguez-woman-model-pink-blazer-cream-polka-dot-dress-orange-red-backdrop-editorial-campaign.jpg"

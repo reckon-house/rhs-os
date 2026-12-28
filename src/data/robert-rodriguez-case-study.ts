@@ -140,7 +140,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
         {
           title: "The Reference.",
           content:
-            "Glamour Shots and the other mall portrait studios were the campaign's starting point, with their oversaturated close-ups, soft-focus backgrounds, and a fan going somewhere off camera.\n\nThe brief was to take mall glam seriously, without irony, and rebuild its confidence and color with contemporary craft.",
+            "Glamour Shots and the other mall portrait studios were the campaign's starting point, with their oversaturated close-ups, soft-focus backgrounds, and a fan going somewhere off camera.\n\nThe brief was to have some fun with mall glam, a little tongue in cheek, and rebuild its confidence and color with contemporary craft.",
         },
         {
           title: "The Technique.",
