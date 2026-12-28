@@ -1,10 +1,10 @@
 /* Ivy Park's Combo copy (his pick, 25 Dec 2026). The other thirty studies' words are in s-zcombo-data.js; the pattern and the shared parts are in
    s-zcombo.js, which loads first. This file writes Ivy Park's words onto its board (ivy.js) and turns Combo on for every study.
-   names = lines renamed (his "i dont want to say 'page' in one place and 'experience' in others", 26 Dec 2026), front = the lines on the first view, os = the story page [sentence, grey, circle, the page it opens], notes = its small card,
+   names = lines renamed (his "i dont want to say 'page' in one place and 'experience' in others", 26 Dec 2026), front = the lines on the first view, os = the story page [sentence, grey, circle, the page it opens], notes = its small card, spec = the tech spec page (s-zcombo.js),
    pages = {s: [label, sentences], f: the card at the foot, cut: cards taken out, put: where the pictures go once they are}. */
 (function () {
   const B = window.SB && window.SB.BOARDS['ivy-park']; if (!B || !window.ZC) return;
-  const IS = 'in\u2060-\u2060store', IH = 'in\u2060-\u2060house', { big, small, mix } = window.ZC;
+  const IS = 'in\u2060-\u2060store', IH = 'in\u2060-\u2060house', { big, small, mix, spec, tease } = window.ZC;
   /* pictures only: the words come out of the middle of the page and the pictures take their room */
   const PIC = { page: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, grid: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, hex: { cut: ['say'], put: { og: [0, 6, 2, 1], ui: [6, 6, 2, 1] } }, type: { cut: ['say'] } };
   const v = { names: { page: 'The launch experience', crop: 'Creative direction' },
@@ -17,6 +17,9 @@
         ['We talked with the Ivy Park team every day and designed it all, from the online launch experience to the signs in stores.', 0, 1, 'page'],
         ['Within days, 95% of the product had sold out, and Beyoncé sent the team a personal thank-you video.', 1, 2, 'camp']] },
       notes: [['Nordstrom, 2016', 'Creative direction and design']],
+      spec: { to: 'camp', card: 'Custom components, CSS motion, Nordstrom CMS', foot: ['Custom components', 'Nordstrom used them for two more years'],
+        path: [['The photographs', 'Supplied with the brief'], ['The hexagon', 'Turns slowly as you scroll'], ['The type', 'Scales with the screen'], ['The video', 'Plays as you scroll'], ['Shop the look', 'Inside the launch experience']],
+        rows: [['Movement', 'Parallax'], ['Rotation', 'One CSS transform'], ['Sizes', '12 to 200 pixels'], ['Width', 'Edge to edge'], ['Published in', 'Nordstrom CMS'], ['Front end', 'HTML, CSS and JavaScript']] },
       pages: {
         page: { ...PIC.page, f: ['This is how Nordstrom introduced Ivy Park to the US. It was a brand story and a shoppable lookbook in one.'] },
         grid: { s: ['The grid', [['A tight grid holds the whole launch together across every channel.']]], f: [['Studio photos', 'Cropped again for each channel']] },
@@ -34,8 +37,9 @@
   Object.assign(B.NAMES, v.names);
   ['os', ...Object.keys(v.pages)].forEach((id) => { const b = B.open[id], c = Object.fromEntries(Object.entries(b.cells).map(([k, x]) => [k, { ...x }])), end = c.next.c[0]; B.open[id] = { ...b, cells: c };
     const foot = (a, f) => { a.html = () => small(f); a.c = [0, end, 3, 1]; };
-    if (id === 'os') { c.blk.html = () => '<h4>Ivy Park by Beyoncé</h4>' + mix(v.os.mix, b.cells.blk.html()); c.blk.size = size; foot(c.did, v.notes[0]); delete c.built; return; }
+    if (id === 'os') { c.blk.html = () => '<h4>Ivy Park by Beyoncé</h4>' + mix(v.os.mix, b.cells.blk.html()); c.blk.size = size; foot(c.did, v.notes[0]); c.did.c = [0, 4, 3, 1]; c.tech = tease(v.spec, [4, end - 4, 3, 1]); delete c.built; return; }
     const p = v.pages[id]; Object.entries(p.put || {}).forEach(([k, at]) => { c[k].c = at; }); if (p.s) c.say.html = () => big(p.s);
     foot(c.f1, p.f[0]); delete c.f2; (p.cut || []).forEach((k) => { if (k[0] !== 'f' || k === 'fr') delete c[k]; }); });
+  spec(B, v.spec, 'ivy-park');
   window.ZC.set(true);
 })();
