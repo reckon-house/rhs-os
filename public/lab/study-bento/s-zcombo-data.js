@@ -202,19 +202,19 @@ window.ZCD = {
       house: { s: ['Two rooms over', [['One color palette connects the whole house, from the kitchen’s deep green to the lighter sage in here.']]], f: ['In both rooms', 'Shiplap and a wood ceiling'] } } },
   'hill-country-living': {
     label: { wall: 'The fireplace wall' },
-    front: { os: 'The living room is designed as the center of a Hill Country house.', wall: 'The paintings hang where everyone gathers, and one is by President Eisenhower.', age: 'The leather and the brass are meant to darken, so nobody has to be careful in here.', shelf: 'The record player is by the fire, so there’s music where everyone sits.', window: 'Two chairs by the window make a spot for a quiet conversation.', open: 'Opening the living room to the kitchen keeps everyone together.' },
+    front: { os: 'The living room is designed for spending time together, with the kitchen on one side and the fire on the other.', wall: 'The TV is framed like the paintings beside it, which lets the stone and the art lead the room.', age: 'Keeping the walls and ceiling plain lets the natural materials bring in the warmth.', shelf: 'A record player and a shelf of vinyl make it a room to spend the evening in.', window: 'Two chairs turned toward each other give the big room a smaller place to talk.', open: 'Opening the living room to the kitchen keeps everyone together.' },
     os: [
-      ['This is the room everyone in the house ends up in.'],
-      ['The materials are ones that look better with age: limestone, reclaimed pine, brass and leather.', 0, 0, 'age'],
-      ['Family heirlooms sit right next to new pieces.', 1, 1, 'wall'],
+      ['Nothing in this room was bought as a set.'],
+      ['Each piece was chosen for how it will wear, from the reclaimed pine floor to the leather sofa.', 0, 0, 'age'],
+      ['Family heirlooms mixed in with the new pieces keep it personal.', 1, 1, 'wall'],
       ['I designed the room, planned it with the builder and saw it through installation.']],
     note: ['Texas Hill Country', 'Interior design and installation'],
     pages: {
-      wall: { s: ['The fireplace wall', [['Floor-to-ceiling limestone gives the paintings a plain background.']]], f: ['The Eisenhower', 'The small one on the right'] },
+      wall: { s: ['The fireplace wall', [['Against rough limestone, the gilded frames feel relaxed instead of formal.']]], f: ['On the right', 'An original painting by President Eisenhower'] },
       age: { cut: ['s'], put: { a: [0, 6, 0, 1.5], b: [6, 6, 0, 1.5], c: [0, 6, 1.5, 1.5], d: [6, 6, 1.5, 1.5] }, f: 'Pine from the 1950s makes the new materials feel settled from the start' },
-      shelf: { cut: ['s'], f: ['The records', 'Sturgill Simpson is out front, with some ZZ Top behind'] },
+      shelf: { cut: ['s'], f: ['The records', 'Kept out where anyone can pick what plays next'] },
       window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The side table is a 1930s shoe salesman’s stool' },
-      open: { s: ['The kitchen side', [['The two rooms were designed together, down to the materials.']]], f: ['In both rooms', 'Brass and leather'] } } },
+      open: { s: ['The kitchen side', [['The two rooms were designed together, and the kitchen’s green cabinets are the backdrop for this one.']]], f: ['In both rooms', 'Brass and leather'] } } },
   'fairview-bedroom': {
     front: { os: 'The primary suite at The Fairview is designed as one space, from the bed to the copper tub.', violet: 'One dark color on every wall makes a big bedroom cozier.', high: 'The beams bring a vaulted ceiling down to the scale of the room.', texture: 'Texture gives the room interest without adding more color.', bath: 'Charcoal tile continues the bedroom’s dark color into the bath.' },
     os: [
