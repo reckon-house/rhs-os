@@ -348,7 +348,7 @@ window.ZCD = {
       plants: { s: ['Up close', [['I got in close on the prickly pear and yucca with a Fuji X-T30.']]], f: ['Lens', '35mm'] },
       used: { cut: ['s'], f: 'The campaign didn’t need a shoot of its own' } } },
   'black-white-type': {
-    front: { os: 'Three prints get all of their range from six patterns and black ink.', set: 'The patterns do the job color would normally do.', fancy: 'Running the lettering off the sheet makes the print feel bigger than it is.', step: 'Stacking the letters turns a phrase into a picture.', jack: 'The thin calligraphy makes the heavy letters feel heavier.', scale: 'Changing the size of a pattern makes it look like a new one.' },
+    front: { os: 'Three prints get all of their range from six patterns and black ink.', set: 'Six patterns set the limits, and each print pushes them somewhere different.', fancy: 'Cropping the type creates a push and pull between the letters and the open space.', step: 'The letters are stacked until the phrase becomes art.', jack: 'The thin calligraphy makes the heavy letters feel heavier.', scale: 'Changing the size of a pattern makes it look like a new one.' },
     os: [
       ['I wanted to see how far I could get without color, photographs or gradients.'],
       ['I drew six simple patterns and filled the lettering with them.', 0, 0, 'set'],
