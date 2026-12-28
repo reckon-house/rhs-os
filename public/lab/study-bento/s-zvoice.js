@@ -8,10 +8,10 @@
   /* pictures only: the words come out of the middle of the page and the pictures take their room */
   const PIC = { page: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, grid: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, hex: { cut: ['say'], put: { og: [0, 6, 2, 1], ui: [6, 6, 2, 1] } }, type: { cut: ['say'] } };
   const v = { names: { page: 'The launch experience', crop: 'Creative direction' },
-      front: { os: 'I led the creative for the US launch of Ivy Park, Beyoncé’s first activewear line.', page: 'It ran on desktop and on the phone.', grid: 'The look is one grid and one hexagon.', crop: 'We cropped the studio photos ourselves.', launch: '95% of the product sold out within days.' },
+      front: { os: 'The launch introduced Ivy Park, Beyoncé’s first activewear line, to customers across the US.', page: 'Customers got the full launch on a phone as well as on a desktop.', grid: 'One grid and one hexagon make every piece recognizable as Ivy Park.', crop: 'The photography was supplied, so the crop is how we made it our own.', launch: '95% of the product sold out within days.' },
       os: { mix: [
         ['In 2016 Beyoncé launched Ivy Park, her first activewear line, with Nordstrom as the exclusive US partner.'],
-        [`I led creative direction at Nordstrom with a small ${IH} team.`],
+        [`I led creative direction at Nordstrom with an ${IH} team.`],
         ['The brief arrived under NDA with photography, a name and six weeks to launch.', 1],
         ['There was no brand guide, so the look was ours to define.', 0, 0, 'crop'],
         ['We talked with the Ivy Park team every day and designed it all, from the online launch experience to the signs in stores.', 0, 1, 'page'],
@@ -21,14 +21,14 @@
         path: [['The photographs', 'Supplied with the brief'], ['The hexagon', 'Turns slowly as you scroll'], ['The type', 'Scales with the screen'], ['The video', 'Plays as you scroll'], ['Shop the look', 'Inside the launch experience']],
         rows: [['Movement', 'Parallax'], ['Rotation', 'One CSS transform'], ['Sizes', '12 to 200 pixels'], ['Width', 'Edge to edge'], ['Published in', 'Nordstrom CMS'], ['Front end', 'HTML, CSS and JavaScript']] },
       pages: {
-        page: { ...PIC.page, f: ['This is how Nordstrom introduced Ivy Park to the US. It was a brand story and a shoppable lookbook in one.'] },
-        grid: { s: ['The grid', [['A tight grid holds the whole launch together across every channel.']]], f: [['Studio photos', 'Cropped again for each channel']] },
-        hex: { ...PIC.hex, f: ['The hexagon came from the garments, and we used it as a brand element throughout.'] },
-        crop: { s: ['Creative direction', [['The design, copy and motion mix luxury fashion with athletic performance.']]], f: [['Presented to', 'Beyoncé’s creative team']] },
-        type: { ...PIC.type, f: ['The headlines run large, with the same confidence as the brand.'] },
-        studio: { s: ['The station', [['The headline runs down both sides of the poster.']]], f: [['Headline', '“Confidence is Strength”']] },
-        rain: { s: ['The rain', [['We wrote the headlines as we designed them.']]], f: [['Headline', '“Courage is Power”']] },
-        camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for the emails, social posts and store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
+        page: { ...PIC.page, f: ['The launch experience is a brand story and a shoppable lookbook, so customers could go from the idea to the clothes in one place.'] },
+        grid: { s: ['The grid', [['A tight grid keeps the launch consistent, whichever channel a customer came from.']]], f: [['Studio photos', 'Cropped again for each channel']] },
+        hex: { ...PIC.hex, f: ['The hexagon came from the garments, so the brand element leads back to the product.'] },
+        crop: { s: ['Creative direction', [['The design, copy and motion treat activewear like luxury fashion.']]], f: [['Presented to', 'Beyoncé’s creative team']] },
+        type: { ...PIC.type, f: ['Large headlines give the launch the same confidence as the brand.'] },
+        studio: { s: ['The station', [['One photograph and one line carry the brand into the station.']]], f: [['Headline', '“Confidence is Strength”']] },
+        rain: { s: ['The rain', [['We wrote the headlines as we designed them, so the words and the pictures make the same point.']]], f: [['Headline', '“Courage is Power”']] },
+        camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for everything else, from the emails to the store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
   const st = document.createElement('style'); st.textContent = '.sb .sb-say .sb-tx { text-wrap: balance; } .sb .iv-pt b { right: 10px; white-space: normal; }'; document.head.appendChild(st);
   /* the opening size is the one the page has in every study; a longer text comes down until it fits */
   const size = (e, w, h) => { const t = e.querySelector('.sb-tx'); let z = 25 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); t.style.fontSize = z + 'px'; while (z > 13 && t.offsetHeight > h - 70) { z -= .25; t.style.fontSize = z + 'px'; } };
