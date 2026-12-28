@@ -465,6 +465,6 @@ window.ZCD = {
       marble: { cut: ['s'], put: { c: [0, 6, 2, 1], b: [6, 6, 2, 1] }, f: 'The marble separates the green cabinets from the white walls' },
       oak: { s: ['White oak', [['In a room of deep green, the pale oak makes the island the focal point.']]], f: ['Island top', 'One slab of marble, eight feet of counter'] },
       brass: { pic: { s: ['hill-country-kitchen/clock', [7, 5, 2, 1], .72, .3, .55] }, f: 'The same brass shows up on the bolts, the range and the sconce, which connects the old pieces to the new' },
-      mix: { s: ['Old and new', [['The periods are mixed on purpose, and the four materials hold them together.']]], f: ['Pendants', 'Schoolhouse'] },
+      mix: { s: ['Old and new', [['The materials and the palette stay constant, which leaves the periods and styles free to mix.']]], f: ['Pendants', 'Schoolhouse'] },
       dining: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The dark table and leather chairs make the dining end a place to stay after dinner' } } },
 };
