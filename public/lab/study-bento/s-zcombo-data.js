@@ -431,17 +431,17 @@ window.ZCD = {
       path: [['The images', 'Two to eight of them'], ['The palette', 'Five colors pulled from the images'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
       rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Images stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
   'sally-design-system': {
-    front: { os: 'The design system brings Sally Beauty’s expertise, inspiration and value together in its emails and homepage.', ideas: 'The strategy is to teach color as well as sell it.', frame: 'The homepage lets Sally react to the business quickly, from a big campaign or brand launch to a promotion.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'With a shared set of blocks, no one starts from scratch.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
+    front: { os: 'The design system brings Sally Beauty’s expertise, inspiration and value together in its emails and homepage.', ideas: 'The strategy is to make Sally a place to learn as well as shop.', frame: 'The homepage lets Sally react to the business quickly, from a big campaign or brand launch to a promotion.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'Emails and the homepage are built from ready-made blocks, so the team moves faster and the brand stays consistent.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
     os: [
-      ['What sets Sally Beauty apart is how much its stores know about hair color.'],
-      ['My strategy was to bring that knowledge into the emails and homepage, so customers come for advice as well as a good price.', 0, undefined, 'ideas'],
+      ['What sets Sally Beauty apart is how much its stores know about beauty, from hair color to nails.'],
+      ['My strategy was to bring that expertise into the emails and homepage, so customers come for advice and ideas as well as a good price.', 0, undefined, 'ideas'],
       ['A campaign, a brand launch, a promotion and a how-to each need their own look.', 1, 1, 'frame'],
       ['One design system makes room for all of them and keeps the brand recognizable.', 0, 0, 'kit'],
       ['AI handles the production, so work that took weeks now takes minutes.', 1, 2, 'ai']],
     note: ['Sally Beauty', 'Creative strategy and design system'],
     pages: {
       ideas: { s: ['Education and expertise', [['The homepage connects customers with a licensed colorist, so they feel confident trying a new color at home.']]], f: ['In the store', 'The level and tone guide helps customers choose from more than 8,000 shades'] },
-      frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Every homepage is built from the same blocks, so changing direction doesn’t mean a new design' },
+      frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Sections can be swapped or reordered, so changing direction doesn’t mean a new design' },
       mail: { words: { a: [['A magazine in the inbox', 'Inspiration for the next color']], b: [['A drop sold in big type', 'Makes a new color feel like an event']], c: [['Loud on purpose', 'Makes the deal clear in seconds']] }, s: ['The emails', [['The design system is flexible enough to teach and inspire as well as sell, so Sally can reach customers who aren’t ready to buy yet.']]], f: ['All three', 'The same blocks keep them recognizable as Sally'] },
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Type and color are set once, so the brand can evolve without redesigning every layout' },
       ai: { s: ['One request', [['The team starts from finished layouts and spends the extra time on the concept.']]], f: ['Banners', 'One template carries a campaign to every size, with no resizing by hand'] } },
