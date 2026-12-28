@@ -194,10 +194,10 @@ window.ZCD = {
       ['I also designed the kitchen and the living room in this house.', 1, 2, 'house']],
     note: ['Texas Hill Country', 'Interior design'],
     pages: {
-      lived: { s: ['Lived in', [['We didn’t tidy up for the photographs. This is how the room is meant to look.']]], f: ['The valet stand', 'From an antique shop'] },
+      lived: { s: ['Lived in', [['The rugs, the valet stand and the painting give a brand-new room some history.']]], f: ['The valet stand', 'From an antique shop'] },
       marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Slabs on the counters, strips and hexagons in the shower' },
       morning: { f: 'Facing the vanity east means getting ready in daylight' },
-      hers: { s: ['Her vanity', [['The globe sconces throw a soft light on the shiplap as well as the mirror.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
+      hers: { s: ['Her vanity', [['The globe sconces are hung at just the right height to light your face in the mirror.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
       his: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'His vanity has an antique mirror, one of the older pieces in a new room' },
       house: { s: ['Two rooms over', [['A lighter version of the kitchen’s sage connects the two rooms without repeating it.']]], f: ['In both rooms', 'Shiplap and a wood ceiling'] } } },
   'hill-country-living': {

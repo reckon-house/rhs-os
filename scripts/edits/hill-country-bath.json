@@ -2,7 +2,7 @@
  "k": "hill-country-bath",
  "variants": {
   "index": {
-   "note": "Flow opens the room: a 400-square-foot primary bath in the same house as the kitchen, then three chapters that are also the section titles (the vanities, the three marbles, the antique valet stand and the old painting), each opening to three specifics; the closing is the morning.",
+   "note": "Flow opens the room: a 400-square-foot primary bath in the same house as the kitchen, then three chapters that are also the section titles (the vanities, the marble, the antique valet stand and the old painting), each opening to three specifics; the closing is the morning.",
    "stand": "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | It has two vanities, a freestanding tub under the window and a marble shower with a bench.",
    "abs": [],
    "did": [
@@ -24,15 +24,15 @@
      "pic": "hill-country-bath-her-vanity-wall-glass-cabinet-sconces.jpg"
     },
     "Picking the marble took the longest": {
-     "t": "Three marbles were picked to go together,",
-     "g": "which keeps the hard surface from looking like a showroom",
+     "t": "One marble runs through the whole room,",
+     "g": "cut in different shapes and sizes to keep it from looking like a showroom",
      "p": [
       "Picking the marble took the longest."
      ],
      "li": [
-      "The counters | Calacatta that runs warm with gold and brown veining.",
-      "The shower walls | cooler, with gray movement.",
-      "The shower floor | a hex mosaic for grip that splits the difference, and the same hex tile lines the recessed niche."
+      "The counters | slabs, with gold and brown veining.",
+      "The shower walls | strips stacked vertically, next to larger tiles.",
+      "The shower floor | a hex mosaic for grip, and the same hex tile lines the recessed niche."
      ],
      "pic": "hill-country-bath-shower-niche-hex-tile-bench.jpg"
     },
@@ -55,7 +55,7 @@
    },
    "decks": {
     "Her vanity faces the east windows": "Her vanity faces the east windows and catches the morning sun.",
-    "Picking the marble took the longest": "The stones had to be close without matching: enough distance that the room didn't go flat, and not so much that the changes jarred.",
+    "Picking the marble took the longest": "The counters, the shower and the floor all share it.",
     "None of the bath's pieces came from one vendor": "None of the bath's pieces came from one vendor or was ordered to spec."
    },
    "heads": {

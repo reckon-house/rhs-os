@@ -318,8 +318,8 @@ window.ENTRY_LINES = {
   "fig/four-finishes": "The Hill Country kitchen mixes Shaker doors, steel windows and antique European door bolts. They share four finishes, which is what makes them one room.",
   /* what it answered: Kitchen: "used for cooking, gathering, and working in about equal measure"; "The island handles prep, serving, and seating at the same time"; "Eight feet of usable counter sits on the island, and the open shelving faces the dining side" */
   "fig/eight-feet": "The island in the Hill Country kitchen has eight feet of usable counter. The room gets used for cooking, gathering and working in about equal measure.",
-  /* what it answered: Bath: "The counters are a warm-veined Calacatta, the shower walls a cooler, grayer slab stacked vertically, and the floor a hex marble mosaic. The three marbles were picked to go together, which keeps 400 square feet of hard surface from looking like a showroom" */
-  "fig/400-square-feet": "The Hill Country bath is 400 square feet of hard surface, which is how bathrooms end up looking like showrooms. I used three marbles, a warm-veined Calacatta, a cooler gray slab and a hex mosaic.",
+  /* what it answered: Bath: "The counters, the shower walls and the floor are all the same marble, cut as slabs, tile and hexagons. Changing the cut keeps 400 square feet of hard surface from looking like a showroom" */
+  "fig/400-square-feet": "The Hill Country bath is 400 square feet of hard surface, which is how bathrooms end up looking like showrooms. I used one marble throughout and changed the cut: slabs, strips and hexagons.",
   /* Black & white type (Typography & Patterns): "The six shapes are dots
      at two scales, lines in three directions, and a diamond grid. The set
      is a pattern library of twelve tiles, made to mix and match. The tiles
