@@ -128,7 +128,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "The campaign was shot in one afternoon in the studio. The photographs from the four setups were layered over each other so the same few pictures could carry a whole look.",
+        "The campaign was shot in one afternoon in the studio. The four portraits were layered over each other so the same few pictures could carry a whole look.",
       group: { name: "brief" },
     },
     {

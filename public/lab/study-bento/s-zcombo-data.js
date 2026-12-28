@@ -129,20 +129,20 @@ window.ZCD = {
       type: { s: ['The type', [['The mood of the story decides the type and the pose.']]], f: ['“Minimalism”', 'The model stood still on gray paper'] },
       wear: { cut: ['s'], f: 'Ways to Wear turns a story into an outfit customers can shop' } } },
   'robert-rodriguez': {
-    front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four setups were enough to build every layout.', layer: 'Layering two photographs makes a third, without a longer shoot.', color: 'The gradients take the place of a studio’s airbrushed backdrop and keep its warmth.', type: 'The lettering keeps the designer’s name up front without hiding the clothes.', run: 'The same look follows the customer from an email to the store.' },
+    front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four portraits in two looks were enough to fill every layout.', layer: 'Layering the portraits was the concept, and the whole shoot was planned around it.', color: 'The gradients take the place of a studio’s airbrushed backdrop and keep its warmth.', type: 'The lettering turns the designer’s name into a piece of art.', run: 'The campaign ran online, on social and in print at Neiman Marcus stores.' },
     os: [
       ['Neiman Marcus wanted a full campaign for Robert Rodriguez, with only an afternoon to shoot it.'],
-      ['My plan was to settle the concept and the layouts before the shoot.', 0, 0, 'shoot'],
-      ['The idea came from the mall portrait studios of the ’80s.', 0, 1, 'color'],
+      ['My idea came from the mall portrait studios of the ’80s.', 0, 1, 'color'],
       ['We took the glamour seriously and made it current.', 1],
+      ['Every layout was settled before anyone got to the studio.', 0, 0, 'shoot'],
       ['The same few pictures carried the whole campaign.', 0, 2, 'run']],
     note: ['Neiman Marcus', 'Concept, art direction and design'],
     pages: {
-      shoot: { s: ['The shoot', [['With the layouts already worked out, we only shot what each one needed.']]], f: ['Wardrobe', 'Two looks'] },
+      shoot: { s: ['The shoot', [['Each portrait was shot for a layout we’d already designed.']]], f: ['On set', 'One model and two backdrops'] },
       layer: { cut: ['s', 'b', 'c'], f: 'The wide shot shows the outfit, and the close-up brings in the attitude' },
       color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan give the collection some nostalgia without turning it into a costume' },
       type: { cut: ['s'], f: 'Archer, set very thin, keeps the mood of the pictures soft' },
-      run: { s: ['In stores', [['The gradients hold up on a poster as well as they do on a phone.']]], f: ['Also ran', 'In email and on social'] } } },
+      run: { s: ['In stores', [['The posters put the layered portraits in front of customers as they shopped.']]], f: ['Online', 'The email used the same portraits'] } } },
   'loved-by-nordstrom': {
     front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'The design gives each label Nordstrom’s support without covering up its own look.', tier: '“Liked” and “Loved” let Nordstrom say how strongly it felt about a label.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
     os: [
