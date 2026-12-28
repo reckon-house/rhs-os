@@ -41,13 +41,13 @@ KX.study('sizzle', ({ cam, ph, on, flip, sw, demo, dom, loop, still }) => {
   const RUN = [im(0, 'shutter', 760), { fx: 'word', text: 'No', color: COL[2], ms: 420 }, im(4, 'pinch', 640, COL[0]), im(1, 'slat', 820), { fx: 'word', text: 'video', color: COL[0], ms: 420 }, im(3, 'burn', 760), im(6, 'curtain', 760), { fx: 'wordBuild', text: 'Just stills', color: COL[1], ms: 1150 }, { fx: 'wordOut', text: 'Just stills', color: COL[1], ms: 620 }, im(5, 'shutter', 760), im(2, 'flash', 560, COL[0])];
   return {
     name: 'Faux Reel', sub: 'Product, motion design and engineering', black: '#14181A', dot: '#6CC9DE', cream: '#F5EAE7', front: 'a', wipe: ['down', 'left'],
-    names: { beat: 'The timing', cuts: 'The cuts', photos: 'Your photos', code: 'The code' }, short: { cuts: 'The cuts', photos: 'Your photos' },
+    names: { beat: 'The timing', cuts: 'The cuts', photos: 'The images', code: 'The code' }, short: { cuts: 'The cuts', photos: 'The images' },
     open: { word: 'Faux', pic: reel({ seq: OPEN, bus: 'os' }), bg: '#fff', wc: '#181B17', ink: 'none', max: .74 },
     story: [
       ['os', 'Faux Reel', 'I made Faux Reel to get a sizzle reel out of still photos,', 'with nothing to shoot, edit or host.', ''],
       ['beat', 'The timing', 'I built it with Claude Code', 'and stayed on the timing until it felt edited by hand.', [PIC[4], .4, .4]],
       ['cuts', 'The cuts', 'The cuts include wipes and blinks,', 'a film burn and a lens pinch.', [PIC[0], .5, .5]],
-      ['photos', 'Your photos', 'Load your own photos', 'and it cuts a new reel around them, colors included.', [PIC[3], .5, .6]],
+      ['photos', 'The images', 'Load your own images', 'and it cuts a new reel around them, colors included.', [PIC[3], .5, .6]],
       ['code', 'The code', 'The code weighs 4.8KB,', 'less than any one photo it plays.', [PIC[6], .5, .5]],
     ],
     copy: [['', 'A sizzle reel usually means a shoot, an edit and a video file to host.', 'I wanted one that runs on photos a team already has.'], ['beat', 'I built it in a day with Claude Code,', 'and most of the day went to timing.'], ['photos', 'Anyone can load their own photos', 'and get a reel back in their own colors.'], ['code', 'It drops into any website,', 'and new work can go up the day the photos are ready.']],
@@ -63,8 +63,8 @@ KX.study('sizzle', ({ cam, ph, on, flip, sw, demo, dom, loop, still }) => {
         a: at([0, 12, 0, 2], all(5, 3)), s: say([0, 12, 2, 1], ...line('cuts'), ['#0A7F9A', '#EAF7FB']),
         f1: fact([0, 5, 3, 1], 'The reel on this page is running live,', 'on photos from my own projects.'), f2: fact([5, 4, 3, 1], 'A few of the cuts are only for titles,', 'which get as much movement as the photos.'), next: next([9, 3, 3, 1], 'photos') } },
       photos: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], demo('/lab/study-bento/reel-lab.html', 600, { use: 1, title: 'The Faux Reel lab, where you can load your own photos' })), b: at([8, 4, 2, 1], sw(COL.map((c, i) => ({ c, fg: FG[i], n: c })), { ax: 'y', big: 2.6, ms: 1100 })), s: say([8, 4, 0, 2], ...line('photos'), 'sb-k'),
-        f1: fact([0, 5, 3, 1], 'Try it right here.', 'Your photos never leave your computer.'), f2: fact([5, 4, 3, 1], 'Click any cut', 'to play it on its own.'), next: next([9, 3, 3, 1], 'code') } },
+        a: at([0, 8, 0, 3], demo('/lab/study-bento/reel-lab.html', 600, { use: 1, title: 'The Faux Reel lab, where you can load your own images' })), b: at([8, 4, 2, 1], sw(COL.map((c, i) => ({ c, fg: FG[i], n: c })), { ax: 'y', big: 2.6, ms: 1100 })), s: say([8, 4, 0, 2], ...line('photos'), 'sb-k'),
+        f1: fact([0, 5, 3, 1], 'Try it right here.', 'Your images never leave your computer.'), f2: fact([5, 4, 3, 1], 'Click any cut', 'to play it on its own.'), next: next([9, 3, 3, 1], 'code') } },
       code: { main: 'a', cells: {
         a: at([0, 8, 0, 2], weigh()), b: at([8, 4, 0, 2], code({ top: '64px' })), s: say([0, 12, 2, 1], 'The code', 'Paste these few lines into a website', 'and you have a sizzle reel.'),
         f1: fact([0, 4, 3, 1], 'It also exports a GIF or an MP4,', 'for the places that insist on a file.'), f2: fact([4, 4, 3, 1], 'The photos are the heavy part,', 'and you were loading those anyway.'), next: end([8, 4, 3, 1]) } },

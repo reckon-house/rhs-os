@@ -67,9 +67,9 @@
 <main class="lab">
   <div class="rail">
     <div class="row">
-      <div class="top"><div class="hd">Your photos</div>
+      <div class="top"><div class="hd">Your images</div>
       <div class="btns">
-        <button class="btn quiet" type="button" id="reset" hidden>Use my photos</button>
+        <button class="btn quiet" type="button" id="reset" hidden>Use my images</button>
         <label class="btn" for="files" id="add" tabindex="0">Add yours</label>
       </div></div>
       <input type="file" id="files" accept="image/*" multiple>
@@ -77,7 +77,7 @@
     </div>
     <div class="row">
       <div class="hd">Colors</div>
-      <p class="note" id="swnote">Pulled from the photos.</p>
+      <p class="note" id="swnote">Pulled from the images.</p>
       <div class="sw" id="sw"></div>
       <div class="sw-hex" id="swhex" hidden></div>
     </div>
@@ -173,7 +173,7 @@
     showThumbs(srcs); showColors(cols);
     $("reset").hidden = !custom;
     $("cap").innerHTML = custom
-      ? "<b>Your reel</b>, " + srcs.length + (srcs.length === 1 ? " photo" : " photos") + " and the colors pulled from them."
+      ? "<b>Your reel</b>, " + srcs.length + (srcs.length === 1 ? " image" : " images") + " and the colors pulled from them."
       : "<b>Faux Reel</b> playing seven frames from the projects on this site.";
   };
 
@@ -182,16 +182,16 @@
     if (!files.length) return;
     mine.forEach((u) => URL.revokeObjectURL(u));
     mine = files.map((f) => URL.createObjectURL(f));
-    $("swnote").textContent = "Reading your photos…";
+    $("swnote").textContent = "Reading your images…";
     const cols = await palette(mine);
-    $("swnote").textContent = "Pulled from your photos.";
+    $("swnote").textContent = "Pulled from your images.";
     play(mine, cols.length ? cols : SITE_COLORS, true);
     e.target.value = "";
   });
   $("add").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("files").click(); } });
   $("reset").addEventListener("click", () => {
     mine.forEach((u) => URL.revokeObjectURL(u)); mine = [];
-    $("swnote").textContent = "Pulled from the photos.";
+    $("swnote").textContent = "Pulled from the images.";
     play(SITE, SITE_COLORS, false);
   });
   let t = 0;

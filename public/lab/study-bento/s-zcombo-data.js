@@ -414,22 +414,22 @@ window.ZCD = {
       path: [['The athlete’s AI', 'Claude or ChatGPT'], ['The gym’s MCP server', 'Can read the schedule and send a request'], ['The booking rules', 'Trainer hours, double-bookings, floor space'], ['The owner', 'Approves the request'], ['The calendar', 'The session is booked']],
       rows: [['MCP server', '11 tools for athletes'], ['Scheduling agent', 'Claude, with 61 tools for the owner'], ['Sign-in for AI', 'OAuth 2.0'], ['Booking', 'One set of rules checks every session'], ['App', 'Next.js, React and TypeScript'], ['Database', 'Postgres, 38 tables'], ['Hosting', 'Vercel'], ['Built with', 'Claude Code']] } },
   sizzle: {
-    front: { os: 'Faux Reel gives a team a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing: that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from your photos, so the reel matches your brand.', code: 'Anyone can add it to a site by pasting in a few lines.' },
+    front: { os: 'Faux Reel gives a team a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing: that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from the images, so the reel always fits the story.', code: 'Anyone can add it to a site by pasting in a few lines.' },
     os: [
       ['Motion gets attention, but a sizzle reel usually takes a shoot, an editor and a video to host.'],
-      ['Most teams already have good photos, and Faux Reel turns those into a reel.', 0, 0, 'beat'],
-      ['Anyone can make one without opening an editing program.', 0, 1, 'photos'],
+      ['Most teams already have good images, and Faux Reel turns those into a reel.', 0, 0, 'beat'],
+      ['It’s built to be flexible, and the colors, headline and speed can all change without an editing program.', 0, 1, 'photos'],
       ['It runs live on a website, and it saves as a GIF or an MP4 for everywhere else.', 1, 2, 'code'],
       ['I built it in a day with Claude Code and made it open source, so it’s free for anyone to use.']],
     note: ['Open source', 'Product, motion design and engineering'],
     pages: {
-      beat: { s: ['The timing', [['Faux Reel holds on each photo for a beat, so people have time to see it.']]], f: ['Plays in', 'The browser, with no video to edit or host'] },
-      cuts: { cut: ['s'], put: { a: [0, 12, 0, 3] }, f: 'Fourteen cuts let a team make very different reels from the same photos' },
-      photos: { s: ['Your photos', [['You can try Faux Reel on your own photos before adding it to a site.'], ['Nothing is uploaded, so unreleased work is safe to try.', 1]]], f: ['Click any cut', 'To see how it changes the feel'] },
-      code: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Faux Reel adds almost nothing to what the photos already weigh' } },
+      beat: { s: ['The timing', [['Faux Reel holds on each image for a beat, so people have time to see it.']]], f: ['Plays in', 'The browser, with no video to edit or host'] },
+      cuts: { cut: ['s'], put: { a: [0, 12, 0, 3] }, f: 'Fourteen cuts let a team make very different reels from the same images' },
+      photos: { s: ['The images', [['You can try Faux Reel on your own images before adding it to a site.'], ['Nothing is uploaded, so unreleased work is safe to try.', 1]]], f: ['Click any cut', 'To see how it changes the feel'] },
+      code: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Faux Reel adds almost nothing to what the images already weigh' } },
     spec: { to: 'code', card: 'Web component, 4.8KB, no dependencies', foot: ['To install', 'One script tag'],
-      path: [['Your photos', 'Two to eight of them'], ['The palette', 'Five colors pulled from the photos'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
-      rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Photos stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
+      path: [['The images', 'Two to eight of them'], ['The palette', 'Five colors pulled from the images'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
+      rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Images stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
   'sally-design-system': {
     front: { os: 'The design system puts Sally Beauty’s color expertise at the center of its emails and homepage.', ideas: 'The strategy is to teach color as well as sell it.', frame: 'The homepage can change every week and still feel familiar to customers.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'With a shared set of blocks, no one starts from scratch.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
     os: [
