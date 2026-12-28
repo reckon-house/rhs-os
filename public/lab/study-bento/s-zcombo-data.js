@@ -186,11 +186,11 @@ window.ZCD = {
       swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Each designer has a dress, a color and a crop of their own' },
       size: { s: ['Phone and desktop', [['The leaves and the type carry over from one size to the other, so it reads as one campaign.']]], f: ['The wordmark', 'The campaign’s only italic, to set it apart'] } } },
   'hill-country-bath': {
-    front: { os: 'This primary bath is designed to be used, with a vanity for each of the people who share it.', lived: 'The owners’ own things keep a new bath from feeling like a hotel.', marble: 'Matching every marble would have made it look like a showroom.', hers: 'Her vanity is placed to catch the morning sun.', house: 'The bath and the kitchen are designed to feel like one house.' },
+    front: { os: 'This primary bath is designed to be used, with a vanity for each of the people who share it.', lived: 'Rough clay and aged brass keep a new bath from feeling like a hotel.', marble: 'Mixing the sizes and shapes of the marble gives the shower a character all its own.', hers: 'At her vanity, the morning sun brings out every texture, from the marble to the shiplap.', house: 'The bath and the kitchen are designed to feel like one house.' },
     os: [
       ['I wanted this room to look lived in from the first day.'],
       ['The marbles are close to each other without matching, the way they might be in an older house.', 0, 0, 'marble'],
-      ['Antiques, vintage rugs and things the owners already had do the rest.', 0, 1, 'lived'],
+      ['Antiques and vintage rugs bring in a mix of textures and styles.', 0, 1, 'lived'],
       ['I also designed the kitchen and the living room in this house.', 1, 2, 'house']],
     note: ['Texas Hill Country', 'Interior design'],
     pages: {

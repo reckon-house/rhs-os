@@ -19,7 +19,7 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
   scenes: { lived: ph('his', .3, .5, 1, { ink: 'w', sh: .5 }), marble: cam('niche', [[.5, .2, 1, 1700], [.5, .8, 1]], { ink: 'k' }), hers: cam('main', [[.32, .5, 1, 1900], [.75, .5, 1]], { ink: 'none' }), house: cam('her', [[.5, .3, 1, 1900], [.5, .85, 1.1]], { ink: 'w', sh: .5 }) },
   face: {
     os: flip([['clay', .6, .5, 1], ['fauc', .4, .7, 1.2], ['vase', .5, .4, 1]], { ms: 1900, dir: ['up', 'left'] }),
-    lived: ph('his', .1, .5, 3, { t: 'The owners’ own jacket', w: 1 }),
+    lived: ph('his', .1, .5, 3, { t: 'Denim and brass', w: 1 }),
     marble: sw([{ p: ['sink', .8, .22, 2.4], n: 'Counters', fg: '#fff' }, { p: ['shower', .6, .55, 1.8], n: 'Shower walls', fg: '#fff' }, { p: ['niche', .72, .3, 3.4], n: 'The niche', fg: '#fff' }], { big: 3 }),
     hers: ph('vase', .5, .35, 1.1, { t: 'Morning, from the east', w: 1 }),
     house: ph('tub', .28, .55, 2.2, { t: 'Under the window', w: 1 }),
