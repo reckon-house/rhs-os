@@ -348,20 +348,20 @@ window.ZCD = {
       plants: { s: ['Up close', [['I got in close on the prickly pear and yucca with a Fuji X-T30.']]], f: ['Lens', '35mm'] },
       used: { cut: ['s'], f: 'The campaign didn’t need a shoot of its own' } } },
   'black-white-type': {
-    front: { os: 'These three prints started as a way to see how far lettering could go without color, photographs or gradients.', set: 'Six patterns set the limits, and each print pushes them somewhere different.', fancy: 'Cropping the type creates a push and pull between the letters and the open space.', step: 'The letters are stacked until the phrase becomes art.', jack: 'The thin calligraphy makes the heavy letters feel heavier.', scale: 'The patterns work as a system. Changing the scale keeps it from getting repetitive.' },
+    front: { os: 'These three prints started as a way to see how far lettering could go without color, photographs or gradients.', set: 'Six patterns set the limits, and each print pushes them somewhere different.', fancy: 'Cropping the type creates a push and pull between the letters and the open space.', step: 'The letters are stacked until the phrase becomes art.', jack: 'Leaving some strokes empty makes the filled ones stand out.', scale: 'The patterns work as a system. Changing the scale keeps it from getting repetitive.' },
     os: [
       ['There was no client and no deadline, only the limits I set for myself.'],
-      ['I drew six simple patterns and filled the lettering with them.', 0, 0, 'set'],
-      ['The difference from print to print is all scale and layering.', 1, 1, 'scale']],
+      ['Setting them was most of the work: black ink, white paper and six simple patterns.', 0, 0, 'set'],
+      ['With so few parts, all of the variety has to come from scale and layering.', 1, 1, 'scale']],
     note: ['Personal project', 'Lettering and pattern'],
     pages: {
-      set: { s: ['The patterns', [['Tight patterns read as dark and open ones as light, which gives the prints their shading.']]], f: ['Some patterns', 'Reversed, white on black'] },
+      set: { s: ['The patterns', [['Leaving color out keeps the focus on the letters and the shapes inside them.']]], f: ['The pattern library', 'Twelve tiles, made to mix and match'] },
       wood: { f: '“The fancy” is built from the same set of patterns as the other two prints' },
-      bench: { f: '“Highball stepper” holds together even from across a room' },
+      bench: { f: '“Highball stepper” is about Jack White’s album “Lazaretto”' },
       fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'In “The fancy,” the lettering and the patterns are the artwork' },
       step: { s: ['“Highball stepper”', [['The letters are packed tight, and a change of pattern keeps each one readable.']]], f: ['In one word', 'Serif, script and slab letters'] },
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'Overlapping the letters in “Jack white” makes one new shape out of four' },
-      scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['The same dots run small across the background and large inside the letters.']]], f: ['The most open grid', '“Jack white”'] } } },
+      scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['Using the same dots in the background and in the letters ties the whole sheet together.']]], f: ['With the limits set', 'The rest was a lot of fun to make'] } } },
   'branding-graphics': {
     front: { os: 'Each of these was made to fit its client, so no two share a look.', sleeve: 'The covers go from folk to pop to ambient to a DJ, and each one had to look like its music.', poster: 'Putting two photographs together makes a landscape that doesn’t exist.', window: 'A 4 by 6 photograph, mocked up at window size, still holds up.', logo: 'The logos were drawn for clients as different as a DJ and a fashion collective.' },
     os: [
