@@ -456,7 +456,7 @@ window.ZCD = {
       ['Four materials let old and new pieces share the room: sage paint, white oak, Calacatta marble and unlacquered brass.', 0, 0, 'green'],
       ['They led the design, from the cabinets down to the smallest latch.', 1],
       ['The oak is finished in oil and meant to show wear.', 0, 1, 'oak'],
-      ['There’s room to walk all the way around the island.', 1, 2, 'room'],
+      ['There’s room around the island for someone to cook and everyone else to keep them company.', 1, 2, 'room'],
       ['I took it from the first layout through the construction drawings and installation.'],
       ['I also designed the living room and the primary bath in this house.', 1]],
     note: ['Texas Hill Country', 'Interior design and construction drawings'],
