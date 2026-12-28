@@ -410,7 +410,7 @@ window.ZCD = {
       ok: { s: ['One tap', [['Requests land in one queue, so none of them get lost in a text thread.'], ['The athlete hears back as soon as it’s approved.', 1]]], f: ['Schedule questions', 'Answered by the AI right away'] },
       week: { cut: ['s'], put: { a: [7, 5, 0, 3] }, f: 'The AI works around the sessions already on the calendar' },
       app: { s: ['The athlete app', [['New athletes can sign up, sign the waiver and get a trainer in one place.'], ['After that, the app keeps their sessions and requests together.', 1]]], f: ['Programs', 'NFL Combine prep, prenatal fitness, physical therapy'] },
-      site: { cut: ['s'], put: { a: [0, 12, 2, 1] }, f: 'The photographs are of the gym’s own members, so new athletes can picture themselves here' } },
+      site: { cut: ['s'], put: { a: [0, 12, 2, 1] }, f: 'The photography shows state-of-the-art machines at work, so athletes can see how the gym will give them an edge' } },
     spec: { to: 'site', card: 'Next.js, Postgres, Claude, MCP', foot: ['Booking rules', 'Set by the owner in the app'],
       path: [['The athlete’s AI', 'Claude or ChatGPT'], ['The gym’s MCP server', 'Can read the schedule and send a request'], ['The booking rules', 'Trainer hours, double-bookings, floor space'], ['The owner', 'Approves the request'], ['The calendar', 'The session is booked']],
       rows: [['MCP server', '11 tools for athletes'], ['Scheduling agent', 'Claude, with 61 tools for the owner'], ['Sign-in for AI', 'OAuth 2.0'], ['Booking', 'One set of rules checks every session'], ['App', 'Next.js, React and TypeScript'], ['Database', 'Postgres, 38 tables'], ['Hosting', 'Vercel'], ['Built with', 'Claude Code']] } },
