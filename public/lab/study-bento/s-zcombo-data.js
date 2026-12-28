@@ -129,9 +129,9 @@ window.ZCD = {
       type: { s: ['The type', [['The mood of the story decides the type and the pose.']]], f: ['“Minimalism”', 'The model stood still on gray paper'] },
       wear: { cut: ['s'], f: 'Ways to Wear turns a story into an outfit customers can shop' } } },
   'robert-rodriguez': {
-    front: { os: 'One day of shooting became a full campaign for Robert Rodriguez at Neiman Marcus.', shoot: 'Four setups were enough to build every layout.', layer: 'Layering two photographs makes a third, without a longer shoot.', color: 'The gradients bring back the glamour of an ’80s portrait.', type: 'The lettering keeps the designer’s name up front without hiding the clothes.', run: 'The same look follows the customer from an email to the store.' },
+    front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four setups were enough to build every layout.', layer: 'Layering two photographs makes a third, without a longer shoot.', color: 'The gradients take the place of a studio’s airbrushed backdrop and keep its warmth.', type: 'The lettering keeps the designer’s name up front without hiding the clothes.', run: 'The same look follows the customer from an email to the store.' },
     os: [
-      ['Neiman Marcus wanted a full campaign for Robert Rodriguez and had the budget for one day of shooting.'],
+      ['Neiman Marcus wanted a full campaign for Robert Rodriguez, with only an afternoon to shoot it.'],
       ['My plan was to settle the concept and the layouts before the shoot.', 0, 0, 'shoot'],
       ['The idea came from the mall portrait studios of the ’80s.', 0, 1, 'color'],
       ['We took the glamour seriously and made it current.', 1],

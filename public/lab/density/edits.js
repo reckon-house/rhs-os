@@ -2066,7 +2066,7 @@ window.DENSITY_EDITS = {
  "robert-rodriguez": {
   "index": {
    "note": "Flow opens on what the campaign was and its one-day shoot, then three chapters that are also the section titles: the double exposure, the system it ran on, and the type; the Glamour Shots quote he kept on 1 Oct stays, and the gradients close it. 8 Oct, his answers: the subtitle says once that Robert Rodriguez is a label, and the storefront window line is out (the window picture is only a print example), so The Campaign runs without a deck.",
-   "stand": "The Robert Rodriguez label's spring campaign for Neiman Marcus was shot in one day and ran across social, email, the stores and editorial. | It mixes ’80s mall glam with high fashion.",
+   "stand": "The Robert Rodriguez label's spring campaign for Neiman Marcus was shot in one afternoon and ran across social, email, the stores and editorial. | It mixes ’80s mall glam with high fashion.",
    "abs": [],
    "did": [
     "Art Direction",
