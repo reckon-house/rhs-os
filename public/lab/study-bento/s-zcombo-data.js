@@ -348,12 +348,11 @@ window.ZCD = {
       plants: { s: ['Up close', [['I got in close on the prickly pear and yucca with a Fuji X-T30.']]], f: ['Lens', '35mm'] },
       used: { cut: ['s'], f: 'The campaign didn’t need a shoot of its own' } } },
   'black-white-type': {
-    front: { os: 'Three prints get all of their range from six patterns and black ink.', set: 'Six patterns set the limits, and each print pushes them somewhere different.', fancy: 'Cropping the type creates a push and pull between the letters and the open space.', step: 'The letters are stacked until the phrase becomes art.', jack: 'The thin calligraphy makes the heavy letters feel heavier.', scale: 'The patterns work as a system. Changing the scale keeps it from getting repetitive.' },
+    front: { os: 'These three prints started as a way to see how far lettering could go without color, photographs or gradients.', set: 'Six patterns set the limits, and each print pushes them somewhere different.', fancy: 'Cropping the type creates a push and pull between the letters and the open space.', step: 'The letters are stacked until the phrase becomes art.', jack: 'The thin calligraphy makes the heavy letters feel heavier.', scale: 'The patterns work as a system. Changing the scale keeps it from getting repetitive.' },
     os: [
-      ['I wanted to see how far I could get without color, photographs or gradients.'],
+      ['There was no client and no deadline, only the limits I set for myself.'],
       ['I drew six simple patterns and filled the lettering with them.', 0, 0, 'set'],
-      ['The difference from print to print is all scale and layering.', 1, 1, 'scale'],
-      ['There was no client and no deadline.']],
+      ['The difference from print to print is all scale and layering.', 1, 1, 'scale']],
     note: ['Personal project', 'Lettering and pattern'],
     pages: {
       set: { s: ['The patterns', [['Tight patterns read as dark and open ones as light, which gives the prints their shading.']]], f: ['Some patterns', 'Reversed, white on black'] },
