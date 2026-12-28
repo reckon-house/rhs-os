@@ -414,10 +414,10 @@ window.ZCD = {
       path: [['The athlete’s AI', 'Claude or ChatGPT'], ['The gym’s MCP server', 'Can read the schedule and send a request'], ['The booking rules', 'Trainer hours, double-bookings, floor space'], ['The owner', 'Approves the request'], ['The calendar', 'The session is booked']],
       rows: [['MCP server', '11 tools for athletes'], ['Scheduling agent', 'Claude, with 61 tools for the owner'], ['Sign-in for AI', 'OAuth 2.0'], ['Booking', 'One set of rules checks every session'], ['App', 'Next.js, React and TypeScript'], ['Database', 'Postgres, 38 tables'], ['Hosting', 'Vercel'], ['Built with', 'Claude Code']] } },
   sizzle: {
-    front: { os: 'I made Faux Reel so a team can have a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing, because that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from your photos, so the reel matches your brand.', code: 'Anyone can add it to a site by pasting in a few lines.' },
+    front: { os: 'Faux Reel gives a team a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing, because that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from your photos, so the reel matches your brand.', code: 'Anyone can add it to a site by pasting in a few lines.' },
     os: [
       ['Motion gets attention, but a sizzle reel usually takes a shoot, an editor and a video to host.'],
-      ['Most teams already have good photos, so I built a tool that turns those into a reel.', 0, 0, 'beat'],
+      ['Most teams already have good photos, and Faux Reel turns those into a reel.', 0, 0, 'beat'],
       ['Anyone can make one without opening an editing program.', 0, 1, 'photos'],
       ['It runs live on a website, and it saves as a GIF or an MP4 for everywhere else.', 1, 2, 'code'],
       ['I built it in a day with Claude Code and made it open source, so it’s free for anyone to use.']],
@@ -431,18 +431,18 @@ window.ZCD = {
       path: [['Your photos', 'Two to eight of them'], ['The palette', 'Five colors pulled from the photos'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
       rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Photos stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
   'sally-design-system': {
-    front: { os: 'I designed a system that puts Sally Beauty’s color expertise at the center of its emails and homepage.', ideas: 'The strategy is to teach color as well as sell it.', frame: 'The homepage can change every week and still feel familiar to customers.', mail: 'I wanted customers to look forward to the emails, even when there’s no sale.', kit: 'With a shared set of blocks, no one starts from scratch.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
+    front: { os: 'The design system puts Sally Beauty’s color expertise at the center of its emails and homepage.', ideas: 'The strategy is to teach color as well as sell it.', frame: 'The homepage can change every week and still feel familiar to customers.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'With a shared set of blocks, no one starts from scratch.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
     os: [
       ['What sets Sally Beauty apart is how much its stores know about hair color.'],
-      ['I wanted the emails and homepage to share that knowledge, so customers come for advice as well as a good price.', 0, undefined, 'ideas'],
+      ['My strategy was to bring that knowledge into the emails and homepage, so customers come for advice as well as a good price.', 0, undefined, 'ideas'],
       ['Retail changes every week, and a sale, a launch and a how-to each need their own look.', 1, 1, 'frame'],
       ['One design system makes room for all of them and keeps the brand recognizable.', 0, 0, 'kit'],
       ['AI handles the production, so work that took weeks now takes minutes.', 1, 2, 'ai']],
     note: ['Sally Beauty', 'Creative strategy and design system'],
     pages: {
-      ideas: { s: ['Education and expertise', [['I put a licensed colorist on the homepage so customers feel confident trying a new color at home.']]], f: ['In the store', 'The level and tone guide helps customers choose from more than 8,000 shades'] },
+      ideas: { s: ['Education and expertise', [['The homepage connects customers with a licensed colorist, so they feel confident trying a new color at home.']]], f: ['In the store', 'The level and tone guide helps customers choose from more than 8,000 shades'] },
       frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'The system lets Sally lead with a story, a campaign or a promotion, based on what matters to customers that week' },
-      mail: { words: { a: [['A magazine in the inbox', 'Inspiration for the next color']], b: [['A drop sold in big type', 'Makes a new color feel like an event']], c: [['Loud on purpose', 'Makes the deal clear in seconds']] }, s: ['The emails', [['I designed emails that teach and inspire alongside the sale, for customers who aren’t ready to buy yet.']]], f: ['All three', 'The same blocks keep them recognizable as Sally'] },
+      mail: { words: { a: [['A magazine in the inbox', 'Inspiration for the next color']], b: [['A drop sold in big type', 'Makes a new color feel like an event']], c: [['Loud on purpose', 'Makes the deal clear in seconds']] }, s: ['The emails', [['The design system is flexible enough to teach and inspire as well as sell, so Sally can reach customers who aren’t ready to buy yet.']]], f: ['All three', 'The same blocks keep them recognizable as Sally'] },
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Type and color are set once, so the brand can evolve without redesigning every layout' },
       ai: { s: ['One request', [['The team starts from finished layouts and spends the extra time on the concept.']]], f: ['Banners', 'One template carries a campaign to every size, with no resizing by hand'] } },
     spec: { to: 'ai', card: 'Design tokens, 35 blocks, a Figma plugin', foot: ['Used by', 'People and AI, on the same templates'],
