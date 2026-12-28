@@ -377,9 +377,9 @@ window.ZCD = {
       logo: { cut: ['s'], f: 'Botanicals for Spear Collective, halftone dots for DJ MIA, a bird for Hey SD and a planet for Okina' } } },
   arc: {
     label: { scan: 'Scan', value: 'Value', cover: 'Coverage', time: 'Time', made: 'The build' },
-    front: { os: 'A.R.C. is an iPhone app that tells you whether your insurance would cover what you own.', scan: 'Going one room at a time makes a whole house feel manageable.', value: 'Every room gets its own total, which shows you where the value in your house is.', cover: 'The app finds the gap in your policy before you need to make a claim.', time: 'A.R.C. turns weeks of typing into an afternoon.', made: 'It started with my own house, and now anyone can use it.' },
+    front: { os: 'A.R.C. is an iPhone app that documents what you own and tells you whether your insurance would cover it.', scan: 'Computer vision turns a walk through the house into a detailed inventory.', value: 'Every room is tracked and totaled, which shows you where most of the value in your house is.', cover: 'The app finds the gap in your policy before you need to make a claim.', time: 'A few photos or a quick video of each room replaces weeks of typing.', made: 'What started as a way to document my own house became a product anyone can use.' },
     os: [
-      ['I had a renovated house full of things I’d collected over the years, and nothing that would hold up in an insurance claim.'],
+      ['I had a renovated house full of things we’d collected over the years, and nothing that would hold up in an insurance claim.'],
       ['Every home inventory app I tried wanted me to type it all in, so A.R.C. starts with the camera.', 0, 0, 'scan'],
       ['It shows you what you own, what it would cost to replace and whether your policy covers it.', 1, 1, 'cover'],
       ['I ran product, design, brand and engineering myself, with AI writing the code.', 0, 2, 'made'],
@@ -389,9 +389,9 @@ window.ZCD = {
       scan: { s: ['Scan', [['AI names what’s in the room from a photo or a video, so there’s very little to type.'], ['You check the list and fix anything it got wrong.', 1]]], f: ['It also notes', 'The material, the style and the condition'] },
       value: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'A.R.C. uses what it would cost to buy everything again today, the price you’d pay after a loss' },
       cover: { s: ['Coverage', [['If your policy falls short, you see by how much in dollars.'], ['A PDF report is ready to send to your insurance agent.', 1]]], f: ['This sample home', '$11,630 short'] },
-      time: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'A 16-room house takes about two hours. By hand it would take an estimated 16 to 24 working days.' },
+      time: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'A 16-room house takes about two hours. By hand, you could lose every weekend for two to three months.' },
       made: { s: ['The build', [['The idea depended on AI recognizing things in an ordinary phone photo, so I spent the first two weeks testing that.']]], f: ['Weeks three to ten', 'Design, code, brand and launch'] } },
-    spec: { to: 'made', card: 'Claude Sonnet 5.5, Perceptron Mk1, React, Supabase', foot: ['After each scan', 'You check the list and correct it'],
+    spec: { to: 'made', card: 'Claude Sonnet 5.5, Perceptron Mk1, React, Supabase', foot: ['After each scan', 'You check the list and correct it if needed'],
       path: [['The phone', 'A photo, or a sweep of the room'], ['A vision model', 'Claude for photos, Mk1 for video'], ['The list', 'Name, material, condition, price'], ['The policy check', 'The total against the limit'], ['The report', 'For the insurance agent']],
       rows: [['Photo recognition', 'Claude Sonnet 5.5'], ['Video recognition', 'Perceptron Mk1'], ['iPhone app', 'React and TypeScript in Capacitor'], ['Server', 'Node and Express'], ['Database', 'Postgres on Supabase'], ['Item categories', '13, sorted the way claims are'], ['Reports', 'PDF and spreadsheet'], ['Hosting', 'Railway'], ['Built with', 'Claude Code']] } },
   dsc: {
@@ -444,7 +444,7 @@ window.ZCD = {
       frame: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Sections can be swapped or reordered as priorities change' },
       mail: { words: { a: [['A magazine in the inbox', 'Inspiration for the next color']], b: [['A drop sold in big type', 'Makes a new color feel like an event']], c: [['Loud on purpose', 'Makes the deal clear in seconds']] }, s: ['The emails', [['The design system is flexible enough to teach and inspire as well as sell, which keeps Sally in touch with customers who aren’t ready to buy yet.']]], f: ['All three', 'The same blocks keep them recognizable as Sally'] },
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Type and color are set once, so the brand can evolve without redesigning every layout' },
-      ai: { s: ['One request', [['The system builds the everyday work with very little help, which gives the team more time to develop new concepts.']]], f: ['Banners', 'One template carries a campaign to every size, with no resizing by hand'] } },
+      ai: { s: ['One request', [['The system builds the everyday work with very little help, which gives the team more time to develop new concepts.']]], f: ['From one design', 'Every size a campaign needs, with no resizing by hand'] } },
     spec: { to: 'ai', card: 'Design tokens, 35 blocks, a Figma plugin', foot: ['Used by', 'People and AI, on the same templates'],
       path: [['A request', 'Campaign, sale or new product'], ['Sally Marketing OS', 'Finds the photography and the products'], ['AI', 'Writes the copy'], ['The template', 'Flexible blocks, fixed type and color'], ['Figma', 'The plugin builds it for the team']],
       rows: [['Email', '14 blocks'], ['Homepage', '21 blocks, 11 concepts'], ['Banners', 'Five shapes, from square to 3:1'], ['Type', 'Satoshi, set as tokens'], ['Color', 'Tokens, checked for accessibility'], ['Templates', 'HTML, CSS and JavaScript'], ['Figma', 'A plugin that fills the templates'], ['Copy', 'Claude']] } },
