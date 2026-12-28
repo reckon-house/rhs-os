@@ -297,7 +297,11 @@ window.ZCD = {
       tiles: { s: ['Three tile shapes', [['Strict rules for combining them keep every page looking designed.']]], f: ['The shapes', 'Wide, tall and square'] },
       shop: { cut: ['s'], f: 'Three homepages, built from the same tiles' },
       phone: { s: ['On the phone', [['The same tiles are stacked for a smaller screen.']]], f: ['At the top', 'Still one large picture'] },
-      prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Every product on white, from one eye level' } } },
+      prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Every product on white, from one eye level' } },
+    spec: { to: 'prod', card: 'Three tile shapes, one photo library, Nordstrom CMS', foot: ['To lay out a page', 'An afternoon, for any merchandiser'],
+      path: [['The photo library', 'Every tile draws from it'], ['The tiles', 'Each shape has its own job'], ['The rules', 'How the shapes go together'], ['The customer', 'Decides which stories come up'], ['The page', 'Put together by merchandising']],
+      rows: [['Each photo', 'Works as a story or a listing'], ['Square', 'Products'], ['Wide', 'Photography'], ['Tall', 'Either one'], ['Homepages', 'Young, designer and men’s'], ['Published in', 'Nordstrom CMS'], ['Email', 'Campaigns'], ['Website', 'Category pages']] } },
+
   'nordstrom-framework': {
     front: { os: ['I designed the framework that sorted Nordstrom’s stories into three sections.', 'Content engagement rose 22% over two years.'], pile: 'The homepage had no sections.', names: 'Each section got a name and an icon.', use: 'The sections run on the site and in email.', plan: 'The teams used the names in meetings before launch.' },
     os: [
@@ -324,7 +328,11 @@ window.ZCD = {
     pages: {
       hub: { s: ['The templates', [['Merchandising swaps the product, and the price, description and picture update.']]], f: ['Stories', '“Lips That Pop” and “Get That Glow”'] },
       try: { cut: ['s'], f: 'Every shade you can try on is a lipstick Nordstrom sold' },
-      draw: { s: ['The drawer', [['It has the reviews, the price, the sizes and add to bag.']]], f: ['Measured', 'Adds to bag for each story'] } } },
+      draw: { s: ['The drawer', [['It has the reviews, the price, the sizes and add to bag.']]], f: ['Measured', 'Adds to bag for each story'] } },
+    spec: { to: 'draw', card: 'A try-on component, live product data, Nordstrom CMS', foot: ['After you pick a shade', 'Its reviews, price and add to bag come up'],
+      path: [['The catalog', 'Fills in every product'], ['The templates', 'Merchandising picks the products'], ['The try-on', 'A selfie and a strip of color'], ['The drawer', 'Slides in from the side'], ['The numbers', 'Taken inside each story']],
+      rows: [['Published in', 'Nordstrom CMS'], ['Photo', 'New, or from a Style Profile'], ['Component', 'Reusable for eyes, cheeks and nails'], ['Story behind it', 'Stays on screen'], ['Also tracked', 'Time on page and scroll depth'], ['Front end', 'HTML, CSS and JavaScript']] } },
+
   'big-bend': {
     front: { os: 'I took these photographs on a family trip through West Texas.', park: 'Most of these are from the national park.', canyon: 'This is the Rio Grande.', plants: 'These are prickly pear and yucca.', used: 'This one became an ad.' },
     os: [

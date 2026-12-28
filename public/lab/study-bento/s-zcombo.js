@@ -41,5 +41,5 @@
       Object.entries(p.pic || {}).forEach(([q, [n, at, x, y, k]]) => { c[q] = { c: at, html: () => `<div class="sb-sh"><img src="${KXU(n)}" alt="" style="position:absolute;max-width:none;width:${100 / k}%;height:auto;left:50%;top:50%;transform:translate(${-x * 100}%,${-y * 100}%)"></div>` }; });
       c.f1 = { c: [0, end, 3, 1], html: () => small(p.f) }; });
     B.order.splice(0, B.order.length, ...w.order); delete B.open.spec; if (on && d.spec) spec(B, d.spec, k); });
-  window.ZC = { set, big, small, mix, has: (k) => !!D[k] };
+  window.ZC = { set, big, small, mix, spec, tease, has: (k) => !!D[k] };
 })();
