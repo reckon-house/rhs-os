@@ -39,7 +39,7 @@ window.ZCD = {
       type: { s: ['The type', [['Oldman, a rough serif, gives the name its character, and Northwest, a heavy sans, keeps the labels easy to read.']]], f: ['Palette', 'Cream, tan, olive and dark olive'] },
       camp: { cut: ['s'], f: 'The marks sit right on the photographs, so the landscape becomes part of the brand' } } },
   'hill-country-oak': {
-    front: { os: 'The branding for Hill Country Oakworks sells the Texas oak behind its whiskey barrels.', ref: 'The oak tree keeps the focus on what the barrels are made from.', parts: 'An oak, flat color and heavy type are all the brand needs.', color: 'The colors come from the Texas landscape at last light.', fit: 'The brand reads as clearly on a phone as it does from the highway.', type: 'Setting the name this large lets it carry a billboard, a poster or a shirt.' },
+    front: { os: 'The branding for Hill Country Oakworks sells the Texas oak behind its whiskey barrels.', ref: 'The brand has the optimism of an old travel poster, with an oak where the landmark would be.', parts: 'An oak, flat color and heavy type are all the brand needs.', color: 'The colors come from the Texas landscape at last light.', fit: 'The brand reads as clearly on a phone as it does from the highway.', type: 'Setting the name this large lets it carry a billboard, a poster or a shirt.' },
     os: [
       ['Hill Country Oakworks makes whiskey barrels from Texas oak.'],
       ['It wanted Texas heritage without the Western cliché.'],
@@ -53,7 +53,7 @@ window.ZCD = {
       parts: { cut: ['s'], f: 'The billboard, the poster and the phone are all built from these three' },
       color: { cut: ['s'], f: 'Sunburned colors and a cool teal say Texas without the red, white and blue' },
       fit: { cut: ['s'], f: 'The same three parts still work at the size of a lock screen' },
-      type: { s: ['The type', [['The heavy letters borrow from old highway signs, which had to be read fast.']]], f: ['On the shirt', 'The name and one line of type'] } } },
+      type: { s: ['The type', [['The heavy letters bring back the old highway signs you could read from a moving car.']]], f: ['On the shirt', 'The name and one line of type'] } } },
   'j-christianson': {
     front: { os: 'J. Christianson needed a name and an identity that could stretch from fashion to home goods.', mark: 'The logo can change color for each product and still be recognized.', tree: 'The tree was drawn to go on every product, from clothing to candles.', land: 'The circles can hold a color or a landscape, which gives the brand more than one look.', fit: 'The logo is simple enough to read from across the street.' },
     os: [
@@ -129,20 +129,20 @@ window.ZCD = {
       type: { s: ['The type', [['The mood of the story decides the type and the pose.']]], f: ['“Minimalism”', 'The model stood still on gray paper'] },
       wear: { cut: ['s'], f: 'Ways to Wear turns a story into an outfit customers can shop' } } },
   'robert-rodriguez': {
-    front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four portraits in two looks were enough to fill every layout.', layer: 'Layering the portraits was the concept, and the whole shoot was planned around it.', color: 'The gradients take the place of a studio’s airbrushed backdrop and keep its warmth.', type: 'The lettering turns the designer’s name into a piece of art.', run: 'The campaign ran online, on social and in print at Neiman Marcus stores.' },
+    front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four portraits in two looks were enough to fill every layout.', layer: 'Layering the portraits was the concept, and the whole shoot was planned around it.', color: 'The gradients recall the airbrushed backdrops everyone posed in front of at the mall.', type: 'The lettering turns the designer’s name into a piece of art.', run: 'The campaign ran online, on social and in print at Neiman Marcus stores.' },
     os: [
       ['Neiman Marcus wanted a full campaign for Robert Rodriguez, with only an afternoon to shoot it.'],
       ['My idea came from the mall portrait studios of the ’80s.', 0, 1, 'color'],
-      ['It’s a little tongue-in-cheek, and the clothes still look like high fashion.', 1],
+      ['The nostalgia is a little tongue-in-cheek, and the clothes still look like high fashion.', 1],
       ['Every layout was settled before anyone got to the studio.', 0, 0, 'shoot'],
       ['The same few pictures carried the whole campaign.', 0, 2, 'run']],
     note: ['Neiman Marcus', 'Concept, art direction and design'],
     pages: {
       shoot: { s: ['The shoot', [['Each portrait was shot for a layout we’d already designed.']]], f: ['On set', 'One model and two backdrops'] },
       layer: { cut: ['s', 'b', 'c'], f: 'The wide shot shows the outfit, and the close-up brings in the attitude' },
-      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan let the campaign have some fun with the era' },
+      color: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Soft focus, big hair and a fan give the collection some nostalgia without turning it into a costume' },
       type: { cut: ['s'], f: 'Archer, set very thin, keeps the mood of the pictures soft' },
-      run: { s: ['In stores', [['The posters put the layered portraits in front of customers as they shopped.']]], f: ['Online', 'The email used the same portraits'] } } },
+      run: { s: ['In stores', [['Framed on a wall, the poster brings back the portraits families took home from the mall.']]], f: ['Online', 'The email used the same portraits'] } } },
   'loved-by-nordstrom': {
     front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'The design gives each label Nordstrom’s support without covering up its own look.', tier: '“Liked” and “Loved” let Nordstrom say how strongly it felt about a label.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
     os: [
