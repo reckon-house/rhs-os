@@ -356,12 +356,12 @@ window.ZCD = {
     note: ['Personal project', 'Lettering and pattern'],
     pages: {
       set: { s: ['The patterns', [['Tight patterns read as dark and open ones as light, which gives the prints their shading.']]], f: ['Some patterns', 'Reversed, white on black'] },
-      wood: { f: '“The fancy” reads as gray from a distance and as drawing up close' },
+      wood: { f: '“The fancy” is built from the same set of patterns as the other two prints' },
       bench: { f: '“Highball stepper” holds together even from across a room' },
-      fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: '“The fancy” uses pattern to separate letters that overlap' },
+      fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'In “The fancy,” the lettering and the patterns are the artwork' },
       step: { s: ['“Highball stepper”', [['The letters are packed tight, and a change of pattern keeps each one readable.']]], f: ['Ink', 'Runs edge to edge'] },
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'The calligraphy in “Jack white” is thin enough to pass for drawing' },
-      scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['The same dots print as gray in one and fill a whole letter in another.']]], f: ['The most open grid', '“Jack white”'] } } },
+      scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['The same dots run small across the background and large inside the letters.']]], f: ['The most open grid', '“Jack white”'] } } },
   'branding-graphics': {
     front: { os: 'Each of these was made to fit its client, so no two share a look.', sleeve: 'The covers go from folk to pop to ambient to a DJ, and each one had to look like its music.', poster: 'Putting two photographs together makes a landscape that doesn’t exist.', window: 'A 4 by 6 photograph, mocked up at window size, still holds up.', logo: 'The logos were drawn for clients as different as a DJ and a fashion collective.' },
     os: [
