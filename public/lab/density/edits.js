@@ -1052,7 +1052,7 @@ window.DENSITY_EDITS = {
  "floor-and-decor": {
   "index": {
    "note": "Flow opens the room: the Designer of the Quarter award for three bathrooms and the materials every project shared (dolomite was used but is not featured, his word 8 Oct 2026, so it is named nowhere), then two chapters that are also the section titles (the three rooms, the one moodboard), each opening to its specifics; the hard-surfaces line is the first section's deck and the closing says where the feature ran.",
-   "stand": "Floor & Decor named the studio Designer of the Quarter for three bathrooms. | Every project pulled from the same marble, white oak and classic tile.",
+   "stand": "Floor & Decor named me Designer of the Quarter for three bathrooms. | Every project pulled from the same marble, white oak and classic tile.",
    "abs": [],
    "did": [
     "Interior design",
@@ -1087,7 +1087,7 @@ window.DENSITY_EDITS = {
    "labels": {
     "The three rooms are urban southwest": "The projects",
     "Every material in the three bathrooms": "The materials",
-    "Floor & Decor featured the studio": "The feature"
+    "Floor & Decor featured the work": "The feature"
    },
    "decks": {
     "The three rooms are urban southwest": "The focus was hard surfaces, the tile and stone the rest of each room was built around.",
