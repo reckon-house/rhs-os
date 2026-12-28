@@ -92,7 +92,7 @@
   };
 
   /* ══ Sally Marketing OS ══ */
-  const SCREENS = [['os', '', 'Home'], ['intel', 'intel-market', 'Intelligence'], ['plan', '/lab/sos-reel/img/brief-3.webp', 'Briefs'], ['studio', 'campaign-homepage', 'Campaign Studio'], ['hub', 'assets-wall', 'Asset Hub'], ['chat', 'chat-thread', 'Chat'], ['apps', 'apps-grid', 'Apps'], ['team', '/lab/sos-reel/img/hol-1.webp', 'New campaigns'], ['agent', 'campaign-spectrum', 'The agent']];
+  const SCREENS = [['os', '', 'Home'], ['intel', 'intel-market', 'Intelligence'], ['plan', '/lab/sos-reel/img/brief-3.webp', 'Briefs'], ['studio', 'campaign-holiday', 'Campaign Studio'], ['hub', 'assets-wall', 'Asset Hub'], ['chat', 'chat-thread', 'Chat'], ['apps', 'apps-grid', 'Apps'], ['team', 'campaign-homepage', 'New campaigns'], ['agent', 'campaign-spectrum', 'The agent']];
   /* the strategy line has no app of its own: it is the agent's job, so it lights and opens the agent */
   const HOST = { plan: 'agent', why: 'os' };
   const NAMES = { os: 'Sally Marketing OS', intel: 'Intelligence', studio: 'Campaign Studio', agent: 'The agent', chat: 'Chat', apps: 'Apps', hub: 'Asset Hub', team: 'The team' };
@@ -318,7 +318,7 @@
       next: Object.assign({ c: [9, 3, 3, 1] }, nx('chat')) } },
     studio: { main: 'dm', cells: {
       say: { c: [0, 6, 2, 1], cls: 'sb-k', html: () => `<h4>Step by step</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(3)}${track()}`, run: runBrief },
-      dm: { c: [0, 12, 0, 2], cls: 'sb-inset', html: () => '<h4>Campaign Studio</h4>' + demo('campaign.html?framed=1&fill=1&speed=1.6', 'campaign-homepage') },
+      dm: { c: [0, 12, 0, 2], cls: 'sb-inset', html: () => '<h4>Campaign Studio</h4>' + demo('campaign-holiday.html?framed=1&fill=1&speed=1.6', 'campaign-holiday') },
       f1: { c: [6, 3, 2, 1], html: () => note('Into Figma', 'The brief became 90 layouts in Figma,', 'based on the design team’s own examples.') },
       f2: { c: [9, 3, 2, 1], html: () => note('Every channel', 'The email in your inbox, the homepage and the sign in the store', 'all start here.') },
       f3: { c: [0, 8, 3, 1], html: () => '<div class="sb-ld sb-run" style="top:15px" data-max="15" data-foot="14">The team had the final say on every piece, <em>and each round was saved as its own version.</em></div>' },
