@@ -47,7 +47,7 @@ window.ZCD = {
       ['The branding is designed to work on billboards, posters, phones and shirts.', 0, 2, 'fit']],
     note: ['Whiskey barrels', 'Creative direction and design'],
     pages: {
-      ref: { s: ['The poster', [['The poster shows the land first, because that’s where the oak for the barrels grows.']]], f: ['Texture', 'Worn, so it feels like it’s been around a while'] },
+      ref: { s: ['The poster', [['The poster leads with the land where the oak for the barrels grows.']]], f: ['Texture', 'Worn, so it feels like it’s been around a while'] },
       bill: { s: ['By the road', [['Half name and half oak, the billboard gives a driver just two things to take in.']]], f: 'The warm colors stand out against a winter landscape' },
       parts: { cut: ['s'], f: 'The billboard, the poster and the phone are all built from these three' },
       color: { cut: ['s'], f: 'Sunburned colors and a cool teal say Texas without the red, white and blue' },
@@ -176,7 +176,7 @@ window.ZCD = {
     os: [
       ['This was one of Jeffrey New York’s first spring launches, and the budget was small.'],
       ['The goal was to elevate the brand with what we had.', 1],
-      ['Leaves became the backdrop, because they say spring at a glance.', 0, 0, 'leaf'],
+      ['A backdrop of leaves says spring at a glance.', 0, 0, 'leaf'],
       ['JW Anderson, Valentino and Simone Rocha each had their own story within it.', 0, 1, 'swap'],
       ['It ran all spring in email, on the homepage and on social.', 1, 2, 'size']],
     note: ['Jeffrey New York', 'Art direction and design'],
@@ -193,7 +193,7 @@ window.ZCD = {
       ['I also designed the kitchen and the living room in this house.', 1, 2, 'house']],
     note: ['Texas Hill Country', 'Interior design'],
     pages: {
-      lived: { s: ['Lived in', [['We didn’t tidy up for the photographs, because this is how the room is meant to look.']]], f: ['The valet stand', 'From an antique shop'] },
+      lived: { s: ['Lived in', [['We didn’t tidy up for the photographs. This is how the room is meant to look.']]], f: ['The valet stand', 'From an antique shop'] },
       marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Warm marble on the counters, cool in the shower' },
       morning: { f: 'Facing the vanity east means getting ready in daylight' },
       hers: { s: ['Her vanity', [['The globe sconces throw a soft light on the shiplap as well as the mirror.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
@@ -373,7 +373,7 @@ window.ZCD = {
     pages: {
       sleeve: { cut: ['s'], f: 'Each one had to read at vinyl size and survive as a thumbnail' },
       poster: { cut: ['s'], f: 'Layering photographs and patterns gives the prints their texture' },
-      window: { s: ['The window', [['Lights shot out of focus become color and shape, which is why the picture can go this big.']]], f: ['“Bokeh’s Fall”', 'Orange and pink on black'] },
+      window: { s: ['The window', [['Lights shot out of focus become color and shape, simple enough to fill a whole window.']]], f: ['“Bokeh’s Fall”', 'Orange and pink on black'] },
       logo: { cut: ['s'], f: 'Botanicals for Spear Collective, halftone dots for DJ MIA, a bird for Hey SD and a planet for Okina' } } },
   arc: {
     label: { scan: 'Scan', value: 'Value', cover: 'Coverage', time: 'Time', made: 'The build' },
@@ -387,7 +387,7 @@ window.ZCD = {
     note: ['iPhone app', 'On the <a href="https://apps.apple.com/us/app/a-r-c-home-inventory-ai/id6762497959" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">App Store</a>'],
     pages: {
       scan: { s: ['Scan', [['AI names what’s in the room from a photo or a video, so there’s very little to type.'], ['You check the list and fix anything it got wrong.', 1]]], f: ['It also notes', 'The material, the style and the condition'] },
-      value: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'A.R.C. uses what it would cost to buy everything again today, because that’s what you’d pay after a loss' },
+      value: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'A.R.C. uses what it would cost to buy everything again today, the price you’d pay after a loss' },
       cover: { s: ['Coverage', [['If your policy falls short, you see by how much in dollars.'], ['A PDF report is ready to send to your insurance agent.', 1]]], f: ['This sample home', '$11,630 short'] },
       time: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'A 16-room house takes about two hours. By hand it would take an estimated 16 to 24 working days.' },
       made: { s: ['The build', [['The idea depended on AI recognizing things in an ordinary phone photo, so I spent the first two weeks testing that.']]], f: ['Weeks three to ten', 'Design, code, brand and launch'] } },
@@ -414,7 +414,7 @@ window.ZCD = {
       path: [['The athlete’s AI', 'Claude or ChatGPT'], ['The gym’s MCP server', 'Can read the schedule and send a request'], ['The booking rules', 'Trainer hours, double-bookings, floor space'], ['The owner', 'Approves the request'], ['The calendar', 'The session is booked']],
       rows: [['MCP server', '11 tools for athletes'], ['Scheduling agent', 'Claude, with 61 tools for the owner'], ['Sign-in for AI', 'OAuth 2.0'], ['Booking', 'One set of rules checks every session'], ['App', 'Next.js, React and TypeScript'], ['Database', 'Postgres, 38 tables'], ['Hosting', 'Vercel'], ['Built with', 'Claude Code']] } },
   sizzle: {
-    front: { os: 'Faux Reel gives a team a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing, because that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from your photos, so the reel matches your brand.', code: 'Anyone can add it to a site by pasting in a few lines.' },
+    front: { os: 'Faux Reel gives a team a sizzle reel without shooting a video.', beat: 'Most of the work went into the timing: that’s what makes stills feel like video.', cuts: 'The cuts give each reel its own pace and personality.', photos: 'It takes its colors from your photos, so the reel matches your brand.', code: 'Anyone can add it to a site by pasting in a few lines.' },
     os: [
       ['Motion gets attention, but a sizzle reel usually takes a shoot, an editor and a video to host.'],
       ['Most teams already have good photos, and Faux Reel turns those into a reel.', 0, 0, 'beat'],
