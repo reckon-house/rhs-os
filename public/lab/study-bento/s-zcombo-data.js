@@ -189,13 +189,13 @@ window.ZCD = {
     front: { os: 'This primary bath is designed to be used, with a vanity for each of the people who share it.', lived: 'Rough clay and aged brass keep a new bath from feeling like a hotel.', marble: 'Mixing the sizes and shapes of the marble gives the shower a character all its own.', hers: 'At her vanity, the morning sun brings out every texture, from the marble to the shiplap.', house: 'The bath and the kitchen are designed to feel like one house.' },
     os: [
       ['I wanted this room to look lived in from the first day.'],
-      ['The marbles are close to each other without matching, the way they might be in an older house.', 0, 0, 'marble'],
+      ['The counters, the shower and the floor are all the same marble, cut differently to set each one apart.', 0, 0, 'marble'],
       ['Antiques and vintage rugs bring in a mix of textures and styles.', 0, 1, 'lived'],
       ['I also designed the kitchen and the living room in this house.', 1, 2, 'house']],
     note: ['Texas Hill Country', 'Interior design'],
     pages: {
       lived: { s: ['Lived in', [['We didn’t tidy up for the photographs. This is how the room is meant to look.']]], f: ['The valet stand', 'From an antique shop'] },
-      marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Warm marble on the counters, cool in the shower' },
+      marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Slabs on the counters, strips and hexagons in the shower' },
       morning: { f: 'Facing the vanity east means getting ready in daylight' },
       hers: { s: ['Her vanity', [['The globe sconces throw a soft light on the shiplap as well as the mirror.']]], f: ['Faucets', 'A vintage shape on modern plumbing'] },
       his: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'His vanity has an antique mirror, one of the older pieces in a new room' },

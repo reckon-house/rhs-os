@@ -3,18 +3,18 @@
 /* The bath. The point: it was new, and it looked lived in the day it was finished. The marble is the second story. */
 KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
   name: 'Hill Country bath', sub: 'Interior design, fixtures, furniture and art', black: '#24231F', dot: '#C9B79C', front: 'c', wipe: ['right', 'up'],
-  names: { lived: 'Lived in', marble: 'Three marbles', morning: 'Morning light', hers: 'Her vanity', his: 'His vanity', house: 'Two rooms over' }, host: { morning: 'hers' },
+  names: { lived: 'Lived in', marble: 'One marble', morning: 'Morning light', hers: 'Her vanity', his: 'His vanity', house: 'Two rooms over' }, host: { morning: 'hers' },
   open: { word: 'Bath', pic: ph('his', .5, .5, 1, { flat: 1 }), bg: '#DAD3C8', wc: '#F1EADD', ink: 'w' },
   story: [
-    ['os', 'Hill Country bath', 'This Hill Country bath had to look lived in from the first day.', 'I designed it with antiques, three marbles and what the owners already had.', ''],
+    ['os', 'Hill Country bath', 'This Hill Country bath had to look lived in from the first day.', 'I designed it with antiques, vintage rugs and one marble cut several ways.', ''],
     ['lived', 'Lived in', 'The valet stand came from an antique shop.', 'The denim jacket belongs to the owners.', ['his', .1, .45]],
-    ['marble', 'Three marbles', 'The room uses three marbles,', 'related and deliberately not matched.', ['niche', .5, .5]],
+    ['marble', 'One marble', 'The room uses one marble,', 'cut in different shapes and sizes.', ['niche', .5, .5]],
     ['hers', 'Her vanity', 'Her vanity faces the east windows', 'and gets the morning sun.', ['main', .3, .4]],
     ['his', 'His vanity', 'His vanity gets the antique mirror,', 'hung between two globe sconces.', ['his', .5, .4]],
     ['house', 'Two rooms over', 'The kitchen is two rooms away.', 'I took its green a few shades lighter in here.', ['tub', .5, .5]],
   ],
   get tell() { return this.story.filter((x) => x[0] !== 'his'); },
-    copy: [['', 'Four hundred square feet of stone, wood and metal', 'can easily end up looking like a showroom.'], ['marble', 'I chose three marbles for the counters, the shower and the floor,', 'far enough apart in tone to keep the room from going flat.'], ['lived', 'The rest is antiques, vintage rugs', 'and things the owners already had.'], ['house', 'The kitchen I designed is two rooms away,', 'in a darker version of this palette.']],
+    copy: [['', 'Four hundred square feet of stone, wood and metal', 'can easily end up looking like a showroom.'], ['marble', 'The counters, the shower and the floor are all one marble,', 'cut in different shapes and sizes to keep the room from going flat.'], ['lived', 'The rest is antiques, vintage rugs', 'and things the owners already had.'], ['house', 'The kitchen I designed is two rooms away,', 'in a darker version of this palette.']],
     notes: [['The olive tree leans toward the window,', 'and nobody has corrected it.'], ['The shower bench is cut from the same slab as the walls', 'and matched at the corner.']],
   scenes: { lived: ph('his', .3, .5, 1, { ink: 'w', sh: .5 }), marble: cam('niche', [[.5, .2, 1, 1700], [.5, .8, 1]], { ink: 'k' }), hers: cam('main', [[.32, .5, 1, 1900], [.75, .5, 1]], { ink: 'none' }), house: cam('her', [[.5, .3, 1, 1900], [.5, .85, 1.1]], { ink: 'w', sh: .5 }) },
   face: {
