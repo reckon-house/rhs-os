@@ -56,7 +56,7 @@ window.ENTRY_LINES = {
      ("The sitting room's palette is four materials: stone, velvet, brass
      and warm oak") */
   /* what it answered: Kitchen: "Four materials, picked before the first cabinet was drawn, cover every cabinet face, countertop, and piece of hardware in the Hill Country kitchen" */
-  "fig/four-materials": "The Hill Country kitchen was settled in four materials before the first cabinet was drawn: sage green, white oak, marble and brass. The Fairview sitting room did it with four of its own.",
+  "fig/four-materials": "Four materials led the design of the Hill Country kitchen: sage green, white oak, marble and brass. The Fairview sitting room did it with four of its own.",
 
   /* About: "I spent eight years at Nordstrom, where I worked with engineering
      to roll out a new CMS ... At Nordstrom the new CMS saved $3M over four years." */

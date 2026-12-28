@@ -454,7 +454,7 @@ window.ZCD = {
     front: { os: ['This kitchen is elegant without being precious.', 'A family can cook, spill and gather here.'], green: 'Running one color across the cabinets and the pantry keeps the room calm.', marble: 'One wall of marble gives the room a focal point without adding decoration.', oak: 'The island is built like a worktable, and it’s meant to be used like one.', brass: 'Unlacquered brass darkens where it’s touched, so the kitchen looks more lived in every year.', mix: 'Vintage pieces make a new kitchen look like it came together over time.' },
     os: [
       ['Four materials let old and new pieces share the room: sage paint, white oak, Calacatta marble and unlacquered brass.', 0, 0, 'green'],
-      ['I picked them before I drew the first cabinet.', 1],
+      ['They led the design, from the cabinets down to the smallest latch.', 1],
       ['The oak is finished in oil and meant to show wear.', 0, 1, 'oak'],
       ['There’s room to walk all the way around the island.', 1, 2, 'room'],
       ['I took it from the first layout through the construction drawings and installation.'],
