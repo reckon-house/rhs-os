@@ -438,7 +438,7 @@ export const sallyDesignSystemCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Each new email fills a template from a brief, and the templates stay locked, so the kit holds its shape at the volume Sally sends every month.",
+        "Each new email fills a template from a brief, and the type and color stay the same, so the kit holds its shape at the volume Sally sends every month.",
     },
     {
       id: "ai-requests-demo",

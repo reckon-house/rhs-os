@@ -21,8 +21,8 @@ window.ZCD = {
       team: { cut: ['say'], put: { who: [0, 12, 2, 1] }, f: 'What the agent does now, and what the team does' },
       agent: { in: 'say', at: [0, 12, 2, 1], s: ['Where it works', [['The agent works in the platform, Figma and InDesign, and follows the same brand standards as the team.'], ['The team’s feedback goes in every week.', 1]]], f: ['New models', 'Added as they’re released'] } },
     spec: { to: 'agent', card: 'Claude, Gemini, Perplexity, pgvector, MCP', foot: ['Models', 'Each job goes to the one that does it best'],
-      path: [['A request', 'From the platform or from Claude'], ['The agent', 'More than 80 tools'], ['One search index', 'Documents, photos and video'], ['A second model', 'Checks copy, figures and images'], ['The team', 'Approves the work']],
-      rows: [['Strategy and copy', 'Claude'], ['Search', 'Gemini embeddings in pgvector'], ['Live research', 'Perplexity'], ['Product images', 'GPT Image'], ['Video', 'Perceptron Mk1'], ['Agent access', 'MCP server with OAuth'], ['Platform', 'Python and plain JavaScript'], ['Asset Hub', 'Next.js and Supabase'], ['Hosting', 'Railway and Vercel']] } },
+      path: [['A request', 'From the platform or from Claude'], ['The agent', 'More than 80 tools'], ['The harness', 'Memory and limits around the model'], ['A second model', 'Checks copy, figures and images'], ['The team', 'Approves the work']],
+      rows: [['Strategy and copy', 'Claude'], ['Search', 'Gemini, pgvector'], ['Live research', 'Perplexity'], ['Product images', 'GPT Image'], ['Video', 'Perceptron Mk1'], ['Agent access', 'MCP server with OAuth'], ['Platform', 'Python and plain JavaScript'], ['Asset Hub', 'Next.js and Supabase'], ['Hosting', 'Railway and Vercel'], ['Runs on', 'Claude Agent SDK'], ['Memory', 'Team corrections'], ['Long jobs', 'Up to an hour']] } },
   'capitan-boot-co': {
     front: { os: 'I designed the brand and the campaign for Capitan Boot Co.', stamp: 'The buffalo is Capitan’s main mark.', skull: 'The bull skull works at any size.', type: 'The name looks cut by hand.', camp: 'The campaign is set in West Texas.' },
     os: [
@@ -439,7 +439,7 @@ window.ZCD = {
       ['The strategy leads with what the stores know about hair color, which competitors can’t easily copy.', 1, undefined, 'ideas'],
       ['One design system covers the type, the color and every layout.', 0, 0, 'kit'],
       ['The look can still change every week.', 0, 1, 'frame'],
-      ['AI fills in the photography, the copy and the products, and the design stays locked.', 1]],
+      ['AI fills in the photography, the copy and the products, and the type and color stay the same.', 1]],
     note: ['Sally Beauty', 'Creative strategy and design system'],
     pages: {
       ideas: { s: ['Education and expertise', [['A licensed colorist will help you pick a shade for free.']]], f: ['In the store', 'More than 8,000 shades'] },
@@ -448,7 +448,7 @@ window.ZCD = {
       kit: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'We changed the typeface partway through without redoing a layout' },
       ai: { s: ['One request', [['The request comes from the Sally Marketing OS.'], ['A plugin places the photography and writes in the copy.', 1]]], f: ['Banners', 'A hundred at a time from one template'] } },
     spec: { to: 'ai', card: 'Design tokens, 35 blocks, a Figma plugin', foot: ['Used by', 'People and AI, on the same templates'],
-      path: [['A request', 'Campaign, sale or new product'], ['Sally Marketing OS', 'Finds the photography and the products'], ['AI', 'Writes the copy'], ['A locked template', 'Email, homepage or banner'], ['Figma', 'The plugin builds it for the team']],
+      path: [['A request', 'Campaign, sale or new product'], ['Sally Marketing OS', 'Finds the photography and the products'], ['AI', 'Writes the copy'], ['The template', 'Flexible blocks, fixed type and color'], ['Figma', 'The plugin builds it for the team']],
       rows: [['Email', '14 blocks'], ['Homepage', '21 blocks, 11 concepts'], ['Banners', 'Five shapes, from square to 3:1'], ['Type', 'Satoshi, set as tokens'], ['Color', 'Tokens, checked for accessibility'], ['Templates', 'HTML, CSS and JavaScript'], ['Figma', 'A plugin that fills the templates'], ['Copy', 'Claude']] } },
   'hill-country-kitchen': {
     label: { green: 'Sage' },
