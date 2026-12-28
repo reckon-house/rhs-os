@@ -178,12 +178,12 @@
     /* what past campaigns did, the ones that stand out, the plan they make, the team's picks */
     plan: { html: () => `<h4>Go-to-market</h4><div class="sb-gm" data-s="${still() ? 3 : 0}">${[34, 52, 30, 88, 46, 38, 74, 42, 28, 96, 50, 36].map((h, i) => { const k = [9, 3, 6].indexOf(i); return `<i style="--x:${i};--h:${h}%"${k < 0 ? '' : ` class="up" data-k="${k}"`}>${k < 0 ? '' : `<span>${['Fall blonde', 'Bond repair', 'Gel nails'][k]}</span><b>${tick}</b>`}</i>`; }).join('')}</div><div class="sb-ft">${GTM[still() ? 3 : 0]}</div>`,
       run(e) { const g = e.querySelector('.sb-gm'), f = e.querySelector('.sb-ft'), to = (n) => { g.dataset.s = n; f.innerHTML = GTM[n]; }; return script(async (wait) => { for (;;) { to(0); await wait(1500); to(1); await wait(1250); to(2); await wait(1500); to(3); await wait(4200); } }); } },
-    studio: { html: () => `<h4>One brief</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(4)}${track()}`, run: (e) => runBrief(e, 1150) },
+    studio: { html: () => `<h4>Step by step</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(4)}${track()}`, run: (e) => runBrief(e, 1150) },
     hub: { html: () => `<h4>Search</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(3, .72)}`, run: (e) => runFind(e, 2600) },
     chat: { html: () => '<h4>One thread</h4><div class="sb-cv"><p>What should we lead with?</p><p class="ag">Fall blonde, up 1,704%</p><p class="me">Write the brief and email</p></div>',
       size(e, w, h) { const c = e.querySelector('.sb-cv'); let z = 15 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); c.style.fontSize = z + 'px'; while (z > 10.5 && (c.offsetHeight > h - 62 || c.firstElementChild.offsetHeight > z * 2.9)) { z -= .25; c.style.fontSize = z + 'px'; } },
       run(e) { const m = [...e.querySelectorAll('.sb-cv p')]; return { on() { if (still()) return; m.forEach((x, i) => { x.getAnimations().forEach((a) => a.cancel()); x.style.visibility = 'visible'; /* Chrome can leave a line it has animated hidden after the card shows again */ x.animate([{ opacity: 0, transform: 'translateY(16px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 480 + i * 950, easing: OUT, fill: 'backwards' }); }); }, off() { m.forEach((x) => { x.style.visibility = ''; }); } }; } },
-    apps: { html: () => REST.apps.html().replace('<h4>Apps', '<h4>One of the apps'), size: REST.apps.size, run: (e) => REST.apps.run(e, 1150) },
+    apps: { html: () => REST.apps.html().replace('<h4>Apps', '<h4>Another app'), size: REST.apps.size, run: (e) => REST.apps.run(e, 1150) },
     team: { html: () => `<h4>The team’s time</h4>${jobs()}<div class="sb-ft"><span class="sb-ag-t">Now</span></div>`, run: (e) => runJobs(e, 420) },
     /* the output before the OS and now, in the agent's own dots */
     agent: { html: () => '<h4>Output</h4><div class="sb-ag-g"></div><div class="sb-ft"><span class="sb-ag-t">Now</span></div>', size(e, w, h) { e._n = e._n || 'five'; REST.agent.size(e, w, h); },
@@ -317,7 +317,7 @@
       f2: { c: [5, 4, 3, 1], html: () => run('Each finding comes with an idea', 'for what Sally should do about it.') },
       next: Object.assign({ c: [9, 3, 3, 1] }, nx('chat')) } },
     studio: { main: 'dm', cells: {
-      say: { c: [0, 6, 2, 1], cls: 'sb-k', html: () => `<h4>One brief</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(3)}${track()}`, run: runBrief },
+      say: { c: [0, 6, 2, 1], cls: 'sb-k', html: () => `<h4>Step by step</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(3)}${track()}`, run: runBrief },
       dm: { c: [0, 12, 0, 2], cls: 'sb-inset', html: () => '<h4>Campaign Studio</h4>' + demo('campaign.html?framed=1&fill=1&speed=1.6', 'campaign-homepage') },
       f1: { c: [6, 3, 2, 1], html: () => note('Into Figma', 'The brief became 90 layouts in Figma,', 'based on the design team’s own examples.') },
       f2: { c: [9, 3, 2, 1], html: () => note('Every channel', 'The email in your inbox, the homepage and the sign in the store', 'all start here.') },
