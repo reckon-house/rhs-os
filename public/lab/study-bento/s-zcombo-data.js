@@ -451,7 +451,7 @@ window.ZCD = {
       rows: [['Email', '14 blocks'], ['Homepage', '21 blocks, 11 concepts'], ['Banners', 'Five shapes, from square to 3:1'], ['Type', 'Satoshi, set as tokens'], ['Color', 'Tokens, checked for accessibility'], ['Templates', 'HTML, CSS and JavaScript'], ['Figma', 'A plugin that fills the templates'], ['Copy', 'Claude']] } },
   'hill-country-kitchen': {
     label: { green: 'Sage' },
-    front: { os: ['This kitchen is elegant without being precious.', 'A family can cook, spill and gather here.'], green: 'Running one color across the cabinets and the pantry keeps the room calm.', marble: 'One wall of marble gives the room a focal point without adding decoration.', oak: 'The island is built like a worktable, and it’s meant to be used like one.', brass: 'Unlacquered brass darkens where it’s touched, so the kitchen looks more lived in every year.', mix: 'Vintage pieces make a new kitchen look like it came together over time.' },
+    front: { os: ['This kitchen is elegant without being precious.', 'A family can cook, spill and gather here.'], green: 'Running one color across the cabinets and the pantry keeps the room calm.', marble: 'The veining in the marble is all the decoration that wall needs.', oak: 'The island is built like a worktable, and it’s meant to be used like one.', brass: 'Unlacquered brass darkens where it’s touched, so the kitchen looks more lived in every year.', mix: 'Vintage pieces make a new kitchen look like it came together over time.' },
     os: [
       ['Four materials let old and new pieces share the room: sage paint, white oak, Calacatta marble and unlacquered brass.', 0, 0, 'green'],
       ['They led the design, from the cabinets down to the smallest latch.', 1],
@@ -463,7 +463,7 @@ window.ZCD = {
     pages: {
       green: { s: ['Sage', [['A matte finish keeps the color soft and stops the room from looking too contemporary.']]], f: ['Pantry doors', 'Full height, with brass bolts'] },
       marble: { cut: ['s'], put: { c: [0, 6, 2, 1], b: [6, 6, 2, 1] }, f: 'The marble separates the green cabinets from the white walls' },
-      oak: { s: ['White oak', [['The island is the first thing you see from the entry.']]], f: ['Island top', 'One slab of marble, eight feet of counter'] },
+      oak: { s: ['White oak', [['In a room of deep green, the pale oak makes the island the focal point.']]], f: ['Island top', 'One slab of marble, eight feet of counter'] },
       brass: { pic: { s: ['hill-country-kitchen/clock', [7, 5, 2, 1], .72, .3, .55] }, f: 'The same brass shows up on the bolts, the range and the sconce, which connects the old pieces to the new' },
       mix: { s: ['Old and new', [['The periods are mixed on purpose, and the four materials hold them together.']]], f: ['Pendants', 'Schoolhouse'] },
       dining: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'The dark table and leather chairs make the dining end a place to stay after dinner' } } },
