@@ -359,7 +359,7 @@ window.ZCD = {
       wood: { f: '“The fancy” is built from the same set of patterns as the other two prints' },
       bench: { f: '“Highball stepper” holds together even from across a room' },
       fancy: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'In “The fancy,” the lettering and the patterns are the artwork' },
-      step: { s: ['“Highball stepper”', [['The letters are packed tight, and a change of pattern keeps each one readable.']]], f: ['Ink', 'Runs edge to edge'] },
+      step: { s: ['“Highball stepper”', [['The letters are packed tight, and a change of pattern keeps each one readable.']]], f: ['In one word', 'Serif, script and slab letters'] },
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'The calligraphy in “Jack white” is thin enough to pass for drawing' },
       scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['The same dots run small across the background and large inside the letters.']]], f: ['The most open grid', '“Jack white”'] } } },
   'branding-graphics': {
