@@ -451,7 +451,7 @@ window.ZCD = {
       rows: [['Email', '14 blocks'], ['Homepage', '21 blocks, 11 concepts'], ['Banners', 'Five shapes, from square to 3:1'], ['Type', 'Satoshi, set as tokens'], ['Color', 'Tokens, checked for accessibility'], ['Templates', 'HTML, CSS and JavaScript'], ['Figma', 'A plugin that fills the templates'], ['Copy', 'Claude']] } },
   'hill-country-kitchen': {
     label: { green: 'Sage' },
-    front: { os: ['This kitchen is elegant without being precious.', 'A family can cook, spill and gather here.'], green: 'Running one color across the cabinets and the pantry keeps the room calm.', marble: 'One wall of marble gives the room a focal point without adding decoration.', oak: 'The island is built like a worktable, and it’s meant to be used like one.', brass: 'Unlacquered brass will darken with use and show where the family has been.', mix: 'Vintage pieces make a new kitchen look like it came together over time.' },
+    front: { os: ['This kitchen is elegant without being precious.', 'A family can cook, spill and gather here.'], green: 'Running one color across the cabinets and the pantry keeps the room calm.', marble: 'One wall of marble gives the room a focal point without adding decoration.', oak: 'The island is built like a worktable, and it’s meant to be used like one.', brass: 'Unlacquered brass darkens where it’s touched, so the kitchen looks more lived in every year.', mix: 'Vintage pieces make a new kitchen look like it came together over time.' },
     os: [
       ['Four materials let old and new pieces share the room: sage paint, white oak, Calacatta marble and unlacquered brass.', 0, 0, 'green'],
       ['I picked them before I drew the first cabinet.', 1],
