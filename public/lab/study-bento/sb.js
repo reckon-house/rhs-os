@@ -471,7 +471,7 @@
     };
 
     const build = (id) => { const d = D.open[id], host = el('sb-b sb-ch'); host.dataset.b = id; root.insertBefore(host, top); const set = {};
-      Object.entries(d.cells).forEach(([n, x]) => { if (x.study) { if (!o.next) return; const pic = nextPic(o.next.k); x = Object.assign({}, x, { html: () => `<h4>Next case study</h4><div class="sb-nm">${o.next.k === 'branding-graphics' ? 'Covers, posters and logos' : o.next.t}</div>${pic ? `<div class="sb-pic"><img src="${pic}" alt=""></div>` : ''}<div class="sb-ar">${arr(0)}</div>` }); }
+      Object.entries(d.cells).forEach(([n, x]) => { if (x.study) { if (!o.next) return; const pic = nextPic(o.next.k); x = Object.assign({}, x, { html: () => `<h4>Next case study</h4><div class="sb-nm">${((BOARDS[o.next.k] || {}).NAMES || {}).os || o.next.t}</div>${pic ? `<div class="sb-pic"><img src="${pic}" alt=""></div>` : ''}<div class="sb-ar">${arr(0)}</div>` }); }
         const c = (set[n] = mk(n, x, host)); if (x.go || x.study) { c.el.tabIndex = 0; c.el.setAttribute('role', 'button'); } });
       Object.values(set).forEach(lay); even(set); return { id, host, set, main: set[d.main] }; };
     const nextPic = (nk) => { const s = window.D && window.D.study(nk), f = s && s.lead; return f ? f.t768 || f.t384 || f.src : null; };

@@ -172,16 +172,16 @@ window.ZCD = {
       pdp: { s: ['Product pages', [['The clothes are large, and the details are small at either side.']]], f: ['Prototyped', 'Every interaction, before development'] },
       mark: { cut: ['s'], put: { b: [0, 12, 0, 2], a: [0, 12, 2, 1] }, f: 'The site on a phone, and the yellow from the logo' } } },
   'jeffrey-spring': {
-    front: { os: 'I directed a spring campaign for Jeffrey New York, all shot in the studio.', leaf: 'The backdrop is monstera and palm.', swap: 'Three designers share one template.', size: 'The phone and the desktop use the same leaves.' },
+    front: { os: 'I directed a spring campaign for Jeffrey New York.', leaf: 'Oversized leaves are the backdrop.', swap: 'Three designers share one template.', size: 'The phone and the desktop use the same leaves.' },
     os: [
-      ['Jeffrey New York wanted a spring campaign on a studio budget.'],
-      ['It had to look like it was shot on location.', 1],
-      ['I used oversized leaves as the set.', 0, 0, 'leaf'],
+      ['This was one of Jeffrey New York’s first spring launches, and the budget was small.'],
+      ['The goal was to elevate the brand with what we had.', 1],
+      ['I used leaves as the backdrop.', 0, 0, 'leaf'],
       ['JW Anderson, Valentino and Simone Rocha each had their own story.', 0, 1, 'swap'],
       ['It ran all spring in email, on the homepage and on social.', 1, 2, 'size']],
     note: ['Jeffrey New York', 'Art direction and design'],
     pages: {
-      leaf: { s: ['The leaves', [['Cropped this large, they make a small studio look bigger.']]], f: ['The set', 'A white studio'] },
+      leaf: { s: ['The leaves', [['Cropped this large, they stand in for a location.']]], f: ['The plants', 'Monstera and palm'] },
       swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'A dress, a color and a crop for each designer' },
       size: { s: ['Phone and desktop', [['The desktop homepage is the same layout with more room.']]], f: ['The wordmark', 'The only italic in the campaign'] } } },
   'hill-country-bath': {
@@ -294,13 +294,13 @@ window.ZCD = {
       ['The same shoe could run in a fashion story one day and a sale the next.', 1]],
     note: ['Nordstrom', 'Design direction and photography'],
     pages: {
-      tiles: { s: ['Three tile shapes', [['Strict rules for combining them keep every page looking designed.']]], f: ['The shapes', 'Wide, tall and square'] },
+      tiles: { s: ['Three tile shapes', [['Strict rules for combining them keep every page looking designed.']]], f: ['The shapes', 'Hero, vertical and square'] },
       shop: { cut: ['s'], f: 'Three homepages, built from the same tiles' },
       phone: { s: ['On the phone', [['The same tiles are stacked for a smaller screen.']]], f: ['At the top', 'Still one large picture'] },
       prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Every product on white, from one eye level' } },
     spec: { to: 'prod', card: 'Three tile shapes, one photo library, Nordstrom CMS', foot: ['To lay out a page', 'An afternoon, for any merchandiser'],
       path: [['The photo library', 'Every tile draws from it'], ['The tiles', 'Each shape has its own job'], ['The rules', 'How the shapes go together'], ['The customer', 'Decides which stories come up'], ['The page', 'Put together by merchandising']],
-      rows: [['Each photo', 'Works as a story or a listing'], ['Square', 'Products'], ['Wide', 'Photography'], ['Tall', 'Either one'], ['Homepages', 'Young, designer and men’s'], ['Published in', 'Nordstrom CMS'], ['Email', 'Campaigns'], ['Website', 'Category pages']] } },
+      rows: [['Each photo', 'Works as a story or a listing'], ['Square', 'Products'], ['Hero', 'Photography'], ['Vertical', 'Either one'], ['Homepages', 'Young, designer and men’s'], ['Published in', 'Nordstrom CMS'], ['Email', 'Campaigns'], ['Website', 'Category pages']] } },
 
   'nordstrom-framework': {
     front: { os: ['I designed the framework that sorted Nordstrom’s stories into three sections.', 'Content engagement rose 22% over two years.'], pile: 'The homepage had no sections.', names: 'Each section got a name and an icon.', use: 'The sections run on the site and in email.', plan: 'The teams used the names in meetings before launch.' },
