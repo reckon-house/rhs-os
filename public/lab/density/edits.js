@@ -2487,7 +2487,7 @@ window.DENSITY_EDITS = {
     "Ten tools each handle a job": "Each tool opens inside the portal, with no separate login.",
     "The team that needed the Marketing OS": "More than 40 people use it."
    },
-   "stand": "I’m rebuilding Sally Beauty’s marketing and creative org around AI. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
+   "stand": "Sally Beauty is rebuilding its marketing and creative org around AI, and this platform makes it possible. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
    "abs": [],
    "chapters": {
     "Sally's marketing tools and files": {

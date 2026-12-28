@@ -143,7 +143,7 @@
      more?"); the rest is the copy block the page has today */
   const STORY = [
     /* told as strategy, workflow, execution, result (23 Dec 2026, his "rebuilding a marketing and creative org around AI"; the numbers in the last line are his, 24 Dec) */
-    ['os', 'Sally Marketing OS', 'I’m rebuilding Sally Beauty’s marketing and creative org around AI.', 'I set the strategy, lead a team of people and agents, and build the platform they work in.', ''],
+    ['os', 'Sally Marketing OS', 'Sally Beauty is rebuilding its marketing and creative org around AI, and this platform makes it possible.', 'I lead the strategy, the build and a team of people and agents.', ''],
     ['why', 'The problem', 'Every channel needed its own version of everything,', 'and a single asset took 20 to 40 hours.', 'wall'],
     ['plan', 'Strategy', 'Planning starts with what past campaigns actually did.', 'The agent drafts the quarter, and the team decides what earns a brief.', 'plan'],
     ['intel', 'Intelligence', 'Our Intelligence tool covers competitor pricing, search demand and creator trends every week.', 'Ideas reach the team while a trend is still climbing.', 'platform'],
