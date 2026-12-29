@@ -25,7 +25,7 @@ window.ZCD = {
       path: [['A request', 'From the platform or from Claude'], ['The agent', 'More than 80 tools'], ['The harness', 'Memory and limits around the model'], ['A second model', 'Checks copy, figures and images'], ['The team', 'Approves the work']],
       rows: [['Strategy and copy', 'Claude'], ['Search', 'Gemini, pgvector'], ['Live research', 'Perplexity'], ['Product images', 'GPT Image'], ['Video', 'Perceptron Mk1'], ['Agent access', 'MCP server with OAuth'], ['Platform', 'Python and plain JavaScript'], ['Asset Hub', 'Next.js and Supabase'], ['Hosting', 'Railway and Vercel'], ['Runs on', 'Claude Agent SDK'], ['Memory', 'Team corrections'], ['Long jobs', 'Up to an hour']] } },
   'capitan-boot-co': {
-    front: { os: 'The brand ties a Western boot maker to West Texas.', stamp: 'The buffalo gives Capitan a mark that works without its name.', skull: 'The bull skull gives the brand a tougher mark for its ads and labels.', type: 'The lettering looks cut by hand, to go with boots that get worn hard.', camp: 'The campaign shows the country these boots are meant for.' },
+    front: { os: 'The brand ties a Western boot maker to West Texas.', stamp: 'The buffalo gives Capitan a mark that works without its name.', skull: 'The bull skull gives the brand a tougher mark for its ads and labels.', type: 'The lettering looks cut by hand, to go with boots that get worn hard.', camp: 'Setting bold marks against rugged, natural landscapes gives a Western brand its story.' },
     os: [
       ['Capitan makes Western boots.'],
       ['It needed a brand that could take as much wear as the boots do.'],
@@ -37,7 +37,7 @@ window.ZCD = {
       stamp: { cut: ['s'], f: 'One solid shape still reads on something as small as a hangtag' },
       skull: { cut: ['s'], f: 'The skull is easy to pick out over any background' },
       type: { s: ['The type', [['Oldman, a rough serif, gives the name its character, and Northwest, a heavy sans, keeps the labels easy to read.']]], f: ['Palette', 'Cream, tan and olive, to sit easily over the desert'] },
-      camp: { cut: ['s'], f: 'The marks sit right on the photographs, so the landscape becomes part of the brand' } } },
+      camp: { cut: ['s'], f: 'The photographs show the kind of country these boots are made for' } } },
   'hill-country-oak': {
     front: { os: 'The branding for Hill Country Oakworks sells the Texas oak behind its whiskey barrels.', ref: 'The brand has the optimism of an old travel poster, with an oak where the landmark would be.', parts: 'An oak, flat color and heavy type are all the brand needs.', color: 'The colors come from the Texas landscape at last light.', fit: 'The brand reads as clearly on a phone as it does from the highway.', type: 'Setting the name this large lets it carry a billboard, a poster or a shirt.' },
     os: [
