@@ -110,7 +110,7 @@ window.ZCD = {
     pages: {
       photo: { s: ['The photography', [['High contrast light and hard shadows give everyday salon products some presence.']]], f: ['Backgrounds', 'Kept simple, so the color comes from the product'] },
       frame: { cut: ['s'], f: 'The drops are a graphic element that gives a simple product shot an editorial feel' },
-      home: { s: ['The homepage', [['The launch comes first, so stylists see what’s new on the way to a routine order.']]], f: ['Header', 'Cut back to give the pictures more room'] },
+      home: { s: ['The homepage', [['New brands and products come first, so stylists find them on the way to a routine order.']]], f: ['Header', 'Scaled back to let the story come through'] },
       pros: { cut: ['s'], f: 'With the products right there, watching can turn straight into an order' },
       phone: { s: ['On the phone', [['Launch photos run edge to edge, so a new product still looks big on a phone.']]], f: ['The catalog', 'One column, to keep the products large'] } } },
   'neiman-marcus': {
