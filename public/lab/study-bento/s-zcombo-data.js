@@ -55,7 +55,7 @@ window.ZCD = {
       fit: { cut: ['s'], f: 'The same three parts still work at the size of a lock screen' },
       type: { s: ['The type', [['The heavy letters feel familiar, like the old highway signs from a childhood road trip.']]], f: ['On the shirt', 'Kept simple, so people would want to wear it'] } } },
   'j-christianson': {
-    front: { os: 'J. Christianson needed a name and an identity that could stretch from fashion to home goods.', mark: 'The logo can change color for each product and still be recognized.', tree: 'The tree was drawn to go on every product, from clothing to candles.', land: 'The circles can hold a color or a landscape, which gives the brand more than one look.', fit: 'The logo is simple enough to read from across the street.' },
+    front: { os: 'J. Christianson needed a name and an identity that could stretch from fashion to home goods.', mark: 'The logo can change color for each product and still be recognized.', tree: 'The tree was illustrated to go on every product, from clothing to candles.', land: 'The circles can hold a color or a landscape, which gives the brand more than one look.', fit: 'The logo is simple enough to read from across the street.' },
     os: [
       ['The brand started without a name.'],
       ['I called it J. Christianson and designed the identity from the name outward.'],
