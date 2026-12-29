@@ -245,7 +245,7 @@ window.ZCD = {
       corner: { cut: ['s'], f: 'Pampas grass softens a corner full of black iron and hard edges' } } },
   'fairview-entry': {
     label: { before: 'Vintage' },
-    front: { os: 'The entry at The Fairview is designed around natural light.', doors: 'Doors this tall make a grand entrance, and the slim black iron keeps it modern.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'The fade in a vintage rug keeps a formal entry from feeling too precious.', bench: 'The bench makes a two-story entry useful every day.' },
+    front: { os: 'The entry at The Fairview is designed around natural light.', doors: 'Doors this tall make a grand entrance, and the slim black iron keeps it modern.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'The fade in a vintage rug keeps a formal entry from feeling too precious.', bench: 'One bench mixes leather, fur, metal and a woven basket to make a tall entry feel inviting.' },
     os: [
       ['With two stories of iron and glass, the entry didn’t need much.', 0, 0, 'doors'],
       ['I kept the rest simple and let the doors be the focus.', 1, undefined, 'light'],
