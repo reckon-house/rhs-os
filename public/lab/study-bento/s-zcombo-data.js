@@ -308,7 +308,7 @@ window.ZCD = {
     os: [
       ['Nordstrom was publishing more stories than customers could follow.'],
       ['Three teams were filling one homepage without a shared plan.', 1, undefined, 'pile'],
-      ['I modeled the answer on a magazine, with three branded sections, and pitched it to all three teams.', 0, 0, 'names'],
+      ['The idea came from editorial magazines: I designed three branded sections and pitched them to every team.', 0, 0, 'names'],
       ['A section could lead a homepage, an email or a whole landing page.', 1, 1, 'use'],
       ['Conversion rose 4%, and people stayed longer on the site and in the app.', 0, 2, 'plan']],
     note: ['Nordstrom', 'Strategy and design'],
