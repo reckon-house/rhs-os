@@ -393,7 +393,7 @@ window.ZCD = {
       scan: { s: ['Scan', [['AI names what’s in the room from a photo or a video, so there’s very little to type.'], ['You check the list and fix anything it got wrong.', 1]]], f: ['It also notes', 'The material, the style and the condition'] },
       value: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'A.R.C. uses what it would cost to buy everything again today, the price you’d pay after a loss' },
       cover: { s: ['Coverage', [['If your policy falls short, you see by how much in dollars.'], ['A PDF report is ready to send to your insurance agent.', 1]]], f: ['This sample home', '$11,630 short'] },
-      time: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'A 16-room house takes about two hours. By hand, you could lose every weekend for two to three months.' },
+      time: { cut: ['s'], put: { a: [0, 12, 0, 3] }, f: 'A 16-room house takes about two hours. By hand, you could lose every weekend for two to three months.' },
       made: { s: ['The build', [['The idea depended on AI recognizing things in an ordinary phone photo, so I spent the first two weeks testing that.']]], f: ['Weeks three to ten', 'Design, code, brand and launch'] } },
     spec: { to: 'made', card: 'Claude Sonnet 5.5, Perceptron Mk1, React, Supabase', foot: ['After each scan', 'You check the list and correct it if needed'],
       path: [['The phone', 'A photo, or a sweep of the room'], ['A vision model', 'Claude for photos, Mk1 for video'], ['The list', 'Name, material, condition, price'], ['The policy check', 'The total against the limit'], ['The report', 'For the insurance agent']],

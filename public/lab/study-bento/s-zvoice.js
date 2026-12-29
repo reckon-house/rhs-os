@@ -8,7 +8,7 @@
   /* pictures only: the words come out of the middle of the page and the pictures take their room */
   const PIC = { page: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, grid: { cut: ['say'], put: { ph: [8, 4, 0, 3] } }, hex: { cut: ['say'], put: { og: [0, 6, 2, 1], ui: [6, 6, 2, 1] } }, type: { cut: ['say'] } };
   const v = { names: { page: 'The launch experience', crop: 'Creative direction' },
-      front: { os: 'The launch introduced Ivy Park, Beyoncé’s first activewear line, to customers across the US.', page: 'A national launch on Beyoncé’s scale had to feel big on every device.', grid: 'Nobody had seen Ivy Park before. Repeating one grid and one hexagon gave customers something to recognize.', crop: 'Cropping in close brings customers face to face with the women wearing Ivy Park.', launch: '95% of the product sold out within days.' },
+      front: { os: 'The launch introduced Ivy Park, Beyoncé’s first activewear line, to customers across the US.', page: 'A national launch on Beyoncé’s scale had to feel big on every device.', hex: 'A hexagon taken from the garments became the defining shape of the launch.', grid: 'Nobody had seen Ivy Park before. Repeating one grid and one hexagon gave customers something to recognize.', crop: 'Cropping in close brings customers face to face with the women wearing Ivy Park.', launch: '95% of the product sold out within days.' },
       os: { mix: [
         ['In 2016 Beyoncé launched Ivy Park, her first activewear line, with Nordstrom as the exclusive US partner.'],
         [`I led creative direction at Nordstrom with an ${IH} team.`],
