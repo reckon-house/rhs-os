@@ -36,7 +36,7 @@ window.ZCD = {
     pages: {
       stamp: { cut: ['s'], f: 'One solid shape still reads on something as small as a hangtag' },
       skull: { cut: ['s'], f: 'The skull is easy to pick out over any background' },
-      type: { s: ['The type', [['Oldman, a rough serif, gives the name its character, and Northwest, a heavy sans, keeps the labels easy to read.']]], f: ['Palette', 'Cream, tan and olive, to sit easily over the desert'] },
+      type: { s: ['The type', [['Oldman, a rough serif, gives the name its character, and Northwest, a heavy sans, keeps the labels easy to read.']]], f: ['Palette', 'Bone, tan and olive, to sit easily over the desert'] },
       camp: { cut: ['s'], f: 'The photographs show the kind of country these boots are made for' } } },
   'hill-country-oak': {
     front: { os: 'The branding for Hill Country Oakworks sells the Texas oak behind its whiskey barrels.', ref: 'The brand has the optimism of an old travel poster, with an oak where the landmark would be.', parts: 'An oak, flat color and heavy type are all the brand needs.', color: 'The colors come from the Texas landscape at last light.', fit: 'The brand reads as clearly on a phone as it does from the highway.', type: 'Setting the name this large lets it carry a billboard, a poster or a shirt.' },
