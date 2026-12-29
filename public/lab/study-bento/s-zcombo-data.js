@@ -366,7 +366,7 @@ window.ZCD = {
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'Overlapping the letters in “Jack white” makes one new shape out of four' },
       scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['Using the same dots in the background and in the letters ties the whole sheet together.']]], f: ['With the limits set', 'The rest was a lot of fun to make'] } } },
   'branding-graphics': {
-    front: { os: 'Each of these was made to fit its client, so no two share a look.', sleeve: 'The covers go from folk to pop to ambient to a DJ, and each one had to look like its music.', poster: 'Putting two photographs together makes a landscape that doesn’t exist.', window: 'A 4 by 6 photograph, mocked up at window size, still holds up.', logo: 'Each logo was drawn from scratch to suit its client, from a DJ to a fashion collective.' },
+    front: { os: 'Every piece here is unique to the brand or the story it was made for.', sleeve: 'The covers go from folk to pop to ambient, and each has a distinct look and feel that belongs to its music.', poster: 'Putting two photographs together makes a landscape that doesn’t exist.', window: 'A 4 by 6 photograph, mocked up at window size, still holds up.', logo: 'Each logo was drawn from scratch to suit its client, from a DJ to a fashion collective.' },
     os: [
       ['Some of these had a client and a deadline, and some were for friends starting something new.'],
       ['I did the type, the photography and the drawing myself.', 0, 0, 'sleeve'],
