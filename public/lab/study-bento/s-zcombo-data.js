@@ -163,7 +163,7 @@ window.ZCD = {
       ['The store felt like a gallery with a playful side, and the site had to feel that way too.'],
       ['I built the strategy with the buying team and pitched it to Jeffrey himself.'],
       ['Designers and their stories come first, so customers get to know a collection before they shop it.', 1, 0, 'home'],
-      ['The brand, the site and the templates were designed together to feel like one store.', 0, 2, 'mark'],
+      ['Jeffrey’s brand, site and templates were designed together as one creative system.', 0, 2, 'mark'],
       ['Merchandising used the templates to put up new stories every week.', 1, 1, 'floor'],
       ['The site put Jeffrey on the map across the country.']],
     note: ['Jeffrey New York', 'Strategy, brand and design'],
