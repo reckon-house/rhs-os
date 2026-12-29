@@ -259,7 +259,7 @@ window.ZCD = {
       before: { s: ['The rug', [['The dark wool grounds the natural white oak floor and still leaves most of it showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
       bench: { cut: ['s'], f: 'The basket underneath gives shoes a place to go' } } },
   chalet: {
-    front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'Opening up the main floor brings the outdoors in, like an upscale treehouse.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'Antlers over the sofa keep a mid-century room from taking itself too seriously.', ext: 'Dark siding and white railings help the house stand out against the evergreens.', kit: 'Leaving the timber post in ties a new kitchen to the old house.' },
+    front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'Opening up the main floor brings the outdoors in, like an upscale treehouse.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'The antlers were shed by reindeer at a local rescue, and they give the room a softer, lived-in feel.', ext: 'Dark siding and white railings help the house stand out against the evergreens.', kit: 'Leaving the timber post in ties a new kitchen to the old house.' },
     os: [
       ['The house still had its blue carpet and hadn’t been updated since the ’90s.'],
       ['We took it down to the studs, kept the structure and rebuilt everything else.', 0, 0, 'ext'],
