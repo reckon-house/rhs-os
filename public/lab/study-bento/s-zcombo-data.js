@@ -118,10 +118,11 @@ window.ZCD = {
     os: [
       ['The editorial book was a foundation of the Neiman Marcus brand.'],
       ['InSite brought that kind of storytelling online, designed for the screen first.', 1],
-      ['We wrote the concept and the headline first, so the photography could be shot to fit them.', 0, 0, 'type'],
+      ['I led the program, and each quarter we set the story calendar with the merchant team.'],
+      ['Then we wrote, shot and designed each story, starting with the concept and the headline.', 1, 0, 'type'],
       ['Everything was shot in the studio, and color set the scene.', 0, 1, 'color'],
       ['Three templates covered dozens of stories without making them all look alike.', 0, 2, 'wear'],
-      ['Merchandising published from them directly, which kept new stories coming.', 1]],
+      ['The merchants could publish from them directly, which kept new stories coming.', 1]],
     note: ['Neiman Marcus', 'Design and art direction'],
     pages: {
       names: { s: ['Designer names', [['Setting the name this large introduces a designer the way a magazine would.']]], f: ['New to many customers', 'Derek Lam and Helmut Lang'] },
