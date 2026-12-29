@@ -5,11 +5,11 @@ window.DENSITY_ROOMS["signal"] = {
   "k": "signal",
   "h": "signal",
   "t": "Signal",
-  "s": "AI news, with my notes",
+  "s": "The AI I use at work",
   "y": 2026,
   "tags": [],
-  "fact": "The AI news I read, and what I make of it.",
-  "rest": "Picked by hand most days, by someone building real products with these tools.",
+  "fact": "This is the AI I use at work, and what I think of it.",
+  "rest": "Each one is in something I built or part of how I work.",
   "palette": null,
   "fill": "#ECECEC",
   "ink": "#000000",
@@ -23,7 +23,7 @@ window.DENSITY_ROOMS["signal"] = {
    "kind": "line",
    "si": 1,
    "pi": 1,
-   "text": "The AI news I read, and what I make of it. | Picked by hand most days, by someone building real products with these tools.",
+   "text": "This is the AI I use at work, and what I think of it. | Each one is in something I built or part of how I work.",
    "weight": "sub",
    "where": "meta"
   },
@@ -33,17 +33,7 @@ window.DENSITY_ROOMS["signal"] = {
    "kind": "line",
    "si": 1,
    "pi": 2,
-   "text": "Newest first, each with a link to the source.",
-   "weight": "body",
-   "where": "abstract"
-  },
-  {
-   "id": "sg2",
-   "k": "signal",
-   "kind": "line",
-   "si": 1,
-   "pi": 2,
-   "text": "The headline is the source’s. The note under it is mine, from building with these tools.",
+   "text": "Every note links to the maker’s own page.",
    "weight": "body",
    "where": "abstract"
   },
@@ -53,230 +43,67 @@ window.DENSITY_ROOMS["signal"] = {
    "kind": "line",
    "si": 2,
    "pi": 3,
-   "text": "TinyFish is a model I've used a lot and really like",
+   "text": "TinyFish reads the live web for Sally Marketing OS.",
    "label": "October 12 · TinyFish",
    "weight": "head",
    "where": "section-header"
+  },
+  {
+   "id": "sg2",
+   "k": "signal",
+   "kind": "line",
+   "si": 2,
+   "pi": 4,
+   "text": "In my tests it did better than an LLM with a headless browser, and the cost is fantastic.",
+   "weight": "sub",
+   "where": "text"
   },
   {
    "id": "sg3",
    "k": "signal",
    "kind": "line",
    "si": 2,
-   "pi": 4,
-   "text": "TinyFish gives AI agents the live web: search, clean page text, cloud browsers and multi-step automation on one platform.",
-   "weight": "sub",
+   "pi": 5,
+   "text": "The first sweep",
+   "weight": "head",
    "where": "text"
   },
   {
    "id": "sg4",
    "k": "signal",
-   "kind": "cite",
+   "kind": "line",
    "si": 2,
-   "pi": 5,
-   "chips": [
-    {
-     "url": "https://www.tinyfish.ai/",
-     "label": "TinyFish",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/tinyfish.ai.png"
-    }
-   ]
+   "pi": 6,
+   "text": "13 stories Gemini and Perplexity hadn’t found",
+   "weight": "body",
+   "where": "text"
   },
   {
    "id": "sg5",
    "k": "signal",
-   "kind": "srcs",
+   "kind": "line",
    "si": 2,
-   "pi": 6,
-   "cards": [
-    {
-     "url": "https://www.tinyfish.ai/",
-     "by": "TinyFish",
-     "title": "The web stack for AI agents",
-     "host": "tinyfish.ai",
-     "icon": "/lab/density/signal-icons/tinyfish.ai.png"
-    },
-    {
-     "url": "https://docs.tinyfish.ai/mcp-integration",
-     "by": "TinyFish Docs",
-     "title": "MCP Integration",
-     "host": "docs.tinyfish.ai",
-     "icon": "/lab/density/signal-icons/docs.tinyfish.ai.png"
-    },
-    {
-     "url": "https://www.tinyfish.ai/mako",
-     "by": "TinyFish",
-     "title": "A model built to operate the live web",
-     "host": "tinyfish.ai",
-     "icon": "/lab/density/signal-icons/tinyfish.ai.png"
-    }
-   ]
+   "pi": 7,
+   "text": "What it is",
+   "weight": "head",
+   "where": "text"
   },
   {
    "id": "sg6",
    "k": "signal",
    "kind": "line",
    "si": 2,
-   "pi": 7,
-   "text": "What it does",
-   "weight": "head",
+   "pi": 8,
+   "text": "Web search and browsing for AI agents",
+   "weight": "body",
    "where": "text"
   },
   {
    "id": "sg7",
    "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 8,
-   "text": "Search returns structured results from the live web, with titles, snippets and links.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg8",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 9,
-   "text": "Fetch turns any URL into clean text, ten pages at a time, and like Search it's free on every plan.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg9",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 10,
-   "text": "Agent works through a site from a URL and a goal in plain language, clicking, filling forms and pulling data.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sga",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 11,
-   "text": "Browser opens a remote Chrome session that Playwright, Puppeteer or Selenium can drive.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgb",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 12,
-   "text": "Mako, its own model, learns from real production runs and is built to operate the live web.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgc",
-   "k": "signal",
-   "kind": "cite",
-   "si": 2,
-   "pi": 13,
-   "chips": [
-    {
-     "url": "https://docs.tinyfish.ai/mcp-integration",
-     "label": "TinyFish Docs",
-     "more": 1,
-     "icon": "/lab/density/signal-icons/docs.tinyfish.ai.png"
-    }
-   ]
-  },
-  {
-   "id": "sgd",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 14,
-   "text": "How I use it",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sge",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 15,
-   "text": "In Sally Marketing OS it fetches the pages the morning market scan watches: Ulta's newsroom, Sephora's new releases and five beauty trade publications. Claude decides what becomes a story, and the first sweep added 13 stories Gemini and Perplexity hadn't found.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgf",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 16,
-   "text": "It's also how the OS looks through the Sally Beauty site when it picks products for a campaign, and it's the first way Competitive Compare checks a price at Sally Beauty, Amazon, Walmart and Ulta.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgg",
-   "k": "signal",
-   "kind": "cite",
-   "si": 2,
-   "pi": 17,
-   "chips": [
-    {
-     "url": "#study/sally-os",
-     "label": "Sally Marketing OS",
-     "inner": true
-    }
-   ]
-  },
-  {
-   "id": "sgh",
-   "k": "signal",
-   "kind": "spic",
-   "si": 2,
-   "pi": 18,
-   "study": "sally-os",
-   "name": "Sally Marketing OS"
-  },
-  {
-   "id": "sgi",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 19,
-   "text": "What I think",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sgj",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 20,
-   "text": "I like how easy it is to use, and that it actually works well in the tests I've run it through. For what we needed, it comes through amazingly well compared with an LLM and a headless browser.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgk",
-   "k": "signal",
-   "kind": "line",
-   "si": 2,
-   "pi": 21,
-   "text": "The cost is fantastic, so good that I'm actively looking for ways to push the model and think bigger about what it can do.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgl",
-   "k": "signal",
    "kind": "src",
    "si": 2,
-   "pi": 22,
+   "pi": 9,
    "url": "https://www.tinyfish.ai/",
    "text": "Read it at TinyFish",
    "links": [
@@ -295,207 +122,68 @@ window.DENSITY_ROOMS["signal"] = {
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 23,
-   "text": "Opus 5.5 is my daily workhorse and the best model I've used to date",
+   "pi": 10,
+   "text": "Opus 5.5 is my daily workhorse.",
    "label": "October 11 · Anthropic",
    "weight": "head",
    "where": "section-header"
   },
   {
-   "id": "sgm",
+   "id": "sg8",
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 24,
-   "text": "Claude Opus 5.5 is Anthropic's newest Opus model, and the first in its Claude 5.5 family.",
+   "pi": 11,
+   "text": "It’s the best model I’ve used to date, and somehow it feels stronger a few weeks after launch.",
    "weight": "sub",
    "where": "text"
   },
   {
-   "id": "sgn",
-   "k": "signal",
-   "kind": "cite",
-   "si": 3,
-   "pi": 25,
-   "chips": [
-    {
-     "url": "https://www.anthropic.com/claude-opus-5-5",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sgo",
-   "k": "signal",
-   "kind": "srcs",
-   "si": 3,
-   "pi": 26,
-   "cards": [
-    {
-     "url": "https://www.anthropic.com/claude-opus-5-5",
-     "by": "Anthropic",
-     "title": "Introducing Claude Opus 5.5",
-     "host": "anthropic.com",
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sgp",
+   "id": "sg9",
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 27,
-   "text": "What it does",
+   "pi": 12,
+   "text": "In Sally Marketing OS",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sgq",
+   "id": "sga",
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 28,
-   "text": "Performs at the level of Claude Fable 5.1 on most work.",
+   "pi": 13,
+   "text": "Strategy moved to it the day it came out, and copy three days later",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sgr",
+   "id": "sgb",
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 29,
-   "text": "Leads in agentic coding, computer use and knowledge work.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgs",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 30,
-   "text": "Costs 40% less to run than Opus 5, and writes more than 30% faster.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgt",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 31,
-   "text": "Is much less likely than recent models to take a hard-to-reverse action.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgu",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 32,
-   "text": "Communicates more naturally than earlier models.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgv",
-   "k": "signal",
-   "kind": "cite",
-   "si": 3,
-   "pi": 33,
-   "chips": [
-    {
-     "url": "https://www.anthropic.com/claude-opus-5-5",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sgw",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 34,
-   "text": "How I use it",
+   "pi": 14,
+   "text": "What it is",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sgx",
+   "id": "sgc",
    "k": "signal",
    "kind": "line",
    "si": 3,
-   "pi": 35,
-   "text": "The day it came out, the strategy side of Sally Marketing OS moved to it.",
+   "pi": 15,
+   "text": "The first of Anthropic’s Claude 5.5 models",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sgy",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 36,
-   "text": "Copy waited for a test. Each model wrote from 18 briefs across CRM, ecommerce and store assets: the audit needed six fixes on Opus 4.6, one on Opus 5 and none on 5.5, and a blind read picked 5.5 over Opus 5 thirteen times out of sixteen. Copy moved three days later.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sgz",
-   "k": "signal",
-   "kind": "cite",
-   "si": 3,
-   "pi": 37,
-   "chips": [
-    {
-     "url": "#study/sally-os",
-     "label": "Sally Marketing OS",
-     "inner": true
-    }
-   ]
-  },
-  {
-   "id": "sg10",
-   "k": "signal",
-   "kind": "spic",
-   "si": 3,
-   "pi": 38,
-   "study": "sally-os",
-   "name": "Sally Marketing OS"
-  },
-  {
-   "id": "sg11",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 39,
-   "text": "What I think",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sg12",
-   "k": "signal",
-   "kind": "line",
-   "si": 3,
-   "pi": 40,
-   "text": "It's bigger than any one project. You hear about models getting nerfed, but this one somehow feels stronger a few weeks after launch.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg13",
+   "id": "sgd",
    "k": "signal",
    "kind": "src",
    "si": 3,
-   "pi": 41,
+   "pi": 16,
    "url": "https://www.anthropic.com/claude-opus-5-5",
    "text": "Read it at Anthropic: Introducing Claude Opus 5.5",
    "links": [
@@ -514,154 +202,48 @@ window.DENSITY_ROOMS["signal"] = {
    "k": "signal",
    "kind": "line",
    "si": 4,
-   "pi": 42,
-   "text": "Dispatch is how I work when I'm away from the desk",
+   "pi": 17,
+   "text": "I send Claude a task from my phone, and it gets done on my Mac.",
    "label": "October 6 · Anthropic",
    "weight": "head",
    "where": "section-header"
   },
   {
-   "id": "sg14",
+   "id": "sge",
    "k": "signal",
    "kind": "line",
    "si": 4,
-   "pi": 43,
-   "text": "Dispatch keeps one running conversation with Claude across your phone and your computer, so a task sent from the phone gets done on the desktop.",
+   "pi": 18,
+   "text": "Usually it’s this site, my email or an app I need checked.",
    "weight": "sub",
    "where": "text"
   },
   {
-   "id": "sg15",
-   "k": "signal",
-   "kind": "cite",
-   "si": 4,
-   "pi": 44,
-   "chips": [
-    {
-     "url": "https://claude.com/blog/dispatch-and-computer-use",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/claude.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg16",
-   "k": "signal",
-   "kind": "srcs",
-   "si": 4,
-   "pi": 45,
-   "cards": [
-    {
-     "url": "https://claude.com/blog/dispatch-and-computer-use",
-     "by": "Anthropic",
-     "title": "Put Claude to work on your computer",
-     "host": "claude.com",
-     "icon": "/lab/density/signal-icons/claude.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg17",
+   "id": "sgf",
    "k": "signal",
    "kind": "line",
    "si": 4,
-   "pi": 46,
-   "text": "What it does",
+   "pi": 19,
+   "text": "What it is",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg18",
+   "id": "sgg",
    "k": "signal",
    "kind": "line",
    "si": 4,
-   "pi": 47,
-   "text": "Takes a task from your phone and leaves the finished work on your computer.",
+   "pi": 20,
+   "text": "One conversation with Claude across your phone and your computer",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg19",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 48,
-   "text": "Starts a Claude Code or Cowork session for a report or a pull request.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1a",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 49,
-   "text": "Runs regular checks, like reading your email every morning.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1b",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 50,
-   "text": "Uses the computer itself when no connector fits, and asks before opening a new app.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1c",
-   "k": "signal",
-   "kind": "cite",
-   "si": 4,
-   "pi": 51,
-   "chips": [
-    {
-     "url": "https://claude.com/blog/dispatch-and-computer-use",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/claude.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1d",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 52,
-   "text": "How I use it",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sg1e",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 53,
-   "text": "I send a message from my phone and Claude does it on my Mac.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1f",
-   "k": "signal",
-   "kind": "line",
-   "si": 4,
-   "pi": 54,
-   "text": "That covers a Claude Code task on this site, a pass through my email, or a look at whatever app I need checked.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1g",
+   "id": "sgh",
    "k": "signal",
    "kind": "src",
    "si": 4,
-   "pi": 55,
+   "pi": 21,
    "url": "https://claude.com/blog/dispatch-and-computer-use",
    "text": "Read it at Anthropic: Put Claude to work on your computer",
    "links": [
@@ -676,179 +258,78 @@ window.DENSITY_ROOMS["signal"] = {
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 56,
-   "text": "A.R.C. runs its video scans on Perceptron Mk1",
+   "pi": 22,
+   "text": "A.R.C. reads its room videos with Perceptron Mk1.",
    "label": "October 5 · Perceptron",
    "weight": "head",
    "where": "section-header"
   },
   {
-   "id": "sg1h",
+   "id": "sgi",
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 57,
-   "text": "Perceptron Mk1 is a model built to understand video and reason about the physical world.",
+   "pi": 23,
+   "text": "It picks up the spatial context a single photo misses.",
    "weight": "sub",
    "where": "text"
   },
   {
-   "id": "sg1i",
-   "k": "signal",
-   "kind": "cite",
-   "si": 5,
-   "pi": 58,
-   "chips": [
-    {
-     "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
-     "label": "Perceptron",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/perceptron.inc.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1j",
-   "k": "signal",
-   "kind": "srcs",
-   "si": 5,
-   "pi": 59,
-   "cards": [
-    {
-     "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
-     "by": "Perceptron",
-     "title": "Introducing Perceptron Mk1",
-     "host": "perceptron.inc",
-     "icon": "/lab/density/signal-icons/perceptron.inc.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1k",
+   "id": "sgj",
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 60,
-   "text": "What it does",
+   "pi": 24,
+   "text": "In the app",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg1l",
+   "id": "sgk",
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 61,
-   "text": "Reasons across time, and breaks a video down into what happened and when.",
+   "pi": 25,
+   "text": "Walk a room with your phone and it follows each object through the space",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg1m",
+   "id": "sgl",
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 62,
-   "text": "Reads video at up to two frames a second, across a 32,000-token context.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1n",
-   "k": "signal",
-   "kind": "line",
-   "si": 5,
-   "pi": 63,
-   "text": "Points to things in a frame with pixel precision.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1o",
-   "k": "signal",
-   "kind": "line",
-   "si": 5,
-   "pi": 64,
-   "text": "Matches frontier models from Google, Alibaba, OpenAI and Anthropic on video and embodied reasoning.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1p",
-   "k": "signal",
-   "kind": "cite",
-   "si": 5,
-   "pi": 65,
-   "chips": [
-    {
-     "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
-     "label": "Perceptron",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/perceptron.inc.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1q",
-   "k": "signal",
-   "kind": "line",
-   "si": 5,
-   "pi": 66,
-   "text": "How I use it",
+   "pi": 26,
+   "text": "What it is",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg1r",
+   "id": "sgm",
    "k": "signal",
    "kind": "line",
    "si": 5,
-   "pi": 67,
-   "text": "You walk a room with your phone, and Mk1 reads the footage across frames, tracks each object through the space, and pulls out what's there for the insurance inventory.",
+   "pi": 27,
+   "text": "A model built to understand video and the physical world",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg1s",
-   "k": "signal",
-   "kind": "spic",
-   "si": 5,
-   "pi": 68,
-   "study": "arc",
-   "name": "A.R.C."
-  },
-  {
-   "id": "sg1t",
-   "k": "signal",
-   "kind": "line",
-   "si": 5,
-   "pi": 69,
-   "text": "What I think",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sg1u",
-   "k": "signal",
-   "kind": "line",
-   "si": 5,
-   "pi": 70,
-   "text": "It picks up the spatial context a single photo misses.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg1v",
+   "id": "sgn",
    "k": "signal",
    "kind": "src",
    "si": 5,
-   "pi": 71,
+   "pi": 28,
    "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
    "text": "Read it at Perceptron: Introducing Perceptron Mk1",
    "links": [
     {
      "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
      "text": "Read it at Perceptron: Introducing Perceptron Mk1"
+    },
+    {
+     "url": "#study/arc",
+     "text": "See it in A.R.C."
     }
    ]
   },
@@ -857,174 +338,68 @@ window.DENSITY_ROOMS["signal"] = {
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 72,
-   "text": "I keep coming back to Dia",
+   "pi": 29,
+   "text": "You name a browser and I’ve used it, and I keep coming back to Dia.",
    "label": "October 5 · The Browser Company",
    "weight": "head",
    "where": "section-header"
   },
   {
-   "id": "sg1w",
+   "id": "sgo",
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 73,
-   "text": "Dia is a browser from The Browser Company with AI built in, free for Mac and Windows.",
+   "pi": 30,
+   "text": "It’s not really because of the AI. It just looks and works so damn good.",
    "weight": "sub",
    "where": "text"
   },
   {
-   "id": "sg1x",
-   "k": "signal",
-   "kind": "cite",
-   "si": 6,
-   "pi": 74,
-   "chips": [
-    {
-     "url": "https://www.diabrowser.com",
-     "label": "The Browser Company",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/diabrowser.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1y",
-   "k": "signal",
-   "kind": "srcs",
-   "si": 6,
-   "pi": 75,
-   "cards": [
-    {
-     "url": "https://www.diabrowser.com",
-     "by": "The Browser Company",
-     "title": "diabrowser.com",
-     "host": "diabrowser.com",
-     "icon": "/lab/density/signal-icons/diabrowser.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg1z",
+   "id": "sgp",
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 76,
-   "text": "What it does",
+   "pi": 31,
+   "text": "Every browser gets",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg20",
+   "id": "sgq",
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 77,
-   "text": "Starts the day with a brief of your calendar, inbox and key links.",
+   "pi": 32,
+   "text": "A week or so of real daily use",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg21",
+   "id": "sgr",
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 78,
-   "text": "Answers a question across your open tabs and work apps at once.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg22",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 79,
-   "text": "Gathers what's in Slack, Notion and Teams into a report you can share.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg23",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 80,
-   "text": "Keeps work, freelance and personal life in separate profiles, a swipe apart.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg24",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 81,
-   "text": "Turns what you've gathered into slides.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg25",
-   "k": "signal",
-   "kind": "cite",
-   "si": 6,
-   "pi": 82,
-   "chips": [
-    {
-     "url": "https://www.diabrowser.com",
-     "label": "The Browser Company",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/diabrowser.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg26",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 83,
-   "text": "How I use it",
+   "pi": 33,
+   "text": "What it is",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg27",
+   "id": "sgs",
    "k": "signal",
    "kind": "line",
    "si": 6,
-   "pi": 84,
-   "text": "You name a browser and I've used it, and really given it a week or so of daily use.",
+   "pi": 34,
+   "text": "A browser with AI built in",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg28",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 85,
-   "text": "What I think",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sg29",
-   "k": "signal",
-   "kind": "line",
-   "si": 6,
-   "pi": 86,
-   "text": "It's not really because of the AI. As a creative person, it just looks and works so damn good: every pixel, every micro animation, smooth in all the right places.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2a",
+   "id": "sgt",
    "k": "signal",
    "kind": "src",
    "si": 6,
-   "pi": 87,
+   "pi": 35,
    "url": "https://www.diabrowser.com",
    "text": "Read it at The Browser Company",
    "links": [
@@ -1039,174 +414,68 @@ window.DENSITY_ROOMS["signal"] = {
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 88,
-   "text": "I switched the Ask on this site to Sonnet 5",
+   "pi": 36,
+   "text": "I moved the Ask on this site to Sonnet 5.",
    "label": "September 6 · Anthropic",
    "weight": "head",
    "where": "section-header"
   },
   {
-   "id": "sg2b",
+   "id": "sgu",
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 89,
-   "text": "Claude Sonnet 5 is Anthropic's most agentic Sonnet model yet, close to Opus 4.8 at a lower price.",
+   "pi": 37,
+   "text": "In my test Haiku made up a reason for A.R.C. Sonnet answered from the case study.",
    "weight": "sub",
    "where": "text"
   },
   {
-   "id": "sg2c",
-   "k": "signal",
-   "kind": "cite",
-   "si": 7,
-   "pi": 90,
-   "chips": [
-    {
-     "url": "https://www.anthropic.com/news/claude-sonnet-5",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg2d",
-   "k": "signal",
-   "kind": "srcs",
-   "si": 7,
-   "pi": 91,
-   "cards": [
-    {
-     "url": "https://www.anthropic.com/news/claude-sonnet-5",
-     "by": "Anthropic",
-     "title": "Introducing Claude Sonnet 5",
-     "host": "anthropic.com",
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg2e",
+   "id": "sgv",
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 92,
-   "text": "What it does",
+   "pi": 38,
+   "text": "The test",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg2f",
+   "id": "sgw",
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 93,
-   "text": "Plans, uses tools like browsers and terminals, and runs on its own.",
+   "pi": 39,
+   "text": "Twelve why questions to Sonnet 5 and Haiku 4.5",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg2g",
+   "id": "sgx",
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 94,
-   "text": "Checks its own output without being asked, testers say.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2h",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 95,
-   "text": "Matches Opus 4.8 on some tasks at higher effort.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2i",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 96,
-   "text": "Resists prompt injection better, and makes things up less, than Sonnet 4.6.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2j",
-   "k": "signal",
-   "kind": "cite",
-   "si": 7,
-   "pi": 97,
-   "chips": [
-    {
-     "url": "https://www.anthropic.com/news/claude-sonnet-5",
-     "label": "Anthropic",
-     "more": 0,
-     "icon": "/lab/density/signal-icons/anthropic.com.png"
-    }
-   ]
-  },
-  {
-   "id": "sg2k",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 98,
-   "text": "How I tested it",
+   "pi": 40,
+   "text": "What it is",
    "weight": "head",
    "where": "text"
   },
   {
-   "id": "sg2l",
+   "id": "sgy",
    "k": "signal",
    "kind": "line",
    "si": 7,
-   "pi": 99,
-   "text": "Before switching, I ran twelve why questions past it and Haiku 4.5.",
+   "pi": 41,
+   "text": "Anthropic’s mid-sized Claude model",
    "weight": "body",
    "where": "text"
   },
   {
-   "id": "sg2m",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 100,
-   "text": "Haiku made up a reason for A.R.C. Sonnet answered from the study's own sentence.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2n",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 101,
-   "text": "What I think",
-   "weight": "head",
-   "where": "text"
-  },
-  {
-   "id": "sg2o",
-   "k": "signal",
-   "kind": "line",
-   "si": 7,
-   "pi": 102,
-   "text": "Sonnet takes about six tenths of a second longer each time. I switched anyway.",
-   "weight": "body",
-   "where": "text"
-  },
-  {
-   "id": "sg2p",
+   "id": "sgz",
    "k": "signal",
    "kind": "src",
    "si": 7,
-   "pi": 103,
+   "pi": 42,
    "url": "https://www.anthropic.com/news/claude-sonnet-5",
    "text": "Read it at Anthropic: Introducing Claude Sonnet 5",
    "links": [
@@ -1217,11 +486,11 @@ window.DENSITY_ROOMS["signal"] = {
    ]
   },
   {
-   "id": "sg2q",
+   "id": "sg10",
    "k": "signal",
    "kind": "thumbs",
    "si": 7,
-   "pi": 104,
+   "pi": 43,
    "title": "Discover more",
    "studies": [
     "sally-os",
@@ -1236,94 +505,178 @@ window.DENSITY_ROOMS["signal"] = {
    "at": "sg-tinyfish",
    "date": "2026-10-12",
    "day": "October 12",
-   "headline": "TinyFish is a model I've used a lot and really like",
+   "headline": "TinyFish reads the live web for Sally Marketing OS.",
    "source": "TinyFish",
    "url": "https://www.tinyfish.ai/",
-   "take": "In Sally Marketing OS it fetches the pages the morning market scan watches: Ulta's newsroom, Sephora's new releases and five beauty trade publications. Claude decides what becomes a story, and the first sweep added 13 stories Gemini and Perplexity hadn't found. It's also how the OS looks through the Sally Beauty site when it picks products for a campaign, and it's the first way Competitive Compare checks a price at Sally Beauty, Amazon, Walmart and Ulta. I like how easy it is to use, and that it actually works well in the tests I've run it through. For what we needed, it comes through amazingly well compared with an LLM and a headless browser. The cost is fantastic, so good that I'm actively looking for ways to push the model and think bigger about what it can do.",
+   "take": "In my tests it did better than an LLM with a headless browser, and the cost is fantastic.",
    "tags": [
     "TinyFish",
     "Agents",
     "Sally Marketing OS"
    ],
-   "study": "sally-os"
+   "study": "sally-os",
+   "name": "TinyFish",
+   "more": "In my tests it did better than an LLM with a headless browser, and the cost is fantastic.",
+   "fact": [
+    "The first sweep",
+    "13 stories Gemini and Perplexity hadn’t found"
+   ],
+   "about": "Web search and browsing for AI agents",
+   "title": ""
   },
   {
    "id": "claude-opus-5-5",
    "at": "sg-claude-opus-5-5",
    "date": "2026-10-11",
    "day": "October 11",
-   "headline": "Opus 5.5 is my daily workhorse and the best model I've used to date",
+   "headline": "Opus 5.5 is my daily workhorse.",
    "source": "Anthropic",
    "url": "https://www.anthropic.com/claude-opus-5-5",
-   "take": "The day it came out, the strategy side of Sally Marketing OS moved to it. Copy waited for a test. Each model wrote from 18 briefs across CRM, ecommerce and store assets: the audit needed six fixes on Opus 4.6, one on Opus 5 and none on 5.5, and a blind read picked 5.5 over Opus 5 thirteen times out of sixteen. Copy moved three days later. It's bigger than any one project. You hear about models getting nerfed, but this one somehow feels stronger a few weeks after launch.",
+   "take": "It’s the best model I’ve used to date, and somehow it feels stronger a few weeks after launch.",
    "tags": [
     "Claude",
     "Models",
     "Sally Marketing OS"
    ],
-   "study": "sally-os"
+   "study": "sally-os",
+   "name": "Opus 5.5",
+   "more": "It’s the best model I’ve used to date, and somehow it feels stronger a few weeks after launch.",
+   "fact": [
+    "In Sally Marketing OS",
+    "Strategy moved to it the day it came out, and copy three days later"
+   ],
+   "about": "The first of Anthropic’s Claude 5.5 models",
+   "title": "Introducing Claude Opus 5.5"
   },
   {
    "id": "claude-dispatch",
    "at": "sg-claude-dispatch",
    "date": "2026-10-06",
    "day": "October 6",
-   "headline": "Dispatch is how I work when I'm away from the desk",
+   "headline": "I send Claude a task from my phone, and it gets done on my Mac.",
    "source": "Anthropic",
    "url": "https://claude.com/blog/dispatch-and-computer-use",
-   "take": "I send a message from my phone and Claude does it on my Mac. That covers a Claude Code task on this site, a pass through my email, or a look at whatever app I need checked.",
+   "take": "Usually it’s this site, my email or an app I need checked.",
    "tags": [
     "Claude Code",
     "Agents",
     "Claude"
    ],
-   "study": null
+   "study": null,
+   "name": "Dispatch",
+   "more": "Usually it’s this site, my email or an app I need checked.",
+   "fact": null,
+   "about": "One conversation with Claude across your phone and your computer",
+   "title": "Put Claude to work on your computer"
   },
   {
    "id": "perceptron-mk1",
    "at": "sg-perceptron-mk1",
    "date": "2026-10-05",
    "day": "October 5",
-   "headline": "A.R.C. runs its video scans on Perceptron Mk1",
+   "headline": "A.R.C. reads its room videos with Perceptron Mk1.",
    "source": "Perceptron",
    "url": "https://www.perceptron.inc/blog/introducing-perceptron-mk1",
-   "take": "You walk a room with your phone, and Mk1 reads the footage across frames, tracks each object through the space, and pulls out what's there for the insurance inventory. It picks up the spatial context a single photo misses.",
+   "take": "It picks up the spatial context a single photo misses.",
    "tags": [
     "Models",
     "Video",
     "A.R.C."
    ],
-   "study": null
+   "study": "arc",
+   "name": "Perceptron",
+   "more": "It picks up the spatial context a single photo misses.",
+   "fact": [
+    "In the app",
+    "Walk a room with your phone and it follows each object through the space"
+   ],
+   "about": "A model built to understand video and the physical world",
+   "title": "Introducing Perceptron Mk1"
   },
   {
    "id": "dia-browser",
    "at": "sg-dia-browser",
    "date": "2026-10-05",
    "day": "October 5",
-   "headline": "I keep coming back to Dia",
+   "headline": "You name a browser and I’ve used it, and I keep coming back to Dia.",
    "source": "The Browser Company",
    "url": "https://www.diabrowser.com",
-   "take": "You name a browser and I've used it, and really given it a week or so of daily use. It's not really because of the AI. As a creative person, it just looks and works so damn good: every pixel, every micro animation, smooth in all the right places.",
+   "take": "It’s not really because of the AI. It just looks and works so damn good.",
    "tags": [
     "Browsers",
     "Tools"
    ],
-   "study": null
+   "study": null,
+   "name": "Dia",
+   "more": "It’s not really because of the AI. It just looks and works so damn good.",
+   "fact": [
+    "Every browser gets",
+    "A week or so of real daily use"
+   ],
+   "about": "A browser with AI built in",
+   "title": ""
   },
   {
    "id": "claude-sonnet-5",
    "at": "sg-claude-sonnet-5",
    "date": "2026-09-06",
    "day": "September 6",
-   "headline": "I switched the Ask on this site to Sonnet 5",
+   "headline": "I moved the Ask on this site to Sonnet 5.",
    "source": "Anthropic",
    "url": "https://www.anthropic.com/news/claude-sonnet-5",
-   "take": "Before switching, I ran twelve why questions past it and Haiku 4.5. Haiku made up a reason for A.R.C. Sonnet answered from the study's own sentence. Sonnet takes about six tenths of a second longer each time. I switched anyway.",
+   "take": "In my test Haiku made up a reason for A.R.C. Sonnet answered from the case study.",
    "tags": [
     "Models",
     "Claude"
    ],
-   "study": null
+   "study": null,
+   "name": "Sonnet 5",
+   "more": "In my test Haiku made up a reason for A.R.C. Sonnet answered from the case study.",
+   "fact": [
+    "The test",
+    "Twelve why questions to Sonnet 5 and Haiku 4.5"
+   ],
+   "about": "Anthropic’s mid-sized Claude model",
+   "title": "Introducing Claude Sonnet 5"
   }
+ ],
+ "story": [
+  [
+   "When a new model or tool comes out, I test it against what I already use.",
+   0
+  ],
+  [
+   "These are my notes on the ones I kept.",
+   1
+  ],
+  [
+   "TinyFish and Opus 5.5 run in Sally Marketing OS.",
+   0,
+   "tinyfish"
+  ],
+  [
+   "Perceptron Mk1 reads the video in A.R.C.",
+   1,
+   "perceptron-mk1"
+  ],
+  [
+   "Sonnet 5 answers questions on this site.",
+   1,
+   "claude-sonnet-5"
+  ],
+  [
+   "Dia is my browser.",
+   0,
+   "dia-browser"
+  ],
+  [
+   "Dispatch is for when I’m away from the desk.",
+   1,
+   "claude-dispatch"
+  ]
+ ],
+ "note": [
+  "Sources",
+  "Every note links to the maker’s own page"
  ]
 };

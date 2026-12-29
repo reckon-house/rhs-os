@@ -1350,7 +1350,7 @@ window.TOC = {
    "label": "Signal",
    "count": 0,
    "studies": [],
-   "lede": "The AI news I read, and what I make of it."
+   "lede": "This is the AI I use at work, and what I think of it."
   }
  ],
  "figures": [

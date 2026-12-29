@@ -12,6 +12,14 @@ page while i'm gone? you know all the AI tools and tech i've been using
 across my projects - maybe start there and do some drafts...think of a
 structure per post? almost a content strategy maybe?"
 
+## Where it stands (27 Dec 2026)
+
+Signal is a board now, like the case studies: `public/lab/study-bento/s-signal.js`. Each post is one line in Jeremy's
+words, one more sentence, one fact, what the tool is, and a link to the maker's page. Those are `headline`, `more`,
+`fact` and `about` in `src/data/signal.ts`; `npm run signal` writes them to the page. The four-part and article posts
+described below still work for an entry with no `more`, but new posts take the short form. `?sig=pictures` and
+`?sig=list` show the two other fronts until he picks one. A phone or a window under 1240 shows the same words as a page.
+
 ## What Signal is for
 
 Signal is the AI news Jeremy reads, with his note on each one. The
