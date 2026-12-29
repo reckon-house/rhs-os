@@ -298,7 +298,7 @@ window.ZCD = {
       tiles: { s: ['Three tile shapes', [['With strict rules for combining them, a page put together by data still looks designed.']]], f: ['The shapes', 'Hero, vertical and square'] },
       shop: { cut: ['s'], f: 'The system could serve three very different shoppers without a new design for each one' },
       phone: { s: ['On the phone', [['The content system is flexible enough to take the same stories from a desktop to a phone.']]], f: ['At the top', 'One large picture, to keep it feeling editorial'] },
-      prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'White backgrounds and one eye level let one photo lead a story or sit in a grid' } },
+      prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'White backgrounds and straight-on angles let one photo lead a story or sit in a grid' } },
     spec: { to: 'prod', card: 'Three tile shapes, one photo library, Nordstrom CMS', foot: ['To lay out a page', 'An afternoon, for any merchandiser'],
       path: [['The photo library', 'Every tile draws from it'], ['The tiles', 'Each shape has its own job'], ['The rules', 'How the shapes go together'], ['The customer', 'Decides which stories come up'], ['The page', 'Put together by merchandising']],
       rows: [['Each photo', 'Works as a story or a listing'], ['Square', 'Products'], ['Hero', 'Photography'], ['Vertical', 'Either one'], ['Homepages', 'Young, designer and men’s'], ['Published in', 'Nordstrom CMS'], ['Email', 'Campaigns'], ['Website', 'Category pages']] } },
