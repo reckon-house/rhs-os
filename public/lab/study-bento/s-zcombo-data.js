@@ -109,7 +109,7 @@ window.ZCD = {
     note: ['Professional beauty', 'Art direction, brand and website'],
     pages: {
       photo: { s: ['The photography', [['High contrast light and hard shadows give everyday salon products some presence.']]], f: ['Backgrounds', 'Kept simple, so the color comes from the product'] },
-      frame: { cut: ['s'], f: 'The drops of product bring back the texture stylists work with every day' },
+      frame: { cut: ['s'], f: 'Drops of product become a graphic element and give a simple product shot an editorial feel' },
       home: { s: ['The homepage', [['The launch comes first, so stylists see what’s new on the way to a routine order.']]], f: ['Header', 'Cut back to give the pictures more room'] },
       pros: { cut: ['s'], f: 'With the products right there, watching can turn straight into an order' },
       phone: { s: ['On the phone', [['Launch photos run edge to edge, so a new product still looks big on a phone.']]], f: ['The catalog', 'One column, to keep the products large'] } } },
