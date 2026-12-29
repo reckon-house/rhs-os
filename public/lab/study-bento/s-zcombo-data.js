@@ -220,9 +220,9 @@ window.ZCD = {
     os: [
       ['I started with one wall color, charcoal violet, and designed the whole suite around it.', 0, 0, 'violet'],
       ['Blues, grays and warm metals keep the furniture in the same family.', 1, undefined, 'texture'],
-      ['A vaulted ceiling, a stone fireplace and a wall of windows facing the trees give the dark color plenty of light.', 0, 1, 'high'],
+      ['It’s a dark color, but the vaulted ceiling and a wall of windows facing the trees let in plenty of light.', 0, 1, 'high'],
       ['The double doors frame the copper tub, so it’s part of the view from the bedroom.', 1, 2, 'bath'],
-      ['I picked every finish and fixture in both.']],
+      ['I picked out every finish and fixture, in the bedroom and the bath.']],
     note: ['The Fairview', 'Interior design'],
     pages: {
       violet: { s: ['Charcoal violet', [['The color shifts with the light, which keeps a dark room from feeling flat.']]], f: ['Picked to go with it', 'The velvet headboard and the faux fur'] },
@@ -240,18 +240,18 @@ window.ZCD = {
     note: ['The Fairview', 'Interior design'],
     pages: {
       chairs: { s: ['Four chairs', [['Dark velvet picks up the firelight and makes a formal room feel warmer.']]], f: ['Ceiling beams', 'Painted the same charcoal'] },
-      fire: { cut: ['s'], f: 'The round mirror over the oak mantel softens all of that stone' },
+      fire: { cut: ['s'], f: 'The round mirror adds a contrasting shape to all those straight lines of stone' },
       four: { s: ['Four materials', [['Rubbing the brass by hand took off the shine, so it doesn’t stand out against the stone.']]], f: ['Behind the chairs', 'One large painting, to balance the stone'] },
       corner: { cut: ['s'], f: 'Pampas grass softens a corner full of black iron and hard edges' } } },
   'fairview-entry': {
     label: { before: 'Secondhand' },
     front: { os: 'The entry at The Fairview is designed around the light from its front doors.', doors: 'French ironwork makes an entrance and still lets the daylight in.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'Secondhand pieces make a formal entry feel personal.', bench: 'The bench makes a two-story entry useful every day.' },
     os: [
-      ['With two stories of iron and glass, the entry didn’t need much else.', 0, 0, 'doors'],
-      ['Everything in the room was picked to stay out of the light’s way.', 1, undefined, 'light'],
-      ['The runner, the bench and the art came secondhand.', 0, 1, 'before'],
-      ['People come in with their hands full, and the bench is right by the door.', 0, 2, 'bench'],
-      ['I also designed the sitting room and the primary suite.', 1]],
+      ['With two stories of iron and glass, the entry didn’t need much.', 0, 0, 'doors'],
+      ['I picked everything else to stay out of the light’s way.', 1, undefined, 'light'],
+      ['The runner, the bench and the art are all secondhand finds.', 0, 1, 'before'],
+      ['You usually come home with your hands full, so there’s a bench right by the door.', 0, 2, 'bench'],
+      ['I designed the sitting room and the primary suite in this house too.', 1]],
     note: ['The Fairview', 'Interior design'],
     pages: {
       doors: { s: ['The doors', [['Lining up the runner and the pendant with the doors leads you straight into the house.']]], f: ['Floor', 'White oak, from the doors through the house'] },
