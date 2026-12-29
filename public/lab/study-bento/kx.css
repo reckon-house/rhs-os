@@ -56,8 +56,6 @@
 
 /* ── one study's own pieces ── */
 /* the living room's record */
-.hl-rec { position: absolute; border-radius: 50%; background: repeating-radial-gradient(circle, #0d0c0b 0 1.6px, #2b2724 1.6px 3px); box-shadow: 0 0 0 1px #000; } .hl-rec::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .13) 12%, transparent 18% 50%, rgba(255, 255, 255, .13) 56%, transparent 64%); }
-.hl-rec i { position: absolute; inset: 33%; border-radius: 50%; background: #B5562C; z-index: 1; } .hl-rec i::after { content: ''; position: absolute; left: 50%; top: 14%; width: 34%; height: 5%; background: #F0DCC0; translate: -50% 0; box-shadow: 0 300% 0 -1px #F0DCC0; } .hl-rec b { position: absolute; left: 49%; top: 49%; width: 2%; height: 2%; border-radius: 50%; background: #1D1A17; z-index: 2; }
 /* the sitting room's chairs, the entry's panes */
 .fs-ch { transition: transform 1s cubic-bezier(.62, 0, .12, 1); transform-origin: 0 0; } .fs-fire { opacity: var(--fire, .35); transition: opacity .8s; }
 .fe-p { transition: fill .7s ease; }

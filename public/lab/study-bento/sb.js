@@ -331,7 +331,7 @@
       f2: { c: [4, 4, 3, 1], html: () => run('The digital product team uses it for PDP copy, customer questions and low reviews,', 'and more customers get an answer.') },
       next: Object.assign({ c: [8, 4, 3, 1] }, nx('agent')) } },
     hub: { main: 'pic', cells: {
-      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => `<div class="sb-sh"><img class="sb-img" src="${C}p-monitor.webp" alt=""></div><div class="sb-sh" style="visibility:hidden"><img class="sb-img" src="/lab/study-bento/p-chair.webp" alt="" style="object-position:50% 46%"></div>`, size(e, w, h) { crop(e.querySelector('img'), w, h, 3299, 5363, [.25541, .50504, .4872, .23197], .49, .42); },
+      pic: { c: [0, 12, 0, 2], cls: 'sb-os', html: () => `<div class="sb-sh"><img class="sb-img" src="${C}p-monitor.webp" alt=""></div><div class="sb-sh" style="visibility:hidden"><img class="sb-img" src="/lab/study-bento/p-chair.webp" alt="" style="object-position:50% 46%"></div>`, size(e, w, h) { crop(e.querySelector('img'), w, h, 3490, 3026, [.2341, .2505, .5284, .343], .565, .365); },
         /* two rooms, one at a time: the next photo rises over the last, the way the laptop's screens do */
         run: rooms },
       find: { c: [0, 6, 2, 1], html: () => `<h4>Search</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(2, .55)}`, size: reelFit, run: runFind },

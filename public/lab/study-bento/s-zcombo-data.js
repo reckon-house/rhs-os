@@ -199,7 +199,7 @@ window.ZCD = {
       marble: { cut: ['s', 'd'], put: { a: [0, 4, 0, 3], b: [4, 4, 0, 3], c: [8, 4, 0, 3] }, f: 'Slabs on the counters, strips and hexagons in the shower' },
       morning: { f: 'Facing the vanity east means getting ready in daylight' },
       hers: { s: ['Her vanity', [['The globe sconces are hung at just the right height to light your face in the mirror.']]], f: ['Faucets', 'Mounted on the wall, which keeps the counter clear'] },
-      his: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'His vanity looks vintage and works like a modern one' },
+      his: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'His vanity looks vintage and works like a modern one' },
       house: { s: ['Two rooms over', [['One color palette connects the whole house, from the kitchen’s deep green to the lighter sage in here.']]], f: ['In both rooms', 'Shiplap and a wood ceiling'] } } },
   'hill-country-living': {
     label: { wall: 'The fireplace wall' },

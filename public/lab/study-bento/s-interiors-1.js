@@ -39,7 +39,7 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
       a: at([0, 5, 0, 3], ['her', .62, .5, 1]), b: at([5, 7, 0, 1], ['fauc', .4, .72, 1.05]), s: say([5, 7, 1, 1], ...line('hers')), c: at([9, 3, 2, 1], ['vase', .55, .35]), d: at([5, 4, 2, 1], ['main', .74, .42, 1.6]),
       f1: fact([0, 5, 3, 1], 'The faucets are a vintage shape', 'on modern plumbing.'), f2: fact([5, 4, 3, 1], 'I kept the counter to a few pieces,', 'with room to actually get ready.'), next: next([9, 3, 3, 1], 'his') } },
     his: { main: 'a', cells: {
-      a: at([0, 8, 0, 3], ['his', .5, .2, 1.65]), b: at([8, 4, 2, 1], ['sink', .45, .3, 1]), s: say([8, 4, 0, 2], 'His vanity', 'His side is mostly antiques,', 'and hers has the light.', ['#2B2A25', '#EFE8DC']),
+      a: at([0, 8, 0, 3], ['his', .5, .1, 1]), b: at([8, 4, 2, 1], ['sink', .45, .3, 1]), s: say([8, 4, 0, 2], 'His vanity', 'His side is mostly antiques,', 'and hers has the light.', ['#2B2A25', '#EFE8DC']),
       f1: fact([0, 5, 3, 1], 'The sconces match hers', 'and make the two sides a pair.'), f2: fact([5, 4, 3, 1], 'An old mirror between new sconces', 'keeps the wall from looking ordered from a catalog.'), next: next([9, 3, 3, 1], 'house') } },
     house: { main: 'a', cells: {
       a: at([0, 7, 0, 3], cam('her', [[.5, .25, 1, 2000], [.5, .8, 1, 1700]])), s: say([7, 5, 0, 2], 'Two rooms over', 'The kitchen is two rooms away.', 'I took its green a few shades lighter in here.', ['#C9C2B4', '#24231F']), b: at([7, 5, 2, 1], ph(KXU('hill-country-kitchen/wide'), .3, .4, 1.05, { ar: 3080 / 2052, t: 'The kitchen', w: 1 })),
@@ -52,7 +52,6 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
 
 /* The living room. The point: everything in it was picked for how it will age, and nothing came as a set. */
 KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
-  const disc = (o) => dom(() => `<div class="hl-rec"><i></i><b></b></div>`, { bg: '#1D1A17', fg: '#F0E6D8', ...o, size(e, w, h) { const d = e.querySelector('.hl-rec'), z = h * 1.5; d.style.cssText = `width:${z}px;height:${z}px;left:${w * .62 - z / 2}px;top:${h * .3 - z / 2}px`; }, run(e) { const d = e.querySelector('.hl-rec'); let a = null; return { on() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; a = a || d.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 1800, iterations: Infinity }); a.play(); }, off() { a && a.pause(); } }; } });
   return {
     name: 'Hill Country living room', sub: 'Interior design, furniture and art', black: '#241A14', dot: '#C98D4F', front: 'a', wipe: ['left', 'up'],
     names: { wall: 'The stone wall', room: 'The room', age: 'Four materials', shelf: 'The shelf', window: 'By the window', open: 'The kitchen side' }, short: { wall: 'Stone wall', age: 'Materials', open: 'Kitchen side' }, host: { room: 'wall' },
@@ -71,8 +70,8 @@ KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
     face: {
       os: flip([['pampas', .45, .5], ['ladder', .4, .35], ['entry', .5, .5], ['chair', .7, .6, 1.2]], { ms: 1800, dir: ['left', 'up'] }),
       wall: ph('sym', .62, .31, 3, { t: 'The Eisenhower', w: 1 }),
-      age: sw([{ p: ['wide', .83, .26, 2.6], n: 'Limestone', fg: '#2A2117' }, { p: ['kit', .5, .1, 3], n: 'Pine' }, { p: ['wide', .478, .23, 6], n: 'Brass', w: 1 }, { p: ['kit', .42, .74, 5], n: 'Leather' }]),
-      shelf: disc({ t: ['On the shelf', 'ZZ Top, Sturgill Simpson'] }),
+      age: sw([{ p: ['sym', .585, .46, 5], n: 'Limestone', fg: '#2A2117' }, { p: ['kit', .5, .1, 3], n: 'Pine' }, { p: ['sym', .455, .1, 5], n: 'Brass', w: 1 }, { p: ['kit', .42, .74, 5], n: 'Leather' }]),
+      shelf: ph('record', .4, .6, 1.15, { t: ['From the sofa', 'ZZ Top, Sturgill Simpson'], w: 1 }),
       window: ph('chair', .75, .62, 1.7, { t: 'Tweed on walnut frames', w: 1 }),
       open: ph('pampas', .4, .15, 1.6, { t: 'One room to the next', w: 1 }),
     },
@@ -83,7 +82,7 @@ KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
         a: at([0, 12, 0, 2], cam('sym', [[.5, .28, 1, 2200], [.5, .9, 1, 1700]])), s: say([0, 7, 2, 1], ...line('wall')), b: at([7, 5, 2, 1], ['sym', .62, .31, 3.2, { t: 'The Eisenhower', w: 1 }]),
         f1: fact([0, 5, 3, 1], 'Around it are landscapes,', 'hung close in gilded frames.'), f2: fact([5, 4, 3, 1], 'The limestone runs floor to ceiling,', 'and the sofa faces it.'), next: next([9, 3, 3, 1], 'age') } },
       age: { main: 'a', cells: {
-        a: at([0, 3, 0, 2], ['wide', .8, .26, 1.8, { t: 'Limestone' }]), b: at([3, 3, 0, 2], ['kit', .5, .06, 1.8, { t: 'Reclaimed pine', w: 1 }]), c: at([6, 3, 0, 2], ['wide', .478, .2, 2.6, { t: 'Brass', w: 1 }]), d: at([9, 3, 0, 2], ['kit', .43, .78, 2.2, { t: 'Cognac leather', w: 1 }]),
+        a: at([0, 3, 0, 2], ['sym', .57, .53, 3.2, { t: 'Limestone', w: 1 }]), b: at([3, 3, 0, 2], ['kit', .5, .06, 1.8, { t: 'Reclaimed pine', w: 1 }]), c: at([6, 3, 0, 2], ['sym', .465, .155, 3.2, { t: 'Brass', w: 1 }]), d: at([9, 3, 0, 2], ['kit', .43, .78, 2.2, { t: 'Cognac leather', w: 1 }]),
         s: say([0, 12, 2, 1], ...line('age'), ['#8B4F32', '#F6EADB']),
         f1: fact([0, 5, 3, 1], 'The pine is from the 1950s,', 'on the floor and in the beams.'), f2: fact([5, 4, 3, 1], 'I chose the leather and the brass', 'because they darken with age.'), next: next([9, 3, 3, 1], 'shelf') } },
       shelf: { main: 'a', cells: {
