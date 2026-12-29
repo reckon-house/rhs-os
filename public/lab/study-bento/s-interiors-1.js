@@ -120,7 +120,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
   face: {
     os: ph('tub', .5, .6, 1.05, { t: 'The copper tub', w: 1 }),
     violet: sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1500, big: 3 }),
-    high: num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the ridge' }),
+    high: num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the peak' }),
     texture: flip([['table', .75, .5, 1.1, { t: 'Solid marble', w: 1 }], ['throw', .5, .75, 1.1, { t: 'A knit throw on velvet', w: 1 }], ['nook', .25, .72, 1.8, { t: 'Bouclé', w: 1 }]], { ms: 1700, dir: ['left'] }),
     bath: ph('chand', .4, .35, 1.1, { t: 'Crystal, over the tub', w: 1 }),
   },
@@ -131,7 +131,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
       a: at([0, 12, 0, 2], ['wide', .5, .5, 1]), b: at([7, 5, 2, 1], sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1600, big: 3 })), s: say([0, 7, 2, 1], ...line('violet'), ['#34313F', '#F0E9DE']),
       f1: fact([0, 5, 3, 1], 'I chose the velvet headboard and the faux fur', 'against the wall color.'), f2: fact([5, 4, 3, 1], 'The stone, the ceiling and the rug stay pale,', 'which keeps the dark walls from closing in.'), next: next([9, 3, 3, 1], 'high') } },
     high: { main: 'a', cells: {
-      a: at([0, 6, 0, 3], cam('slip', [[.5, .08, 1.02, 2200], [.5, .95, 1.02, 1700]])), n: at([6, 6, 1, 1], num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the ridge' })), b: at([6, 6, 0, 1], ['sofa', .45, .22, 1.7]), s: say([6, 6, 2, 1], ...line('high')),
+      a: at([0, 6, 0, 3], cam('slip', [[.5, .08, 1.02, 2200], [.5, .95, 1.02, 1700]])), n: at([6, 6, 1, 1], num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the peak' })), b: at([6, 6, 0, 1], ['sofa', .45, .22, 1.7]), s: say([6, 6, 2, 1], ...line('high')),
       f1: fact([0, 5, 3, 1], 'It’s brass and crystal,', 'hung between exposed beams.'), f2: fact([5, 4, 3, 1], 'A smaller one hangs', 'over the tub.'), next: next([9, 3, 3, 1], 'texture') } },
     texture: { main: 'a', cells: {
       a: at([0, 4, 0, 2], ['table', .75, .5, 1, { t: 'Marble', w: 1 }]), b: at([8, 4, 0, 1], ['nook', .2, .7, 1.9, { t: 'Bouclé', w: 1 }]), c: at([4, 4, 0, 2], ['throw', .5, .75, 1, { t: 'A knit throw on velvet', w: 1 }]), d: at([8, 4, 1, 1], ['slip', .555, .83, 2.2, { t: 'Hammered brass', w: 1 }]), s: say([0, 12, 2, 1], ...line('texture')),
