@@ -78,7 +78,7 @@ window.ZCD = {
       ['The patterns, the plates and the colors were designed together to make that work.', 1, 2, 'red']],
     note: ['Tableware', 'Pattern, product and color'],
     pages: {
-      set: { s: ['The collections', [['Each one has a main pattern, a second pattern and an accent, which gives a customer several ways to set a table.']]], f: ['Patterns', 'Peonies, halftone dots, dragon medallions'] },
+      set: { s: ['The collections', [['Each one has a main and a secondary pattern, plus an accent, which gives a customer several ways to set a table.']]], f: ['Patterns', 'Peonies, halftone dots, dragon medallions'] },
       blue: { cut: ['s'], f: 'The geometric center keeps a traditional floral from feeling old-fashioned' },
       black: { s: ['Midnight linework', [['The blue is dark enough to sit under the florals or the medallions without competing.']]], f: ['Grids and halftone dots', 'A modern contrast to the florals'] },
       red: { cut: ['s'], f: 'With neutral pieces between them, the medallions and the florals can share a table' } } },
