@@ -780,7 +780,7 @@ window.DENSITY_EDITS = {
  "dsc": {
   "index": {
    "note": "Flow opens the room: what was built for the gym and that athletes book from their own AI, then five chapters that are also the five section titles, ending on the one engine that makes every booking.",
-   "stand": "I designed and built a marketing site, a booking platform and an MCP server for Dallas Sport Collective, a gym in North Texas. | Athletes can book from the AI they already use, whether that's Claude or ChatGPT.",
+   "stand": "I designed and built a marketing site, a booking platform and an MCP server for Dallas Sport Collective, a gym in North Texas. | Athletes can book from the AI they already use, whether that's Claude, ChatGPT or Gemini.",
    "abs": [
     "The gym runs eleven programs, from NFL Combine prep to prenatal fitness. The founder needed two things at once: a brand that matched where the gym was headed, and a back office that could keep up.",
     "The marketing site is black and white, with photography of actual members training. The part I find the most fun is the MCP server."

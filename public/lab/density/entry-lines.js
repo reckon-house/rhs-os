@@ -104,10 +104,10 @@ window.ENTRY_LINES = {
   /* what it answered: Sally OS: "Tracking competitors was all manual"; "The information was all there, spread across people and formats, and nobody had pulled it together" */
   "tool/claude": "In Sally Marketing OS, Claude gets the reasoning jobs. It turns competitive signals into recommendations, drafts the campaign brief and writes in the brand voice. In A.R.C. it reads every photograph.",
   /* DSC: "athletes can paste one URL into the AI they already use, whether
-     that's Claude or ChatGPT, and ask it what's on their schedule,
+     that's Claude, ChatGPT or Gemini, and ask it what's on their schedule,
      which trainer fits a goal, or to book Friday at 10am" */
   /* what it answered: DSC: "An athlete never has to open the app"; "paste one URL into the AI they already use" */
-  "tool/claude-chatgpt": "Athletes at Dallas Sport Collective can book through the AI they already use, Claude or ChatGPT. They ask what's on their schedule, which trainer fits a goal, or for Friday at 10am.",
+  "tool/claude-chatgpt-gemini": "Athletes at Dallas Sport Collective can book through the AI they already use, Claude, ChatGPT or Gemini. They ask what's on their schedule, which trainer fits a goal, or for Friday at 10am.",
   /* A.R.C.: "Claude wrote the code from the start, and A.R.C. launched once I moved everything into Claude Code."
      Sally OS: "Claude Code was my development environment for all of it."
      About: "Claude Code is this site's CMS, design tool and build
