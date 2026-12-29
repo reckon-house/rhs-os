@@ -28,7 +28,7 @@
         type: { ...PIC.type, f: ['Large headlines give the launch the same confidence as the brand.'] },
         studio: { s: ['The station', [['One photograph and one line carry the brand into the station.']]], f: [['Headline', '“Confidence is Strength”']] },
         rain: { s: ['The rain', [['We wrote the copy alongside the design, so the words and photography feel like one piece.']]], f: [['The headlines', 'Empowerment is the foundation of Ivy Park, so every headline is there to make women feel strong']] },
-        camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for everything else, from the emails to the store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
+        camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for everything, from the emails to the store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
   const st = document.createElement('style'); st.textContent = '.sb .sb-say .sb-tx { text-wrap: balance; } .sb .iv-pt b { right: 10px; white-space: normal; }'; document.head.appendChild(st);
   /* the opening size is the one the page has in every study; a longer text comes down until it fits */
   const size = (e, w, h) => { const t = e.querySelector('.sb-tx'); let z = 25 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); t.style.fontSize = z + 'px'; while (z > 13 && t.offsetHeight > h - 70) { z -= .25; t.style.fontSize = z + 'px'; } };

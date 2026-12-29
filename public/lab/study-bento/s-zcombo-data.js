@@ -304,11 +304,11 @@ window.ZCD = {
       rows: [['Each photo', 'Works as a story or a listing'], ['Square', 'Products'], ['Hero', 'Photography'], ['Vertical', 'Either one'], ['Homepages', 'Young, designer and men’s'], ['Published in', 'Nordstrom CMS'], ['Email', 'Campaigns'], ['Website', 'Category pages']] } },
 
   'nordstrom-framework': {
-    front: { os: ['Three named sections helped Nordstrom’s customers find the stories they wanted.', 'Content engagement rose 22% over two years.'], pile: 'Good stories were getting lost on a homepage with no sections.', names: 'A name and an icon tell customers what kind of story they’re about to read.', use: 'Customers could follow a section from the site to their email.', plan: 'The section names became how three teams planned and talked about their work.' },
+    front: { os: ['Nordstrom’s content framework gave every story a section, so customers could find what they wanted.', 'Content engagement rose 22% over two years.'], pile: 'Customers were missing the stories most relevant to them on a homepage with no sections.', names: 'Each section is a small brand of its own. The wordmark and icon make it easy to spot on the homepage or in an email.', use: 'Customers could follow a section from the site to their email.', plan: 'The section names became how three teams planned and talked about their work.' },
     os: [
       ['Nordstrom was publishing more stories than customers could follow.'],
       ['Three teams were filling one homepage without a shared plan.', 1, undefined, 'pile'],
-      ['I modeled the answer on a magazine, with three named sections, and pitched it to all three teams.', 0, 0, 'names'],
+      ['I modeled the answer on a magazine, with three branded sections, and pitched it to all three teams.', 0, 0, 'names'],
       ['A section could lead a homepage, an email or a whole landing page.', 1, 1, 'use'],
       ['Conversion rose 4%, and people stayed longer on the site and in the app.', 0, 2, 'plan']],
     note: ['Nordstrom', 'Strategy and design'],
