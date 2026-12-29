@@ -980,7 +980,7 @@ window.DENSITY_EDITS = {
    },
    "decks": {
     "The French doors run floor to ceiling": "Nothing on the floor gets between the doors and the sun.",
-    "The rug, the bench and the art": "The rug, the bench and the art had all been somewhere else first."
+    "The rug, the bench and the art": "The rug, the bench and the art soften all that iron and glass."
    },
    "heads": {
     "The leather bench is where boots come off": "drop"

@@ -249,7 +249,7 @@ window.ZCD = {
     os: [
       ['With two stories of iron and glass, the entry didn’t need much.', 0, 0, 'doors'],
       ['I kept the rest simple and let the doors be the focus.', 1, undefined, 'light'],
-      ['The rug, the bench and the art are all vintage finds.', 0, 1, 'before'],
+      ['The rug is a vintage find, in an indigo that’s faded to a soft gray.', 0, 1, 'before'],
       ['You usually come home with your hands full, so there’s a bench right by the door.', 0, 2, 'bench'],
       ['I designed the sitting room and the primary suite in this house too.', 1]],
     note: ['The Fairview', 'Interior design'],
