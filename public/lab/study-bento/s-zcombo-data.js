@@ -318,7 +318,7 @@ window.ZCD = {
       use: { s: ['In use', [['Customers could go to What’s Now for new arrivals, On Our List for seasonal picks and Wear to Where for occasion dressing.']]], f: ['Typeface', 'The same for all three, so they read as a family'] },
       plan: { s: ['Two years on', [['Each brief named its section, which settled where a story would run before the work began.']]], f: ['On the phone', 'The same three sections'] } } },
   'nordstrom-beauty': {
-    front: { os: 'The beauty hub let Nordstrom’s customers read about a product, try it on and buy it in one place.', hub: 'Three story ideas, each built as a template, keep the hub fresh without starting over each week.', try: 'Virtual try-on helps customers choose a lipstick they can’t test in person.', draw: 'Customers can shop while they’re still interested in the story.', num: 'Adds to bag rose 12% over a four-week test.' },
+    front: { os: 'The beauty hub let Nordstrom’s customers read about a product, try it on and buy it in one place.', hub: 'Three story ideas, each built as a template, keep the hub fresh without starting over each week.', try: 'Virtual try-on helps customers choose a lipstick they can’t test in person.', draw: 'Customers can shop while they’re still reading a story or playing with a shade.', num: 'Adds to bag rose 12% over a four-week test.' },
     os: [
       ['New beauty products launch every week, and the stories had to keep up.'],
       ['Templates let merchandising update a story without a designer.', 0, 0, 'hub'],
