@@ -48,7 +48,7 @@ window.ZCD = {
       ['The branding is designed to work on billboards, posters, phones and shirts.', 0, 2, 'fit']],
     note: ['Whiskey barrels', 'Creative direction and design'],
     pages: {
-      ref: { s: ['The poster', [['The poster leads with the land where the oak for the barrels grows.']]], f: ['Texture', 'Worn, so it feels like it’s been around a while'] },
+      ref: { s: ['The poster', [['Every barrel starts as a Texas oak, and the poster gives the tree all the attention.']]], f: ['Texture', 'Worn, so it feels like it’s been around a while'] },
       bill: { s: ['By the road', [['Half name and half oak, the billboard gives a driver just two things to take in.']]], f: 'The warm colors stand out against a winter landscape' },
       parts: { cut: ['s'], f: 'Working from only three parts makes the next piece quick to design and easy to recognize' },
       color: { cut: ['s'], f: 'Sunburned colors and a cool teal say Texas without the red, white and blue' },
