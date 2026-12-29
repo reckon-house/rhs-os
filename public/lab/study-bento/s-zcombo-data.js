@@ -83,7 +83,7 @@ window.ZCD = {
       black: { s: ['Black linework', [['With almost no color of its own, it can go under the florals or the dragons.']]], f: ['Grids and halftone dots', 'A modern contrast to the florals'] },
       red: { cut: ['s'], f: 'With cream pieces between them, the dragons and the florals can share a table' } } },
   'you-by-sally': {
-    front: { os: ['You By Sally put people who wear bright hair color at the center of a national campaign.', 'It drew 79.5 million views in its first week.'], cast: 'The cast runs across age, style and job, so more customers can see themselves in it.', pair: 'The shades are from Iroiro and ion Brights, and each one is shown on a real person.', swatch: 'The swatch became the defining element of the campaign, from the storytelling to the product pages.', grid: 'Customers could go from a portrait they loved to the exact shades in it.' },
+    front: { os: ['You By Sally put people who wear bright hair color at the center of a national campaign.', 'It drew 79.5 million views in its first week.'], cast: 'The cast runs across age, style and job, so more customers can see themselves in it.', pair: 'The shades are from Iroiro and ion Brights, and each one is shown on a real person.', swatch: 'The swatch became the defining element of the campaign, from the storytelling to the product pages.', grid: 'Customers could go from a look they loved to the exact shades in it.' },
     os: [
       ['The campaign started with a 15-second TikTok by Heather Chelan, who had been turned down for jobs over the color of her hair.'],
       ['The brief was to make hair color something you’d be excited about.', 1],
