@@ -9,7 +9,7 @@
 window.DENSITY_EDITS = {
  "amber-shockey-co": {
   "index": {
-   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, black linework carries a plain line, and the closing keeps its head so its marks don't land under red dragons. 8 Oct: his answers, red dragons has no cream and the fourth direction never shipped.",
+   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, midnight linework carries a plain line, and the closing keeps its head so its marks don't land under red dragons. 8 Oct: his answers, red dragons has no cream and the fourth direction never shipped.",
    "abs": [
     "Amber Shockey & Co. is a startup, and every new collection has to sit next to the ones before it.",
     "Each collection sets something structured against something organic, with a hero pattern, a secondary, and an accent. They run in several colorways, so the same set can go minimal or maximal depending on what it's paired with."
@@ -27,12 +27,12 @@ window.DENSITY_EDITS = {
      "li": [
       "The peony | the biggest motif, and it looks like wallpaper when the pattern runs large.",
       "On the plate | a peony border around a geometric center.",
-      "With black linework | blue florals go with it when the table needs some structure."
+      "With midnight linework | blue florals go with it when the table needs some structure."
      ],
      "pic": "amber-shockey-co-blue-florals-peony-wallpaper-pattern-field.jpg"
     },
-    "Black linework is the simplest": {
-     "t": "Black linework is the simplest of the three,",
+    "Midnight linework is the simplest": {
+     "t": "Midnight linework is the simplest of the three,",
      "g": "and it can be the setting under blue florals or red dragons",
      "li": [
       "No florals | the only collection without them.",
@@ -52,7 +52,7 @@ window.DENSITY_EDITS = {
     }
    },
    "decks": {
-    "Black linework is the simplest": "The black linework patterns are geometric grids and halftone dots on charcoal."
+    "Midnight linework is the simplest": "The midnight linework patterns are geometric grids and halftone dots on midnight blue."
    },
    "lines": {
     "A buyer can start with one accent dish": "keep"
