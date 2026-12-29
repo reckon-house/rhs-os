@@ -327,7 +327,7 @@ window.ZCD = {
       ['The layouts ran for three seasons before anyone asked for a change.', 1]],
     note: ['Nordstrom', 'Design direction'],
     pages: {
-      hub: { s: ['The templates', [['Merchandising swaps the product, and the price, the description and the picture update with it.']]], f: ['Stories', '“Lips That Pop” and “Get That Glow”'] },
+      hub: { s: ['The templates', [['Products update dynamically: merchandising picks a new one, and its price, description and picture come with it.']]], f: ['Stories', '“Lips That Pop” and “Get That Glow”'] },
       try: { cut: ['s'], f: 'Every shade is one Nordstrom sold, so customers could buy exactly what they tried' },
       draw: { s: ['The drawer', [['The reviews, the price and the sizes are all here, which saves a trip to the product page.']]], f: ['Measured', 'Adds to bag for each story, to see what was working'] } },
     spec: { to: 'draw', card: 'A try-on component, live product data, Nordstrom CMS', foot: ['After you pick a shade', 'Its reviews, price and add to bag come up'],
