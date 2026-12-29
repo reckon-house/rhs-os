@@ -286,7 +286,7 @@ window.ZCD = {
       farm: { cut: ['s'], f: 'Shiplap, marble and reclaimed wood make a new bathroom look older than it is' },
       glam: { s: ['Quiet glam', [['The walls are all one marble, which lets the floor and the light stand out.']]], f: ['Floor', 'Star tile, for some pattern under all that marble'] } } },
   'nordstrom-personalization': {
-    front: { os: ['The system let Nordstrom speak to each customer and still look like Nordstrom.', 'It brought in $1.7 million in added demand.'], tiles: 'Keeping it to three tile shapes made the system simple enough to use on every page.', shop: 'Each shopper sees the stories most likely to matter to them.', phone: 'The same tiles restack for the phone, so shoppers get their own page there too.', prod: 'Consistent photography lets any product sit next to any other.' },
+    front: { os: ['Working with Nordstrom’s content framework, this system put the most relevant stories in front of each customer.', 'It brought in $1.7 million in added demand.'], tiles: 'Keeping it to three tile shapes made the system simple enough to use on every page.', shop: 'Each shopper gets different stories, and every page still looks like Nordstrom.', phone: 'The same tiles restack for the phone, so shoppers get their own page there too.', prod: 'Consistent photography lets any product sit next to any other.' },
     os: [
       ['Nordstrom had millions of customers to personalize for, and the pages couldn’t look machine-made.'],
       ['The answer was a set of tiles that any page could be built from.', 0, 0, 'tiles'],
@@ -310,6 +310,7 @@ window.ZCD = {
       ['Three teams were filling one homepage without a shared plan.', 1, undefined, 'pile'],
       ['I borrowed an idea from editorial magazines, three branded sections, and pitched it to every team.', 0, 0, 'names'],
       ['A section could lead a homepage, an email or a whole landing page.', 1, 1, 'use'],
+      ['It worked with Nordstrom’s personalization system, which matched the stories to each customer.', 1],
       ['Conversion rose 4%, and people stayed longer on the site and in the app.', 0, 2, 'plan']],
     note: ['Nordstrom', 'Strategy and design'],
     pages: {
