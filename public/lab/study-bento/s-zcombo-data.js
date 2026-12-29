@@ -366,7 +366,7 @@ window.ZCD = {
       jack: { cut: ['s'], put: { b: [8, 4, 0, 3] }, f: 'Overlapping the letters in “Jack white” makes one new shape out of four' },
       scale: { words: { b: [['A shape in its own right', 'The dots at full size']] }, s: ['Scale', [['Using the same dots in the background and in the letters ties the whole sheet together.']]], f: ['With the limits set', 'The rest was a lot of fun to make'] } } },
   'branding-graphics': {
-    front: { os: 'Every piece here is unique to the brand or the story it was made for.', sleeve: 'The covers go from folk to pop to ambient, and each has a distinct look and feel that belongs to its music.', poster: 'Mixing photography, pattern, gradients and blending modes turns a poster into a story or a piece of art.', window: 'A 4 by 6 photograph, mocked up at window size, still holds up.', logo: 'Each logo was drawn from scratch to suit its client, from a DJ to a fashion collective.' },
+    front: { os: 'Every piece here is unique to the brand or the story it was made for.', sleeve: 'The covers go from folk to pop to ambient, and each has a distinct look and feel that belongs to its music.', poster: 'Mixing photography, pattern, gradients and blending modes turns a poster into a story or a piece of art.', window: 'Bokeh photography becomes the art in the window and sets the mood for a brand’s story.', logo: 'Each logo was drawn from scratch to suit its client, from a DJ to a fashion collective.' },
     os: [
       ['Some of these had a client and a deadline, and some were for friends starting something new.'],
       ['I did the type, the photography and the drawing myself.', 0, 0, 'sleeve'],
@@ -376,7 +376,7 @@ window.ZCD = {
     pages: {
       sleeve: { cut: ['s'], f: 'Each one had to read at vinyl size and survive as a thumbnail' },
       poster: { cut: ['s'], f: 'Layering photographs and patterns gives the prints their texture' },
-      window: { s: ['The window', [['Lights shot out of focus become color and shape, simple enough to fill a whole window.']]], f: ['“Bokeh’s Fall”', 'Dark enough to glow like a lit window at night'] },
+      window: { s: ['The window', [['Lights shot out of focus become color and shape, simple enough to fill a whole window.']]], f: ['“Bokeh’s Fall”', 'A concept for a fall window, dark enough to glow at night'] },
       logo: { cut: ['s'], f: 'Botanicals for Spear Collective, halftone dots for DJ MIA, a bird for Hey SD and a planet for Okina' } } },
   arc: {
     label: { scan: 'Scan', value: 'Value', cover: 'Coverage', time: 'Time', made: 'The build' },
