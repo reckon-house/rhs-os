@@ -230,7 +230,7 @@ window.ZCD = {
       texture: { s: ['Texture', [['The colors are close on purpose, which puts the attention on velvet, bouclé and marble.']]], f: ['The sofa', 'At the foot of the bed, facing the fire'] },
       bath: { cut: ['s'], f: 'The copper warms up all that charcoal tile' } } },
   'fairview-sitting': {
-    front: { os: 'This sitting room at The Fairview is designed for good company.', chairs: 'Pulling the chairs in around the fire keeps the focus on the conversation.', fire: 'Taking the stone to the ceiling makes the fire the center of the room.', four: 'Four materials and no accent color leave the attention on the people in the room.', corner: 'With the bar in the room, nobody has to leave to get a drink.' },
+    front: { os: 'This sitting room at The Fairview is designed for good company.', chairs: 'Pulling the chairs in around the fire keeps the focus on the conversation.', fire: 'Taking the stone all the way up to the ceiling anchors the room.', four: 'Four materials and no accent color leave the attention on the people in the room.', corner: 'With the bar in the room, nobody has to leave to get a drink.' },
     os: [
       ['There’s no TV, so the fire and four velvet chairs are the reason to come in.', 0, 0, 'fire'],
       ['The chairs swivel, and you can turn to the fire or to each other.', 1, 1, 'chairs'],
