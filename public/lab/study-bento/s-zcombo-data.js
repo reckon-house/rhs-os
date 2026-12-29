@@ -216,7 +216,7 @@ window.ZCD = {
       window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The side table is a 1930s shoe salesman’s stool' },
       open: { s: ['The kitchen side', [['The two rooms were designed together, and the kitchen’s green cabinets are the backdrop for this one.']]], f: ['In both rooms', 'Brass and leather, to tie them together'] } } },
   'fairview-bedroom': {
-    front: { os: 'The primary suite at The Fairview is designed as one space, from the bed to the copper tub.', violet: 'One dark color on every wall makes a big bedroom cozier.', high: 'The beams bring a vaulted ceiling down to the scale of the room.', texture: 'Texture gives the room interest without adding more color.', bath: 'Charcoal tile continues the bedroom’s dark color into the bath.' },
+    front: { os: 'The primary suite at The Fairview is designed as one space, from the bed to the copper tub.', violet: 'One deep color on every wall gives a big bedroom some glamour and keeps it cozy.', high: 'The beams bring a vaulted ceiling down to the scale of the room.', texture: 'Texture gives the room interest without adding more color.', bath: 'Charcoal tile continues the bedroom’s dark color into the bath.' },
     os: [
       ['I started with one wall color, charcoal violet, and designed the whole suite around it.', 0, 0, 'violet'],
       ['Blues, grays and warm metals keep the furniture in the same family.', 1, undefined, 'texture'],
