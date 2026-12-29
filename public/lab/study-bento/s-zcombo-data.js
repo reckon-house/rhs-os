@@ -222,7 +222,7 @@ window.ZCD = {
       ['Blues, grays and warm metals keep the furniture in the same family.', 1, undefined, 'texture'],
       ['It’s a dark color, but the vaulted ceiling and a wall of windows facing the trees let in plenty of light.', 0, 1, 'high'],
       ['The double doors frame the copper tub, so it’s part of the view from the bedroom.', 1, 2, 'bath'],
-      ['I picked out every finish and fixture, in the bedroom and the bath.']],
+      ['I picked out the featured finishes in the bedroom and the bath.']],
     note: ['The Fairview', 'Interior design'],
     pages: {
       violet: { s: ['Charcoal violet', [['The color shifts with the light, which keeps a dark room from feeling flat.']]], f: ['Picked to go with it', 'The velvet headboard and the faux fur'] },

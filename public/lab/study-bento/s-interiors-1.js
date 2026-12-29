@@ -115,7 +115,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
     ['bath', 'Through the doors', 'Double doors open to a bath in charcoal tile,', 'with a hammered copper tub.', ['tub', .5, .6]],
   ],
     copy: [['', 'The suite is 600 square feet,', 'a bedroom and a bath that had to work together.'], ['violet', 'I put charcoal violet on every bedroom wall', 'and worked out from there.'], ['high', 'The ceiling peaks at fourteen feet,', 'with exposed beams along the ridge.'], ['bath', 'It’s a dark, glamorous suite', 'that still works on a Monday morning.']],
-    notes: [['I picked every finish and fixture in it,', 'the claw feet on the tub included.'], ['Few floor plans have room', 'for a copper tub and a bouclé ottoman.']],
+    notes: [['I picked the featured finishes,', 'in the bedroom and the bath.'], ['Few floor plans have room', 'for a copper tub and a bouclé ottoman.']],
   scenes: { violet: ph('wide', 1, .5, 1, { ink: 'w' }), high: cam('slip', [[.5, .05, 1, 1900], [.5, .95, 1]], { ink: 'w', sh: .4 }), texture: ph('nook', .5, .6, 1, { ink: 'w' }), bath: ph('door', .57, .5, 1, { ink: 'w' }) },
   face: {
     os: ph('tub', .5, .6, 1.05, { t: 'The copper tub', w: 1 }),
