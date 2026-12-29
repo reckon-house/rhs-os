@@ -270,7 +270,7 @@ window.ZCD = {
     pages: {
       trees: { s: ['The view', [['Simple, minimal furniture lets your eye go straight to the trees.']]], f: ['The new space', 'Mostly from reworking the deck'] },
       frame: { cut: ['s'], f: 'The sputnik chandelier brings back the era the house was built in' },
-      mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['The Malm fireplace and the dining set suit the age of the house, so they look like they’ve always been here.']]], f: ['Walnut', 'Repeated from the dining set to the shelf, to tie the room together'] },
+      mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['The Malm fireplace and the dining set suit the age of the house, so they look like they’ve always been here.']]], f: ['Walnut', 'Used throughout to ground a bright, open room'] },
       ext: { cut: ['s'], f: 'String lights make the patio somewhere to be after dark' },
       kit: { s: ['The kitchen', [['Classic white cabinets and subway tile leave the attention on the old timber.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
   'floor-and-decor': {
