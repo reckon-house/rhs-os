@@ -114,7 +114,7 @@ window.ZCD = {
       pros: { cut: ['s'], f: 'Shoppable video makes it easy to buy what’s on screen' },
       phone: { s: ['On the phone', [['Full bleed imagery tells an impactful story, even on a small screen.']]], f: ['The catalog', 'One column, to keep the products large'] } } },
   'neiman-marcus': {
-    front: { os: 'InSite brought fashion editorial to NeimanMarcus.com and made it easy to shop.', names: 'Treating type as an art form gives a lesser-known designer the same presence as a famous one.', color: 'Color sets each story apart without the cost of a location.', type: 'Planning the type and the photograph together gives each story one clear idea.', wear: 'Writing the outfit as an equation shows customers how to build it themselves.' },
+    front: { os: 'InSite brought fashion editorial to NeimanMarcus.com and made it easy to shop.', names: 'Treating type as an art form gives a lesser-known designer the same presence as a famous one.', color: 'Color sets each story apart without the cost of a location.', type: 'Planning the type and the photograph together gives each story one clear idea.', wear: 'A mix-and-match equation shows customers how to build the outfit themselves.' },
     os: [
       ['Neiman Marcus wanted its website to feel more like a magazine.'],
       ['InSite was where the fashion stories ran.', 1],
