@@ -216,7 +216,7 @@ window.ZCD = {
       window: { cut: ['s'], put: { b: [7, 5, 0, 3] }, f: 'The side table is a 1930s shoe salesman’s stool' },
       open: { s: ['The kitchen side', [['The two rooms were designed together, and the kitchen’s green cabinets are the backdrop for this one.']]], f: ['In both rooms', 'Brass and leather, to tie them together'] } } },
   'fairview-bedroom': {
-    front: { os: 'The primary suite at The Fairview is designed as one space, from the bed to the copper tub.', violet: 'One deep color on every wall gives a big bedroom some glamour and keeps it cozy.', high: 'Exposed wood beams give a tall white ceiling some dimension and texture.', texture: 'Texture gives the room interest without adding more color.', bath: 'Charcoal tile continues the bedroom’s dark color into the bath.' },
+    front: { os: 'The primary suite at The Fairview is designed as one space, from the bed to the copper tub.', violet: 'One deep color on every wall gives a big bedroom some glamour and keeps it cozy.', high: 'Exposed wood beams give a tall white ceiling some dimension and texture.', texture: 'Texture gives the room interest without adding more color.', bath: 'Picket tile carries the bedroom’s dark color into the bath and adds some pattern.' },
     os: [
       ['I started with one wall color, charcoal violet, and designed the whole suite around it.', 0, 0, 'violet'],
       ['Blues, grays and warm metals keep the furniture in the same family.', 1, undefined, 'texture'],
@@ -228,7 +228,7 @@ window.ZCD = {
       violet: { s: ['Charcoal violet', [['The color shifts with the light, which keeps a dark room from feeling flat.']]], f: ['Picked to go with it', 'The velvet headboard and the faux fur'] },
       high: { cut: ['s'], put: { b: [6, 6, 0, 2], n: [6, 6, 2, 1] }, f: 'The chandelier is large enough to hold its own under a fourteen-foot ceiling' },
       texture: { s: ['Texture', [['The colors are close on purpose, which puts the attention on velvet, bouclé and marble.']]], f: ['The sofa', 'At the foot of the bed, facing the fire'] },
-      bath: { cut: ['s'], f: 'The copper warms up all that charcoal tile' } } },
+      bath: { cut: ['s'], f: 'The copper brings some warmth to the picket tile' } } },
   'fairview-sitting': {
     front: { os: 'This sitting room at The Fairview is designed for good company.', chairs: 'Pulling the chairs in around the fire keeps the focus on the conversation.', fire: 'Taking the stone all the way up to the ceiling anchors the room.', four: 'Mixing rough stone with soft velvet and aged brass gives a quiet palette some depth.', corner: 'With the bar just a few steps away, everyone stays in the moment.' },
     os: [
