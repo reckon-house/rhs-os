@@ -168,7 +168,7 @@ window.ZCD = {
       ['The site put Jeffrey on the map across the country.']],
     note: ['Jeffrey New York', 'Strategy, brand and design'],
     pages: {
-      home: { s: ['The homepage', [['Dries Van Noten, Valentino, Vetements and Loewe each had the whole homepage, like a store window.']]], f: ['“Candy Crush”', 'The store’s own story, about shoes'] },
+      home: { s: ['The homepage', [['Dries Van Noten, Valentino, Vetements and Loewe each took over the homepage, like an art installation in a store window.']]], f: ['“Candy Crush”', 'The store’s own story, about shoes'] },
       floor: { cut: ['s'], f: 'Stories on shoes, dresses and bags let customers shop the store’s edit' },
       pdp: { s: ['Product pages', [['The clothes are shown large, so customers see the piece before the details.']]], f: ['Prototyped', 'Every interaction, before development'] },
       mark: { cut: ['s'], put: { b: [0, 12, 0, 2], a: [0, 12, 2, 1] }, f: 'The only accent color is the yellow from the logo, so the pictures stand out' } } },
