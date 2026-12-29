@@ -67,7 +67,7 @@ window.ZCD = {
       mark: { s: ['Four circles', [['The circles work as a logo, a pattern or a frame for a picture.']]], f: ['Wordmark', 'An engraved serif, to make a new brand feel established'] },
       tree: { cut: ['s'], f: 'The tree brings a natural side to a brand with a modern, geometric logo' },
       window: { s: ['Framed', [['The tree and the stripes are distinctive enough to identify the brand, even with the name kept small.']]], f: 'A mockup of the print, framed on the street' },
-      land: { cut: ['s'], f: 'The landscapes give the logo a sense of place without changing its shape' },
+      land: { cut: ['s'], f: 'Filled with landscapes, the logo doubles as a graphic for a shirt or a print' },
       fit: { cut: ['s'], f: 'Even at this size, the four circles can carry a sign on their own' } } },
   'amber-shockey-co': {
     front: { os: 'Three collections let a new tableware brand speak to very different tastes.', set: 'A customer could start with one dish and build a full table later.', blue: 'Pattern on pattern makes the blue florals feel collected instead of matched.', black: 'The black linework is for someone who likes pattern more than color.', red: 'The red dragons are the boldest of the three, for someone who wants a statement piece.' },
