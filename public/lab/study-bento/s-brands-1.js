@@ -141,7 +141,7 @@ KX.study('j-christianson', ({ ph, on, flip, field, svg }) => {
     ],
     copy: [['', 'This label started', 'without a name.'], ['mark', 'I named it, then designed a four-circle logo, one tree', 'and a palette of mid-century earth tones.'], ['land', 'The logo works as a pattern, a frame', 'or a storefront sign without being redrawn.'], ['fit', 'I designed everything else from those parts,', 'candle labels and billboards included.']],
     notes: [['I led the naming, the logo, the colors', 'and the product graphics.'], ['I kept it to one version of the logo,', 'which is why it can go anywhere.']],
-    scenes: { mark: logo({ ink: 'none' }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: stripes({ ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
+    scenes: { mark: logo({ ink: 'none', ms: 1600 }), tree: ph('window', .5, .5, 1, { ink: 'none' }), land: stripes({ ink: 'none' }), fit: ph('sign', .52, .47, 1.25, { ink: 'none' }) },
     face: { os: ph('stripe', .5, .3, 1, { bg: '#fff' }), mark: flip(['kraft', 'canvas', 'tee', 'hide'].map((k) => made(k)), { ms: 2300, dir: ['up', 'left'] }), tree: ph('stripe', .5, .72, 1.25, { bg: '#fff' }), land: ph('sign', .52, .45, 1.3), fit: ph('pat', .5, .5, 1, { bg: W }) },
     tiles: { mark: ['pat', .5, .5, 1.4], tree: ['stripe', .55, .72, 1.1], land: ['trees', .752, .19, 1.3], fit: ['shop', .67, .55, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
