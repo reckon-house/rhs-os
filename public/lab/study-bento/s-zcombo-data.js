@@ -70,18 +70,18 @@ window.ZCD = {
       land: { cut: ['s'], f: 'Filled with landscapes, the logo doubles as a graphic for a shirt or a print' },
       fit: { cut: ['s'], f: 'Even at this size, the four circles can carry a sign on their own' } } },
   'amber-shockey-co': {
-    front: { os: 'Three collections let a new tableware brand speak to very different tastes.', set: 'A customer could start with one dish, then mix and match the collections over time.', blue: 'Pattern on pattern makes the blue florals feel collected instead of matched.', black: 'The midnight blue linework is for someone who likes pattern more than bright color.', red: 'The red dragons are the boldest of the three, for someone who wants a statement piece.' },
+    front: { os: 'Three collections let a new tableware brand speak to very different tastes.', set: 'A customer could start with one dish, then mix and match the collections over time.', blue: 'Pattern on pattern makes the blue florals feel collected instead of matched.', black: 'The midnight blue linework is for someone who likes pattern more than bright color.', red: 'The red medallions are the boldest of the three, for someone who wants a statement piece.' },
     os: [
       ['Amber Shockey & Co. is a tableware startup.'],
-      ['Its first three collections are blue florals, midnight linework and red dragons.', 0, 1, 'blue'],
+      ['Its first three collections are blue florals, midnight linework and red medallions.', 0, 1, 'blue'],
       ['Any piece is meant to go on a table with the others.', 0, 0, 'set'],
       ['The patterns, the plates and the colors were designed together to make that work.', 1, 2, 'red']],
     note: ['Tableware', 'Pattern, product and color'],
     pages: {
-      set: { s: ['The collections', [['Each one has a main pattern, a second pattern and an accent, which gives a customer several ways to set a table.']]], f: ['Patterns', 'Peonies, halftone dots, dragons'] },
+      set: { s: ['The collections', [['Each one has a main pattern, a second pattern and an accent, which gives a customer several ways to set a table.']]], f: ['Patterns', 'Peonies, halftone dots, dragon medallions'] },
       blue: { cut: ['s'], f: 'The geometric center keeps a traditional floral from feeling old-fashioned' },
-      black: { s: ['Midnight linework', [['The blue is dark enough to work as a neutral under the florals or the dragons.']]], f: ['Grids and halftone dots', 'A modern contrast to the florals'] },
-      red: { cut: ['s'], f: 'With cream pieces between them, the dragons and the florals can share a table' } } },
+      black: { s: ['Midnight linework', [['The blue is dark enough to sit under the florals or the medallions without competing.']]], f: ['Grids and halftone dots', 'A modern contrast to the florals'] },
+      red: { cut: ['s'], f: 'With neutral pieces between them, the medallions and the florals can share a table' } } },
   'you-by-sally': {
     front: { os: ['You By Sally put people who wear bright hair color at the center of a national campaign.', 'It drew 79.5 million views in its first week.'], cast: 'The cast runs across age, style and job, so more customers can see themselves in it.', pair: 'The shades are from Iroiro and ion Brights, and each one is shown on a real person.', swatch: 'The swatch became the defining element of the campaign, from the storytelling to the product pages.', grid: 'Customers could go from a look they loved to the exact shades in it.' },
     os: [

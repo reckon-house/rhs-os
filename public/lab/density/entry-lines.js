@@ -467,8 +467,8 @@ window.ENTRY_LINES = {
   "cap/material-specification": "The Hill Country living room was specified for how it ages. The limestone, the 1950s pine and the brass are all meant to look better in ten years.",
   /* what it answered: Nordstrom framework: "Customers got the whole pile and no way through it"; "The three names sound like a magazine's sections" */
   "cap/naming": "Nordstrom's three content sections are called What's Now, On Our List and Wear to Where. I wanted them to sound like a magazine's.",
-  /* what it answered: Amber Shockey & Co.: "a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting"; "Three collections are here: blue florals, midnight linework, red dragons. Each one sets something structured against something organic" */
-  "cap/pattern-design": "Every Amber Shockey & Co. collection has a hero pattern, a secondary and an accent. The first three are blue florals, midnight linework and red dragons.",
+  /* what it answered: Amber Shockey & Co.: "a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting"; "Three collections are here: blue florals, midnight linework, red medallions. Each one sets something structured against something organic" */
+  "cap/pattern-design": "Every Amber Shockey & Co. collection has a hero pattern, a secondary and an accent. The first three are blue florals, midnight linework and red medallions.",
   /* Various design: "the pop artist's sleeve has grunge compositing and
      hand-drawn type"; Robert Rodriguez: "Two frames from the same shoot,
      one tight and one wide, were layered as a double exposure" */

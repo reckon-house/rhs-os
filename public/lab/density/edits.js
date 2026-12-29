@@ -9,7 +9,7 @@
 window.DENSITY_EDITS = {
  "amber-shockey-co": {
   "index": {
-   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, midnight linework carries a plain line, and the closing keeps its head so its marks don't land under red dragons. 8 Oct: his answers, red dragons has no cream and the fourth direction never shipped.",
+   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, midnight linework carries a plain line, and the closing keeps its head so its marks don't land under red medallions. 8 Oct: his answers, red medallions has no cream and the fourth direction never shipped.",
    "abs": [
     "Amber Shockey & Co. is a startup, and every new collection has to sit next to the ones before it.",
     "Each collection sets something structured against something organic, with a hero pattern, a secondary, and an accent. They run in several colorways, so the same set can go minimal or maximal depending on what it's paired with."
@@ -33,7 +33,7 @@ window.DENSITY_EDITS = {
     },
     "Midnight linework is the simplest": {
      "t": "Midnight linework is the simplest of the three,",
-     "g": "and it can be the setting under blue florals or red dragons",
+     "g": "and it can be the setting under blue florals or red medallions",
      "li": [
       "No florals | the only collection without them.",
       "The halftone dot | the plainest motif, density made from dots.",
@@ -41,8 +41,8 @@ window.DENSITY_EDITS = {
      ],
      "pic": "amber-shockey-co-black-linework-geometric-plates-marble-surface-collection-mockup.jpg"
     },
-    "The red dragons statement plate": {
-     "t": "Burgundy dragons curl through floral filigree,",
+    "The red medallions statement plate": {
+     "t": "Burgundy dragon medallions sit in floral filigree,",
      "g": "and the statement plate is for a buyer who only wants one piece",
      "li": [
       "The dragons | they sit in a round mandala borrowed from Eastern textile work, in the most ornamental of the three collections.",
