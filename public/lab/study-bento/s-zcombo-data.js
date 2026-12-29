@@ -256,7 +256,7 @@ window.ZCD = {
     pages: {
       doors: { s: ['The doors', [['Centering the rug and pendant on the doors gives such a tall space a calm symmetry.']]], f: ['Floor', 'White oak, from the doors through the house'] },
       light: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'A warm wall color takes in the morning sun without any glare' },
-      before: { s: ['The rug', [['The dark wool grounds a pale floor and still leaves most of the oak showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
+      before: { s: ['The rug', [['The dark wool grounds the natural white oak floor and still leaves most of it showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
       bench: { cut: ['s'], f: 'The basket underneath gives shoes a place to go' } } },
   chalet: {
     front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'The glass doors put the trees in view from every seat.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'Antlers over the sofa keep a mid-century room from taking itself too seriously.', ext: 'Dark siding and white railings help the house stand out against the evergreens.', kit: 'Leaving the timber post in ties a new kitchen to the old house.' },
