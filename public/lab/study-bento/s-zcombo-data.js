@@ -184,7 +184,7 @@ window.ZCD = {
     pages: {
       leaf: { s: ['The leaves', [['Cropped this large, the leaves do the work of a location.']]], f: ['The plants', 'Monstera and palm'] },
       swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Changing the crop and the color makes one backdrop feel like three stories' },
-      size: { s: ['Phone and desktop', [['Big leaves and simple type let the campaign work across every device size.']]], f: ['The wordmark', 'The campaign’s only italic, to set it apart'] } } },
+      size: { s: ['Phone and desktop', [['Big leaves and simple type let the campaign work across every device size.']]], f: ['One typeface', 'Saving the italic for the wordmark keeps Jeffrey’s name distinct'] } } },
   'hill-country-bath': {
     front: { os: 'This primary bath is designed to be used, with a vanity for each of the people who share it.', lived: 'Rough clay and aged brass keep a new bath from feeling like a hotel.', marble: 'Mixing the sizes and shapes of the marble gives the shower a character all its own.', hers: 'At her vanity, the morning sun brings out every texture, from the marble to the shiplap.', house: 'The bath and the kitchen are designed to feel like one house.' },
     os: [
