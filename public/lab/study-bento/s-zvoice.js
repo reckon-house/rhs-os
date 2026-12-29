@@ -27,7 +27,7 @@
         crop: { s: ['Creative direction', [['The design, copy and motion treat activewear like luxury fashion.']]], f: [['Presented to', 'Beyoncé’s creative team']] },
         type: { ...PIC.type, f: ['Large headlines give the launch the same confidence as the brand.'] },
         studio: { s: ['The station', [['One photograph and one line carry the brand into the station.']]], f: [['Headline', '“Confidence is Strength”']] },
-        rain: { s: ['The rain', [['We wrote the headlines as we designed them, so the words and the pictures make the same point.']]], f: [['Headline', '“Courage is Power”']] },
+        rain: { s: ['The rain', [['We wrote the copy alongside the design, so the words and the pictures make the same point.']]], f: [['Headline', '“Courage is Power”']] },
         camp: { cut: ['fr'], put: { say: [0, 12, 2, 1] }, s: ['The campaign', [['The launch experience set the look for everything else, from the emails to the store signs.']]], f: [['Revisions', 'Turned around overnight']] } } };
   const st = document.createElement('style'); st.textContent = '.sb .sb-say .sb-tx { text-wrap: balance; } .sb .iv-pt b { right: 10px; white-space: normal; }'; document.head.appendChild(st);
   /* the opening size is the one the page has in every study; a longer text comes down until it fits */
