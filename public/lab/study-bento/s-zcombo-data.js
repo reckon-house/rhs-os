@@ -144,17 +144,17 @@ window.ZCD = {
       type: { cut: ['s'], f: 'Archer, set very thin, keeps the mood of the pictures soft' },
       run: { s: ['In stores', [['Framed on a wall, the poster brings back the portraits families took home from the mall.']]], f: ['Online', 'The email used the same portraits'] } } },
   'loved-by-nordstrom': {
-    front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'The design gives each label Nordstrom’s support without covering up its own look.', tier: '“Liked” and “Loved” let Nordstrom say how strongly it felt about a label.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
+    front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'Framing each photo like a social post lets very different labels work together or on their own.', tier: '“Liked” and “Loved” let Nordstrom say how strongly it felt about a label.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
     os: [
       ['Nordstrom wanted its smaller designer labels noticed, in stores and online.'],
       ['My idea was to borrow the heart from Instagram and build the campaign on it.', 0, 0, 'heart'],
-      ['One tile design worked with the photography each label already had, so a small label could join without a new shoot.', 1, 1, 'tile'],
+      ['The photography came from the labels themselves, so a small one could join without a new shoot.', 1, 1, 'tile'],
       ['Merchandisers could add new labels every week.'],
       ['The campaign ran for two years and had the second-highest engagement in Nordstrom’s CRM program.', 0, 2, 'place']],
     note: ['Nordstrom', 'Creative direction and design'],
     pages: {
       heart: { s: ['The heart', [['Customers already used a heart to say they liked something, so the campaign needed no explaining.']]], f: ['Top of each tile', 'The label’s name, ahead of Nordstrom’s'] },
-      tile: { cut: ['s'], f: 'FRAME, Helmut Lang and TIBI each look like themselves and still belong to one campaign' },
+      tile: { cut: ['s'], f: 'Any mix of tiles still looks like one campaign, however different the photography is' },
       tier: { s: ['Two tiers', [['Saving “Loved” for one label at a time kept it meaningful.']]], f: ['TIBI', 'A “Loved” tile for the fur coat'] },
       place: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The campaign page gives a small label room to tell its story' } } },
   'jeffrey-ecommerce': {
