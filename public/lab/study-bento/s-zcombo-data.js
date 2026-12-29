@@ -288,7 +288,7 @@ window.ZCD = {
   'nordstrom-personalization': {
     front: { os: ['Working with Nordstrom’s content framework, this system put the most relevant stories in front of each customer.', 'It brought in $1.7 million in added demand.'], tiles: 'Keeping it to three tile shapes made the system simple enough to use on every page.', shop: 'Each shopper gets different stories, and every page still looks like Nordstrom.', phone: 'The tiles restack to fit any screen, so customers get personalized content on every device.', prod: 'Consistent photography lets any product sit next to any other.' },
     os: [
-      ['Nordstrom had millions of customers to personalize for, and the pages couldn’t look machine-made.'],
+      ['Nordstrom needed to personalize for millions of customers and still feel on brand and editorial.'],
       ['The answer was a set of tiles that any page could be built from.', 0, 0, 'tiles'],
       ['Stories, brand features and buyers’ picks change with the customer, and the design holds them together.', 1, 1, 'shop'],
       ['I directed the product photography to work the same way.', 0, 2],
