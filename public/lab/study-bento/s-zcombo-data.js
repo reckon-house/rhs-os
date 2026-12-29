@@ -53,7 +53,7 @@ window.ZCD = {
       parts: { cut: ['s'], f: 'Working from only three parts makes the next piece quick to design and easy to recognize' },
       color: { cut: ['s'], f: 'Sunburned colors and a cool teal say Texas without the red, white and blue' },
       fit: { cut: ['s'], f: 'The same three parts still work at the size of a lock screen' },
-      type: { s: ['The type', [['The heavy letters bring back the old highway signs you could read from a moving car.']]], f: ['On the shirt', 'Kept simple, so people would want to wear it'] } } },
+      type: { s: ['The type', [['The heavy letters feel familiar, like the old highway signs from a childhood road trip.']]], f: ['On the shirt', 'Kept simple, so people would want to wear it'] } } },
   'j-christianson': {
     front: { os: 'J. Christianson needed a name and an identity that could stretch from fashion to home goods.', mark: 'The logo can change color for each product and still be recognized.', tree: 'The tree was drawn to go on every product, from clothing to candles.', land: 'The circles can hold a color or a landscape, which gives the brand more than one look.', fit: 'The logo is simple enough to read from across the street.' },
     os: [
