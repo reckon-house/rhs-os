@@ -144,18 +144,18 @@ window.ZCD = {
       type: { cut: ['s'], f: 'Archer, set very thin, keeps the mood of the pictures soft' },
       run: { s: ['In stores', [['Framed on a wall, the poster brings back the portraits families took home from the mall.']]], f: ['Online', 'The email used the same portraits'] } } },
   'loved-by-nordstrom': {
-    front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'Framing each photo like a social post lets very different labels work together or on their own.', tier: '“Liked” and “Loved” let Nordstrom say how strongly it felt about a label.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
+    front: { os: 'The campaign gave smaller designer labels a place in front of Nordstrom’s customers.', heart: 'The heart makes each tile feel like a recommendation instead of an ad.', tile: 'One design gives very different labels a way to work together or on their own.', tier: 'The lead spot went to one label at a time, which gave it the kind of attention a big brand gets.', place: 'Customers could come across the same label on Instagram, in email and in a store.' },
     os: [
       ['Nordstrom wanted its smaller designer labels noticed, in stores and online.'],
       ['My idea was to borrow the heart from Instagram and build the campaign on it.', 0, 0, 'heart'],
-      ['The photography came from the labels themselves, so a small one could join without a new shoot.', 1, 1, 'tile'],
-      ['Merchandisers could add new labels every week.'],
+      ['The labels supplied their own photography, and a frame that looks like a social post held it together.', 1, 1, 'tile'],
+      ['Merchandisers could mix and match, and add new labels every week without a new shoot.'],
       ['The campaign ran for two years and had the second-highest engagement in Nordstrom’s CRM program.', 0, 2, 'place']],
     note: ['Nordstrom', 'Creative direction and design'],
     pages: {
-      heart: { s: ['The heart', [['Customers already used a heart to say they liked something, so the campaign needed no explaining.']]], f: ['Top of each tile', 'The label’s name, ahead of Nordstrom’s'] },
+      heart: { s: ['The heart', [['Customers already used a heart to say they loved something, so the campaign needed no explaining.']]], f: ['Top of each tile', 'The label’s name leads to build awareness, with Nordstrom as the anchor'] },
       tile: { cut: ['s'], f: 'Any mix of tiles still looks like one campaign, however different the photography is' },
-      tier: { s: ['Two tiers', [['Saving “Loved” for one label at a time kept it meaningful.']]], f: ['TIBI', 'A “Loved” tile for the fur coat'] },
+      tier: { s: ['The lead spot', [['A bigger picture and a tighter crop help a customer remember the label.']]], f: ['TIBI', 'The fur coat and the portrait ran at full-page size'] },
       place: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The campaign page gives a small label room to tell its story' } } },
   'jeffrey-ecommerce': {
     front: { os: ['The first online store brought Jeffrey New York to customers who couldn’t visit in person.', 'Demand rose by $5 million.'], home: 'Giving a designer launch the whole homepage makes it feel like an event.', floor: 'The site changes with the seasons, the same way the store does.', pdp: 'The site is grouped the way the store is, so regulars know where to look.', mark: 'A steady logo, type and grid leave room for each designer’s own style.' },

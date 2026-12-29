@@ -1724,8 +1724,8 @@ window.DENSITY_EDITS = {
  },
  "loved-by-nordstrom": {
   "index": {
-   "note": "Flow opens the room: what the campaign was, the Instagram heart it was built on and its two tiers, then four chapters that are also the section titles (the heart, the tile, Liked and Loved as a priority lever, the channels); 'typography' is back in the tier line and 'the type' in the channels row, since every tile was meant to be the tracked-out sans (his answer, 8 Oct 2026; the two serif Loved tiles are pictures to re-set), the tiles ran as Instagram posts (his answer), and the closing says merchandisers swapped brands in weekly with no brief, then names the designers.",
-   "stand": "Loved by Nordstrom was a year-long campaign for smaller designer labels, in stores and online. | Every tile was built on the heart icon borrowed from Instagram, with Liked by or Loved by Nordstrom at the base.",
+   "note": "Flow opens the room: what the campaign was, the Instagram heart it was built on, then four chapters that are also the section titles (the heart, the tile, the hero slot as a priority lever, the channels); 'typography' is back in the hero line and 'the type' in the channels row, since every tile was meant to be the tracked-out sans (his answer, 8 Oct 2026; the two serif Loved tiles are pictures to re-set), the tiles ran as Instagram posts (his answer), and the closing says merchandisers swapped brands in weekly with no brief, then names the designers.",
+   "stand": "Loved by Nordstrom was a year-long campaign for smaller designer labels, in stores and online. | Every tile was built on the heart icon borrowed from Instagram, with Loved by Nordstrom at the base.",
    "abs": [],
    "did": [
     "Creative direction",
@@ -1735,7 +1735,7 @@ window.DENSITY_EDITS = {
    "didTitle": "Role",
    "chapters": {
     "Nobody had to learn": {
-     "t": "Nobody had to learn what Liked by Nordstrom meant,",
+     "t": "Nobody had to learn what Loved by Nordstrom meant,",
      "g": "because people already tapped the Instagram heart all day without thinking",
      "p": [
       "On the campaign's web landing page, the heart worked as a bookmark through the grid."
@@ -1752,13 +1752,13 @@ window.DENSITY_EDITS = {
      ]
     },
     "The Loved by Nordstrom hero slots": {
-     "t": "Liked and Loved used the same icon and typography,",
+     "t": "The small tiles and the hero slots used the same icon and typography,",
      "g": "so the merchandising team could raise or lower a brand's priority without touching the design",
      "pic": "loved-by-nordstrom-large-tibi-fur-coat-campaign-tile-sans.jpg",
      "li": [
-      "Liked | sat on the smaller tiles, for day-to-day merchandising.",
-      "Loved | larger crops and tighter compositions than the Liked tiles.",
-      "TIBI | when it got the Loved treatment, the fur coat photo and the profile portrait ran at full-page scale."
+      "Small tiles | for day-to-day merchandising.",
+      "Hero tiles | larger crops and tighter compositions than the small ones.",
+      "TIBI | when it got the hero slot, the fur coat photo and the profile portrait ran at full-page scale."
      ]
     },
     "The same tile ran in your feed": {
@@ -1777,7 +1777,7 @@ window.DENSITY_EDITS = {
    "labels": {
     "Nobody had to learn": "The heart",
     "The middle of each tile held": "The tile",
-    "The Loved by Nordstrom hero slots": "Liked and Loved",
+    "The Loved by Nordstrom hero slots": "The hero slot",
     "The same tile ran in your feed": "Across channels"
    },
    "decks": {

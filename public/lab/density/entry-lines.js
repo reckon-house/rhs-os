@@ -128,8 +128,8 @@ window.ENTRY_LINES = {
      two years." */
   "tool/custom-components": "Ivy Park's launch page needed parallax, animated polygon outlines and video that plays on scroll, and Nordstrom's CMS had none of them. We built them for the launch and left them in the shared library.",
   /* Loved by Nordstrom's own lead */
-  /* what it answered: Loved by Nordstrom: "a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram"; "Liked and Loved used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design" */
-  "tool/editorial-systems": "Loved by Nordstrom had two settings. Everyday tiles got “Liked” and the hero slot got “Loved,” and merchandising could move a brand up without touching the design.",
+  /* what it answered: Loved by Nordstrom: "a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram"; "They all used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design" */
+  "tool/editorial-systems": "Loved by Nordstrom ran on one tile. Small ones carried the everyday merchandising, one brand at a time got the hero slot, and merchandising could move a brand up without touching the design.",
   /* About: "writes and designs the emails, web assets and signage, and
      delivers them into Figma through a plugin I wrote" */
   /* what it answered: About: "writes and designs the emails, web assets and signage, and delivers them into Figma through a plugin I wrote" */

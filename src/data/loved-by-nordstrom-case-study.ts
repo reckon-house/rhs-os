@@ -66,10 +66,10 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
         { label: "Built", value: "A year-long campaign on one tile template, across social, email, in-store signage, and web" },
         { label: "Scope", value: "Creative direction, campaign design, design systems" },
         { label: "Tools", value: "Art direction, photography licensing, editorial systems" },
-        { label: "Angle", value: "Two tiers, Liked and Loved, ran on one tile that fit any brand's photography." },
+        { label: "Angle", value: "One tile fit any brand's photography, from the small spots to the hero." },
       ],
       abstract:
-        "The brief was emerging brand awareness, a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram and build the campaign on it.\n\n\"Liked by Nordstrom\" sat on the smaller tiles for day-to-day merchandising and \"Loved by Nordstrom\" on the hero slots. Liked and Loved used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design.\n\nTwelve months of tiles went out across social feeds, email sends, in-store signage, and web landing pages. The template used whatever photography a brand had already licensed.",
+        "The brief was emerging brand awareness, a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram and build the campaign on it.\n\n\"Loved by Nordstrom\" sat on every tile, from the small ones for day-to-day merchandising to the hero slots. They all used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design.\n\nTwelve months of tiles went out across social feeds, email sends, in-store signage, and web landing pages. The template used whatever photography a brand had already licensed.",
     },
 
         // ── HERO ──
@@ -91,7 +91,7 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       // the proof. The claim stays on screen while the proof travels past.
       pressing: {
         mark: { n: "02", name: "The Heart" },
-        heldLine: "what Liked by Nordstrom meant.",
+        heldLine: "what Loved by Nordstrom meant.",
         choreo: { pin: true },
       },
     },
@@ -164,7 +164,7 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "Every tile had the brand name on top and the heart with Liked by or Loved by Nordstrom at the base. The template carried Helmut Lang's cold, minimal shoots, The Great's warm, narrative ones, and See by Chloé's product-first photography.",
+        "Every tile had the brand name on top and the heart with Loved by Nordstrom at the base. The template carried Helmut Lang's cold, minimal shoots, The Great's warm, narrative ones, and See by Chloé's product-first photography.",
       group: { name: "system" },
     },
     {
@@ -184,10 +184,10 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       native: true,
       transparent: true,
       images: [
-        { src: `${IMG}/loved-by-nordstrom-liked-by-helmut-lang-beige-jacket-tile.jpg`, alt: "Liked by Nordstrom tile featuring Helmut Lang, model in beige canvas jacket" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-the-great-sweatshirt-tile.jpg`, alt: "Liked by Nordstrom tile featuring The Great, model on boat in graphic sweatshirt" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-see-by-chloe-colorblock-bag-tile.jpg`, alt: "Liked by Nordstrom tile featuring See by Chloé colorblock leather bag" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-rag-and-bone-red-jersey-tile.jpg`, alt: "Liked by Nordstrom tile featuring Rag and Bone, model in red jersey" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-helmut-lang-beige-jacket-tile.jpg`, alt: "Loved by Nordstrom tile featuring Helmut Lang, model in beige canvas jacket" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-the-great-sweatshirt-tile.jpg`, alt: "Loved by Nordstrom tile featuring The Great, model on boat in graphic sweatshirt" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-see-by-chloe-colorblock-bag-tile.jpg`, alt: "Loved by Nordstrom tile featuring See by Chloé colorblock leather bag" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-rag-and-bone-red-jersey-tile.jpg`, alt: "Loved by Nordstrom tile featuring Rag and Bone, model in red jersey" },
       ],
       group: { name: "system" },
     },
@@ -199,10 +199,10 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       native: true,
       transparent: true,
       images: [
-        { src: `${IMG}/loved-by-nordstrom-liked-by-frame-denim-tile.jpg`, alt: "Liked by Nordstrom tile featuring Frame denim, black-and-white studio shot" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-see-by-chloe-saddle-bag-tile.jpg`, alt: "Liked by Nordstrom tile featuring See by Chloé saddle bag with gold ring handle" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-tibi-printed-dress-tile.jpg`, alt: "Liked by Nordstrom tile featuring TIBI printed top and colorblock skirt" },
-        { src: `${IMG}/loved-by-nordstrom-liked-by-rag-and-bone-leather-jacket-tile.jpg`, alt: "Liked by Nordstrom tile featuring Rag and Bone black leather motorcycle jacket" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-frame-denim-tile.jpg`, alt: "Loved by Nordstrom tile featuring Frame denim, black-and-white studio shot" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-see-by-chloe-saddle-bag-tile.jpg`, alt: "Loved by Nordstrom tile featuring See by Chloé saddle bag with gold ring handle" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-tibi-printed-dress-tile.jpg`, alt: "Loved by Nordstrom tile featuring TIBI printed top and colorblock skirt" },
+        { src: `${IMG}/loved-by-nordstrom-liked-by-rag-and-bone-leather-jacket-tile.jpg`, alt: "Loved by Nordstrom tile featuring Rag and Bone black leather motorcycle jacket" },
       ],
       group: { name: "system" },
     },
@@ -220,10 +220,10 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       type: "section-header",
       label: "SECTION 04: HIERARCHY",
       title: "The Loved by Nordstrom hero slots",
-      // Held because the tier is a lever, and a lever reads as one thing
+      // Held because the slot is a lever, and a lever reads as one thing
       // only if the name of it stays put while the mechanics scroll by.
       pressing: {
-        mark: { n: "04", name: "Liked and Loved" },
+        mark: { n: "04", name: "The Hero Slot" },
         heldLine: "went to one brand at a time.",
         choreo: { pin: true },
       },
@@ -233,7 +233,7 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "The Loved tiles used larger crops and tighter compositions than the Liked ones. When TIBI got the Loved treatment, the fur coat photo and the profile portrait ran at full-page scale.",
+        "The hero tiles used larger crops and tighter compositions than the small ones. When TIBI got the hero slot, the fur coat photo and the profile portrait ran at full-page scale.",
     },
     {
       id: "loved-footnote",
@@ -241,7 +241,7 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Merchandisers signaled a brand's priority by picking its tier, Liked or Loved, with no brief that said \"make this one bigger.\"",
+        "Merchandisers signaled a brand's priority by picking its tile size, with no brief that said \"make this one bigger.\"",
     },
 
     // ── LARGE LOVED BY TILES ──
@@ -277,7 +277,7 @@ export const lovedByNordstromCaseStudy: CaseStudy = {
       // logotype, and so does the Instagram phone picture above, which
       // shows the portrait tile. Every tile should be in the tracked-out
       // sans (8 Oct 2026, his answer "it should all be tracked out sans"),
-      // as the Liked tiles and the gallery wall are.
+      // as the small tiles and the gallery wall are.
       id: "loved-tiles",
       type: "dual-image",
       transparent: true,
