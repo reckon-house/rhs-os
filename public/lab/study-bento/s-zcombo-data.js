@@ -329,7 +329,7 @@ window.ZCD = {
     pages: {
       hub: { s: ['The templates', [['Products update dynamically: merchandising picks a new one, and its price, description and picture come with it.']]], f: ['Stories', '“Lips That Pop” and “Get That Glow”'] },
       try: { cut: ['s'], f: 'Every shade is one Nordstrom sold, so customers could buy exactly what they tried' },
-      draw: { s: ['The drawer', [['The reviews, the price and the sizes are all here, which saves a trip to the product page.']]], f: ['Measured', 'Adds to bag for each story, to see what was working'] } },
+      draw: { s: ['The drawer', [['Reviews, price and sizes are accessible right from the story, which saves a trip to the product page.']]], f: ['Measured', 'Adds to bag for each story, to see what was working'] } },
     spec: { to: 'draw', card: 'A try-on component, live product data, Nordstrom CMS', foot: ['After you pick a shade', 'Its reviews, price and add to bag come up'],
       path: [['The catalog', 'Fills in every product'], ['The templates', 'Merchandising picks the products'], ['The try-on', 'A selfie and a strip of color'], ['The drawer', 'Slides in from the side'], ['The numbers', 'Taken inside each story']],
       rows: [['Published in', 'Nordstrom CMS'], ['Photo', 'New, or from a Style Profile'], ['Component', 'Reusable for eyes, cheeks and nails'], ['Story behind it', 'Stays on screen'], ['Also tracked', 'Time on page and scroll depth'], ['Front end', 'HTML, CSS and JavaScript']] } },
