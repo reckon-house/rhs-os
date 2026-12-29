@@ -254,8 +254,8 @@ window.ZCD = {
       ['I designed the sitting room and the primary suite in this house too.', 1]],
     note: ['The Fairview', 'Interior design'],
     pages: {
-      doors: { s: ['The doors', [['Lining up the rug and the pendant with the doors leads you straight into the house.']]], f: ['Floor', 'White oak, from the doors through the house'] },
-      light: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'Limestone cream walls take in the morning sun without any glare' },
+      doors: { s: ['The doors', [['Centering the rug and pendant on the doors gives such a tall space a calm symmetry.']]], f: ['Floor', 'White oak, from the doors through the house'] },
+      light: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'A warm wall color takes in the morning sun without any glare' },
       before: { s: ['The rug', [['The dark wool grounds a pale floor and still leaves most of the oak showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
       bench: { cut: ['s'], f: 'The basket underneath gives shoes a place to go' } } },
   chalet: {
