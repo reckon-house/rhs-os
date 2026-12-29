@@ -368,10 +368,11 @@ window.ZCD = {
   'branding-graphics': {
     front: { os: 'Every piece here is unique to the brand or the story it was made for.', sleeve: 'The covers go from folk to pop to ambient, and each has a distinct look and feel that belongs to its music.', poster: 'Mixing photography, pattern, gradients and blending modes turns a poster into a story or a piece of art.', window: 'Bokeh photography becomes the art in the window and sets the mood for a brand’s story.', logo: 'Each logo was drawn from scratch to suit its client, from a DJ to a fashion collective.' },
     os: [
-      ['Some of these had a client and a deadline, and some were for friends starting something new.'],
+      ['The work shows a range of styles and techniques, chosen for what each project needed.'],
+      ['Some of it was shot on film and some was drawn by hand.', 0, 2, 'window'],
       ['I did the type, the photography and the drawing myself.', 0, 0, 'sleeve'],
       ['The logos are for a fashion collective, a DJ, a lifestyle brand and many others.', 0, 1, 'logo'],
-      ['Some of it was shot on film and some was drawn by hand.', 1, 2, 'window']],
+      ['Some had a client and a deadline, and some were for friends starting something new.', 1]],
     note: ['Since 2008', 'Graphic design and photography'],
     pages: {
       sleeve: { cut: ['s'], f: 'Each one had to read at vinyl size and survive as a thumbnail' },
