@@ -15,13 +15,13 @@ KX.study('neiman-marcus', ({ ph, on, flip, dom, loop, still }) => {
   const SP = ['rb', 'helmut', 'theory', 'kelly', 'derek'], CO = ['hot', 'coral', 'orange', 'rain'], TY = ['minim', 'rocker', 'struct', 'social'], WR = ['bdenim', 'bikat', 'sikat', 'sdenim'];
   return {
     name: 'Neiman Marcus', sub: 'Editorial and art direction', black: '#24272C', dot: '#F0178A', front: 'e', wipe: ['left', 'up'],
-    names: { names: 'Designer names', lap: 'On the site', color: 'Color for a location', type: 'Type from the concept', wear: 'Ways to wear' }, short: { names: 'Spotlights', color: 'Color stories', type: 'Concepts' }, host: { lap: 'type' },
+    names: { names: 'Designer names', lap: 'On the site', color: 'Color and whimsy', type: 'Minimal to maximal', wear: 'Ways to wear' }, short: { names: 'Spotlights', color: 'Color stories', type: 'Concepts' }, host: { lap: 'type' },
     open: { word: 'InSite', pic: ph('rainlap', .5, .5, 1, { flat: 1 }), bg: '#5C7FA6', wc: '#FFFFFF', ink: 'w' },
     story: [
       ['os', 'Neiman Marcus', 'InSite was the editorial side of NeimanMarcus.com.', 'I led its design and art direction.', ''],
       ['names', 'Designer names', 'The designer got top billing,', 'set as large as the clothes.', ['rb', .15, .3]],
-      ['color', 'Color for a location', 'There was no location budget.', 'We built the settings out of color.', ['hot', .6, .5]],
-      ['type', 'Type from the concept', 'The type went into the photographer’s brief,', 'with scale, weight and position already set.', ['rocker', .4, .3]],
+      ['color', 'Color and whimsy', 'There was no location budget.', 'We built the settings out of color.', ['hot', .6, .5]],
+      ['type', 'Minimal to maximal', 'The type went into the photographer’s brief,', 'with scale, weight and position already set.', ['rocker', .4, .3]],
       ['wear', 'Ways to wear', 'Each outfit was written as an equation,', 'with the plus signs set oversized.', ['bikat', .72, .5]],
     ],
     copy: [['', 'Neiman Marcus wanted a website that felt like a magazine', 'and sold like a store.'], ['type', 'I led InSite, its editorial hub, where every story was a concept and a headline', 'before it was a photograph.'], ['color', 'Everything was shot in the studio,', 'and color and lettering did the traveling.'], ['wear', 'We made hundreds of stories,', 'and no two were alike.']],
@@ -42,7 +42,7 @@ KX.study('neiman-marcus', ({ ph, on, flip, dom, loop, still }) => {
         f1: fact([0, 5, 3, 1], 'For a quiet story the model stood still', 'on flat gray paper.'), f2: fact([5, 4, 3, 1], 'For a loud one, the pose left room', 'for a letter to cross the shoulder.'), next: next([9, 3, 3, 1], 'wear') } },
       wear: { main: 'a', cells: {
         a: at([0, 12, 0, 2], on('bikat', { pad: 0, bg: '#fff', flat: 1 })), b: at([0, 4, 2, 1], on('bdenim', { pad: .03, bg: '#fff', flat: 1 })), c: at([4, 4, 2, 1], on('sikat', { pad: .03, bg: '#fff', flat: 1 })), d: at([8, 4, 2, 1], on('sdenim', { pad: .03, bg: '#fff', flat: 1 })), s: say([0, 12, 2, 1], 'Ways to wear', 'Each outfit was written as an equation,', 'with the plus signs set oversized.'),
-        f1: fact([0, 4, 3, 1], 'Merchandising could drop in new photography', 'and publish without a custom layout.'), f2: fact([4, 4, 3, 1], 'The ways-to-wear template ran dozens of times,', 'with the figure on one side and the type on the other.'), next: end([8, 4, 3, 1]) } },
+        f1: fact([0, 4, 3, 1], 'The figure sits on one side and the type on the other,', 'so the outfit reads at a glance.'), f2: fact([4, 4, 3, 1], 'Customers could see how the pieces go together', 'and build the outfit themselves.'), next: end([8, 4, 3, 1]) } },
     }),
     hues: { names: ['#D8AE45', '#221A08', '#8E6B1A'], color: ['#F0178A'], lap: ['#3B4650'], type: ['#A3232A'], wear: ['#E9E4DC', '#25221E', '#7E6A55'] },
     keys: { names: ['Editorial Design', 'Typography Design'], color: ['Art Direction'], type: ['Typography Design', 'Art Direction'], wear: ['Ecommerce'] },

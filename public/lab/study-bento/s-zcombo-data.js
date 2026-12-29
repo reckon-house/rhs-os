@@ -114,7 +114,7 @@ window.ZCD = {
       pros: { cut: ['s'], f: 'Shoppable video makes it easy to buy what’s on screen' },
       phone: { s: ['On the phone', [['Full bleed imagery tells an impactful story, even on a small screen.']]], f: ['The catalog', 'One column, to keep the products large'] } } },
   'neiman-marcus': {
-    front: { os: 'InSite brought fashion editorial to NeimanMarcus.com and made it easy to shop.', names: 'Treating type as an art form gives a lesser-known designer the same presence as a famous one.', color: 'Color sets each story apart without the cost of a location.', type: 'Planning the type and the photograph together gives each story one clear idea.', wear: 'A mix-and-match equation shows customers how to build the outfit themselves.' },
+    front: { os: 'InSite brought fashion editorial to NeimanMarcus.com and made it easy to shop.', names: 'Big type is treated as art, so a designer’s name gets as much attention as the clothes.', color: 'Color and whimsy are defining traits of Neiman Marcus, so the stories leaned into both.', type: 'The design could go from minimal to maximal, depending on the brand or the story.', wear: 'A mix-and-match equation shows customers how to build the outfit themselves.' },
     os: [
       ['The editorial book was a foundation of the Neiman Marcus brand.'],
       ['InSite brought that kind of storytelling online, designed for the screen first.', 1],
@@ -125,10 +125,10 @@ window.ZCD = {
       ['Each one was curated and crafted as its own piece of fashion art. This is only a handful of them.', 1]],
     note: ['Neiman Marcus', 'Design and art direction'],
     pages: {
-      names: { s: ['Designer names', [['Setting the name this large introduces a designer the way a magazine would.']]], f: ['New to many customers', 'Derek Lam and Helmut Lang'] },
-      color: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The color sets the mood of a story before anyone reads the headline' },
-      type: { s: ['The type', [['The mood of the story decides the type and the pose.']]], f: ['“Minimalism”', 'The model stood still on gray paper'] },
-      wear: { cut: ['s'], f: 'Ways to Wear turns a story into an outfit customers can shop' } } },
+      names: { s: ['Designer names', [['Each name is set in its own way, so the type says something about the designer before the copy does.']]], f: ['The designers', 'Rag & Bone, Helmut Lang, Theyskens’ Theory, Kelly Wearstler and Derek Lam'] },
+      color: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'Bold color keeps luxury fashion from taking itself too seriously' },
+      type: { s: ['The type', [['A quiet concept calls for restraint, and a bold one lets the type get loud.']]], f: ['The range', '“Minimalism,” “Classic Beauty,” “The Socialite” and “The Rocker”'] },
+      wear: { cut: ['s'], f: 'A structured layout keeps the focus on how the pieces work together' } } },
   'robert-rodriguez': {
     front: { os: 'One afternoon of shooting turned the ’80s mall portrait into a high-fashion campaign for Neiman Marcus.', shoot: 'Four portraits in two looks were enough to fill every layout.', layer: 'Layering the portraits was the concept, and the whole shoot was planned around it.', color: 'The gradients recall the airbrushed backdrops everyone posed in front of at the mall.', type: 'The lettering turns the designer’s name into a piece of art.', run: 'The campaign ran online, on social and in print at Neiman Marcus stores.' },
     os: [
