@@ -183,7 +183,7 @@ window.ZCD = {
       ['It ran all spring in email, on the homepage and on social.', 1, 2, 'size']],
     note: ['Jeffrey New York', 'Art direction and design'],
     pages: {
-      leaf: { s: ['The leaves', [['Cropped this large, the leaves do the work of a location.']]], f: ['The plants', 'Monstera and palm'] },
+      leaf: { s: ['The leaves', [['At this size, the leaves do the work of a location.']]], f: ['The plants', 'Monstera and palm'] },
       swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Changing the crop and the color makes one backdrop feel like three stories' },
       size: { s: ['Phone and desktop', [['Big leaves and simple type let the campaign work across every device size.']]], f: ['One typeface', 'Saving the italic for the wordmark keeps Jeffrey’s name distinct'] } } },
   'hill-country-bath': {

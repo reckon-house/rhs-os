@@ -82,7 +82,7 @@ KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel }) => {
     copy: [['', 'Jeffrey had never sold online,', 'and the store was closer to a gallery than a shop.'], ['home', 'I built the strategy with the buying team and pitched it to Jeffrey himself,', 'with the stories ahead of the selling.'], ['floor', 'Then came the brand, the site and a set of templates', 'that let merchandising rebuild the store with new photos and copy.'], ['mark', 'New stories went up every week from then on,', 'and the design underneath never had to change.']],
     notes: [['The buying team walked me through how the floor worked', 'before we drew a page.'], ['Every piece in the store was placed by hand,', 'and the site had to look just as considered.']],
     scenes: { home: take({ ink: 'none' }), floor: flip([ph('candy', 0, .5, 1, { flat: 1 }), ph('summer', .54, .5, 1, { flat: 1 })], { ms: 1900, dir: ['up', 'left'], ink: 'none' }), pdp: ph('pdp', .5, .1, 1, { ink: 'none' }), mark: ph('phone', .5, .5, 1, { ink: 'none' }) },
-    face: { os: take({ ms: 1500 }), home: flip([['dries', .5, .5, 1], ['vet', .5, .5, 1], ['loewe', .5, .4, 1.2], ['val', .67, .5, 1]], { ms: 1500, dir: ['up', 'left'] }), floor: reel(['loewe', 'val', 'dries', 'vet'], { ms: 1300, gap: 6, bg: '#fff' }), pdp: ph('pdp', .5, .14, 1.6), mark: ph('logo', .5, .5, 1.25) },
+    face: { os: take({ ms: 1500 }), home: flip([['dries', .5, .5, 1], ['vet', .5, .5, 1], ['loewe', .5, .4, 1.2], ['val', .67, .5, 1]], { ms: 1500, dir: ['up', 'left'] }), floor: reel(['loewe', 'val', 'dries', 'vet'], { ms: 1300, gap: 6, bg: '#fff' }), pdp: ph('pdp', .5, .1, 1.25), mark: ph('logo', .5, .5, 1.25) },
     tiles: { home: ['dries', .72, .4, 1.1], floor: ['candy', .5, .6, 1.1], pdp: ['loewe', .55, .5, 1.1], mark: ['logo', .5, .5, 1.3] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       home: { main: 'a', cells: {
@@ -108,30 +108,30 @@ KX.study('jeffrey-ecommerce', ({ ph, flip, tall, dom, src, ar, set, reel }) => {
 /* Jeffrey, spring. The point: leaves cropped until they were the location. The leaves hold still and the dress changes. */
 KX.study('jeffrey-spring', ({ ph, on, flip, set, wall, tall }) => {
   const nm = (t, x, y, z) => `<svg class="kxj-t" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${z || 5.4}px 'Avenir Next',sans-serif;letter-spacing:.24em;fill:#111">${t}</text></svg>`;
-  const DR = [ph('d-sim', .5, .5, 1, { over: nm('SIMONE ROCHA', 51, 48), flat: 1, bg: '#fff' }), ph('d-val', .5, .5, 1, { flat: 1, bg: '#fff' }), ph('d-jw', .5, .5, 1, { over: nm('JW ANDERSON', 51, 48), flat: 1, bg: '#fff' })];
+  const DR = [ph('d-sim', .5, .5, 1, { over: nm('SIMONE ROCHA', 51, 48), flat: 1, bg: '#fff' }), ph('d-val', .5, .5, 1, { over: nm('VALENTINO', 51, 48), flat: 1, bg: '#fff' }), ph('d-jw', .5, .5, 1, { over: nm('JW ANDERSON', 51, 48), flat: 1, bg: '#fff' })];
   /* the dress in its frame of leaves. the tile keeps its own shape in any card, so the name, the dress and Shop Now are never cut */
-  const frame = (o = {}) => set([[flip([ph('leaf', .4, .5, 1.1, { flat: 1 }), ph('l-val', .5, .4, 1, { flat: 1 }), ph('palm', .5, .5, 1.1, { flat: 1 })], { ms: o.ms || 1900, dir: ['left', 'right'] }), { x: 0, y: 0, w: 1, h: 1 }], [flip(DR, { ms: o.ms || 1900, dir: ['up', 'left'], bg: '#fff' }), Object.assign((w, h) => { const W = Math.min(w * (1 - 2 * (o.ix || .08)), h * (1 - 2 * (o.iy || .08)) * 1.05); return { w: W / w, ar: 1.05, cx: .5, cy: .5 }; }, { z: 3 })]], { bg: '#1F3A20', in: false, ...o });
+  const frame = (o = {}) => set([[flip([ph('leaf', 1, .5, 1, { flat: 1 }), ph('l-val', .5, .3, 1, { flat: 1 }), ph('palm', 0, .5, 1, { flat: 1 })], { ms: o.ms || 1900, dir: ['left', 'right'] }), { x: 0, y: 0, w: 1, h: 1 }], [flip(DR, { ms: o.ms || 1900, dir: ['up', 'left'], bg: '#fff' }), Object.assign((w, h) => { const W = Math.min(w * (1 - 2 * (o.ix || .08)), h * (1 - 2 * (o.iy || .08)) * 1.05); return { w: W / w, ar: 1.05, cx: .5, cy: .5 }; }, { z: 3 })]], { bg: '#1F3A20', in: false, ...o });
   return {
     name: 'Jeffrey Spring Campaign', sub: 'Creative direction, campaign', black: '#16231A', dot: '#A9D08C', front: 'a', wipe: ['left', 'right'],
     names: { leaf: 'The leaves', lap: 'The homepage', swap: 'One template', size: 'Phone and desktop' }, short: { lap: 'Homepage', swap: 'The dress', size: 'Every size' }, host: { lap: 'size' },
     open: { word: 'Spring', pic: ph('grid', .5, .5, 1, { flat: 1 }), bg: '#E6EBE2', wc: '#F28FBB', ink: 'none' },
     story: [
       ['os', 'Jeffrey Spring Campaign', 'Jeffrey New York wanted a location shoot on a studio budget.', 'I directed a spring campaign that never went outside.', ''],
-      ['leaf', 'The leaves', 'I made monstera and palm leaves the location,', 'cropped until they looked like architecture.', ['leaf', .5, .5]],
-      ['swap', 'One template', 'JW Anderson, Valentino and Simone Rocha shared one template,', 'each with a dress, a color and a crop of its own.', ['d-val', .75, .4]],
+      ['leaf', 'The leaves', 'I made monstera and palm leaves the location,', 'cropped until they looked like architecture.', ['leaf', 1, .5]],
+      ['swap', 'One template', 'JW Anderson, Valentino and Simone Rocha shared one template,', 'each with a dress, a color and a crop of its own.', ['d-val', .5, .2]],
       ['size', 'Phone and desktop', 'The phone and the desktop use the same leaves and type,', 'laid out for each screen.', ['mob', .5, .4]],
     ],
     copy: [['', 'It was one of Jeffrey’s first spring launches,', 'with a studio-sized budget.'], ['leaf', 'I brought the location inside,', 'with monstera and palm leaves cropped very large.'], ['swap', 'We photographed the leaves once and built a template around them,', 'with a story each for JW Anderson, Valentino and Simone Rocha.'], ['size', 'That covered the whole season.', 'Nobody booked a flight.']],
     notes: [['Crops this extreme', 'make a small studio look large.'], ['The wordmark is the only italic', 'in the whole campaign.']],
     scenes: { leaf: flip([ph('leaf', .5, .5, 1, { flat: 1 }), ph('palm', .5, .5, 1, { flat: 1 }), ph('l-val', .5, .3, 1, { flat: 1 })], { ms: 1500, dir: ['left', 'right'], ink: 'none' }), swap: frame({ ink: 'none', ix: .14, iy: .14 }), size: ph('pink', .5, .5, 1, { ink: 'none' }) },
-    face: { os: frame({ iy: .1 }), leaf: ph('l-val', .5, .2, 1), swap: flip([ph('leaf', .6, .5, 1.3), ph('palm', .4, .6, 1.3)], { ms: 1900, dir: 'right' }), size: tall('mob', [0, .5, 1]) },
-    tiles: { leaf: ['palm', .5, .5, 1.1], swap: ['d-val', .8, .4, 1.1], size: ['dark', .55, .45, 1.4] }, quiet: false,
+    face: { os: frame({ iy: .1 }), leaf: ph('l-val', .5, .3, 1), swap: flip([ph('leaf', 1, .5, 1), ph('palm', 0, .5, 1)], { ms: 1900, dir: 'right' }), size: tall('mob', [0, .5, 1]) },
+    tiles: { leaf: ['palm', 0, .5, 1], swap: ['d-val', .5, .25, 1], size: ['dark', .55, .45, 1.4] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       leaf: { main: 'a', cells: {
         a: at([0, 5, 0, 3], ['l-val', .5, .5, 1]), b: at([5, 7, 0, 1], ['palm', .5, .55, 1]), c: at([5, 7, 1, 1], ['leaf', .5, .45, 1]), s: say([5, 7, 2, 1], ...line('leaf'), ['#1F3A20', '#E9F2DF']),
         f1: fact([0, 5, 3, 1], 'Crop the leaves this tight', 'and a white studio could be anywhere warm.'), f2: fact([5, 4, 3, 1], 'The leaves frame the dress', 'and stay out of its way.'), next: next([9, 3, 3, 1], 'swap') } },
       swap: { main: 'a', cells: {
-        a: at([0, 8, 0, 3], frame({ ix: .17, iy: .18 })), b: at([8, 4, 2, 1], frame({ ms: 2300 })), s: say([8, 4, 0, 2], ...line('swap'), ['#E3A6C4', '#2B0F1D']),
+        a: at([0, 8, 0, 3], frame({ ix: .22, iy: .22 })), b: at([8, 4, 2, 1], frame({ ms: 2300 })), s: say([8, 4, 0, 2], ...line('swap'), ['#E3A6C4', '#2B0F1D']),
         f1: fact([0, 5, 3, 1], 'We’d swap the dress and move the leaves,', 'and the next story was ready.'), f2: fact([5, 4, 3, 1], 'The palette comes from the clothes,', 'like JW Anderson’s blue stripes or Simone Rocha’s florals.'), next: next([9, 3, 3, 1], 'lap') } },
       lap: full('dark', 'The Valentino homepage open on a laptop in the dark', [[.57, .5, 2700]], 'size'),
       size: { main: 'a', cells: {
