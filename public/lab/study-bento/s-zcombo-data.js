@@ -291,7 +291,7 @@ window.ZCD = {
       ['Nordstrom needed to personalize for millions of customers and still feel on brand and editorial.'],
       ['The answer was a content system that could build a different page for every customer from one set of tiles.', 0, 0, 'tiles'],
       ['Stories, brand features and buyers’ picks change with the customer, and the design holds them together.', 1, 1, 'shop'],
-      ['I directed the product photography to work the same way.', 0, 2],
+      ['It also changed how we shot products, so one photo could work anywhere on the site.', 0, 2],
       ['The same shoe could run in a fashion story one day and a sale the next.', 1]],
     note: ['Nordstrom', 'Design direction and photography'],
     pages: {
