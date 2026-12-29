@@ -286,7 +286,7 @@ window.ZCD = {
       farm: { cut: ['s'], f: 'Shiplap, marble and reclaimed wood make a new bathroom look older than it is' },
       glam: { s: ['Quiet glam', [['The walls are all one marble, which lets the floor and the light stand out.']]], f: ['Floor', 'Star tile, for some pattern under all that marble'] } } },
   'nordstrom-personalization': {
-    front: { os: ['Working with Nordstrom’s content framework, this system put the most relevant stories in front of each customer.', 'It brought in $1.7 million in added demand.'], tiles: 'Keeping it to three tile shapes made the system simple enough to use on every page.', shop: 'Each shopper gets different stories, and every page still looks like Nordstrom.', phone: 'The same tiles restack for the phone, so shoppers get their own page there too.', prod: 'Consistent photography lets any product sit next to any other.' },
+    front: { os: ['Working with Nordstrom’s content framework, this system put the most relevant stories in front of each customer.', 'It brought in $1.7 million in added demand.'], tiles: 'Keeping it to three tile shapes made the system simple enough to use on every page.', shop: 'Each shopper gets different stories, and every page still looks like Nordstrom.', phone: 'The tiles restack to fit any screen, so customers get personalized content on every device.', prod: 'Consistent photography lets any product sit next to any other.' },
     os: [
       ['Nordstrom had millions of customers to personalize for, and the pages couldn’t look machine-made.'],
       ['The answer was a set of tiles that any page could be built from.', 0, 0, 'tiles'],
