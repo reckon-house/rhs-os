@@ -95,7 +95,7 @@ window.ZCD = {
     pages: {
       cast: { s: ['The cast', [['“Colored hair makes you feel young, makes you look young.”'], ['Baddie Winkle, who was 92', 1]]], f: ['The CEO', 'Wore a suit to show that colored hair can be professional'] },
       pair: { cut: ['s'], f: 'The cast say what their color means to them in their own words' },
-      swatch: { s: ['Oversized swatches', [['The swatches are large enough for a customer to judge the color.']]], f: ['The campaign logo', 'Set on a swatch, to tie the name to the color'] },
+      swatch: { s: ['Oversized swatches', [['Big, thick strokes of color have as much personality as the people wearing it.']]], f: ['The campaign logo', 'Set on a swatch, to tie the name to the color'] },
       grid: { s: ['Phone to store', [['Customers got to know the person first and the product second.']]], f: ['Hot pink and cyan', 'Bright enough to hold up next to the hair'] } } },
   'cosmo-prof': {
     front: { os: ['A redesign and a new image direction brought Cosmo Prof up to date for working stylists.', 'Engagement rose 12% after launch.'], photo: 'New photography makes the site feel as current as the stylists who shop it.', frame: 'One set of photos serves the whole site, from a thumbnail to a full-width banner.', home: 'The homepage leads with what’s new, so stylists can keep up with the season.', pros: 'Stylists can learn from a video and shop it in the same place.', phone: 'Stylists get the full site on a phone, wherever they’re working.' },
