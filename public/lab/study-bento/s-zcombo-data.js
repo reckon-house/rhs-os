@@ -241,7 +241,7 @@ window.ZCD = {
     pages: {
       chairs: { s: ['Four chairs', [['Dark velvet picks up the firelight and makes a formal room feel warmer.']]], f: ['Ceiling beams', 'Painted the same charcoal'] },
       fire: { cut: ['s'], f: 'The round mirror adds a contrasting shape to all those straight lines of stone' },
-      four: { s: ['Four materials', [['Rubbing the brass by hand took off the shine, so it doesn’t stand out against the stone.']]], f: ['Behind the chairs', 'One large painting, to balance the stone'] },
+      four: { s: ['Four materials', [['Brass with a softer finish gives the room some glow without feeling flashy.']]], f: ['Behind the chairs', 'One large painting, to balance the stone'] },
       corner: { cut: ['s'], f: 'Pampas grass softens a corner full of black iron and hard edges' } } },
   'fairview-entry': {
     label: { before: 'Secondhand' },
