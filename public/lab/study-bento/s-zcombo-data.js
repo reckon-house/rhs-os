@@ -111,7 +111,7 @@ window.ZCD = {
       photo: { s: ['The photography', [['High contrast light and hard shadows give everyday salon products some presence.']]], f: ['Backgrounds', 'Kept simple, so the color comes from the product'] },
       frame: { cut: ['s'], f: 'The drops are a graphic element that gives a simple product shot an editorial feel' },
       home: { s: ['The homepage', [['New brands and products come first, so stylists find them on the way to a routine order.']]], f: ['Header', 'Scaled back to let the story come through'] },
-      pros: { cut: ['s'], f: 'With the products right there, watching can turn straight into an order' },
+      pros: { cut: ['s'], f: 'Shoppable video makes it easy to buy what’s on screen' },
       phone: { s: ['On the phone', [['Launch photos run edge to edge, so a new product still looks big on a phone.']]], f: ['The catalog', 'One column, to keep the products large'] } } },
   'neiman-marcus': {
     front: { os: 'InSite put fashion stories on NeimanMarcus.com, right next to the clothes.', names: 'The large type gives a lesser-known designer the same presence as a famous one.', color: 'Color sets each story apart without the cost of a location.', type: 'Planning the type and the photograph together gives each story one clear idea.', wear: 'Writing the outfit as an equation shows customers how to build it themselves.' },
