@@ -3,19 +3,23 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) =>
   const HRT = 'M12 21.2S3.1 15.600 1.300 10.300C.1 6.600 2.300 3.200 5.900 3c2.500-.1 4.700 1.300 6.100 3.600C13.400 4.300 15.600 2.900 18.100 3c3.600.2 5.800 3.600 4.600 7.300C20.900 15.600 12 21.200 12 21.200z';
   const INK = '#111111';
   /* where the heart sits on each tile, in shares of the tile */
-  const AT = { fur: [0.496, 0.8011, 0.0772], port: [0.4945, 0.7979, 0.0761], helmut: [0.497, 0.7989, 0.0704], red: [0.496, 0.792, 0.0726], chloe: [0.49, 0.792, 0.0704], great: [0.487, 0.7745, 0.0704], moto: [0.489, 0.7737, 0.0704], saddle: [0.496, 0.7691, 0.0726], tibi: [0.495, 0.7745, 0.0704], frame: [0.493, 0.7714, 0.0704] };
-  /* the scans carry the edge of Instagram's own circle at the very top; a strip of the tile's white covers it */
-  const like = (n) => { const [x, y, w] = AT[n]; return `<i style="position:absolute;left:0;top:0;width:100%;height:5%;background:#fff"></i><svg class="kxh-t" viewBox="0 0 24 24" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%"><path d="${HRT}" fill="${INK}"/></svg>`; };
+  const AT = { ...Object.fromEntries(['helmut', 'red', 'chloe', 'great', 'moto', 'saddle', 'tibi', 'frame'].map((n) => [n, [.5, .7737, .066]])), fur: [.5, .7969, .076], port: [.5, .7969, .076] };
+  const like = (n) => { const [x, y, w] = AT[n]; return `<svg class="kxh-t" viewBox="0 0 24 24" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%"><path d="${HRT}" fill="${INK}"/></svg>`; };
   const tile = (n, o = {}) => ph(n, .5, .5, 1, { over: like(n), bg: '#fff', fg: '#111', flat: 1, ...o });
   /* the whole tile on white in a card of any shape, so the label's name and Nordstrom's are never cut. bare = without the filled heart */
   const SHAPE = { fur: 1000 / 1398, port: 1000 / 1398 };
   const whole = (n, bare) => { const A = SHAPE[n] || 500 / 654; return set([[bare ? ph(n, .5, .5, 1, { bg: '#fff', flat: 1 }) : tile(n), (w, h) => ({ w: Math.min(w, h * A) / w, ar: A, cx: .5, cy: .5 })]], { bg: '#fff', fg: '#111', in: false }); };
-  const hearts = (o = {}) => svg((w, h) => { const z = o.px || 46, c = Math.ceil(w / z) + 1, r = Math.ceil(h / z) + 1, s = z * .6 / 24; let t = ''; for (let y = 0; y < r; y++) for (let x = 0; x < c; x++) t += `<g transform="translate(${(x * z - (y % 2 ? z / 2 : 0) + z * .2 - z * .5).toFixed(1)} ${(y * z + z * .2 - z * .3).toFixed(1)}) scale(${s.toFixed(4)})"><path d="${HRT}" data-x="${x}" data-y="${y}" stroke-width="1.6"/></g>`; return t; },
-    { bg: '#fff', fg: '#111', cls: 'kxh', ms: 1500, ...o, go(s, k) { const m = (o.on || [INK, '#D8D3CC']); [...s.querySelectorAll('path')].forEach((p) => { const x = +p.dataset.x, y = +p.dataset.y, a = [(x + y) % 5 === 0, (x * 2 + y) % 4 === 0 || (x + y) % 5 === 0, (x + y) % 2 === 0, true, (x - y + 40) % 3 === 0][k % 5]; p.style.transitionDelay = (x + y) * 26 + 'ms'; p.style.fill = a ? m[0] : 'transparent'; p.style.stroke = a ? m[0] : m[1]; p.style.transform = a ? 'scale(1.08)' : 'none'; }); } });
+  /* large black hearts, packed so that they touch: side to side, and each row resting on the shoulders of the next. a few of them open onto the photographs */
+  const PIC = ['port', 'great', 'fur', 'red', 'chloe', 'helmut', 'moto', 'frame', 'saddle', 'tibi'], CROP = (n) => SHAPE[n] ? [.036, 198 / 1398, .928] : [.084, 100 / 654, .832];
+  const hearts = (o = {}) => { const U = 'kh' + Math.random().toString(36).slice(2, 7); return svg((w, h) => {
+    const c = o.cols || 3, W = w / c, k = W / 21.94, P = 14.75 * k, r = Math.ceil(h / P) + 1, y0 = (h - (r - 1) * P) / 2 - 11 * k; let t = `<defs><clipPath id="${U}"><path d="${HRT}"/></clipPath></defs>`;
+    for (let y = 0; y < r; y++) for (let x = y % 2 ? -1 : 0; x < c; x++) { const n = PIC[(x * 3 + y * 4 + 3 + (o.from || 0)) % PIC.length], [a, b, q] = CROP(n), A = SHAPE[n] || 500 / 654, z = 22.6 / q;
+      t += `<g transform="translate(${((x + (y % 2) / 2) * W - 1.03 * k).toFixed(2)} ${(y0 + y * P).toFixed(2)}) scale(${k.toFixed(4)})"><path d="${HRT}" fill="${INK}"/><g class="kxh-p" data-x="${x}" data-y="${y}" clip-path="url(#${U})"><image href="${src(n)}" x="${(.7 - a * z).toFixed(2)}" y="${(2.4 - b * z / A).toFixed(2)}" width="${z.toFixed(2)}" height="${(z / A).toFixed(2)}"/></g></g>`; }
+    return t; }, { bg: '#fff', fg: '#111', cls: 'kxh', ms: 1700, ...o, go(s, k) { s.querySelectorAll('.kxh-p').forEach((p) => { const x = +p.dataset.x, y = +p.dataset.y; p.style.transitionDelay = (x + y) * 60 + 'ms'; p.classList.toggle('on', (x * 2 + y * 3 + k * 2 + 2) % 5 === 0); }); } }); };
   /* the small tiles as one dense pattern, since most of them are too low in resolution to run large. the hearts fill in across it. cols = tiles across */
   const HN = (n, x, y) => { const [a, b, w] = AT[n]; return `<svg class="kxh-n" viewBox="0 0 24 24" data-x="${x}" data-y="${y}" style="left:${a * 100}%;top:${b * 100}%;width:${w * 100}%"><path d="${HRT}" fill="${INK}"/></svg>`; };
   const pattern = (o = {}) => dom('<div class="kxh-w"></div>', { bg: '#fff', fg: '#111', ...o,
-    size(e, w, h) { const b = e.querySelector('.kxh-w'), A = 500 / 654, c = o.cols || 7, W = w / c, H = W / A, r = Math.ceil(h / H), k = `${c}x${r}`; if (b._k !== k) { b._k = k; b.innerHTML = Array.from({ length: c * r }, (_, i) => { const x = i % c, y = Math.floor(i / c), n = T[(x + y * 3) % T.length]; return `<div><b><img src="${src(n)}" alt=""><i></i>${HN(n, x, y)}</b></div>`; }).join(''); }
+    size(e, w, h) { const b = e.querySelector('.kxh-w'), A = 500 / 654, c = o.cols || 7, W = w / c, H = W / A, r = Math.ceil(h / H), k = `${c}x${r}`; if (b._k !== k) { b._k = k; b.innerHTML = Array.from({ length: c * r }, (_, i) => { const x = i % c, y = Math.floor(i / c), n = T[(x + y * 3) % T.length]; return `<div><b><img src="${src(n)}" alt="">${HN(n, x, y)}</b></div>`; }).join(''); }
       [...b.children].forEach((d, i) => { d.style.cssText = `width:${W}px;height:${H}px;left:${(i % c) * W}px;top:${Math.floor(i / c) * H}px`; });
       e._s = (s) => b.querySelectorAll('.kxh-n').forEach((v) => { const x = +v.dataset.x, y = +v.dataset.y; v.style.transitionDelay = (x + y) * 45 + 'ms'; v.classList.toggle('on', [(x + y) % 3 === 0, (x + y) % 3 !== 2, true, (x + y) % 2 === 0][s % 4]); }); e._s(e._n || 0); },
     run: (e) => loop(o.ms || 1900, (i) => { e._n = i; e._s(i); }) });
@@ -34,11 +38,11 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) =>
     copy: [['', 'Nordstrom wanted its smaller designer labels noticed,', 'in the stores and online.'], ['heart', 'I borrowed the heart from Instagram and built a campaign on it,', 'with one tile for every label.'], ['tile', 'Merchandisers added brands every week', 'without writing a creative brief.'], ['place', 'It posted the second-highest engagement', 'in Nordstrom’s CRM program.']],
     notes: [['Creative direction and the tile', 'were mine.'], ['The idea didn’t change for two years,', 'whichever label was in the tile.']],
     scenes: { heart: flip([whole('fur')], { ink: 'none', bg: '#fff' }), tile: pattern({ cols: 5, ink: 'none' }), tier: flip([whole('fur'), whole('port')], { ms: 1800, dir: 'left', ink: 'none', bg: '#fff' }), place: ph('trench-r', .54, .5, 1, { ink: 'none' }) },
-    face: { os: ph('trench-r', .57, .45, 1.25), heart: hearts({ px: 38 }), tile: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 1100, bg: '#fff' }), tier: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 900, bg: '#fff', order: [4, 1, 3, 0, 5, 2] }), place: ph('tablet', .5, .62, 1.15) },
-    tiles: { heart: ['port', .5, .81, 2.6], tile: ['chloe', .5, .4, 1.2], tier: ['port', .5, .4, 1.1], place: ['trench-r', .57, .45, 1.6] }, quiet: false,
+    face: { os: ph('trench-r', .57, .45, 1.25), heart: hearts({ cols: 2 }), tile: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 1100, bg: '#fff' }), tier: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 900, bg: '#fff', order: [4, 1, 3, 0, 5, 2] }), place: ph('tablet', .5, .62, 1.15) },
+    tiles: { heart: ['port', .5, .767, 2.8], tile: ['chloe', .5, .4, 1.2], tier: ['port', .5, .4, 1.1], place: ['trench-r', .57, .45, 1.6] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       heart: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], whole('fur')), b: at([7, 5, 0, 2], hearts({ px: 50 })), s: say([7, 5, 2, 1], ...line('heart'), [INK, '#fff']),
+        a: at([0, 7, 0, 3], whole('fur')), b: at([7, 5, 0, 2], hearts({ cols: 3, from: 2 })), s: say([7, 5, 2, 1], ...line('heart'), [INK, '#fff']),
         f1: fact([0, 5, 3, 1], 'Customers were already tapping it all day', 'without thinking about it.'), f2: fact([5, 4, 3, 1], 'We ran the tiles on Instagram too,', 'back where the heart came from.'), next: next([9, 3, 3, 1], 'tile') } },
       tile: { main: 'a', cells: {
         a: at([0, 12, 0, 3], pattern()), s: say([0, 12, 2, 1], ...line('tile')),

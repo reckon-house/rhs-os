@@ -64,7 +64,7 @@ window.ZCD = {
       ['Mockups of storefront signs and a billboard show how it would hold up at full size.', 0, 2, 'fit']],
     note: ['Fashion and home goods', 'Naming, logo and product graphics'],
     pages: {
-      mark: { s: ['Four circles', [['The circles work as a logo, a pattern or a frame for a picture.']]], f: ['Wordmark', 'An engraved serif, to make a new brand feel established'] },
+      mark: { cut: ['s'], f: 'The circles and the tree suit whatever the label makes next, from kraft packaging to a canvas bag or a tee' },
       tree: { cut: ['s'], f: 'The tree brings a natural side to a brand with a modern, geometric logo' },
       window: { s: ['Framed', [['The tree and the stripes are distinctive enough to identify the brand, even with the name kept small.']]], f: 'A mockup of the print, framed on the street' },
       land: { cut: ['s'], f: 'Filled with landscapes, the logo doubles as a graphic for a shirt or a print' },
@@ -94,7 +94,7 @@ window.ZCD = {
     note: ['Sally Beauty', 'Creative direction'],
     pages: {
       cast: { s: ['The cast', [['“Colored hair makes you feel young, makes you look young.”'], ['Baddie Winkle, who was 92', 1]]], f: ['The CEO', 'Wore a suit to show that colored hair can be professional'] },
-      pair: { cut: ['s'], f: 'The cast say what their color means to them in their own words' },
+      pair: { cut: ['s'], f: ['Heather Chelan', '“I use color to express myself and stay as true to myself as possible.”'] },
       swatch: { s: ['Oversized swatches', [['Big, thick strokes of color have as much personality as the people wearing it.']]], f: ['The campaign logo', 'The name is on a swatch, so you know right away it’s about color'] },
       grid: { s: ['Phone to store', [['Customers got to know the person first, which made the color about self-expression before it was about a sale.']]], f: ['Hot pink and cyan', 'Bright enough to hold up next to the hair'] } } },
   'cosmo-prof': {

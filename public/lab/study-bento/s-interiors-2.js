@@ -74,7 +74,7 @@ KX.study('floor-and-decor', ({ cam, ph, sw, flip, wall, tall }) => {
     pages: ({ at, say, fact, next, end, line, full }) => ({
       south: full('brick', 'The urban southwest bath: a matte black tub against exposed brick, white oak cabinets and marble tile', [[.42, .5, 2700]], 'board'),
       board: { main: 'd', cells: {
-        a: at([0, 3, 2, 1], ['hex', .3, .2, 1, { t: 'Marble', w: 1 }]), b: at([3, 3, 2, 1], ['oak', .5, .6, 1, { t: 'White oak', w: 1 }]), c: at([6, 3, 2, 1], ['herring', .5, .42, 1, { t: 'Classic tile', w: 1 }]), d: at([0, 7, 0, 2], ['tub', .5, .67, 1, { t: 'Star tile', w: 1 }]), s: at([7, 5, 0, 2], { bg: '#2B2F35', fg: '#EFEAE2', html: say([0, 0, 0, 0], ...line('board')).html }), e: at([9, 3, 2, 1], ['brass', .5, .4, 1, { t: 'Brass', w: 1 }]),
+        a: at([0, 3, 2, 1], ['hex', .3, .2, 1, { t: 'Marble', w: 1 }]), b: at([3, 3, 2, 1], ['oak', .5, .6, 1, { t: 'White oak', w: 1 }]), c: at([6, 3, 2, 1], ['herring', .5, .42, 1, { t: 'Classic tile', w: 1 }]), d: at([0, 8, 0, 2], ['tub', .4, .5, 1, { t: 'Urban southwest', w: 1 }]), s: at([8, 4, 0, 2], { bg: '#2B2F35', fg: '#EFEAE2', html: say([0, 0, 0, 0], ...line('board')).html }), e: at([9, 3, 2, 1], ['brass', .5, .4, 1, { t: 'Brass', w: 1 }]),
         f1: fact([0, 5, 3, 1], 'A matte black tub between brick and warm oak', 'looked risky until we saw them together.'), f2: fact([5, 4, 3, 1], 'Marble beside brick', 'makes a different room from marble beside shiplap.'), next: next([9, 3, 3, 1], 'farm') } },
       farm: { main: 'b', cells: {
         b: at([0, 12, 0, 3], ['shiplap', .5, .5, 1]), s: say([5, 7, 2, 1], ...line('farm')),
