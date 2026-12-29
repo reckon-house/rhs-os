@@ -21,7 +21,7 @@
         path: [['The photographs', 'Supplied with the brief'], ['The hexagon', 'Turns slowly as you scroll'], ['The type', 'Scales with the screen'], ['The video', 'Plays as you scroll'], ['Shop the look', 'Inside the launch experience']],
         rows: [['Movement', 'Parallax'], ['Rotation', 'One CSS transform'], ['Sizes', '12 to 200 pixels'], ['Width', 'Edge to edge'], ['Published in', 'Nordstrom CMS'], ['Front end', 'HTML, CSS and JavaScript']] },
       pages: {
-        page: { ...PIC.page, f: ['The launch experience is a brand story and a shoppable lookbook, so customers could go from the idea to the clothes in one place.'] },
+        page: { ...PIC.page, f: ['The launch experience is a brand story and a shoppable lookbook, so customers could go from inspiration to purchase in one place.'] },
         grid: { s: ['The grid', [['A tight grid keeps the launch consistent, whichever channel a customer came from.']]], f: [['Studio photos', 'Cropped again for each channel']] },
         hex: { ...PIC.hex, f: ['The hexagon came from the garments, so the brand element leads back to the product.'] },
         crop: { s: ['Creative direction', [['The design, copy and motion treat activewear like luxury fashion.']]], f: [['Presented to', 'Beyoncé’s creative team']] },
