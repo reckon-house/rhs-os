@@ -296,7 +296,7 @@ window.ZCD = {
     note: ['Nordstrom', 'Design direction and photography'],
     pages: {
       tiles: { s: ['Three tile shapes', [['With strict rules for combining them, a page put together by data still looks designed.']]], f: ['The shapes', 'Hero, vertical and square'] },
-      shop: { cut: ['s'], f: 'The same tiles serve three very different shoppers' },
+      shop: { cut: ['s'], f: 'The system could serve three very different shoppers without a new design for each one' },
       phone: { s: ['On the phone', [['Stacking the tiles meant the phone didn’t need a design of its own.']]], f: ['At the top', 'One large picture, to keep it feeling editorial'] },
       prod: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'White backgrounds and one eye level let one photo lead a story or sit in a grid' } },
     spec: { to: 'prod', card: 'Three tile shapes, one photo library, Nordstrom CMS', foot: ['To lay out a page', 'An afternoon, for any merchandiser'],
