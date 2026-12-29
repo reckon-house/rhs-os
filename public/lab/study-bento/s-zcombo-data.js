@@ -268,11 +268,11 @@ window.ZCD = {
       ['I worked on it from the first plans until the last piece went in.']],
     note: ['Built in 1968', 'Interior and exterior design'],
     pages: {
-      trees: { s: ['The view', [['The furniture is plain so it doesn’t compete with the trees.']]], f: ['The new space', 'Mostly from reworking the deck'] },
+      trees: { s: ['The view', [['Simple, minimal furniture lets your eye go straight to the trees.']]], f: ['The new space', 'Mostly from reworking the deck'] },
       frame: { cut: ['s'], f: 'The sputnik chandelier brings back the era the house was built in' },
       mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['The Malm fireplace and the dining set suit the age of the house, so they look like they’ve always been here.']]], f: ['Walnut', 'Repeated from the dining set to the shelf, to tie the room together'] },
       ext: { cut: ['s'], f: 'String lights make the patio somewhere to be after dark' },
-      kit: { s: ['The kitchen', [['Plain white cabinets and subway tile leave the attention on the old timber.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
+      kit: { s: ['The kitchen', [['Classic white cabinets and subway tile leave the attention on the old timber.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
   'floor-and-decor': {
     front: { os: 'Three bathrooms from one palette earned me Designer of the Quarter at Floor & Decor.', board: 'Starting from one moodboard keeps three very different rooms related.', south: 'The matte black tub looks softer next to brick and warm oak.', farm: 'Plain shiplap lets the patterned floor be the busiest thing in the room.', glam: 'The brass urchin light brings some warmth to a full wall of marble.' },
     os: [
