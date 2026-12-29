@@ -444,7 +444,7 @@ export const neimanMarcusCaseStudy: CaseStudy = {
       label: "SECTION 06: CLOSING",
       title: "Every InSite layout was a call on how far",
       pressing: {
-        mark: { n: "06", name: "Dozens of Stories" },
+        mark: { n: "06", name: "Hundreds of Stories" },
         heldLine: "the magazine side could go.",
       },
     },
@@ -468,7 +468,7 @@ export const neimanMarcusCaseStudy: CaseStudy = {
       stack: ["Adobe InDesign", "Adobe Photoshop", "Adobe Illustrator"],
       links: [],
       content:
-        "Three templates carried dozens of InSite stories: open typography for the designer spotlights, color as the environment for the trend stories and a fixed grid for the ways-to-wear features.",
+        "InSite ran hundreds of stories, and no two were alike: open typography for the designer spotlights, color as the environment for the trend stories and outfits written as equations for the ways-to-wear features.",
     },
   ],
 };
