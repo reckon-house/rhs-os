@@ -369,7 +369,7 @@ export const neimanMarcusCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Speed lines drawn behind the models gave the ways-to-wear spreads some motion a flat studio shot doesn't have. The figure sat on one side and the type on the other, with the outfit written as an equation so customers could build it themselves.",
+        "Speed lines drawn behind the models gave the ways-to-wear spreads some motion a flat studio shot doesn't have. The figure sat on one side and the type on the other. The outfit was written as an equation so customers could build it themselves.",
     },
 
     // Ways to wear trio
