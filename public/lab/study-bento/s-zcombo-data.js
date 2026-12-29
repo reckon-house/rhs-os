@@ -232,11 +232,11 @@ window.ZCD = {
   'fairview-sitting': {
     front: { os: 'This sitting room at The Fairview is designed for good company.', chairs: 'Pulling the chairs in around the fire keeps the focus on the conversation.', fire: 'Taking the stone all the way up to the ceiling anchors the room.', four: 'Mixing rough stone with soft velvet and aged brass gives a quiet palette some depth.', corner: 'With the bar just a few steps away, everyone stays in the moment.' },
     os: [
-      ['There’s no TV, so the fire and four velvet chairs are the reason to come in.', 0, 0, 'fire'],
-      ['The chairs swivel, and you can turn to the fire or to each other.', 1, 1, 'chairs'],
-      ['I kept it to four materials, stone, velvet, brass and oak.', 0, 2, 'four'],
-      ['It’s formal and a little glam, and comfortable enough for a long evening.', 1],
-      ['I was on site for the installation.']],
+      ['I left the TV out on purpose, so people come in here to sit by the fire and talk.', 0, 0, 'fire'],
+      ['All four chairs swivel, toward the fire or toward whoever’s talking.', 1, 1, 'chairs'],
+      ['The materials are simple, just stone, velvet, brass and oak.', 0, 2, 'four'],
+      ['It’s formal and a little glam, but you’d still want to spend the whole evening here.', 1],
+      ['I was also on site to oversee the installation and see it all come together.']],
     note: ['The Fairview', 'Interior design'],
     pages: {
       chairs: { s: ['Four chairs', [['Dark velvet picks up the firelight and makes a formal room feel warmer.']]], f: ['Ceiling beams', 'Painted the same charcoal'] },
