@@ -259,7 +259,7 @@ window.ZCD = {
       before: { s: ['The rug', [['The dark wool grounds the natural white oak floor and still leaves most of it showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
       bench: { cut: ['s'], f: 'The basket underneath gives shoes a place to go' } } },
   chalet: {
-    front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'Opening up the main floor brings the outdoors in, like an upscale treehouse.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'The antlers were shed by reindeer at a local rescue, and they give the room a softer, lived-in feel.', ext: 'Going dark on the siding and white on the railings made a dated house feel like a mountain chalet.', kit: 'Leaving the timber post in ties a new kitchen to the old house.' },
+    front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'Opening up the main floor brings the outdoors in, like an upscale treehouse.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'The antlers were shed by reindeer at a local rescue, and they give the room a softer, lived-in feel.', ext: 'Going dark on the siding and white on the railings made a dated house feel like a mountain chalet.', kit: 'The timber post brings some age and character to a new kitchen.' },
     os: [
       ['The house still had its blue carpet and hadn’t been updated since the ’90s.'],
       ['We took it down to the studs, kept the structure and rebuilt everything else.', 0, 0, 'ext'],
@@ -272,7 +272,7 @@ window.ZCD = {
       frame: { cut: ['s'], f: 'The sputnik chandelier brings back the era the house was built in' },
       mix: { cut: ['t'], at: [0, 12, 2, 1], s: ['Cabin and mid-century', [['The Malm fireplace and the dining set suit the age of the house, so they look like they’ve always been here.']]], f: ['Walnut', 'Used throughout to ground a bright, open room'] },
       ext: { cut: ['s'], f: 'String lights make the patio somewhere to be after dark' },
-      kit: { s: ['The kitchen', [['Classic white cabinets and subway tile leave the attention on the old timber.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
+      kit: { s: ['The kitchen', [['Classic white cabinets and subway tile leave the attention on timber reclaimed from the 1950s.']]], f: ['Floor', 'Reclaimed pine, the same as the living room'] } } },
   'floor-and-decor': {
     front: { os: 'Three bathrooms from one palette earned me Designer of the Quarter at Floor & Decor.', board: 'Starting from one moodboard keeps three very different rooms related.', south: 'The matte black tub looks softer next to brick and warm oak.', farm: 'Plain shiplap lets the patterned floor be the busiest thing in the room.', glam: 'The brass urchin light brings some warmth to a full wall of marble.' },
     os: [
