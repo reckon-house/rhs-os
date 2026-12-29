@@ -9,7 +9,7 @@
 window.DENSITY_EDITS = {
  "amber-shockey-co": {
   "index": {
-   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, black linework carries a plain line, and the closing keeps its head so its marks don't land under red dragons. 8 Oct: his answers, red dragons has no cream and the fourth direction never shipped.",
+   "note": "Flow opens the room: what Amber Shockey & Co. makes and what these patterns are, then three chapters, one per collection, that are also the section titles; each opens to its motif and how it pairs, midnight linework carries a plain line, and the closing keeps its head so its marks don't land under red medallions. 8 Oct: his answers, red medallions has no cream and the fourth direction never shipped.",
    "abs": [
     "Amber Shockey & Co. is a startup, and every new collection has to sit next to the ones before it.",
     "Each collection sets something structured against something organic, with a hero pattern, a secondary, and an accent. They run in several colorways, so the same set can go minimal or maximal depending on what it's paired with."
@@ -27,13 +27,13 @@ window.DENSITY_EDITS = {
      "li": [
       "The peony | the biggest motif, and it looks like wallpaper when the pattern runs large.",
       "On the plate | a peony border around a geometric center.",
-      "With black linework | blue florals go with it when the table needs some structure."
+      "With midnight linework | blue florals go with it when the table needs some structure."
      ],
      "pic": "amber-shockey-co-blue-florals-peony-wallpaper-pattern-field.jpg"
     },
-    "Black linework is the simplest": {
-     "t": "Black linework is the simplest of the three,",
-     "g": "and it can be the setting under blue florals or red dragons",
+    "Midnight linework is the simplest": {
+     "t": "Midnight linework is the simplest of the three,",
+     "g": "and it can be the setting under blue florals or red medallions",
      "li": [
       "No florals | the only collection without them.",
       "The halftone dot | the plainest motif, density made from dots.",
@@ -41,8 +41,8 @@ window.DENSITY_EDITS = {
      ],
      "pic": "amber-shockey-co-black-linework-geometric-plates-marble-surface-collection-mockup.jpg"
     },
-    "The red dragons statement plate": {
-     "t": "Burgundy dragons curl through floral filigree,",
+    "The red medallions statement plate": {
+     "t": "Burgundy dragon medallions sit in floral filigree,",
      "g": "and the statement plate is for a buyer who only wants one piece",
      "li": [
       "The dragons | they sit in a round mandala borrowed from Eastern textile work, in the most ornamental of the three collections.",
@@ -52,7 +52,7 @@ window.DENSITY_EDITS = {
     }
    },
    "decks": {
-    "Black linework is the simplest": "The black linework patterns are geometric grids and halftone dots on charcoal."
+    "Midnight linework is the simplest": "The midnight linework patterns are geometric grids and halftone dots on midnight blue."
    },
    "lines": {
     "A buyer can start with one accent dish": "keep"
@@ -780,7 +780,7 @@ window.DENSITY_EDITS = {
  "dsc": {
   "index": {
    "note": "Flow opens the room: what was built for the gym and that athletes book from their own AI, then five chapters that are also the five section titles, ending on the one engine that makes every booking.",
-   "stand": "I designed and built a marketing site, a booking platform and an MCP server for Dallas Sport Collective, a gym in North Texas. | Athletes can book from the AI they already use, whether that's Claude or ChatGPT.",
+   "stand": "I designed and built a marketing site, a booking platform and an MCP server for Dallas Sport Collective, a gym in North Texas. | Athletes can book from the AI they already use, whether that's Claude, ChatGPT or Gemini.",
    "abs": [
     "The gym runs eleven programs, from NFL Combine prep to prenatal fitness. The founder needed two things at once: a brand that matched where the gym was headed, and a back office that could keep up.",
     "The marketing site is black and white, with photography of actual members training. The part I find the most fun is the MCP server."
@@ -980,7 +980,7 @@ window.DENSITY_EDITS = {
    },
    "decks": {
     "The French doors run floor to ceiling": "Nothing on the floor gets between the doors and the sun.",
-    "The rug, the bench and the art": "The rug, the bench and the art had all been somewhere else first."
+    "The rug, the bench and the art": "The rug, the bench and the art soften all that iron and glass."
    },
    "heads": {
     "The leather bench is where boots come off": "drop"
@@ -1052,7 +1052,7 @@ window.DENSITY_EDITS = {
  "floor-and-decor": {
   "index": {
    "note": "Flow opens the room: the Designer of the Quarter award for three bathrooms and the materials every project shared (dolomite was used but is not featured, his word 8 Oct 2026, so it is named nowhere), then two chapters that are also the section titles (the three rooms, the one moodboard), each opening to its specifics; the hard-surfaces line is the first section's deck and the closing says where the feature ran.",
-   "stand": "Floor & Decor named the studio Designer of the Quarter for three bathrooms. | Every project pulled from the same marble, white oak and classic tile.",
+   "stand": "Floor & Decor named me Designer of the Quarter for three bathrooms. | Every project pulled from the same marble, white oak and classic tile.",
    "abs": [],
    "did": [
     "Interior design",
@@ -1087,7 +1087,7 @@ window.DENSITY_EDITS = {
    "labels": {
     "The three rooms are urban southwest": "The projects",
     "Every material in the three bathrooms": "The materials",
-    "Floor & Decor featured the studio": "The feature"
+    "Floor & Decor featured the work": "The feature"
    },
    "decks": {
     "The three rooms are urban southwest": "The focus was hard surfaces, the tile and stone the rest of each room was built around.",
@@ -1106,7 +1106,7 @@ window.DENSITY_EDITS = {
  },
  "hill-country-bath": {
   "index": {
-   "note": "Flow opens the room: a 400-square-foot primary bath in the same house as the kitchen, then three chapters that are also the section titles (the vanities, the three marbles, the antique valet stand and the old painting), each opening to three specifics; the closing is the morning.",
+   "note": "Flow opens the room: a 400-square-foot primary bath in the same house as the kitchen, then three chapters that are also the section titles (the vanities, the marble, the antique valet stand and the old painting), each opening to three specifics; the closing is the morning.",
    "stand": "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | It has two vanities, a freestanding tub under the window and a marble shower with a bench.",
    "abs": [],
    "did": [
@@ -1128,15 +1128,15 @@ window.DENSITY_EDITS = {
      "pic": "hill-country-bath-her-vanity-wall-glass-cabinet-sconces.jpg"
     },
     "Picking the marble took the longest": {
-     "t": "Three marbles were picked to go together,",
-     "g": "which keeps the hard surface from looking like a showroom",
+     "t": "One marble runs through the whole room,",
+     "g": "cut in different shapes and sizes to keep it from looking like a showroom",
      "p": [
       "Picking the marble took the longest."
      ],
      "li": [
-      "The counters | Calacatta that runs warm with gold and brown veining.",
-      "The shower walls | cooler, with gray movement.",
-      "The shower floor | a hex mosaic for grip that splits the difference, and the same hex tile lines the recessed niche."
+      "The counters | slabs, with gold and brown veining.",
+      "The shower walls | strips stacked vertically, next to larger tiles.",
+      "The shower floor | a hex mosaic for grip, and the same hex tile lines the recessed niche."
      ],
      "pic": "hill-country-bath-shower-niche-hex-tile-bench.jpg"
     },
@@ -1159,7 +1159,7 @@ window.DENSITY_EDITS = {
    },
    "decks": {
     "Her vanity faces the east windows": "Her vanity faces the east windows and catches the morning sun.",
-    "Picking the marble took the longest": "The stones had to be close without matching: enough distance that the room didn't go flat, and not so much that the changes jarred.",
+    "Picking the marble took the longest": "The counters, the shower and the floor all share it.",
     "None of the bath's pieces came from one vendor": "None of the bath's pieces came from one vendor or was ordered to spec."
    },
    "heads": {
@@ -1724,8 +1724,8 @@ window.DENSITY_EDITS = {
  },
  "loved-by-nordstrom": {
   "index": {
-   "note": "Flow opens the room: what the campaign was, the Instagram heart it was built on and its two tiers, then four chapters that are also the section titles (the heart, the tile, Liked and Loved as a priority lever, the channels); 'typography' is back in the tier line and 'the type' in the channels row, since every tile was meant to be the tracked-out sans (his answer, 8 Oct 2026; the two serif Loved tiles are pictures to re-set), the tiles ran as Instagram posts (his answer), and the closing says merchandisers swapped brands in weekly with no brief, then names the designers.",
-   "stand": "Loved by Nordstrom was a year-long campaign for smaller designer labels, in stores and online. | Every tile was built on the heart icon borrowed from Instagram, with Liked by or Loved by Nordstrom at the base.",
+   "note": "Flow opens the room: what the campaign was, the Instagram heart it was built on, then four chapters that are also the section titles (the heart, the tile, the hero slot as a priority lever, the channels); 'typography' is back in the hero line and 'the type' in the channels row, since every tile was meant to be the tracked-out sans (his answer, 8 Oct 2026; the two serif Loved tiles are pictures to re-set), the tiles ran as Instagram posts (his answer), and the closing says merchandisers swapped brands in weekly with no brief, then names the designers.",
+   "stand": "Loved by Nordstrom was a year-long campaign for smaller designer labels, in stores and online. | Every tile was built on the heart icon borrowed from Instagram, with Loved by Nordstrom at the base.",
    "abs": [],
    "did": [
     "Creative direction",
@@ -1735,7 +1735,7 @@ window.DENSITY_EDITS = {
    "didTitle": "Role",
    "chapters": {
     "Nobody had to learn": {
-     "t": "Nobody had to learn what Liked by Nordstrom meant,",
+     "t": "Nobody had to learn what Loved by Nordstrom meant,",
      "g": "because people already tapped the Instagram heart all day without thinking",
      "p": [
       "On the campaign's web landing page, the heart worked as a bookmark through the grid."
@@ -1752,13 +1752,13 @@ window.DENSITY_EDITS = {
      ]
     },
     "The Loved by Nordstrom hero slots": {
-     "t": "Liked and Loved used the same icon and typography,",
+     "t": "The small tiles and the hero slots used the same icon and typography,",
      "g": "so the merchandising team could raise or lower a brand's priority without touching the design",
      "pic": "loved-by-nordstrom-large-tibi-fur-coat-campaign-tile-sans.jpg",
      "li": [
-      "Liked | sat on the smaller tiles, for day-to-day merchandising.",
-      "Loved | larger crops and tighter compositions than the Liked tiles.",
-      "TIBI | when it got the Loved treatment, the fur coat photo and the profile portrait ran at full-page scale."
+      "Small tiles | for day-to-day merchandising.",
+      "Hero tiles | larger crops and tighter compositions than the small ones.",
+      "TIBI | when it got the hero slot, the fur coat photo and the profile portrait ran at full-page scale."
      ]
     },
     "The same tile ran in your feed": {
@@ -1777,7 +1777,7 @@ window.DENSITY_EDITS = {
    "labels": {
     "Nobody had to learn": "The heart",
     "The middle of each tile held": "The tile",
-    "The Loved by Nordstrom hero slots": "Liked and Loved",
+    "The Loved by Nordstrom hero slots": "The hero slot",
     "The same tile ran in your feed": "Across channels"
    },
    "decks": {
@@ -1796,7 +1796,7 @@ window.DENSITY_EDITS = {
  },
  "neiman-marcus": {
   "index": {
-   "note": "Flow opens on what InSite was and how it told stories, then four chapters that are also the four section titles, one per kind of story; the closing keeps the call on the magazine side and names all three templates (8 Oct: the type-led stories ran on one of the three, so the count holds; which one is not said).",
+   "note": "Flow opens on what InSite was and how it told stories, then four chapters that are also the four section titles, one per kind of story; the closing keeps the call on the magazine side and says how many stories there were (29 Dec: hundreds, no two alike, his words; replaces the three templates and dozens of stories).",
    "stand": "InSite was the editorial hub on the Neiman Marcus website, and it told fashion stories the way a magazine would. | It had to sell product like a store at the same time.",
    "abs": [
     "On every InSite piece, the concept came first, then the shoot, then the styling and the layout. All of the photography was shot in the studio."
@@ -1837,12 +1837,12 @@ window.DENSITY_EDITS = {
      ]
     },
     "Each ways-to-wear spread wrote the outfit": {
-     "t": "Ways-to-wear spreads wrote each outfit as an equation on one grid,",
-     "g": "so merchandising could ship new photography without a custom layout",
+     "t": "Ways-to-wear spreads wrote each outfit as an equation,",
+     "g": "so customers could build it themselves",
      "li": [
       "Plus signs | set oversized between the pieces.",
       "Speed lines | drawn behind the models gave a flat studio shot some motion.",
-      "The layout | figure on one side, type on the other and the equation stacked vertically, and it never moved."
+      "The layout | figure on one side, type on the other."
      ]
     }
    },
@@ -1851,7 +1851,7 @@ window.DENSITY_EDITS = {
     "Every InSite shoot was on seamless paper": "Color stories",
     "Each story's concept set its type": "Typography",
     "Each ways-to-wear spread wrote the outfit": "Ways to wear",
-    "Every InSite layout was a call": "The templates"
+    "Every InSite layout was a call": "The stories"
    },
    "decks": {
     "InSite's spotlights introduced emerging designers": "Each designer's name ran in oversized serifs: Theyskens' Theory, Rag & Bone, 10 Crosby Derek Lam, Helmut Lang and Kelly Wearstler.",
@@ -1861,7 +1861,7 @@ window.DENSITY_EDITS = {
     "Every InSite layout was a call": "The store side still had to be findable."
    },
    "lines": {
-    "Three templates carried dozens of InSite stories": "Three templates carried dozens of InSite stories: | open typography for the designer spotlights, color as the environment for the trend stories and a fixed grid for the ways-to-wear features."
+    "InSite ran hundreds of stories": "InSite ran hundreds of stories, and no two were alike: | open typography for the designer spotlights, color as the environment for the trend stories and outfits written as equations for the ways-to-wear features."
    },
    "rest": "drop",
    "moreTo": "chapters",
@@ -2066,7 +2066,7 @@ window.DENSITY_EDITS = {
  "robert-rodriguez": {
   "index": {
    "note": "Flow opens on what the campaign was and its one-day shoot, then three chapters that are also the section titles: the double exposure, the system it ran on, and the type; the Glamour Shots quote he kept on 1 Oct stays, and the gradients close it. 8 Oct, his answers: the subtitle says once that Robert Rodriguez is a label, and the storefront window line is out (the window picture is only a print example), so The Campaign runs without a deck.",
-   "stand": "The Robert Rodriguez label's spring campaign for Neiman Marcus was shot in one day and ran across social, email, the stores and editorial. | It mixes ’80s mall glam with high fashion.",
+   "stand": "The Robert Rodriguez label's spring campaign for Neiman Marcus was shot in one afternoon and ran across social, email, the stores and editorial. | It mixes ’80s mall glam with high fashion.",
    "abs": [],
    "did": [
     "Art Direction",
@@ -2084,7 +2084,7 @@ window.DENSITY_EDITS = {
      ],
      "li": [
       "The reference | Glamour Shots and the other mall portrait studios, with their oversaturated close-ups, soft-focus backgrounds and a fan going somewhere off camera.",
-      "The brief | take mall glam seriously, without irony, and rebuild its confidence and color with contemporary craft.",
+      "The brief | have some fun with mall glam, a little tongue in cheek, and rebuild its confidence and color with contemporary craft.",
       "The backdrops | smooth mesh color fields replaced the airbrushed ones and kept their warmth."
      ],
      "pic": "neiman-marcus-robert-rodriguez-woman-model-pink-blazer-cream-polka-dot-dress-orange-red-backdrop-editorial-campaign.jpg"
@@ -2487,7 +2487,7 @@ window.DENSITY_EDITS = {
     "Ten tools each handle a job": "Each tool opens inside the portal, with no separate login.",
     "The team that needed the Marketing OS": "More than 40 people use it."
    },
-   "stand": "I’m rebuilding Sally Beauty’s marketing and creative org around AI. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
+   "stand": "Sally Beauty is rebuilding its marketing and creative org around AI, and this platform makes it possible. | I set the strategy, build the tools the team works in today and use AI to take the brand’s creative further, across every channel and more than 2,000 stores.",
    "abs": [],
    "chapters": {
     "Sally's marketing tools and files": {

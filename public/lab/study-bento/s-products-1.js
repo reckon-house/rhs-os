@@ -72,7 +72,7 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, big, num, dom, loop, still }) => 
 KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still, wall }) => {
   const K = '#0B0B0B', G = '#8E8E8E', L = '#E6E6E4';
   /* the request, the tap and the session, in the words of his own screens */
-  const S0 = '<small>Athlete, in Claude or ChatGPT</small><div class="dxc-m" style="right:0;background:#0B0B0B;color:#fff">Let’s request to book 8am on Monday!</div><div class="dxc-m" style="left:0;background:#EFEFED">Done, your request is in. Status: <b>pending Scott’s approval</b>.</div>';
+  const S0 = '<small>Athlete, in Claude, ChatGPT or Gemini</small><div class="dxc-m" style="right:0;background:#0B0B0B;color:#fff">Let’s request to book 8am on Monday!</div><div class="dxc-m" style="left:0;background:#EFEFED">Done, your request is in. Status: <b>pending Scott’s approval</b>.</div>';
   const S1 = '<small>Booking requests · 1</small><p class="dxc-q"><b>Marcus Chen</b> <em>wants</em> <b>Scott</b></p><p><em>Mon, Jun 15 · 8:00 AM · 60 min</em></p><div class="dxc-a"><span class="dxc-b">Approve</span> <em style="margin-left:.9em">Decline</em></div>';
   const S2 = '<small style="color:#8f8f8f">Up next</small><p class="dxc-w"><strong>Monday</strong></p><p>8:00 AM · 60 min · with Scott</p>';
   const book = (o = {}) => dom(`<div class="dxc a">${S0}</div><div class="dxc b">${S1}</div><div class="dxc c" style="background:#0B0B0B;color:#fff;--fg:#fff">${S2}</div>`, { bg: G, fg: '#111', ...o,
@@ -101,7 +101,7 @@ KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still,
     open: { word: 'DSC', pic: ph('lap', .5, .5, 1, { flat: 1 }), bg: K, wc: '#FFFFFF', ink: 'w', wt: 900 },
     story: [
       ['os', 'Dallas Sport Collective', 'I designed and built the app that runs Dallas Sport Collective, a gym in North Texas, and the website in front of it.', 'One app replaced the notes, the texts and a stack of monthly subscriptions.', ''],
-      ['ask', 'Ask your AI', 'An athlete can ask Claude or ChatGPT for a session', 'and get an answer from the gym’s live schedule.', ['chat', .5, .5]],
+      ['ask', 'Ask your AI', 'An athlete can ask Claude, ChatGPT or Gemini for a session', 'and get an answer from the gym’s live schedule.', ['chat', .5, .5]],
       ['ok', 'One tap', 'The AI can request a session.', 'Approval is one tap, by a person at the gym.', ['home', .3, .15]],
       ['week', 'A month at once', 'One sentence from the owner', 'puts a month of sessions on the calendar.', ['week', .5, .45]],
       ['app', 'The athlete app', 'Athletes have an app of their own,', 'and it opens on their next session.', ['bio', .7, .2]],

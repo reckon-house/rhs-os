@@ -47,13 +47,13 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       status: "Live",
       classification: ["Pattern Design", "Product Design", "Colorway Development"],
       summary: [
-        { label: "Built", value: "Three tableware collections: blue florals, black linework, red dragons. Each comes in several colorways, with a hero, a secondary, and an accent pattern" },
+        { label: "Built", value: "Three tableware collections: blue florals, midnight linework, red medallions. Each comes in several colorways, with a hero, a secondary, and an accent pattern" },
         { label: "Scope", value: "Pattern design, product design, colorway development" },
         { label: "Tools", value: "Illustrator, Photoshop, InDesign" },
         { label: "Angle", value: "Every new collection has to sit next to the ones before it, so a plate from one can share the table with a dish from another." },
       ],
       abstract:
-        "Amber Shockey & Co. is a tableware startup. Each of its collections has a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting, and every new collection has to sit next to the ones before it.\n\nThree collections are here: blue florals, black linework, red dragons. Each one sets something structured against something organic, and each runs in several colorways, so the same set can go minimal or maximal depending on what it's paired with.\n\nPattern design, product design, and colorway development were done together.",
+        "Amber Shockey & Co. is a tableware startup. Each of its collections has a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting, and every new collection has to sit next to the ones before it.\n\nThree collections are here: blue florals, midnight linework, red medallions. Each one sets something structured against something organic, and each runs in several colorways, so the same set can go minimal or maximal depending on what it's paired with.\n\nPattern design, product design, and colorway development were done together.",
     },
 
     // ── HERO CAROUSEL ──
@@ -72,11 +72,11 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
         },
         {
           src: `${IMG}/amber-shockey-co-black-linework-geometric-plates-marble-surface-collection-mockup.jpg`,
-          alt: "Amber Shockey & Co. black linework collection, geometric plates on marble surface in charcoal and silver",
+          alt: "Amber Shockey & Co. midnight linework collection, geometric plates on marble surface in midnight blue and silver",
         },
         {
           src: `${IMG}/amber-shockey-co-red-dragons-plates-stacked-on-dragon-pattern-collection-mockup.jpg`,
-          alt: "Amber Shockey & Co. red dragons collection, plates set against dragon pattern backdrop in burgundy and rose",
+          alt: "Amber Shockey & Co. red medallions collection, plates set against dragon pattern backdrop in burgundy and rose",
         },
       ],
       pressing: { captions: ["Three collections, one table"] },
@@ -112,7 +112,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Blue florals go with black linework when the table needs some structure, and cobalt sits next to anything else as long as there's cream in the mix.",
+        "Blue florals go with midnight linework when the table needs some structure, and cobalt sits next to anything else as long as there's cream in the mix.",
     },
 
     // 2-up: geometric blue marks (the system inside the colorway). Held, so
@@ -171,13 +171,13 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
     },
 
     // ════════════════════════════════════════
-    // SECTION 03 — BLACK LINEWORK
+    // SECTION 03 — MIDNIGHT LINEWORK
     // ════════════════════════════════════════
     {
       id: "black-header",
       type: "section-header",
-      label: "SECTION 03: BLACK LINEWORK",
-      title: "Black linework is the simplest of the three",
+      label: "SECTION 03: MIDNIGHT LINEWORK",
+      title: "Midnight linework is the simplest of the three",
       // The study's one crossing. The reductive collection is the argument
       // the other two lean on — it sits under everything without competing —
       // so the gesture lands on the middle beat rather than an outer one.
@@ -196,7 +196,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "The black linework patterns are geometric grids and halftone dots on charcoal.",
+        "The midnight linework patterns are geometric grids and halftone dots on midnight blue.",
     },
     {
       id: "black-footnote",
@@ -204,10 +204,10 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Black linework can be the setting under blue florals or red dragons, and its flat graphic ground lets either one keep its color.",
+        "Midnight linework can be the setting under blue florals or red medallions, and its flat graphic ground lets either one keep its color.",
     },
 
-    // Inline hero: black linework plates mockup. Climbs the crossing
+    // Inline hero: midnight linework plates mockup. Climbs the crossing
     // headline above it, so the reductive collection arrives over the
     // sentence that claims it sits under everything else.
     // Rise, not zoom, although the file is wide enough for one: the red
@@ -218,12 +218,12 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       id: "black-hero",
       type: "hero",
       image: `${IMG}/amber-shockey-co-black-linework-geometric-plates-marble-surface-collection-mockup.jpg`,
-      alt: "Black linework collection, geometric plates on marble surface in charcoal and silver",
+      alt: "Midnight linework collection, geometric plates on marble surface in midnight blue and silver",
       inline: true,
       pressing: { choreo: { rise: true } },
     },
 
-    // 2-up: black linework marks
+    // 2-up: midnight linework marks
     {
       id: "black-marks-pair",
       type: "dual-image",
@@ -231,22 +231,22 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       native: true,
       left: {
         src: `${IMG}/amber-shockey-co-black-linework-halftone-dot-circle-mark.jpg`,
-        alt: "Black linework collection halftone dot circle on charcoal ground",
+        alt: "Midnight linework collection halftone dot circle on midnight blue ground",
       },
       right: {
         src: `${IMG}/amber-shockey-co-black-linework-diamond-cross-pattern-mark.jpg`,
-        alt: "Black linework collection navy diamond with cross pattern, the structural mark of the family",
+        alt: "Midnight linework collection navy diamond with cross pattern, the structural mark of the family",
       },
     },
 
     // ════════════════════════════════════════
-    // SECTION 04 — RED DRAGONS
+    // SECTION 04 — RED MEDALLIONS
     // ════════════════════════════════════════
     {
       id: "red-header",
       type: "section-header",
-      label: "SECTION 04: RED DRAGONS",
-      title: "The red dragons statement plate",
+      label: "SECTION 04: RED MEDALLIONS",
+      title: "The red medallions statement plate",
       pressing: {
         mark: { n: "04", name: "Dragons" },
         heldLine: "is for a buyer who only wants one piece.",
@@ -261,7 +261,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "Burgundy dragons curl through floral filigree in the most ornamental of the three collections.",
+        "Burgundy dragon medallions sit in floral filigree in the most ornamental of the three collections.",
     },
     {
       id: "red-footnote",
@@ -269,10 +269,10 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Setting red dragons straight against blue florals is hard, because the cobalt and the burgundy fight. Put cream pieces between the two.",
+        "Setting red medallions straight against blue florals is hard, because the cobalt and the burgundy fight. Put cream pieces between the two.",
     },
 
-    // Red dragons plates — the zoom. This study's most ornamental frame, and
+    // Red medallions plates — the zoom. This study's most ornamental frame, and
     // a plate stacked on its own pattern backdrop is the one image where
     // filling the mat and then travelling the frame actually shows something
     // new: the motif at object scale, then at print scale. It fills the
@@ -281,12 +281,12 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       id: "red-hero",
       type: "hero",
       image: `${IMG}/amber-shockey-co-red-dragons-plates-stacked-on-dragon-pattern-collection-mockup.jpg`,
-      alt: "Red dragons collection, plates set against dragon pattern backdrop in burgundy and rose",
+      alt: "Red medallions collection, plates set against dragon pattern backdrop in burgundy and rose",
       inline: true,
       pressing: {
         plate: "04",
         captions: [
-          "Red dragons collection",
+          "Red medallions collection",
           "Plates on the dragon pattern",
           "Burgundy and rose",
         ],
@@ -295,7 +295,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       },
     },
 
-    // 2-up: red dragons marks
+    // 2-up: red medallions marks
     {
       id: "red-marks-pair",
       type: "dual-image",
@@ -303,14 +303,14 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       native: true,
       left: {
         src: `${IMG}/amber-shockey-co-red-dragons-burgundy-dragon-mandala-hero-mark.jpg`,
-        alt: "Red dragons hero mark, burgundy dragon mandala in circle on muted rose ground",
+        alt: "Red medallions hero mark, burgundy dragon medallion in circle on muted rose ground",
       },
       right: {
         src: `${IMG}/amber-shockey-co-red-dragons-burgundy-floral-diamond-secondary-mark.jpg`,
-        alt: "Red dragons secondary mark, burgundy floral diamond on muted rose ground",
+        alt: "Red medallions secondary mark, burgundy floral diamond on muted rose ground",
       },
       pressing: {
-        captions: ["Dragon mandala\nHero mark", "Floral diamond, secondary mark"],
+        captions: ["Dragon medallion\nHero mark", "Floral diamond, secondary mark"],
       },
     },
 
@@ -332,11 +332,11 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       introText:
         "Each collection gets one hero shape and one color.",
       philosophyText:
-        "Cobalt goes to blue florals, burgundy to red dragons, and charcoal to black linework.",
+        "Cobalt goes to blue florals, burgundy to red medallions, and midnight blue to the linework.",
       colors: [
         { name: "Cobalt", hex: "#1F4D78", description: "Blue florals" },
-        { name: "Burgundy", hex: "#8E3F40", description: "Red dragons" },
-        { name: "Charcoal", hex: "#1F2434", description: "Black linework" },
+        { name: "Burgundy", hex: "#8E3F40", description: "Red medallions" },
+        { name: "Midnight Blue", hex: "#1F2434", description: "Midnight linework" },
       ],
       fonts: [
         {
@@ -349,7 +349,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
         },
         {
           name: "Chinese Dragon",
-          role: "Red dragons hero",
+          role: "Red medallions hero",
           description:
             "In the Chinese Dragon motif, dragons are set in a round mandala borrowed from Eastern textile work.",
           family: "'Didot', 'Bodoni 72', 'Caslon', serif",
@@ -357,7 +357,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
         },
         {
           name: "Halftone Dot",
-          role: "Black linework hero",
+          role: "Midnight linework hero",
           description:
             "Halftone Dot is the plainest of the three motifs, just density made from dots.",
           family: "'Avenir Next', system-ui, sans-serif",
@@ -393,7 +393,7 @@ export const amberShockeyCoCaseStudy: CaseStudy = {
       stack: ["Illustrator", "Photoshop", "InDesign"],
       links: [],
       content:
-        "A buyer can start with one accent dish in cobalt and add a full red-dragons setting two seasons later.",
+        "A buyer can start with one accent dish in cobalt and add a full red-medallions setting two seasons later.",
     },
   ],
 };

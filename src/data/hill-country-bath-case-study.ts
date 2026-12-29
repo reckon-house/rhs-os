@@ -7,7 +7,7 @@ export const hillCountryBathCaseStudy: CaseStudy = {
   title: "Hill Country Primary Bath",
   category: { label: "Interiors", href: "/category/interiors" },
   subtitle:
-    "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | Two vanities and a freestanding tub sit on three kinds of marble, under a wood plank ceiling.",
+    "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | Two vanities and a freestanding tub sit on one marble cut several ways, under a wood plank ceiling.",
   field: "Interior Design\nBathroom Design\nFixture Sourcing",
   author: "Jeremy Prasatik",
   published: "2023",
@@ -49,7 +49,7 @@ export const hillCountryBathCaseStudy: CaseStudy = {
       },
       title: "Hill Country\nPrimary Bath",
       subtitle:
-        "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | Two vanities and a freestanding tub sit on three kinds of marble, under a wood plank ceiling.",
+        "The primary bath is 400 square feet, in the same Hill Country house as the kitchen. | Two vanities and a freestanding tub sit on one marble cut several ways, under a wood plank ceiling.",
       field: "Interior Design  Bathroom Design  Fixture Sourcing",
       author: "Jeremy Prasatik",
       published: "2023",
@@ -63,11 +63,11 @@ export const hillCountryBathCaseStudy: CaseStudy = {
       summary: [
         { label: "Built", value: "400 sq ft, two vanities, a freestanding tub, and a marble shower with a bench, all under a wood plank ceiling." },
         { label: "Scope", value: "Interior design, fixture sourcing, art selection, furniture curation." },
-        { label: "Materials", value: "Three marbles, polished nickel, lighter sage cabinetry, wood plank ceiling." },
+        { label: "Materials", value: "One marble in slabs, tile and hexagons, polished nickel, lighter sage cabinetry, wood plank ceiling." },
         { label: "Angle", value: "The valet stand came from an antique shop and the painting is older than the house, so the room looked lived in the day it was finished." },
       ],
       abstract:
-        "The bath is softer than the Hill Country kitchen, two rooms away. The kitchen runs dark sage, raw oak, and unlacquered brass; the bath goes lighter on the sage, swaps the brass for polished nickel fixtures, and uses three marbles where the kitchen used one.\n\nThe counters are a warm-veined Calacatta, the shower walls a cooler, grayer slab stacked vertically, and the floor a hex marble mosaic. The three marbles were picked to go together, which keeps 400 square feet of hard surface from looking like a showroom.\n\nThe bath has a wood plank ceiling, globe sconces at both vanities, wall-mounted cross-handle faucets, and a freestanding tub under the window with a view out to the property. Dried florals, an olive tree, and layered vintage rugs fill out the room.",
+        "The bath is softer than the Hill Country kitchen, two rooms away. The kitchen runs dark sage, raw oak, and unlacquered brass; the bath goes lighter on the sage, swaps the brass for polished nickel fixtures, and runs one marble through the whole room in different shapes and sizes.\n\nThe counters, the shower walls and the floor are all the same marble, cut as slabs, tile and hexagons. Changing the cut keeps 400 square feet of hard surface from looking like a showroom.\n\nThe bath has a wood plank ceiling, globe sconces at both vanities, wall-mounted cross-handle faucets, and a freestanding tub under the window with a view out to the property. Dried florals, an olive tree, and layered vintage rugs fill out the room.",
     },
 
         // ── HERO ──
@@ -183,7 +183,7 @@ export const hillCountryBathCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "Three stones in this bath, all of them marble, had to be close without matching: enough distance that the room didn't go flat, and not so much that the changes jarred.",
+        "There is one marble in this bath. It is cut in different shapes and sizes so the room doesn't go flat.",
     },
     {
       id: "shower-footnote",
@@ -191,7 +191,7 @@ export const hillCountryBathCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "The counter marble runs warm with gold and brown veining, the shower walls go cooler with gray movement, and the hex floor splits the difference. The wall slabs are stacked vertically for height, and the shower bench is cut from the same slab as the walls and bookmatched at the corner. The floor is a mosaic for grip, and the same hex tile lines the recessed niche. Both the rain head and the hand shower are polished nickel.",
+        "The counters are slabs, the shower walls are strips and larger tiles, and the shower floor is a hex mosaic. The strips are stacked vertically for height. The floor is a mosaic for grip, and the same hex tile lines the recessed niche. Both the rain head and the hand shower are polished nickel.",
     },
 
     // ── GROUPING 2: Shower + his side — cooler tones, details ──

@@ -62,7 +62,7 @@ const ENTITIES = [
 const AI_CLIENTS = [
   { label: "Claude", angle: 334 },
   { label: "ChatGPT", angle: 6 },
-  { label: "MCP clients", angle: 32 },
+  { label: "Gemini", angle: 32 },
 ];
 
 export function MCPArchitecture() {

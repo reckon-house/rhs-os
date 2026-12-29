@@ -245,13 +245,13 @@ export const capitanBootCoCaseStudy: CaseStudy = {
       id: "marks-materials",
       type: "marks-materials",
       label: "SECTION 04: MARKS & MATERIALS",
-      title: "Cream, tan, olive, dark olive.\nNorthwest and Oldman.",
+      title: "Bone, tan, olive, dark olive.\nNorthwest and Oldman.",
       introText:
         "Every color, typeface, and lockup was tested the way it would be produced before it went into the brand.",
       philosophyText:
         "The bull skull lockup is drawn on a geometric grid, so the proportions stay put from a thumbnail stamp up to a banner.\n\nNorthwest carries the size and Oldman carries the character.",
       colors: [
-        { name: "Cream", hex: "#EFEAD9", description: "Paper, hangtags" },
+        { name: "Bone", hex: "#EFEAD9", description: "Paper, hangtags" },
         { name: "Tan", hex: "#C4B594", description: "Photography, leather" },
         { name: "Olive", hex: "#5A5945", description: "Mid-tones, accents" },
         { name: "Dark Olive", hex: "#2A2A1A", description: "Structure, ground" },

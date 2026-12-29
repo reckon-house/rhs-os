@@ -24,7 +24,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
   slug: "robert-rodriguez",
   title: "Robert Rodriguez x Neiman’s",
   category: { label: "Creative", href: "/category/creative" },
-  subtitle: "The Robert Rodriguez label's spring campaign for Neiman Marcus, shot in one day and run across social, email, the stores, and editorial. | The campaign mixes ’80s mall glam with high fashion.",
+  subtitle: "The Robert Rodriguez label's spring campaign for Neiman Marcus, shot in one afternoon and run across social, email, the stores, and editorial. | The campaign mixes ’80s mall glam with high fashion.",
   field: "Campaign Design Art Direction Photo Compositing",
   author: "Jeremy Prasatik",
   published: "2024",
@@ -44,7 +44,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
       // the break must be explicit or × and Neiman's rise together.
       title: "Robert\nRodriguez\nx\nNeiman’s",
       subtitle:
-        "The Robert Rodriguez label's spring campaign for Neiman Marcus, shot in one day and run across social, email, the stores, and editorial. | The campaign mixes ’80s mall glam with high fashion.",
+        "The Robert Rodriguez label's spring campaign for Neiman Marcus, shot in one afternoon and run across social, email, the stores, and editorial. | The campaign mixes ’80s mall glam with high fashion.",
       field: "Campaign Design Art Direction Photo Compositing",
       author: "Jeremy Prasatik",
       published: "2024",
@@ -128,7 +128,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "The campaign's budget covered one day in the studio. The photographs from the four setups were layered over each other so the same few pictures could carry a whole look.",
+        "The campaign was shot in one afternoon in the studio. The four portraits were layered over each other so the same few pictures could carry a whole look.",
       group: { name: "brief" },
     },
     {
@@ -140,7 +140,7 @@ export const robertRodriguezCaseStudy: CaseStudy = {
         {
           title: "The Reference.",
           content:
-            "Glamour Shots and the other mall portrait studios were the campaign's starting point, with their oversaturated close-ups, soft-focus backgrounds, and a fan going somewhere off camera.\n\nThe brief was to take mall glam seriously, without irony, and rebuild its confidence and color with contemporary craft.",
+            "Glamour Shots and the other mall portrait studios were the campaign's starting point, with their oversaturated close-ups, soft-focus backgrounds, and a fan going somewhere off camera.\n\nThe brief was to have some fun with mall glam, a little tongue in cheek, and rebuild its confidence and color with contemporary craft.",
         },
         {
           title: "The Technique.",

@@ -3,23 +3,23 @@
 /* The bath. The point: it was new, and it looked lived in the day it was finished. The marble is the second story. */
 KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
   name: 'Hill Country bath', sub: 'Interior design, fixtures, furniture and art', black: '#24231F', dot: '#C9B79C', front: 'c', wipe: ['right', 'up'],
-  names: { lived: 'Lived in', marble: 'Three marbles', morning: 'Morning light', hers: 'Her vanity', his: 'His vanity', house: 'Two rooms over' }, host: { morning: 'hers' },
+  names: { lived: 'Lived in', marble: 'One marble', morning: 'Morning light', hers: 'Her vanity', his: 'His vanity', house: 'Two rooms over' }, host: { morning: 'hers' },
   open: { word: 'Bath', pic: ph('his', .5, .5, 1, { flat: 1 }), bg: '#DAD3C8', wc: '#F1EADD', ink: 'w' },
   story: [
-    ['os', 'Hill Country bath', 'This Hill Country bath had to look lived in from the first day.', 'I designed it with antiques, three marbles and what the owners already had.', ''],
+    ['os', 'Hill Country bath', 'This Hill Country bath had to look lived in from the first day.', 'I designed it with antiques, vintage rugs and one marble cut several ways.', ''],
     ['lived', 'Lived in', 'The valet stand came from an antique shop.', 'The denim jacket belongs to the owners.', ['his', .1, .45]],
-    ['marble', 'Three marbles', 'The room uses three marbles,', 'related and deliberately not matched.', ['niche', .5, .5]],
+    ['marble', 'One marble', 'The room uses one marble,', 'cut in different shapes and sizes.', ['niche', .5, .5]],
     ['hers', 'Her vanity', 'Her vanity faces the east windows', 'and gets the morning sun.', ['main', .3, .4]],
     ['his', 'His vanity', 'His vanity gets the antique mirror,', 'hung between two globe sconces.', ['his', .5, .4]],
     ['house', 'Two rooms over', 'The kitchen is two rooms away.', 'I took its green a few shades lighter in here.', ['tub', .5, .5]],
   ],
   get tell() { return this.story.filter((x) => x[0] !== 'his'); },
-    copy: [['', 'Four hundred square feet of stone, wood and metal', 'can easily end up looking like a showroom.'], ['marble', 'I chose three marbles for the counters, the shower and the floor,', 'far enough apart in tone to keep the room from going flat.'], ['lived', 'The rest is antiques, vintage rugs', 'and things the owners already had.'], ['house', 'The kitchen I designed is two rooms away,', 'in a darker version of this palette.']],
+    copy: [['', 'Four hundred square feet of stone, wood and metal', 'can easily end up looking like a showroom.'], ['marble', 'The counters, the shower and the floor are all one marble,', 'cut in different shapes and sizes to keep the room from going flat.'], ['lived', 'The rest is antiques, vintage rugs', 'and things the owners already had.'], ['house', 'The kitchen I designed is two rooms away,', 'in a darker version of this palette.']],
     notes: [['The olive tree leans toward the window,', 'and nobody has corrected it.'], ['The shower bench is cut from the same slab as the walls', 'and matched at the corner.']],
   scenes: { lived: ph('his', .3, .5, 1, { ink: 'w', sh: .5 }), marble: cam('niche', [[.5, .2, 1, 1700], [.5, .8, 1]], { ink: 'k' }), hers: cam('main', [[.32, .5, 1, 1900], [.75, .5, 1]], { ink: 'none' }), house: cam('her', [[.5, .3, 1, 1900], [.5, .85, 1.1]], { ink: 'w', sh: .5 }) },
   face: {
     os: flip([['clay', .6, .5, 1], ['fauc', .4, .7, 1.2], ['vase', .5, .4, 1]], { ms: 1900, dir: ['up', 'left'] }),
-    lived: ph('his', .1, .5, 3, { t: 'The owners’ own jacket', w: 1 }),
+    lived: ph('his', .1, .5, 3, { t: 'Denim and brass', w: 1 }),
     marble: sw([{ p: ['sink', .8, .22, 2.4], n: 'Counters', fg: '#fff' }, { p: ['shower', .6, .55, 1.8], n: 'Shower walls', fg: '#fff' }, { p: ['niche', .72, .3, 3.4], n: 'The niche', fg: '#fff' }], { big: 3 }),
     hers: ph('vase', .5, .35, 1.1, { t: 'Morning, from the east', w: 1 }),
     house: ph('tub', .28, .55, 2.2, { t: 'Under the window', w: 1 }),
@@ -115,12 +115,12 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
     ['bath', 'Through the doors', 'Double doors open to a bath in charcoal tile,', 'with a hammered copper tub.', ['tub', .5, .6]],
   ],
     copy: [['', 'The suite is 600 square feet,', 'a bedroom and a bath that had to work together.'], ['violet', 'I put charcoal violet on every bedroom wall', 'and worked out from there.'], ['high', 'The ceiling peaks at fourteen feet,', 'with exposed beams along the ridge.'], ['bath', 'It’s a dark, glamorous suite', 'that still works on a Monday morning.']],
-    notes: [['I picked every finish and fixture in it,', 'the claw feet on the tub included.'], ['Few floor plans have room', 'for a copper tub and a bouclé ottoman.']],
+    notes: [['I picked the featured finishes,', 'in the bedroom and the bath.'], ['Few floor plans have room', 'for a copper tub and a bouclé ottoman.']],
   scenes: { violet: ph('wide', 1, .5, 1, { ink: 'w' }), high: cam('slip', [[.5, .05, 1, 1900], [.5, .95, 1]], { ink: 'w', sh: .4 }), texture: ph('nook', .5, .6, 1, { ink: 'w' }), bath: ph('door', .57, .5, 1, { ink: 'w' }) },
   face: {
     os: ph('tub', .5, .6, 1.05, { t: 'The copper tub', w: 1 }),
     violet: sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1500, big: 3 }),
-    high: num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the ridge' }),
+    high: num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the peak' }),
     texture: flip([['table', .75, .5, 1.1, { t: 'Solid marble', w: 1 }], ['throw', .5, .75, 1.1, { t: 'A knit throw on velvet', w: 1 }], ['nook', .25, .72, 1.8, { t: 'Bouclé', w: 1 }]], { ms: 1700, dir: ['left'] }),
     bath: ph('chand', .4, .35, 1.1, { t: 'Crystal, over the tub', w: 1 }),
   },
@@ -131,7 +131,7 @@ KX.study('fairview-bedroom', ({ cam, ph, sw, flip, num, wall }) => ({
       a: at([0, 12, 0, 2], ['wide', .5, .5, 1]), b: at([7, 5, 2, 1], sw([{ c: '#2E2B3A', n: 'Morning' }, { c: '#474152', n: 'Midday' }, { c: '#5C4A52', n: 'Evening' }], { ms: 1600, big: 3 })), s: say([0, 7, 2, 1], ...line('violet'), ['#34313F', '#F0E9DE']),
       f1: fact([0, 5, 3, 1], 'I chose the velvet headboard and the faux fur', 'against the wall color.'), f2: fact([5, 4, 3, 1], 'The stone, the ceiling and the rug stay pale,', 'which keeps the dark walls from closing in.'), next: next([9, 3, 3, 1], 'high') } },
     high: { main: 'a', cells: {
-      a: at([0, 6, 0, 3], cam('slip', [[.5, .08, 1.02, 2200], [.5, .95, 1.02, 1700]])), n: at([6, 6, 1, 1], num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the ridge' })), b: at([6, 6, 0, 1], ['sofa', .45, .22, 1.7]), s: say([6, 6, 2, 1], ...line('high')),
+      a: at([0, 6, 0, 3], cam('slip', [[.5, .08, 1.02, 2200], [.5, .95, 1.02, 1700]])), n: at([6, 6, 1, 1], num(14, { suf: ' ft', bg: '#D9D3C8', fg: '#23212B', t: 'At the peak' })), b: at([6, 6, 0, 1], ['sofa', .45, .22, 1.7]), s: say([6, 6, 2, 1], ...line('high')),
       f1: fact([0, 5, 3, 1], 'It’s brass and crystal,', 'hung between exposed beams.'), f2: fact([5, 4, 3, 1], 'A smaller one hangs', 'over the tub.'), next: next([9, 3, 3, 1], 'texture') } },
     texture: { main: 'a', cells: {
       a: at([0, 4, 0, 2], ['table', .75, .5, 1, { t: 'Marble', w: 1 }]), b: at([8, 4, 0, 1], ['nook', .2, .7, 1.9, { t: 'Bouclé', w: 1 }]), c: at([4, 4, 0, 2], ['throw', .5, .75, 1, { t: 'A knit throw on velvet', w: 1 }]), d: at([8, 4, 1, 1], ['slip', .555, .83, 2.2, { t: 'Hammered brass', w: 1 }]), s: say([0, 12, 2, 1], ...line('texture')),
@@ -195,16 +195,16 @@ KX.study('fairview-entry', ({ cam, ph, flip, tall, svg, wall }) => {
   const doors = (o) => svg((w, h) => { const H = h - (o.l ? 50 : 14) - (o.t ? 44 : 0), W = Math.min(w - 32, H * .82), x0 = (w - W) / 2, y0 = o.l ? 50 : 14, c = 6, r = 5, g = 3; let s = `<rect x="${x0 - 4}" y="${y0 - 4}" width="${W + 8}" height="${H + 8}" fill="#1F1E1B"/>`; for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) { const cw = W / c, ch = H / r; s += `<rect class="fe-p" data-i="${(i + j) % 3}" x="${(x0 + i * cw + g / 2).toFixed(1)}" y="${(y0 + j * ch + g / 2).toFixed(1)}" width="${(cw - g).toFixed(1)}" height="${(ch - g).toFixed(1)}" style="transition-delay:${(i + j) * 45}ms"/>`; } return s + `<rect x="${x0 + W / 2 - 3}" y="${y0 + H / 5}" width="6" height="${H * 4 / 5}" fill="#1F1E1B"/>`; }, { bg: '#E7DFD2', fg: '#1F1E1B', ms: 1700, ...o, go(s, k) { s.querySelectorAll('.fe-p').forEach((p) => { p.style.fill = SKY[k % 4][p.dataset.i]; }); const t = s.parentNode.querySelector('.sb-ft'); if (t) t.textContent = WHEN[k % 4]; } });
   return {
     name: 'The Fairview entry', sub: 'Interior design, foyer', black: '#1F1E1B', dot: '#D9B77C', front: 'c', wipe: ['down', 'up'],
-    names: { light: 'The light', doors: 'The doors', before: 'Somewhere else first', bench: 'The bench', run: 'The way in', office: 'From the office' }, short: { before: 'The finds' }, host: { run: 'light', office: 'light' },
+    names: { light: 'The light', doors: 'The doors', before: 'The rug', bench: 'The bench', run: 'The way in', office: 'From the office' }, short: { before: 'The pieces' }, host: { run: 'light', office: 'light' },
     open: { word: 'Entry', pic: ph('run', .5, .4, 1, { flat: 1 }), bg: '#E7DFD2', wc: '#F6EFE2', ink: 'k' },
     story: [
       ['os', 'The Fairview entry', 'You walk into The Fairview through a wall of iron and glass.', 'I designed the entry around the light it lets in.', ''],
       ['doors', 'The doors', 'Iron French doors fill the front of the house,', 'with more glass above and beside them.', ['up', .5, .5]],
       ['light', 'The light', 'Tall pieces stay at the sides,', 'and the sun reaches right across the floor.', ['palm', .5, .8]],
-      ['before', 'Somewhere else first', 'The rug, the bench and the art are all secondhand,', 'found for this room.', ['art', .55, .4]],
+      ['before', 'The rug', 'The rug is a vintage find,', 'faded to a soft gray.', ['art', .55, .4]],
       ['bench', 'The bench', 'The leather bench is where boots come off', 'and bags get dropped.', ['bench', .6, .8]],
     ],
-    copy: [['', 'The Fairview is a house with two stories of iron and glass', 'where most homes have a front door.'], ['doors', 'I lined up the runner and the pendant with the doors', 'and moved anything tall to the sides.'], ['before', 'The rug, the bench and the art came secondhand.', 'A formal entry could use some wear.'], ['bench', 'People come through here with their hands full,', 'and the bench was planned for that.']],
+    copy: [['', 'The Fairview is a house with two stories of iron and glass', 'where most homes have a front door.'], ['doors', 'I lined up the runner and the pendant with the doors', 'and moved anything tall to the sides.'], ['before', 'The rug is vintage.', 'A formal entry could use some wear.'], ['bench', 'People come through here with their hands full,', 'and the bench was planned for that.']],
     notes: [['The palm and the coat tree share the corner', 'that gets the morning sun.'], ['The white oak starts at the front door', 'and runs through the house.']],
     scenes: { doors: cam('up', [[.5, .95, 1, 1900], [.5, .05, 1]], {}), light: cam('palm', [[.4, .8, 1, 1900], [.6, .5, 1.25]], { ink: 'w', sh: .4 }), before: ph('art', .35, .5, 1, { ink: 'none' }), bench: ph('bench', .8, .5, 1, { ink: 'none' }) },
     face: { os: ph('palm', .4, .85, 1.1), doors: doors({ t: 'Morning' }), light: ph('main', .3, .92, 2, { t: 'The floor, mid-morning' }), before: flip([['main', .55, .95, 2, { t: 'The rug', w: 1 }], ['bench', .6, .85, 1.3, { t: 'The bench', w: 1 }], ['art', .88, .42, 1.9, { t: 'The abstract', w: 1 }]], { ms: 1600, dir: ['left'] }), bench: ph('bench', .65, .95, 1.8, { t: 'Sheepskin, leather, steel', w: 1 }) },

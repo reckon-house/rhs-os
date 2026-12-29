@@ -22,17 +22,17 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) =>
   const T = ['great', 'chloe', 'helmut', 'moto', 'red', 'saddle', 'frame', 'tibi'];
   return {
     name: 'Loved by Nordstrom', sub: 'Creative direction, campaign system', black: '#2A272B', dot: '#FFFFFF', front: 'c', wipe: ['iris', 'up', 'left'],
-    names: { heart: 'The heart', tile: 'One tile', tier: 'Liked and loved', feed: 'In the feed', place: 'Everywhere it ran' }, short: { heart: 'The heart', tile: 'The tile', tier: 'Loved', place: 'Everywhere' }, host: { feed: 'place' },
+    names: { heart: 'The heart', tile: 'One tile', tier: 'The lead spot', feed: 'In the feed', place: 'Everywhere it ran' }, short: { heart: 'The heart', tile: 'The tile', tier: 'Lead spot', place: 'Everywhere' }, host: { feed: 'place' },
     open: { word: 'Loved', pic: ph('tablet', .5, .5, 1, { flat: 1 }), bg: '#6B5636', wc: '#FFFFFF', ink: 'w' },
     story: [
       ['os', 'Loved by Nordstrom', 'I led a campaign that put smaller designer labels', 'in front of Nordstrom’s customers.', ''],
       ['heart', 'The heart', 'The heart came from Instagram,', 'and everyone already knew what it meant.', ['fur', .5, .8]],
       ['tile', 'One tile', 'The tile worked for every label,', 'using photography each of them already had.', ['great', .5, .4]],
-      ['tier', 'Liked and loved', '“Liked” went on the everyday tiles.', '“Loved” was reserved for one brand at a time.', ['port', .5, .4]],
+      ['tier', 'The lead spot', 'The lead spot went to one brand at a time,', 'with bigger, closer crops.', ['port', .5, .4]],
       ['place', 'Everywhere it ran', 'The heart ran in the feed, in email, online', 'and in the stores.', ['trench-r', .55, .5]],
     ],
-    copy: [['', 'Nordstrom wanted its smaller designer labels noticed,', 'in the stores and online.'], ['heart', 'I borrowed the heart from Instagram and built a campaign on it,', 'with one tile and two tiers.'], ['tile', 'Merchandisers added brands every week', 'without writing a creative brief.'], ['place', 'It posted the second-highest engagement', 'in Nordstrom’s CRM program.']],
-    notes: [['Creative direction, the tile', 'and the two tiers were mine.'], ['The idea didn’t change for two years,', 'whichever label was in the tile.']],
+    copy: [['', 'Nordstrom wanted its smaller designer labels noticed,', 'in the stores and online.'], ['heart', 'I borrowed the heart from Instagram and built a campaign on it,', 'with one tile for every label.'], ['tile', 'Merchandisers added brands every week', 'without writing a creative brief.'], ['place', 'It posted the second-highest engagement', 'in Nordstrom’s CRM program.']],
+    notes: [['Creative direction and the tile', 'were mine.'], ['The idea didn’t change for two years,', 'whichever label was in the tile.']],
     scenes: { heart: flip([whole('fur')], { ink: 'none', bg: '#fff' }), tile: pattern({ cols: 5, ink: 'none' }), tier: flip([whole('fur'), whole('port')], { ms: 1800, dir: 'left', ink: 'none', bg: '#fff' }), place: ph('trench-r', .54, .5, 1, { ink: 'none' }) },
     face: { os: ph('trench-r', .57, .45, 1.25), heart: hearts({ px: 38 }), tile: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 1100, bg: '#fff' }), tier: wall(T.map((n) => whole(n, 1)), { cols: 3, rows: 2, gap: 4, ms: 900, bg: '#fff', order: [4, 1, 3, 0, 5, 2] }), place: ph('tablet', .5, .62, 1.15) },
     tiles: { heart: ['port', .5, .81, 2.6], tile: ['chloe', .5, .4, 1.2], tier: ['port', .5, .4, 1.1], place: ['trench-r', .57, .45, 1.6] }, quiet: false,
@@ -45,7 +45,7 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) =>
         f1: fact([0, 5, 3, 1], 'Helmut Lang shoots cold and minimal, The Great shoots warm,', 'and the tile suits both.'), f2: fact([5, 4, 3, 1], 'A small label could be in the campaign', 'without paying for a shoot.'), next: next([9, 3, 3, 1], 'tier') } },
       tier: { main: 'a', cells: {
         a: at([0, 6, 0, 2], whole('fur')), b: at([6, 6, 0, 2], whole('port')), c: at([7, 5, 2, 1], wall(T.map((n) => whole(n, 1)), { cols: 2, rows: 1, gap: 4, ms: 1100, bg: '#fff' })), s: say([0, 7, 2, 1], ...line('tier')),
-        f1: fact([0, 5, 3, 1], 'Moving a brand up was a merchandiser’s call,', 'with no redesign behind it.'), f2: fact([5, 4, 3, 1], 'TIBI got “Loved,”', 'with the fur coat at full page.'), next: next([9, 3, 3, 1], 'feed') } },
+        f1: fact([0, 5, 3, 1], 'Moving a brand up was a merchandiser’s call,', 'with no redesign behind it.'), f2: fact([5, 4, 3, 1], 'TIBI got the lead spot,', 'with the fur coat at full page.'), next: next([9, 3, 3, 1], 'feed') } },
       feed: full('trench-r', 'A TIBI tile, Loved by Nordstrom, in an Instagram feed on a phone in the fold of a trench coat', [[.56, .5, 2700]], 'place'),
       place: { main: 'a', cells: {
         a: at([0, 12, 0, 2], ['cord', .5, .5, 1]), s: say([0, 7, 2, 1], 'Everywhere it ran', 'The heart ran everywhere a customer might look,', 'and only one CRM program at Nordstrom had higher engagement.'), b: at([7, 5, 2, 1], wall(T.map((n) => whole(n, 1)), { cols: 4, rows: 1, gap: 4, ms: 1200, bg: '#fff' })),

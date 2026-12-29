@@ -56,7 +56,7 @@ window.ENTRY_LINES = {
      ("The sitting room's palette is four materials: stone, velvet, brass
      and warm oak") */
   /* what it answered: Kitchen: "Four materials, picked before the first cabinet was drawn, cover every cabinet face, countertop, and piece of hardware in the Hill Country kitchen" */
-  "fig/four-materials": "The Hill Country kitchen was settled in four materials before the first cabinet was drawn: sage green, white oak, marble and brass. The Fairview sitting room did it with four of its own.",
+  "fig/four-materials": "Four materials led the design of the Hill Country kitchen: sage green, white oak, marble and brass. The Fairview sitting room did it with four of its own.",
 
   /* About: "I spent eight years at Nordstrom, where I worked with engineering
      to roll out a new CMS ... At Nordstrom the new CMS saved $3M over four years." */
@@ -104,10 +104,10 @@ window.ENTRY_LINES = {
   /* what it answered: Sally OS: "Tracking competitors was all manual"; "The information was all there, spread across people and formats, and nobody had pulled it together" */
   "tool/claude": "In Sally Marketing OS, Claude gets the reasoning jobs. It turns competitive signals into recommendations, drafts the campaign brief and writes in the brand voice. In A.R.C. it reads every photograph.",
   /* DSC: "athletes can paste one URL into the AI they already use, whether
-     that's Claude or ChatGPT, and ask it what's on their schedule,
+     that's Claude, ChatGPT or Gemini, and ask it what's on their schedule,
      which trainer fits a goal, or to book Friday at 10am" */
   /* what it answered: DSC: "An athlete never has to open the app"; "paste one URL into the AI they already use" */
-  "tool/claude-chatgpt": "Athletes at Dallas Sport Collective can book through the AI they already use, Claude or ChatGPT. They ask what's on their schedule, which trainer fits a goal, or for Friday at 10am.",
+  "tool/claude-chatgpt-gemini": "Athletes at Dallas Sport Collective can book through the AI they already use, Claude, ChatGPT or Gemini. They ask what's on their schedule, which trainer fits a goal, or for Friday at 10am.",
   /* A.R.C.: "Claude wrote the code from the start, and A.R.C. launched once I moved everything into Claude Code."
      Sally OS: "Claude Code was my development environment for all of it."
      About: "Claude Code is this site's CMS, design tool and build
@@ -128,8 +128,8 @@ window.ENTRY_LINES = {
      two years." */
   "tool/custom-components": "Ivy Park's launch page needed parallax, animated polygon outlines and video that plays on scroll, and Nordstrom's CMS had none of them. We built them for the launch and left them in the shared library.",
   /* Loved by Nordstrom's own lead */
-  /* what it answered: Loved by Nordstrom: "a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram"; "Liked and Loved used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design" */
-  "tool/editorial-systems": "Loved by Nordstrom had two settings. Everyday tiles got “Liked” and the hero slot got “Loved,” and merchandising could move a brand up without touching the design.",
+  /* what it answered: Loved by Nordstrom: "a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time. The answer was to borrow the heart icon from Instagram"; "They all used the same icon and typography, so the merchandising team could raise or lower a brand's priority without touching the design" */
+  "tool/editorial-systems": "Loved by Nordstrom ran on one tile. Small ones carried the everyday merchandising, one brand at a time got the hero slot, and merchandising could move a brand up without touching the design.",
   /* About: "writes and designs the emails, web assets and signage, and
      delivers them into Figma through a plugin I wrote" */
   /* what it answered: About: "writes and designs the emails, web assets and signage, and delivers them into Figma through a plugin I wrote" */
@@ -318,8 +318,8 @@ window.ENTRY_LINES = {
   "fig/four-finishes": "The Hill Country kitchen mixes Shaker doors, steel windows and antique European door bolts. They share four finishes, which is what makes them one room.",
   /* what it answered: Kitchen: "used for cooking, gathering, and working in about equal measure"; "The island handles prep, serving, and seating at the same time"; "Eight feet of usable counter sits on the island, and the open shelving faces the dining side" */
   "fig/eight-feet": "The island in the Hill Country kitchen has eight feet of usable counter. The room gets used for cooking, gathering and working in about equal measure.",
-  /* what it answered: Bath: "The counters are a warm-veined Calacatta, the shower walls a cooler, grayer slab stacked vertically, and the floor a hex marble mosaic. The three marbles were picked to go together, which keeps 400 square feet of hard surface from looking like a showroom" */
-  "fig/400-square-feet": "The Hill Country bath is 400 square feet of hard surface, which is how bathrooms end up looking like showrooms. I used three marbles, a warm-veined Calacatta, a cooler gray slab and a hex mosaic.",
+  /* what it answered: Bath: "The counters, the shower walls and the floor are all the same marble, cut as slabs, tile and hexagons. Changing the cut keeps 400 square feet of hard surface from looking like a showroom" */
+  "fig/400-square-feet": "The Hill Country bath is 400 square feet of hard surface, which is how bathrooms end up looking like showrooms. I used one marble throughout and changed the cut: slabs, strips and hexagons.",
   /* Black & white type (Typography & Patterns): "The six shapes are dots
      at two scales, lines in three directions, and a diamond grid. The set
      is a pattern library of twelve tiles, made to mix and match. The tiles
@@ -435,8 +435,8 @@ window.ENTRY_LINES = {
   "cap/experience-design": "The hexagon in Ivy Park's launch came from the garments. It runs from the hero banner through the product carousels and into the email headers.",
   /* what it answered: Mountain View: "an exterior that disappeared on cloudy days"; "The siding was repainted a gray-brown with a warm undertone and the railings white, and new fixtures light the patio and stairs at night" */
   "cap/exterior-direction": "The Mountain View chalet used to disappear on cloudy days. The siding is now a warm gray-brown, the railings are white, and the patio and stairs are lit at night.",
-  /* what it answered: Floor & Decor: "named the studio Designer of the Quarter for choosing the hard surfaces in three residential bathrooms. Every project pulled from the same marble, white oak and classic tile, and each room used them differently" */
-  "cap/finish-coordination": "Three bathrooms came out of one set of marble, white oak and classic tile. Floor & Decor named my studio Designer of the Quarter for them.",
+  /* what it answered: Floor & Decor: "named me Designer of the Quarter for choosing the hard surfaces in three residential bathrooms. Every project pulled from the same marble, white oak and classic tile, and each room used them differently" */
+  "cap/finish-coordination": "Three bathrooms came out of one set of marble, white oak and classic tile. Floor & Decor named me Designer of the Quarter for them.",
   /* what it answered: Fairview suite: "The layers work together because the tonal range stays narrow: blues, grays, warm metals" */
   "cap/finish-selection": "The Fairview suite piles on velvet, linen, bouclé and faux fur. I kept the color to blues, grays and warm metals and let the textures differ.",
   /* what it answered: Hill Country bath: "The bath is softer than the Hill Country kitchen, two rooms away"; "swaps the brass for polished nickel fixtures" */
@@ -455,7 +455,7 @@ window.ENTRY_LINES = {
   /* what it answered: Sally design system: "An email or a homepage at Sally Beauty used to take weeks to make"; "The homepage has its own kit of twenty-one modules"; "every module has a desktop and a phone pair"; "Eleven homepage concepts came out of one kit" */
   "cap/homepage-design": "Sally Beauty's homepages all come from one kit. A sale and a beauty editorial can go up in the same month and look nothing alike.",
   /* About and Floor & Decor: Designer of the Quarter, 2023 */
-  /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named the studio Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
+  /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named me Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
   "cap/interior-design": "There are eight interiors here, from a 1968 chalet taken down to the studs to a Hill Country kitchen that mixes periods. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
   /* what it answered: J. Christianson: "Its shape stays the same and its colors change with the setting, so the one mark can still be recognized"; Various design: "Five logos went to five clients" */
   "cap/logo-design": "J. Christianson's logo is four circles whose colors change with the setting. It's one of five logos in Branding, Print & Apparel.",
@@ -467,8 +467,8 @@ window.ENTRY_LINES = {
   "cap/material-specification": "The Hill Country living room was specified for how it ages. The limestone, the 1950s pine and the brass are all meant to look better in ten years.",
   /* what it answered: Nordstrom framework: "Customers got the whole pile and no way through it"; "The three names sound like a magazine's sections" */
   "cap/naming": "Nordstrom's three content sections are called What's Now, On Our List and Wear to Where. I wanted them to sound like a magazine's.",
-  /* what it answered: Amber Shockey & Co.: "a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting"; "Three collections are here: blue florals, black linework, red dragons. Each one sets something structured against something organic" */
-  "cap/pattern-design": "Every Amber Shockey & Co. collection has a hero pattern, a secondary and an accent. The first three are blue florals, black linework and red dragons.",
+  /* what it answered: Amber Shockey & Co.: "a hero pattern, a secondary, and an accent, made to layer from a single dish up to a full setting"; "Three collections are here: blue florals, midnight linework, red medallions. Each one sets something structured against something organic" */
+  "cap/pattern-design": "Every Amber Shockey & Co. collection has a hero pattern, a secondary and an accent. The first three are blue florals, midnight linework and red medallions.",
   /* Various design: "the pop artist's sleeve has grunge compositing and
      hand-drawn type"; Robert Rodriguez: "Two frames from the same shoot,
      one tight and one wide, were layered as a double exposure" */

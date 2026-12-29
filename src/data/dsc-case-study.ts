@@ -22,7 +22,7 @@ export const dscCaseStudy: CaseStudy = {
     "AI Integration",
     "Full-Stack Engineering",
   ],
-  stack: ["Next.js", "Vercel", "Model Context Protocol", "OAuth 2.0", "Claude + ChatGPT"],
+  stack: ["Next.js", "Vercel", "Model Context Protocol", "OAuth 2.0", "Claude, ChatGPT + Gemini"],
   links: [
     { label: "dsportcollective.com", url: "https://dsportcollective.com" },
     { label: "App walkthrough", url: "https://dsc-gym.vercel.app/showcase" },
@@ -69,7 +69,7 @@ export const dscCaseStudy: CaseStudy = {
       subtitle:
         "A marketing site, booking platform, and MCP server for Dallas Sport Collective, a six-trainer gym in North Texas. | An athlete can book from whichever AI they already use, and the owner approves with a tap.",
       abstract:
-        "Dallas Sport Collective grew from a handful of athletes to more than a hundred, and the schedule underneath it all was a pile of texts, handwritten notes, emails, and a Google Sheet nobody fully trusted. The founder needed two things at once: a brand that matched where the gym was headed, and a back office that could keep up. Six trainers work at DSC, and the gym runs eleven programs, from NFL Combine prep to prenatal fitness. DSC is open seven days a week in Celina and McKinney, Texas, with a Frisco headquarters on the way.\n\nI worked with DSC to design and build a marketing site in black and white, with heavy type and photography of actual members training. I also built a scheduling platform with two faces: an athlete app for booking sessions, and an owner console where the owner can schedule a whole week by talking to an AI and approve each request with one tap. The part I find the most fun is an MCP server with eleven tools, so athletes can paste one URL into the AI they already use, whether that's Claude or ChatGPT, and ask it what's on their schedule, which trainer fits a goal, or to book Friday at 10am.\n\nEvery booking, whether spoken out loud, requested by an athlete's connected AI, or made with a tap on the calendar, flows through one deterministic engine that checks trainer availability, double-bookings, floor capacity, allowed durations, and cancellation rules. An athlete's AI can only ever request a booking. The platform is Next.js on Vercel, with OAuth 2.0 consent and short-lived tokens, and it is live at two locations.",
+        "Dallas Sport Collective grew from a handful of athletes to more than a hundred, and the schedule underneath it all was a pile of texts, handwritten notes, emails, and a Google Sheet nobody fully trusted. The founder needed two things at once: a brand that matched where the gym was headed, and a back office that could keep up. Six trainers work at DSC, and the gym runs eleven programs, from NFL Combine prep to prenatal fitness. DSC is open seven days a week in Celina and McKinney, Texas, with a Frisco headquarters on the way.\n\nI worked with DSC to design and build a marketing site in black and white, with heavy type and photography of actual members training. I also built a scheduling platform with two faces: an athlete app for booking sessions, and an owner console where the owner can schedule a whole week by talking to an AI and approve each request with one tap. The part I find the most fun is an MCP server with eleven tools, so athletes can paste one URL into the AI they already use, whether that's Claude, ChatGPT or Gemini, and ask it what's on their schedule, which trainer fits a goal, or to book Friday at 10am.\n\nEvery booking, whether spoken out loud, requested by an athlete's connected AI, or made with a tap on the calendar, flows through one deterministic engine that checks trainer availability, double-bookings, floor capacity, allowed durations, and cancellation rules. An athlete's AI can only ever request a booking. The platform is Next.js on Vercel, with OAuth 2.0 consent and short-lived tokens, and it is live at two locations.",
     },
 
         // ── HERO ──
@@ -176,11 +176,11 @@ export const dscCaseStudy: CaseStudy = {
       // less, well under the working floor for a plate that fills the mat.
       // The climbs below carry the choreography instead.
       //
-      // Claude or ChatGPT only, his answer of 8 Oct 2026: the product names
-      // those two, and no other AI has been tried with the server.
+      // Claude, ChatGPT or Gemini, his answer of 29 Dec 2026: all three
+      // connect to the server.
       pressing: {
         mark: { n: "03", name: "From your AI" },
-        heldLine: "from Claude or ChatGPT.",
+        heldLine: "from Claude, ChatGPT or Gemini.",
         choreo: { crossing: true },
       },
     },
@@ -508,7 +508,7 @@ export const dscCaseStudy: CaseStudy = {
         "AI Integration",
         "Full-Stack Engineering",
       ],
-      stack: ["Next.js", "Vercel", "Model Context Protocol", "OAuth 2.0", "Claude + ChatGPT"],
+      stack: ["Next.js", "Vercel", "Model Context Protocol", "OAuth 2.0", "Claude, ChatGPT + Gemini"],
       links: [
         { label: "dsportcollective.com", url: "https://dsportcollective.com" },
         { label: "App walkthrough", url: "https://dsc-gym.vercel.app/showcase" },

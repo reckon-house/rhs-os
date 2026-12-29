@@ -105,7 +105,7 @@
     },
     "hill-country-bath": {
       figs: [{ value: "400 sq ft", sqft: 400, say: "400 sq ft, two vanities, a freestanding tub, and a marble shower with a bench, all under a wood plank ceiling." }],
-      parts: [{ n: 3, say: "Three marbles" }, { n: 2, say: "two vanities" }],
+      parts: [{ n: 3, say: "Three cuts of marble" }, { n: 2, say: "two vanities" }],
     },
     "black-white-type": {
       parts: [{ n: 6, say: "Six patterns" }, { n: 3, say: "three lithographs" }],

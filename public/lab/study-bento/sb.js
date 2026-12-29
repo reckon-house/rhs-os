@@ -92,7 +92,7 @@
   };
 
   /* ══ Sally Marketing OS ══ */
-  const SCREENS = [['os', '', 'Home'], ['intel', 'intel-market', 'Intelligence'], ['plan', '/lab/sos-reel/img/brief-3.webp', 'Briefs'], ['studio', 'campaign-homepage', 'Campaign Studio'], ['hub', 'assets-wall', 'Asset Hub'], ['chat', 'chat-thread', 'Chat'], ['apps', 'apps-grid', 'Apps'], ['team', '/lab/sos-reel/img/hol-1.webp', 'New campaigns'], ['agent', 'campaign-spectrum', 'The agent']];
+  const SCREENS = [['os', '', 'Home'], ['intel', 'intel-market', 'Intelligence'], ['plan', '/lab/sos-reel/img/brief-3.webp', 'Briefs'], ['studio', 'campaign-holiday', 'Campaign Studio'], ['hub', 'assets-wall', 'Asset Hub'], ['chat', 'chat-thread', 'Chat'], ['apps', 'apps-grid', 'Apps'], ['team', 'campaign-homepage', 'New campaigns'], ['agent', 'campaign-spectrum', 'The agent']];
   /* the strategy line has no app of its own: it is the agent's job, so it lights and opens the agent */
   const HOST = { plan: 'agent', why: 'os' };
   const NAMES = { os: 'Sally Marketing OS', intel: 'Intelligence', studio: 'Campaign Studio', agent: 'The agent', chat: 'Chat', apps: 'Apps', hub: 'Asset Hub', team: 'The team' };
@@ -143,7 +143,7 @@
      more?"); the rest is the copy block the page has today */
   const STORY = [
     /* told as strategy, workflow, execution, result (23 Dec 2026, his "rebuilding a marketing and creative org around AI"; the numbers in the last line are his, 24 Dec) */
-    ['os', 'Sally Marketing OS', 'I’m rebuilding Sally Beauty’s marketing and creative org around AI.', 'I set the strategy, lead a team of people and agents, and build the platform they work in.', ''],
+    ['os', 'Sally Marketing OS', 'Sally Beauty is rebuilding its marketing and creative org around AI, and this platform makes it possible.', 'I lead the strategy, the build and a team of people and agents.', ''],
     ['why', 'The problem', 'Every channel needed its own version of everything,', 'and a single asset took 20 to 40 hours.', 'wall'],
     ['plan', 'Strategy', 'Planning starts with what past campaigns actually did.', 'The agent drafts the quarter, and the team decides what earns a brief.', 'plan'],
     ['intel', 'Intelligence', 'Our Intelligence tool covers competitor pricing, search demand and creator trends every week.', 'Ideas reach the team while a trend is still climbing.', 'platform'],
@@ -171,19 +171,19 @@
   const jobs = (two) => `<div class="sb-jb${two ? ' two' : ''}">${JOBS.map(([a, b]) => `<p class="${still() ? 'on' : ''}"><s>${a}</s><b>${b}</b></p>`).join('')}</div>`;
   const runJobs = (e, gap = 850) => { const p = [...e.querySelectorAll('.sb-jb p')], t = e.querySelector('.sb-ag-t'); return script(async (wait) => { p.forEach((x) => x.classList.remove('on')); if (t) t.textContent = 'Before'; await wait(1500); for (const x of p) { x.classList.add('on'); if (t) t.textContent = 'Now'; await wait(gap); } }); };
   const FACE = {
-    os: { html: () => '<h4>The agent</h4><div class="sb-ag-g"></div><div class="sb-ft">One agent<em>At the center of everything we make</em></div>', size(e, w, h) { REST.agent.size(e, w, h - 12); e._g.set('heart'); e._g.classList.add('sb-beat'); } },
+    os: { html: () => '<h4>The agent</h4><div class="sb-ag-g"></div><div class="sb-ft">One agent<em>That knows Sally inside and out</em></div>', size(e, w, h) { REST.agent.size(e, w, h - 12); e._g.set('heart'); e._g.classList.add('sb-beat'); } },
     why: { html: () => `<h4>Every month</h4><div class="sb-wl">${[0, 3, 5, 7].map((n) => `<i><img src="${C}wall-${n}.webp" alt=""></i>`).join('')}</div><div class="sb-ft">Thousands of assets<em>Email, web, ads, stores</em></div>`,
       run(e) { const m = [...e.querySelectorAll('.sb-wl img')]; return loop(9000, () => m.forEach((x, j) => { const far = Math.max(0, x.offsetHeight - x.parentNode.clientHeight), k = j % 2 ? [{ transform: `translateY(${-far}px)` }, { transform: 'none' }] : [{ transform: 'none' }, { transform: `translateY(${-far}px)` }]; x.animate(k, { duration: 9000, easing: 'cubic-bezier(.3,0,.5,1)', fill: 'forwards' }); })); } },
     intel: { html: () => REST.intel.html().replace('<h4>Intelligence', '<h4>Homepage watch').replace('Homepage watch<em>', 'Six competitors<em>'), run: REST.intel.run },
     /* what past campaigns did, the ones that stand out, the plan they make, the team's picks */
     plan: { html: () => `<h4>Go-to-market</h4><div class="sb-gm" data-s="${still() ? 3 : 0}">${[34, 52, 30, 88, 46, 38, 74, 42, 28, 96, 50, 36].map((h, i) => { const k = [9, 3, 6].indexOf(i); return `<i style="--x:${i};--h:${h}%"${k < 0 ? '' : ` class="up" data-k="${k}"`}>${k < 0 ? '' : `<span>${['Fall blonde', 'Bond repair', 'Gel nails'][k]}</span><b>${tick}</b>`}</i>`; }).join('')}</div><div class="sb-ft">${GTM[still() ? 3 : 0]}</div>`,
       run(e) { const g = e.querySelector('.sb-gm'), f = e.querySelector('.sb-ft'), to = (n) => { g.dataset.s = n; f.innerHTML = GTM[n]; }; return script(async (wait) => { for (;;) { to(0); await wait(1500); to(1); await wait(1250); to(2); await wait(1500); to(3); await wait(4200); } }); } },
-    studio: { html: () => `<h4>One brief</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(4)}${track()}`, run: (e) => runBrief(e, 1150) },
+    studio: { html: () => `<h4>Step by step</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(4)}${track()}`, run: (e) => runBrief(e, 1150) },
     hub: { html: () => `<h4>Search</h4><div class="sb-hb-q">${FIND[0][0]}</div>${reels(3, .72)}`, run: (e) => runFind(e, 2600) },
     chat: { html: () => '<h4>One thread</h4><div class="sb-cv"><p>What should we lead with?</p><p class="ag">Fall blonde, up 1,704%</p><p class="me">Write the brief and email</p></div>',
       size(e, w, h) { const c = e.querySelector('.sb-cv'); let z = 15 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1); c.style.fontSize = z + 'px'; while (z > 10.5 && (c.offsetHeight > h - 62 || c.firstElementChild.offsetHeight > z * 2.9)) { z -= .25; c.style.fontSize = z + 'px'; } },
       run(e) { const m = [...e.querySelectorAll('.sb-cv p')]; return { on() { if (still()) return; m.forEach((x, i) => { x.getAnimations().forEach((a) => a.cancel()); x.style.visibility = 'visible'; /* Chrome can leave a line it has animated hidden after the card shows again */ x.animate([{ opacity: 0, transform: 'translateY(16px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 480 + i * 950, easing: OUT, fill: 'backwards' }); }); }, off() { m.forEach((x) => { x.style.visibility = ''; }); } }; } },
-    apps: { html: () => REST.apps.html().replace('<h4>Apps', '<h4>One of the apps'), size: REST.apps.size, run: (e) => REST.apps.run(e, 1150) },
+    apps: { html: () => REST.apps.html().replace('<h4>Apps', '<h4>Another app'), size: REST.apps.size, run: (e) => REST.apps.run(e, 1150) },
     team: { html: () => `<h4>The team’s time</h4>${jobs()}<div class="sb-ft"><span class="sb-ag-t">Now</span></div>`, run: (e) => runJobs(e, 420) },
     /* the output before the OS and now, in the agent's own dots */
     agent: { html: () => '<h4>Output</h4><div class="sb-ag-g"></div><div class="sb-ft"><span class="sb-ag-t">Now</span></div>', size(e, w, h) { e._n = e._n || 'five'; REST.agent.size(e, w, h); },
@@ -317,8 +317,8 @@
       f2: { c: [5, 4, 3, 1], html: () => run('Each finding comes with an idea', 'for what Sally should do about it.') },
       next: Object.assign({ c: [9, 3, 3, 1] }, nx('chat')) } },
     studio: { main: 'dm', cells: {
-      say: { c: [0, 6, 2, 1], cls: 'sb-k', html: () => `<h4>One brief</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(3)}${track()}`, run: runBrief },
-      dm: { c: [0, 12, 0, 2], cls: 'sb-inset', html: () => '<h4>Campaign Studio</h4>' + demo('campaign.html?framed=1&fill=1&speed=1.6', 'campaign-homepage') },
+      say: { c: [0, 6, 2, 1], cls: 'sb-k', html: () => `<h4>Step by step</h4><div class="sb-st-t"><span class="sb-st-w">The team <em>sends the brief</em></span></div>${pieces(3)}${track()}`, run: runBrief },
+      dm: { c: [0, 12, 0, 2], cls: 'sb-inset', html: () => '<h4>Campaign Studio</h4>' + demo('campaign-holiday.html?framed=1&fill=1&speed=1.6', 'campaign-holiday') },
       f1: { c: [6, 3, 2, 1], html: () => note('Into Figma', 'The brief became 90 layouts in Figma,', 'based on the design team’s own examples.') },
       f2: { c: [9, 3, 2, 1], html: () => note('Every channel', 'The email in your inbox, the homepage and the sign in the store', 'all start here.') },
       f3: { c: [0, 8, 3, 1], html: () => '<div class="sb-ld sb-run" style="top:15px" data-max="15" data-foot="14">The team had the final say on every piece, <em>and each round was saved as its own version.</em></div>' },
@@ -347,7 +347,7 @@
     apps: { main: 'pic', cells: {
       pic: { c: [0, 12, 0, 2], cls: 'sb-k', html: () => `<div class="sb-plate"><img src="/lab/study-bento/p-console-wide.webp" alt=""><div class="sb-scr" style="left:28.602%;top:31.372%;width:42.796%;height:38.953%">${demo('apps.html?framed=1&fill=1&speed=1.6', 'apps-grid')}</div><div class="sb-notch" style="left:47.36%;top:31.2%;width:5.45%;height:1.68%"></div></div>`,
         size(e, w, h) { const pw = Math.max(w, Math.min(h * .94, w * .66) / .51527), ph = pw * 2983 / 4000; e.querySelector('.sb-plate').style.cssText = `left:${(w - pw) / 2 - pw * .0095}px;top:${h - ph * .992}px;width:${pw}px;height:${ph}px`; } },
-      a1: { c: [0, 3, 2, 1], cls: 'sb-tl', app: 4, html: () => run('Deck Studio', 'turns a brief into a finished leadership deck.') },
+      a1: { c: [0, 3, 2, 1], cls: 'sb-tl', app: 4, html: () => run('WAM', 'plans the weekly meeting, records it and follows every decision until it’s done.') },
       a2: { c: [3, 3, 2, 1], cls: 'sb-tl', app: 1, html: () => run('PDP Copy Studio', 'audits a product page and looks for the angle competitors missed.') },
       a3: { c: [6, 3, 2, 1], cls: 'sb-tl', app: 0, html: () => run('Mood Radio', 'writes the 15-second spots that play in stores.') },
       a4: { c: [9, 3, 2, 1], cls: 'sb-tl', app: 7, html: () => run('Sizzle Reel', 'turns a campaign into a short film without a video shoot.') },
