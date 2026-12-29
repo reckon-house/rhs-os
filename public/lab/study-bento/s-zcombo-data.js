@@ -116,8 +116,8 @@ window.ZCD = {
   'neiman-marcus': {
     front: { os: 'InSite brought fashion editorial to NeimanMarcus.com and made it easy to shop.', names: 'Treating type as an art form gives a lesser-known designer the same presence as a famous one.', color: 'Color sets each story apart without the cost of a location.', type: 'Planning the type and the photograph together gives each story one clear idea.', wear: 'A mix-and-match equation shows customers how to build the outfit themselves.' },
     os: [
-      ['Neiman Marcus wanted its website to feel more like a magazine.'],
-      ['InSite was where the fashion stories ran.', 1],
+      ['The editorial book was a foundation of the Neiman Marcus brand.'],
+      ['InSite brought that kind of storytelling online, designed for the screen first.', 1],
       ['We wrote the concept and the headline first, so the photography could be shot to fit them.', 0, 0, 'type'],
       ['Everything was shot in the studio, and color set the scene.', 0, 1, 'color'],
       ['Three templates covered dozens of stories without making them all look alike.', 0, 2, 'wear'],
