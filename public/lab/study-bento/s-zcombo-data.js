@@ -173,7 +173,7 @@ window.ZCD = {
       pdp: { s: ['Product pages', [['The clothes are shown large, so customers see the piece before the details.']]], f: ['Prototyped', 'Every interaction, before development'] },
       mark: { cut: ['s'], put: { b: [0, 12, 0, 2], a: [0, 12, 2, 1] }, f: 'The only accent color is the yellow from the logo, so the pictures stand out' } } },
   'jeffrey-spring': {
-    front: { os: 'The campaign gave Jeffrey New York a full spring launch on a small budget.', leaf: 'Oversized leaves tie three designers into one season.', swap: 'One template gives each designer the same amount of room.', size: 'Designing for the phone and the desktop together made a small budget go further.' },
+    front: { os: 'The campaign gave Jeffrey New York a full spring launch on a small budget.', leaf: 'Oversized leaves were the concept that tied the whole season together.', swap: 'One style and layout gives three very different designers the same amount of room.', size: 'Product photography and leaves, laid out like a magazine story, made the launch feel much bigger.' },
     os: [
       ['This was one of Jeffrey New York’s first spring launches, and the budget was small.'],
       ['The goal was to elevate the brand with what we had.', 1],
@@ -184,7 +184,7 @@ window.ZCD = {
     pages: {
       leaf: { s: ['The leaves', [['Cropped this large, the leaves do the work of a location.']]], f: ['The plants', 'Monstera and palm'] },
       swap: { cut: ['s', 'b'], put: { a: [0, 12, 0, 3] }, f: 'Changing the crop and the color makes one backdrop feel like three stories' },
-      size: { s: ['Phone and desktop', [['Big leaves and simple type hold up when the layout shrinks to a phone.']]], f: ['The wordmark', 'The campaign’s only italic, to set it apart'] } } },
+      size: { s: ['Phone and desktop', [['Big leaves and simple type let the campaign work across every device size.']]], f: ['The wordmark', 'The campaign’s only italic, to set it apart'] } } },
   'hill-country-bath': {
     front: { os: 'This primary bath is designed to be used, with a vanity for each of the people who share it.', lived: 'Rough clay and aged brass keep a new bath from feeling like a hotel.', marble: 'Mixing the sizes and shapes of the marble gives the shower a character all its own.', hers: 'At her vanity, the morning sun brings out every texture, from the marble to the shiplap.', house: 'The bath and the kitchen are designed to feel like one house.' },
     os: [
