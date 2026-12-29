@@ -171,7 +171,7 @@ window.ZCD = {
       home: { s: ['The homepage', [['Dries Van Noten, Valentino, Vetements and Loewe each had the homepage to themselves, like an art installation in a store window.']]], f: ['“Candy Crush”', 'The store’s own story, about shoes'] },
       floor: { cut: ['s'], f: 'Stories on shoes, dresses and bags let customers shop Jeffrey’s edit' },
       pdp: { s: ['Product pages', [['The clothes are shown large, so customers focus on the piece before the details.']]], f: ['Prototyped', 'Every interaction, before development'] },
-      mark: { cut: ['s'], put: { b: [0, 12, 0, 2], a: [0, 12, 2, 1] }, f: 'The only accent color is the yellow from the logo, so the pictures stand out' } } },
+      mark: { cut: ['s'], put: { b: [0, 12, 0, 2], a: [0, 12, 2, 1] }, f: 'The only accent color is Jeffrey’s bold yellow, so the photography stands out' } } },
   'jeffrey-spring': {
     front: { os: 'The campaign gave Jeffrey New York a full spring launch on a small budget.', leaf: 'Oversized leaves were the concept that tied the whole season together.', swap: 'One style and layout gives three very different designers the same amount of room.', size: 'Product photography and leaves, laid out like a magazine story, made the launch feel much bigger.' },
     os: [
