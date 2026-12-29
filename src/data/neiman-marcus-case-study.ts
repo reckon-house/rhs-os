@@ -369,7 +369,7 @@ export const neimanMarcusCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "Speed lines drawn behind the models gave the ways-to-wear spreads some motion a flat studio shot doesn't have. The grid never moved across dozens of variations: figure on one side, type on the other, the equation stacked vertically. Merchandising could drop new product photography into the template and ship it without waiting on a custom layout.",
+        "Speed lines drawn behind the models gave the ways-to-wear spreads some motion a flat studio shot doesn't have. The figure sat on one side and the type on the other, with the outfit written as an equation so customers could build it themselves.",
     },
 
     // Ways to wear trio
@@ -400,8 +400,8 @@ export const neimanMarcusCaseStudy: CaseStudy = {
         src: `${IMG}/neiman-marcus-insite-ways-to-wear-silk-blouse-denim.jpg`,
         alt: "Neiman Marcus InSite, Silk Blouse plus Denim Jacket plus Printed Jean styling",
       },
-      // No hold here. The ways-to-wear beat is about a template that
-      // stayed identical across dozens of variations, so four stylings
+      // No hold here. The ways-to-wear spreads share one
+      // equation idea, so four stylings
       // sit flat and the gesture waits for the Flora Maxi turn below.
       pressing: {
         captions: ["Silk blouse + ikat", "Silk blouse + denim"],

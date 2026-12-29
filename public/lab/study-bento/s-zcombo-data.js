@@ -122,7 +122,7 @@ window.ZCD = {
       ['Then we wrote, shot and designed each story, starting with the concept and the headline.', 1, 0, 'type'],
       ['Everything was shot in the studio, and color set the scene.', 0, 1, 'color'],
       ['We made hundreds of stories, and no two were alike.', 0, 2, 'wear'],
-      ['Each one was its own piece of fashion art, and only a handful are shown here.', 1]],
+      ['Each one was curated and crafted as its own piece of fashion art. This is only a handful of them.', 1]],
     note: ['Neiman Marcus', 'Design and art direction'],
     pages: {
       names: { s: ['Designer names', [['Setting the name this large introduces a designer the way a magazine would.']]], f: ['New to many customers', 'Derek Lam and Helmut Lang'] },
