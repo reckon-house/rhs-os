@@ -245,7 +245,7 @@ window.ZCD = {
       corner: { cut: ['s'], f: 'Pampas grass softens a corner full of black iron and hard edges' } } },
   'fairview-entry': {
     label: { before: 'Secondhand' },
-    front: { os: 'The entry at The Fairview is designed around the light from its front doors.', doors: 'French ironwork makes an entrance and still lets the daylight in.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'Secondhand pieces make a formal entry feel personal.', bench: 'The bench makes a two-story entry useful every day.' },
+    front: { os: 'The entry at The Fairview is designed around natural light.', doors: 'French ironwork makes an entrance and still lets the daylight in.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'Secondhand pieces make a formal entry feel personal.', bench: 'The bench makes a two-story entry useful every day.' },
     os: [
       ['With two stories of iron and glass, the entry didn’t need much.', 0, 0, 'doors'],
       ['I picked everything else to stay out of the light’s way.', 1, undefined, 'light'],
