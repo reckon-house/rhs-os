@@ -244,19 +244,19 @@ window.ZCD = {
       four: { s: ['Four materials', [['Brass with a softer finish gives the room some glow without feeling flashy.']]], f: ['Behind the chairs', 'One large painting, to balance the stone'] },
       corner: { cut: ['s'], f: 'Pampas grass softens a corner full of black iron and hard edges' } } },
   'fairview-entry': {
-    label: { before: 'Secondhand' },
-    front: { os: 'The entry at The Fairview is designed around natural light.', doors: 'Doors this tall make a grand entrance, and the slim black iron keeps it modern.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'Secondhand pieces make a formal entry feel personal.', bench: 'The bench makes a two-story entry useful every day.' },
+    label: { before: 'Vintage' },
+    front: { os: 'The entry at The Fairview is designed around natural light.', doors: 'Doors this tall make a grand entrance, and the slim black iron keeps it modern.', light: 'Keeping the floor clear lets the morning sun reach all the way into the house.', before: 'The fade in a vintage rug keeps a formal entry from feeling too precious.', bench: 'The bench makes a two-story entry useful every day.' },
     os: [
       ['With two stories of iron and glass, the entry didn’t need much.', 0, 0, 'doors'],
       ['I kept the rest simple and let the doors be the focus.', 1, undefined, 'light'],
-      ['The runner, the bench and the art are all secondhand finds.', 0, 1, 'before'],
+      ['The rug, the bench and the art are all vintage finds.', 0, 1, 'before'],
       ['You usually come home with your hands full, so there’s a bench right by the door.', 0, 2, 'bench'],
       ['I designed the sitting room and the primary suite in this house too.', 1]],
     note: ['The Fairview', 'Interior design'],
     pages: {
-      doors: { s: ['The doors', [['Lining up the runner and the pendant with the doors leads you straight into the house.']]], f: ['Floor', 'White oak, from the doors through the house'] },
+      doors: { s: ['The doors', [['Lining up the rug and the pendant with the doors leads you straight into the house.']]], f: ['Floor', 'White oak, from the doors through the house'] },
       light: { cut: ['s'], put: { b: [0, 6, 2, 1], c: [6, 6, 2, 1] }, f: 'Limestone cream walls take in the morning sun without any glare' },
-      before: { s: ['The runner', [['The dark vintage wool grounds a pale floor and leaves most of the oak showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
+      before: { s: ['The rug', [['The dark wool grounds a pale floor and still leaves most of the oak showing.']]], f: ['Over the bench', 'Slatted wood, to warm up all that iron and glass'] },
       bench: { cut: ['s'], f: 'The basket underneath gives shoes a place to go' } } },
   chalet: {
     front: { os: 'The redesign opens a 1968 chalet up to its view of the trees.', trees: 'The glass doors put the trees in view from every seat.', frame: 'The wood plank ceiling keeps the house feeling like a cabin.', mix: 'Antlers over the sofa keep a mid-century room from taking itself too seriously.', ext: 'Dark siding and white railings help the house stand out against the evergreens.', kit: 'Leaving the timber post in ties a new kitchen to the old house.' },
