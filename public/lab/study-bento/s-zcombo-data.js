@@ -98,7 +98,7 @@ window.ZCD = {
       swatch: { s: ['Oversized swatches', [['The swatches are large enough for a customer to judge the color.']]], f: ['The campaign logo', 'Set on a swatch, to tie the name to the color'] },
       grid: { s: ['Phone to store', [['Customers got to know the person first and the product second.']]], f: ['Hot pink and cyan', 'Bright enough to hold up next to the hair'] } } },
   'cosmo-prof': {
-    front: { os: ['The redesign brought Cosmo Prof’s website up to date for working stylists.', 'Engagement rose 12% after launch.'], photo: 'New photography makes the site feel as current as the stylists who shop it.', frame: 'One set of photos serves the whole site, from a thumbnail to a full-width banner.', home: 'The homepage leads with what’s new, so stylists can keep up with the season.', pros: 'Stylists can learn from a video and shop it in the same place.', phone: 'Stylists get the full site on a phone, wherever they’re working.' },
+    front: { os: ['A redesign and a new image direction brought Cosmo Prof up to date for working stylists.', 'Engagement rose 12% after launch.'], photo: 'New photography makes the site feel as current as the stylists who shop it.', frame: 'One set of photos serves the whole site, from a thumbnail to a full-width banner.', home: 'The homepage leads with what’s new, so stylists can keep up with the season.', pros: 'Stylists can learn from a video and shop it in the same place.', phone: 'Stylists get the full site on a phone, wherever they’re working.' },
     os: [
       ['Cosmo Prof sells salon supplies to working stylists.'],
       ['The website worked, but it looked dated.', 1],
@@ -108,7 +108,7 @@ window.ZCD = {
       ['Soft neutrals and black keep the attention on the products.']],
     note: ['Professional beauty', 'Art direction, brand and website'],
     pages: {
-      photo: { s: ['The photography', [['High contrast light and hard shadows give everyday salon products some presence.']]], f: ['Backgrounds', 'Kept plain, so the color comes from the product'] },
+      photo: { s: ['The photography', [['High contrast light and hard shadows give everyday salon products some presence.']]], f: ['Backgrounds', 'Kept simple, so the color comes from the product'] },
       frame: { cut: ['s'], f: 'The drops of product bring back the texture stylists work with every day' },
       home: { s: ['The homepage', [['The launch comes first, so stylists see what’s new on the way to a routine order.']]], f: ['Header', 'Cut back to give the pictures more room'] },
       pros: { cut: ['s'], f: 'With the products right there, watching can turn straight into an order' },
