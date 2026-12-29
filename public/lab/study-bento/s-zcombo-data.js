@@ -227,7 +227,7 @@ window.ZCD = {
     pages: {
       violet: { s: ['Charcoal violet', [['The color shifts with the light, which keeps a dark room from feeling flat.']]], f: ['Picked to go with it', 'The velvet headboard and the faux fur'] },
       high: { cut: ['s'], put: { b: [6, 6, 0, 2], n: [6, 6, 2, 1] }, f: 'The chandelier is large enough to hold its own under a fourteen-foot ceiling' },
-      texture: { s: ['Texture', [['Keeping the palette tight puts the attention on the velvet, bouclé and marble.']]], f: ['The sofa', 'At the foot of the bed, facing the fire'] },
+      texture: { s: ['Texture', [['Keeping the palette tight puts the attention on the velvet, bouclé and marble.']]], f: ['The sofa', 'A quiet spot by the fire to get away and read'] },
       bath: { cut: ['s'], f: 'The copper brings some warmth to the picket tile' } } },
   'fairview-sitting': {
     front: { os: 'This sitting room at The Fairview is designed for good company.', chairs: 'Pulling the chairs in around the fire keeps the focus on the conversation.', fire: 'Taking the stone all the way up to the ceiling anchors the room.', four: 'Mixing rough stone with soft velvet and aged brass gives a quiet palette some depth.', corner: 'With the bar just a few steps away, everyone stays in the moment.' },
