@@ -370,7 +370,7 @@ window.ZCD = {
     os: [
       ['Some of these had a client and a deadline, and some were for friends starting something new.'],
       ['I did the type, the photography and the drawing myself.', 0, 0, 'sleeve'],
-      ['The logos are for a fashion collective, a DJ, a lifestyle brand and others.', 0, 1, 'logo'],
+      ['The logos are for a fashion collective, a DJ, a lifestyle brand and many others.', 0, 1, 'logo'],
       ['Some of it was shot on film and some was drawn by hand.', 1, 2, 'window']],
     note: ['Since 2008', 'Graphic design and photography'],
     pages: {
