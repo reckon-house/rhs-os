@@ -158,9 +158,9 @@ window.ZCD = {
       tier: { s: ['The lead spot', [['A bigger picture and a tighter crop help a customer remember the label.']]], f: ['TIBI', 'The fur coat and the portrait ran at full-page size'] },
       place: { cut: ['s'], put: { b: [0, 12, 2, 1] }, f: 'The campaign page gives a small label room to tell its story' } } },
   'jeffrey-ecommerce': {
-    front: { os: ['The first online store brought Jeffrey New York to customers who couldn’t visit in person.', 'Demand rose by $5 million.'], home: 'Keeping the homepage clean and full width lets Jeffrey’s fun, whimsical style take over.', floor: 'The site can flex with a new season or a new trend, the same way the store does.', pdp: 'The site is grouped the way the store is, so regulars know where to look.', mark: 'A steady logo, type and grid leave room for each designer’s own style.' },
+    front: { os: ['The first online store brought Jeffrey New York to customers who couldn’t visit in person.', 'Demand rose by $5 million.'], home: 'Keeping the homepage clean and full width lets Jeffrey’s fun, whimsical style take over.', floor: 'The site can flex with a new season or a new trend, the same way the store does.', pdp: 'The product pages are minimal, so nothing distracts from the designer’s work.', mark: 'A consistent logo, type and grid leave room for each designer’s own style.' },
     os: [
-      ['The store felt more like a gallery than a shop, and the site had to feel that way too.'],
+      ['The store felt like a gallery with a playful side, and the site had to feel that way too.'],
       ['I built the strategy with the buying team and pitched it to Jeffrey himself.'],
       ['Stories come first, so customers understand a collection before they shop it.', 1, 0, 'home'],
       ['The brand, the site and the templates were designed together to feel like one store.', 0, 2, 'mark'],
