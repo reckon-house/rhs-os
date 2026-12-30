@@ -508,7 +508,7 @@
         const l = back.querySelector('.fo-lens'); if (l) an(l, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: ACT0 * 0.75, delay: t0, easing: 'ease-in-out', fill: 'none' });
         an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.3, offset: 0.35 }, { scale: 1, offset: 0.7 }, { scale: 0.45 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
         const lit = back.querySelector('.fo-in');
-        if (window.FOB && FOB.burn && lit) { FOB.burn(lit, A, f.x, f.y, back.offsetWidth * 2.24, t0 + ACT0 - 440); return { bg: 'card', fg: '#141210', out: 'fade', fill: 150, burn: 1 }; } // the flash burns (backs.js)
+if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0); return { bg: 'card', fg: '#141210', out: 'fade', burn: t0 + ACT0 }; } // the flash burns (backs.js)
         const fl = mk(A, 'fo-fl', `background:radial-gradient(circle at ${f.x}px ${f.y}px, #fff 0, rgb(255 255 255 / .55) 30%, transparent 70%)`);
         an(fl, [{ opacity: 0 }, { opacity: 0.9, offset: 0.08 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 0.9, offset: 0.63 }, { opacity: 0 }], { duration: 420, delay: t0 + ACT0 * 0.5, fill: 'both' });
         return { bg: '#FFFFFF', fg: '#141210', out: 'fade', fill: 150 };
@@ -645,7 +645,7 @@
       const bd = opening && st.mat === 'board';
       const DOTS = 420; // the dotted build takes longer than the iris did
       const wk = opening && st.mat !== 'board' && st.act === 'works' && !!ACTS[c.back], T1 = M.dur * FL + 60;
-      const tn = bk || TUNE[c.back] || {}, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
+      const tn = bk || (c.back === 'camera' && window.FOB && FOB.FLASH) || TUNE[c.back] || {}, OUTC = tn.out || OUT, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
       const hold = M.dur * M.hold, inDelay = bd ? (M.dur + 800) * 0.74 - 160 : wk ? T1 + ACT + FILL + HOLD - 40 : M.dur * FL + 120;
       let dur = M.dur, rv = FL;
       const undo = () => { Element.prototype.animate = oa; BX.measure = om; BX.place = op; MO.end = oe; };
@@ -675,7 +675,7 @@
             const none = { ax: 0, ay: 0, z: 0 }, ax = M.axis === 'x' ? 'rx' : 'ry', sg = M.axis === 'x' ? -1 : 1;
             const board = st.mat === 'board', mr = board ? moduleRect(big) : null;
             // the board takes longer on the way in: the flight, then it builds itself, then the module opens
-            const D = wk ? T1 + ACT + FILL + HOLD + OUT : opening ? M.dur + (board ? 800 : DOTS) : M.dur, FE = wk ? (T1 - 60) / D : opening ? (board ? 0.4 : M.dur * FL / D) : FL, RV = wk ? (D - OUT) / D : opening ? (board ? 0.74 : M.dur * FL / D) : FL;
+            const D = wk ? T1 + ACT + FILL + HOLD + OUTC : opening ? M.dur + (board ? 800 : DOTS) : M.dur, FE = wk ? (T1 - 60) / D : opening ? (board ? 0.4 : M.dur * FL / D) : FL, RV = wk ? (D - OUTC) / D : opening ? (board ? 0.74 : M.dur * FL / D) : FL;
             dur = D; rv = RV;
             const ez = 'cubic-bezier(.5,0,.2,1)';
             let o, refresh = null;
@@ -725,14 +725,14 @@
                 const cov = mk(A, 'fo-cov', `background:${res.bg};color:${res.fg}`, 'div');
                 /* no headline on any fill (his 9 Dec "across all the back animations we drop the 'headline/section'"); TUNE word: true brings one back */
                 cov.innerHTML = tn.word !== true ? '<b hidden></b>' : `<b style="top:${(Math.min(VH, H) / 2).toFixed(0)}px;font-size:${Math.max(40, Math.min(150, W / (c.name.length * 0.66))).toFixed(0)}px">${esc(c.name)}</b>`;
-                if (res.burn) an(cov, { opacity: [0, 1] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'ease-in' }); // the burn has already taken the card, so its colour only settles over it
+                if (res.burn) cov.remove(); // a flash has no fill: the heat is the cut
                 else an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
                 an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
                 // the cut
-                if (res.burn) t.animate({ filter: ['brightness(1.35) saturate(2.6) contrast(1.5) blur(3px)', 'brightness(1) saturate(1) contrast(1) blur(0px)'] }, { duration: 560, delay: tOut, easing: 'cubic-bezier(.3,0,.3,1)' }); // burnt in: the opened card comes up hot and cools
-                if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUT, delay: tOut, easing: 'ease-out' });
-                else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
-                else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                if (res.burn) FOB.burn(t, res.burn); // the opened card comes up through the same heat
+                if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUTC, delay: tOut, easing: 'ease-out' });
+                else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
                 const rows = [...t.querySelectorAll('.body .rw, .body .long')].filter((e) => { const r = R(e); return r.top < innerHeight && r.bottom > 0; }).slice(0, 60);
                 rows.forEach((e, i) => e.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 300, delay: tOut + 40 + (i / Math.max(1, rows.length)) * 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
               } else {
