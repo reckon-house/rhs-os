@@ -211,6 +211,7 @@
   } };
 
   /* ── the canvas and its clock ─────────────────────────────
+     The opened card can be five screens tall; the canvas only covers what can be seen (T).
      An empty animation on the canvas keeps the time, so it runs, slows and stops with everything else in the turn. */
   // a thump is felt by the cards around it: they are pushed off and settle
   const jolt = (a, tile, t0) => { if (!a.jolt || !window.BX) return; const c = tile.getBoundingClientRect(), X = c.left + c.width / 2, Y = c.top + c.height / 2;
@@ -221,8 +222,8 @@
     parts: { lines: {}, figures: { off: 'p-display-off', all: 'p-display-all', blank: 'p-tape', print: 'p-print' }, capabilities: { lit: 'p-jacks' }, tools: { lit: 'p-keys' }, credits: { in: 'p-cone-in', out: 'p-cone-out' }, about: { on: 'p-power', fan: 'p-fan' } },
     time: (g) => (A[g] ? { act: A[g].act, cut: A[g].cut } : null),
     play({ g: name, S, tile, obj, rig, W, H, t0, dur, body, paper, radius }) {
-      const a = A[name], k = W / 670, q = Math.min(2, devicePixelRatio || 1), cv = sheet(Math.round(W * q), Math.round(H * q)), g = cv.getContext('2d'); if (a.ready && !S.ready) { a.ready(S); S.ready = 1; }
-      cv.className = 'fo-cv'; cv.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;border-radius:${radius}`; obj.appendChild(cv); g.imageSmoothingQuality = 'high';
+      const a = A[name], k = W / 670, q = Math.min(2, devicePixelRatio || 1), T = Math.min(H, Math.max(innerHeight * 1.4, W * 1.6)), cv = sheet(Math.round(W * q), Math.round(T * q)), g = cv.getContext('2d'); if (a.ready && !S.ready) { a.ready(S); S.ready = 1; }
+      cv.className = 'fo-cv'; cv.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${T}px;border-radius:${radius}`; obj.appendChild(cv); g.imageSmoothingQuality = q < 1.5 ? 'medium' : 'low'; // 'high' cost 60 ms a frame on an M1
       const ck = cv.animate({ opacity: [1, 1] }, { duration: dur, fill: 'both' }), end = a.act + a.cut; let last = null;
       rig.animate({ visibility: ['hidden', 'hidden'] }, { duration: Math.max(1, dur - t0), delay: t0, fill: 'forwards' }); // from the landing on, the canvas is the back
       const step = () => { if (!cv.isConnected) return; const now = +ck.currentTime || 0; if (now !== last) { last = now; const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); if (t >= 0 && t < end) { g.setTransform(q * k, 0, 0, q * k, 0, 0); a.draw({ g, t, S, H: H / k, body, paper }); } } requestAnimationFrame(step); };
