@@ -507,6 +507,8 @@
       camera: ({ A, back, f, t0 }) => {
         const l = back.querySelector('.fo-lens'); if (l) an(l, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: ACT0 * 0.75, delay: t0, easing: 'ease-in-out', fill: 'none' });
         an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.3, offset: 0.35 }, { scale: 1, offset: 0.7 }, { scale: 0.45 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
+        const lit = back.querySelector('.fo-in');
+        if (window.FOB && FOB.burn && lit) { FOB.burn(lit, A, f.x, f.y, back.offsetWidth * 2.24, t0 + ACT0 - 440); return { bg: 'card', fg: '#141210', out: 'fade', fill: 150, burn: 1 }; } // the flash burns (backs.js)
         const fl = mk(A, 'fo-fl', `background:radial-gradient(circle at ${f.x}px ${f.y}px, #fff 0, rgb(255 255 255 / .55) 30%, transparent 70%)`);
         an(fl, [{ opacity: 0 }, { opacity: 0.9, offset: 0.08 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 0.9, offset: 0.63 }, { opacity: 0 }], { duration: 420, delay: t0 + ACT0 * 0.5, fill: 'both' });
         return { bg: '#FFFFFF', fg: '#141210', out: 'fade', fill: 150 };
@@ -723,9 +725,11 @@
                 const cov = mk(A, 'fo-cov', `background:${res.bg};color:${res.fg}`, 'div');
                 /* no headline on any fill (his 9 Dec "across all the back animations we drop the 'headline/section'"); TUNE word: true brings one back */
                 cov.innerHTML = tn.word !== true ? '<b hidden></b>' : `<b style="top:${(Math.min(VH, H) / 2).toFixed(0)}px;font-size:${Math.max(40, Math.min(150, W / (c.name.length * 0.66))).toFixed(0)}px">${esc(c.name)}</b>`;
-                an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
+                if (res.burn) an(cov, { opacity: [0, 1] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'ease-in' }); // the burn has already taken the card, so its colour only settles over it
+                else an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
                 an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
                 // the cut
+                if (res.burn) t.animate({ filter: ['brightness(1.35) saturate(2.6) contrast(1.5) blur(3px)', 'brightness(1) saturate(1) contrast(1) blur(0px)'] }, { duration: 560, delay: tOut, easing: 'cubic-bezier(.3,0,.3,1)' }); // burnt in: the opened card comes up hot and cools
                 if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUT, delay: tOut, easing: 'ease-out' });
                 else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
                 else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });

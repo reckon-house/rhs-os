@@ -3,7 +3,9 @@
    draws in css, modelled as solid objects and rendered in Blender: one picture a card, 670 x 1000 at 1.6x.
    Rendered again that afternoon to match the raised fronts (toc-explore/bento/raised.css): matte plastic, low parts and
    the site's own colours, then "a tad more realism/depth" in the buttons and knobs. His "i love it!"
-   They are in backs/matte/: a browser keeps a picture for a day by its address (next.config.ts), so a new set needs a new one.
+   Photographed instead of drawn on 29 Dec 2026 (his "this is great!! even more realistic - let's move forward with it"): the
+   same parts in the same places, with moulded grain, one low window light, steel screws and glass that reflects.
+   They are in backs/real/: a browser keeps a picture for a day by its address (next.config.ts), so a new set needs a new one.
    Every length here is in the picture's own pixels (670 wide), turned into cqw, so a small tile and an opened card
    share one drawing. Each act cuts pieces out of the picture and moves them.
 
@@ -12,13 +14,14 @@
    Nothing is fetched until the page has loaded and gone quiet, and only where fo.js runs: not on phones, not with
    reduced motion.
 
-   THE COUNTS ARE IN THE PICTURES: 60 figures, 31 studies, 63 capabilities, 41 tools, 13 names. When one changes,
-   render that card again. The Blender kit and how to run it: /mnt/project-files/card-backs/ (bl/flat2.py, lab-flat.py). */
+   THE COUNTS ARE IN THE PICTURES: 62 figures, 31 studies, 63 capabilities, 40 tools, 13 names. When one changes,
+   render that card again. The Blender kit and how to run it: /mnt/project-files/card-backs/ (bl/flat2.py for the parts, bl/real.py for the
+   surfaces and the light). */
 (function () {
   if (new URLSearchParams(location.search).get('fpic') === '0') return;
-  const DIR = '/lab/card-object-fable/backs/matte/', ACT = 1000;
+  const DIR = '/lab/card-object-fable/backs/real/', ACT = 1000;
   // the picture's edge colour, for the device's sides
-  const BODY = { lines: [236, 236, 231], figures: [31, 31, 30], work: [236, 235, 231], capabilities: [233, 232, 228], tools: [33, 33, 31], credits: [236, 235, 231], about: [36, 36, 34] };
+  const BODY = { lines: [227, 225, 218], figures: [48, 47, 46], work: [226, 224, 217], capabilities: [226, 223, 216], tools: [49, 49, 47], credits: [227, 225, 218], about: [52, 52, 50] };
   const here = {}, used = {};
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
@@ -27,6 +30,22 @@
   const at = (x, y, w, h) => `left:${u(x)};top:${u(y)};width:${u(w)};height:${u(h)};`;
   // a piece of a picture, laid exactly over itself, so it can move on its own
   const crop = (p, url, x, y, w, h, css = '') => mk(p, 'cr', at(x, y, w, h) + `background-image:url("${url}");background-position:${u(-x)} ${u(-y)};` + css);
+  /* the burn (29 Dec 2026, his "can it have the burn effect on flash instead of just blinking white?"): the Work card's
+     flash, in the site's own burn (the band across the top, density/burn.js, and the Faux Reel's cut). The shutter fires and
+     the picture overheats: it melts (burn.js's five filters, stepped by the heat), blurs, and its colours run hot from the
+     lens out; it cools for a moment, then burns through to the opened card, which comes up hot and settles (fo.js, res.burn).
+     el is the picture, A the layer over it that carries the light (kept out of the filter, which would turn its amber
+     neon); (x, y) is the lens and r how far the light reaches, in px. Filter lists holding a url() can't be blended by the
+     browser, so the heat is written out frame by frame. */
+  const BURN = 900, heat = (q) => (q < 0.09 ? q / 0.09 : q < 0.42 ? 1 - 0.62 * Math.sin((q - 0.09) / 0.33 * Math.PI / 2) : 0.38 + 0.62 * Math.pow((q - 0.42) / 0.58, 1.6));
+  const burn = (el, A, x, y, r, t0) => {
+    const melt = !!document.getElementById('burnMelt4'), kf = [];
+    for (let i = 0; i <= 32; i++) { const h = heat(i / 32); kf.push({ filter: (melt ? `url(#burnMelt${Math.min(4, Math.floor(h * 5))}) ` : '') + `blur(${(3.5 * h).toFixed(2)}px) saturate(${(1 + 3.5 * h).toFixed(2)}) contrast(${(1 + 1.2 * h).toFixed(2)})` }); }
+    // the light itself: white at the lens, the paper's cream, then a hot rim that eats outward. A small one as the shutter fires, then all the way
+    const w = mk(A, '', `position:absolute;left:${(x - r).toFixed(1)}px;top:${(y - r).toFixed(1)}px;width:${(2 * r).toFixed(1)}px;height:${(2 * r).toFixed(1)}px;border-radius:50%;background:radial-gradient(closest-side, #fff 0, #fffdf9 46%, rgb(250 240 222 / .97) 60%, rgb(240 196 134 / .78) 73%, rgb(204 99 36 / .42) 86%, rgb(204 99 36 / 0))`);
+    an(w, [{ scale: 0.05, opacity: 0 }, { scale: 0.27, opacity: 1, offset: 0.09, easing: 'ease-out' }, { scale: 0.13, opacity: 0.25, offset: 0.4, easing: 'cubic-bezier(.5,0,.9,.7)' }, { scale: 0.34, opacity: 1, offset: 0.6, easing: 'cubic-bezier(.3,0,.7,.7)' }, { scale: 1, opacity: 1, offset: 0.93 }, { scale: 1.05, opacity: 1 }], { duration: BURN, delay: t0 });
+    an(el, kf, { duration: BURN, delay: t0, fill: 'forwards' });
+  };
   const circle = (p, url, x, y, r, css = '') => crop(p, url, x - r, y - r, 2 * r, 2 * r, 'border-radius:50%;' + css);
 
   /* ── the acts ── each gets the back (p), its picture (I), t0 when it has landed and T how long it has */
@@ -49,11 +68,11 @@
       an(run, { translate: ['0 0', `0 ${u(332)}`] }, { duration: T - 260, delay: t0 + 240, easing: 'steps(26)' });
       return { out: 'wipe', x: 506, y: 86 };
     },
-    work: ({ p, I, t0, T }) => {
+    work: ({ p, I, t0, T, A, k }) => {
       const ir = circle(p, I, 492, 190, 62); an(ir, [{ scale: 1, rotate: '0deg' }, { scale: 0.7, rotate: '38deg', offset: 0.35 }, { scale: 1.04, rotate: '-6deg', offset: 0.7 }, { scale: 0.62, rotate: '44deg' }], { duration: T * 0.8, delay: t0, easing: 'ease-in-out' });
       an(mk(p, '', at(430, 128, 124, 124) + 'border-radius:50%;box-shadow:inset 0 0 3cqw 2.2cqw #08080a'), { opacity: [0, 1] }, { duration: 120, delay: t0 });
-      an(mk(p, '', `inset:0;background:radial-gradient(circle at ${u(492)} ${u(190)}, #fff 0, rgb(255 255 255 / .6) 26cqw, transparent 70cqw)`), { opacity: [0, 0.95, 0, 0, 0.95, 0.2], offset: [0, 0.1, 0.4, 0.55, 0.65, 1] }, { duration: 440, delay: t0 + T - 440 });
-      return { out: 'fade', bg: '#FFFFFF', x: 492, y: 190, fill: 150 };
+      burn(p, A, 492 * k, 190 * k, 1500 * k, t0 + T - 440);
+      return { out: 'fade', bg: 'card', x: 492, y: 190, fill: 150, burn: 1 };
     },
     capabilities: ({ p, t0, T }) => {
       for (let i = 0; i < 63; i++) { const [x, y] = jack(i), d = Math.hypot(i % 9, Math.floor(i / 9)) / 10; an(mk(p, 'lamp', at(x - 19, y - 19, 38, 38)), [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.25, offset: 0.4 }, { opacity: 0.95, scale: 1 }], { duration: 260, delay: t0 + d * (T - 260), easing: E.out }); }
@@ -61,9 +80,10 @@
     },
     tools: ({ p, I, t0, T }) => {
       const r = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-      for (let i = 0; i < 41; i++) { const c = i % 6, w = Math.floor(i / 6), hot = i === 40, x = 33 + c * 100.8, y = 232 + w * 100.8, W = hot ? 195.6 : 94.8, d = t0 + (hot ? T - 150 : r(i) * (T - 320));
+      // forty keys, the last two of them two wide
+      for (let i = 0; i < 40; i++) { const hot = i === 39, wide = i > 37, c = hot ? 4 : i % 6, w = Math.floor(i / 6), x = 33 + c * 100.8, y = 232 + w * 100.8, W = wide ? 195.6 : 94.8, d = t0 + (hot ? T - 150 : r(i) * (T - 320));
         an(crop(p, I, x, y, W, 94.8, `border-radius:${u(12)};`), [{ scale: 1, translate: '0 0' }, { scale: 0.93, translate: `0 ${u(3)}`, offset: 0.45 }, { scale: 1, translate: '0 0' }], { duration: 170, delay: d, fill: 'backwards' });
-        if (!hot) an(mk(p, '', at(x + 3, y + 3, W - 6, 88) + `border-radius:${u(12)};background:#C4571C;mix-blend-mode:${[5, 7, 11, 16, 25, 32].includes(i) ? 'multiply' : 'lighten'}`), { opacity: [0, 1] }, { duration: 60, delay: d + 70 }); }
+        if (!hot) an(mk(p, '', at(x + 3, y + 3, W - 6, 88) + `border-radius:${u(12)};background:${[5, 7, 11, 20, 27, 31].includes(i) ? '#C4571C;mix-blend-mode:multiply' : '#D98A2E;mix-blend-mode:hard-light'}`), { opacity: [0, 1] }, { duration: 60, delay: d + 70 }); }
       return { out: 'wipe', bg: '#CC6324', x: 535, y: 884, fill: 260 };
     },
     credits: ({ p, I, t0, T }) => {
@@ -86,6 +106,7 @@
   const next = () => { if (wait.length) fetchOne(wait[0]).then(next); };
 
   window.FOB = {
+    burn, // fo.js's own camera, the css one, flashes the same way
     // what fo.js calls once, when the cards have become objects
     load() {
       if (navigator.connection && navigator.connection.saveData) return;
@@ -99,8 +120,8 @@
     on: (g) => !!used[g],
     html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}"><i class="bk-foot"></i>${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
-      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT });
-      return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, at: { x: r.x * k, y: r.y * k } };
+      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT, A: a.A, k });
+      return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };
 })();
