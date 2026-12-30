@@ -2,8 +2,9 @@
    His "can we make some of the others feel a little more 'realistic'?", card by card, after the camera got its lens and its burn:
      What I Make   "the speaker rings dont quite feel natural": no drawn rings. The knob turns, the needle follows and settles, and the
                    sound moves through the grille's own holes. On the last beat the holes run out over the whole card and open on it.
-     Figures       "the number just sort of blinks": an adding machine. Equals goes down, the tape prints nine lines and the total climbs
-                   with every line. Then you go into the display.
+     Figures       "the number just sort of blinks": an adding machine. Nine keys go down, each adds what it says and prints its line,
+                   then equals. "the whole device seems to zoom" (the first way out): now it stays put, and its display deals out
+                   into the four displays on the opened card.
      Range         "a little stiff ... then they just stop, pause, then the circle mask": one wave of lamps that never stops. It passes,
                    and the next one carries on between the jacks and swells into the card, the way the project pictures do (tx.js, Lamps).
      Tools         "the buttons themselves all turn orange": five keys are typed, Figma to Vercel, lit from underneath as they go down.
@@ -71,27 +72,45 @@
     return (g, slot, s) => { const x = 214 + slot * w * 1.62; for (const q of SEG[s]) { const [a, b, c, d] = L[q], X0 = x + a * w, X1 = x + c * w, Y0 = 50 + b * h, Y1 = 50 + d * h, e = b === d ? [[X0 - 1, Y0], [X0 + k / 2, Y0 - k / 2], [X1 - k / 2, Y0 - k / 2], [X1 + 1, Y0], [X1 - k / 2, Y0 + k / 2], [X0 + k / 2, Y0 + k / 2]] : [[X0, Y0 - 1], [X0 + k / 2, Y0 + k / 2], [X0 + k / 2, Y1 - k / 2], [X0, Y1 + 1], [X0 - k / 2, Y1 - k / 2], [X0 - k / 2, Y0 + k / 2]];
       e.forEach(([px, py], i) => { const sx = px + (50 + h - py) * 0.09, qx = 335 + (sx - 335) * F, qy = 330 + (py - 330) * F; i ? g.lineTo(qx, qy) : g.moveTo(qx, qy); }); g.closePath(); } };
   })();
-  const SUMS = [0, 6, 11, 17, 24, 31, 38, 47, 55, 62];
-  A.figures = { act: 1120, cut: 560, draw(c) {
-    const { g, t, S, H, paper } = c, L0 = 130, LN = 86, n = clamp(Math.floor((t - L0) / LN) + 1, 0, 9), z = t - this.act, k = clamp(z / (this.cut * 0.62)), land = t - L0 - 8 * LN;
-    // into the display: slow off the mark, then it has you
-    const zoom = Math.pow(Math.max(14, H / 26), Math.pow(k, 2.1)), cx = Math.min(335 - 232, 232 * (zoom - 1)), cy = Math.min(H / 2 - 88, 88 * (zoom - 1)); // never further than the picture still covers the card
-    g.save(); if (k > 0) about(g, 232, 88, zoom, cx, cy);
+  // nine keys are pressed, each adds what it says, and they come a little quicker as they go; then equals. 8 + 4 + 9 + 6 + 7 + 5 + 9 + 6 + 8 is 62
+  const ADDS = [8, 4, 9, 6, 7, 5, 9, 6, 8], AT = [50, 158, 260, 356, 446, 530, 610, 686, 758], EQ = 910, SUMS = ADDS.reduce((l, v) => [...l, l[l.length - 1] + v], [0]);
+  const KEYX = [66, 146, 226, 306], keyAt = (d) => [KEYX[(d - 1) % 3], 204 + (2 - Math.floor((d - 1) / 3)) * 76]; // 7 8 9 on top, as on the pad
+  A.figures = { act: 1130, cut: 780, draw(c) {
+    const { g, t, S, H, paper } = c, z = t - this.act, k = clamp(z / this.cut), n = AT.filter((v) => t >= v + 18).length, land = t - EQ - 45;
     still(c);
-    // equals
-    const dn = t < 60 ? t / 60 : 1 - seg(t, 150, 260); if (dn > 0) { part(g, S.I, 306 - 30, 432 - 30, 60, 60, { r: 30, s: 1 - 0.035 * dn, dy: 1.6 * dn }); g.fillStyle = `rgb(20 8 0 / ${(0.24 * dn).toFixed(3)})`; g.beginPath(); g.arc(306, 433.6, 29, 0, P2); g.fill(); }
-    // the display: every line printed is added
-    if (t > 40) {
+    // a key goes down fast, bottoms out, and its spring brings it back
+    const press = (x, y, q) => { const d = q < 0 ? 0 : q < 26 ? io(q / 26) : q < 48 ? 1 : 1 - io(clamp((q - 48) / 95)); if (d <= 0) return; g.fillStyle = '#100f0e'; g.beginPath(); g.arc(x, y, 30.5, 0, P2); g.fill();
+      part(g, S.I, x - 29.5, y - 29.5, 59, 59, { r: 29.5, s: 1 - 0.065 * d, dy: 1.8 * d }); g.fillStyle = `rgb(8 5 2 / ${(0.19 * d).toFixed(3)})`; g.beginPath(); g.arc(x, y + 1.8 * d, 29.5 * (1 - 0.065 * d), 0, P2); g.fill(); };
+    const down = {}; ADDS.forEach((d, i) => { if (t >= AT[i]) down[d] = t - AT[i]; }); for (const d in down) press(...keyAt(+d), down[d]); press(306, 432, t - EQ);
+    // the display adds with each key. Equals blanks it for a blink, and the total comes back brighter
+    const off = land > -45 && land < 12;
+    if (t > 20) {
       const q = String(SUMS[n]).padStart(2, ' '); g.drawImage(S.off, 26, 26, 320, 124);
-      if (n < 9 || land > 0) { g.save(); g.beginPath(); [...q].forEach((d, i) => d !== ' ' && seg7(g, i, d)); g.clip(); g.drawImage(S.all, 26, 26, 320, 124); g.restore(); }
-      const gl = land > 0 ? 0.5 * Math.exp(-land / 160) + 0.1 : 0.1; g.save(); g.globalCompositeOperation = 'lighter'; const f = g.createRadialGradient(270, 88, 4, 270, 88, 92); f.addColorStop(0, `rgb(236 211 162 / ${(0.5 * gl).toFixed(3)})`); f.addColorStop(1, 'rgb(236 211 162 / 0)'); g.fillStyle = f; g.beginPath(); g.roundRect(33, 33, 306, 110, 9); g.clip(); g.fillRect(170, 26, 180, 124); g.restore();
+      if (!off) { g.save(); g.beginPath(); [...q].forEach((d, i) => d !== ' ' && seg7(g, i, d)); g.clip(); g.drawImage(S.all, 26, 26, 320, 124); g.restore(); }
+      const gl = off ? 0 : land > 0 ? 0.6 * Math.exp(-land / 170) + 0.12 : 0.1; g.save(); g.globalCompositeOperation = 'lighter'; const f = g.createRadialGradient(270, 88, 4, 270, 88, 92); f.addColorStop(0, `rgb(236 211 162 / ${(0.5 * gl).toFixed(3)})`); f.addColorStop(1, 'rgb(236 211 162 / 0)'); g.fillStyle = f; g.beginPath(); g.roundRect(33, 33, 306, 110, 9); g.clip(); g.fillRect(170, 26, 180, 124); g.restore();
     }
-    // the tape: a line is fed in 45 ms, then the head prints, and the paper shakes a little each time
-    const q = t < L0 ? 0 : clamp((t - L0) / LN, 0, 9), done = Math.floor(q), fd = (done + out(clamp((q - done) * LN / 46))) * (332 / 9), feed = q >= 9 ? 332 : Math.min(332, fd), sh = q > 0 && q < 9 ? Math.exp(-(q - done) * 3.2) * (done % 2 ? 1 : -1) * 0.7 : 0;
-    if (q > 0) { g.save(); g.translate(sh, 0); g.drawImage(S.blank, 371, 56, 270, 420); g.beginPath(); g.rect(386, 95, 240, 349); g.clip(); g.globalCompositeOperation = 'multiply'; for (const o of [feed, feed - 332]) g.drawImage(S.print, 371, 56 + o, 270, 420); g.restore(); }
-    g.restore();
-    if (k > 0) { g.fillStyle = rgb(paper, io(seg(k, 0.5, 0.96)).toFixed(3)); g.fillRect(0, 0, 670, H); }
-    const w = seg(z, this.cut * 0.6, this.cut); if (w > 0) cut(g, () => { g.globalAlpha = io(w); g.fillRect(0, 0, 670, H); });
+    // the tape: every key prints its line, and the paper shakes a little each time
+    const LT = (i) => AT[i] + 22, i = n ? n - 1 : -1, age = i < 0 ? 0 : t - LT(i), feed = i < 0 ? 0 : (i + out(clamp(age / 52))) * (332 / 9), sh = i < 0 ? 0 : Math.exp(-Math.max(0, age) / 26) * (i % 2 ? 1 : -1) * 0.7;
+    if (feed > 0) { g.save(); g.translate(sh, 0); g.drawImage(S.blank, 371, 56, 270, 420); g.beginPath(); g.rect(386, 95, 240, 349); g.clip(); g.globalCompositeOperation = 'multiply'; for (const o of [feed, feed - 332]) g.drawImage(S.print, 371, 56 + o, 270, 420); g.restore(); }
+    if (z <= 0) return;
+    // the way out: the machine stays where it is. Its display comes off and deals out into the four on the opened card, and the light goes down behind them
+    const dim = 0.78 * io(seg(z, 0, 240)); g.fillStyle = `rgb(12 11 10 / ${dim.toFixed(3)})`; g.fillRect(0, 0, 670, H);
+    g.fillStyle = '#0b0a09'; g.beginPath(); g.roundRect(27, 26, 318, 124, 14); g.fill(); // what it leaves in the case
+    const B = 230, e = lerp(-B, Math.min(H, 1000) + 10, Math.pow(seg(z, 70, this.cut * 0.86), 1.1)), f = g.createLinearGradient(0, e, 0, e + B); f.addColorStop(0, '#000'); f.addColorStop(0.35, 'rgb(0 0 0 / .8)'); f.addColorStop(1, 'rgb(0 0 0 / 0)');
+    cut(g, () => { g.fillStyle = f; g.fillRect(0, 0, 670, H); });
+    const to = c.find('.od-cv').slice(0, 4).map((r) => [r[0] - 9.5, r[1] - 9.5, r[2] + 19, r[3] + 19]);
+    const seen = (y) => { const v = (y - e) / B; return v <= 0 ? 1 : v < 0.35 ? 1 - v / 0.35 * 0.2 : Math.max(0, 0.8 * (1 - v) / 0.65); };
+    to.forEach(([x, y, w, h], j) => { if (z < j * 42 + 430) { g.fillStyle = rgb(paper, seen(y + h / 2).toFixed(3)); g.fillRect(x - 5, y - 5, w + 10, h + 16); } }); // no display on the card before the one that is on its way there
+    for (let j = to.length - 1; j >= 0; j--) {
+      const q = clamp((z - j * 42) / 440), m = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, a = 1 - io(seg(z, j * 42 + 420, j * 42 + 560)), [x, y, w, h] = [23, 22, 326, 132].map((v, i) => lerp(v, to[j][i], m)); if (a <= 0) continue;
+      const u = Math.sin(Math.PI * m), b = lerp(11, 8, m), sc = h / 132, X = x + w / 2, Y = y + h / 2; g.save(); g.globalAlpha = a;
+      g.save(); g.shadowColor = `rgb(0 0 0 / ${(0.35 + 0.3 * u).toFixed(2)})`; g.shadowBlur = c.px * (8 + 20 * u); g.shadowOffsetY = c.px * (4 + 12 * u); g.fillStyle = rgb(mix([58, 56, 50], [42, 40, 35], m)); g.beginPath(); g.roundRect(x, y, w, h, lerp(18, 12, m)); g.fill(); g.restore();
+      g.fillStyle = '#050403'; g.beginPath(); g.roundRect(x + b - 1.5, y + b - 1.5, w - 2 * b + 3, h - 2 * b + 3, 6); g.fill();
+      const gl = g.createLinearGradient(x, y, x + w * 0.7, y + h); gl.addColorStop(0, '#5a5956'); gl.addColorStop(0.5, '#3a3937'); gl.addColorStop(1, '#31302e'); g.fillStyle = gl; g.beginPath(); g.roundRect(x + b, y + b, w - 2 * b, h - 2 * b, 5); g.fill();
+      if (m < 0.2) { g.save(); g.beginPath(); g.roundRect(x, y, w, h, 18); g.clip(); g.globalAlpha = a * (1 - m / 0.2); g.drawImage(S.I, 22 * S.I.width / 670, 21 * S.I.width / 670, 328 * S.I.width / 670, 134 * S.I.width / 670, x - 1, y - 1, w + 2, h + 2); g.drawImage(S.off, x + w * 0.0092, y + h * 0.03, w * 0.9816, h * 0.94); g.restore(); }
+      // the number goes with it, and starts to run
+      const N = m < 0.16 ? '62' : String(10 + Math.floor(dice(Math.floor(z / 46), j + 3) * 89)); g.globalAlpha = a * lerp(1, 0.5, m) * (1 - seg(z, j * 42 + 400, j * 42 + 450)); g.translate(X, Y); g.scale(sc, sc); g.translate(-lerp(186, 270, io(clamp((m - 0.16) * 1.5))), -88); g.fillStyle = '#ecd3a2'; g.beginPath(); [...N].forEach((d, i) => seg7(g, i, d)); g.fill(); g.restore();
+    }
   } };
 
   /* ── Range: the patch bay ───────────────────────────────── */
@@ -223,10 +242,11 @@
     time: (g) => (A[g] ? { act: A[g].act, cut: A[g].cut } : null),
     play({ g: name, S, tile, obj, rig, W, H, t0, dur, body, paper, radius }) {
       const a = A[name], k = W / 670, q = Math.min(2, devicePixelRatio || 1), T = Math.min(H, Math.max(innerHeight * 1.4, W * 1.6)), cv = sheet(Math.round(W * q), Math.round(T * q)), g = cv.getContext('2d'); if (a.ready && !S.ready) { a.ready(S); S.ready = 1; }
+      const find = (sel) => { const o = tile.getBoundingClientRect(); return [...tile.querySelectorAll(sel)].map((e) => { const r = e.getBoundingClientRect(); return [(r.left - o.left) / k, (r.top - o.top) / k, r.width / k, r.height / k]; }); }; // where things sit on the opened card, in picture pixels
       cv.className = 'fo-cv'; cv.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${T}px;border-radius:${radius}`; obj.appendChild(cv); g.imageSmoothingQuality = q < 1.5 ? 'medium' : 'low'; // 'high' cost 60 ms a frame on an M1
       const ck = cv.animate({ opacity: [1, 1] }, { duration: dur, fill: 'both' }), end = a.act + a.cut; let last = null;
       rig.animate({ visibility: ['hidden', 'hidden'] }, { duration: Math.max(1, dur - t0), delay: t0, fill: 'forwards' }); // from the landing on, the canvas is the back
-      const step = () => { if (!cv.isConnected) return; const now = +ck.currentTime || 0; if (now !== last) { last = now; const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); if (t >= 0 && t < end) { g.setTransform(q * k, 0, 0, q * k, 0, 0); a.draw({ g, t, S, H: H / k, body, paper }); } } requestAnimationFrame(step); };
+      const step = () => { if (!cv.isConnected) return; const now = +ck.currentTime || 0; if (now !== last) { last = now; const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); if (t >= 0 && t < end) { g.setTransform(q * k, 0, 0, q * k, 0, 0); a.draw({ g, t, S, H: H / k, body, paper, find, px: q * k }); } } requestAnimationFrame(step); };
       step(); jolt(a, tile, t0);
     },
   };
