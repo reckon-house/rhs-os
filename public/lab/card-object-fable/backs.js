@@ -30,21 +30,19 @@
   const at = (x, y, w, h) => `left:${u(x)};top:${u(y)};width:${u(w)};height:${u(h)};`;
   // a piece of a picture, laid exactly over itself, so it can move on its own
   const crop = (p, url, x, y, w, h, css = '') => mk(p, 'cr', at(x, y, w, h) + `background-image:url("${url}");background-position:${u(-x)} ${u(-y)};` + css);
-  /* the burn (29 Dec 2026, his "can it have the burn effect on flash instead of just blinking white?"): the Work card's
-     flash, in the site's own burn (the band across the top, density/burn.js, and the Faux Reel's cut). The shutter fires and
-     the picture overheats: it melts (burn.js's five filters, stepped by the heat), blurs, and its colours run hot from the
-     lens out; it cools for a moment, then burns through to the opened card, which comes up hot and settles (fo.js, res.burn).
-     el is the picture, A the layer over it that carries the light (kept out of the filter, which would turn its amber
-     neon); (x, y) is the lens and r how far the light reaches, in px. Filter lists holding a url() can't be blended by the
-     browser, so the heat is written out frame by frame. */
-  const BURN = 900, heat = (q) => (q < 0.09 ? q / 0.09 : q < 0.42 ? 1 - 0.62 * Math.sin((q - 0.09) / 0.33 * Math.PI / 2) : 0.38 + 0.62 * Math.pow((q - 0.42) / 0.58, 1.6));
-  const burn = (el, A, x, y, r, t0) => {
-    const melt = !!document.getElementById('burnMelt4'), kf = [];
-    for (let i = 0; i <= 32; i++) { const h = heat(i / 32); kf.push({ filter: (melt ? `url(#burnMelt${Math.min(4, Math.floor(h * 5))}) ` : '') + `blur(${(3.5 * h).toFixed(2)}px) saturate(${(1 + 3.5 * h).toFixed(2)}) contrast(${(1 + 1.2 * h).toFixed(2)})` }); }
-    // the light itself: white at the lens, the paper's cream, then a hot rim that eats outward. A small one as the shutter fires, then all the way
-    const w = mk(A, '', `position:absolute;left:${(x - r).toFixed(1)}px;top:${(y - r).toFixed(1)}px;width:${(2 * r).toFixed(1)}px;height:${(2 * r).toFixed(1)}px;border-radius:50%;background:radial-gradient(closest-side, #fff 0, #fffdf9 46%, rgb(250 240 222 / .97) 60%, rgb(240 196 134 / .78) 73%, rgb(204 99 36 / .42) 86%, rgb(204 99 36 / 0))`);
-    an(w, [{ scale: 0.05, opacity: 0 }, { scale: 0.27, opacity: 1, offset: 0.09, easing: 'ease-out' }, { scale: 0.13, opacity: 0.25, offset: 0.4, easing: 'cubic-bezier(.5,0,.9,.7)' }, { scale: 0.34, opacity: 1, offset: 0.6, easing: 'cubic-bezier(.3,0,.7,.7)' }, { scale: 1, opacity: 1, offset: 0.93 }, { scale: 1.05, opacity: 1 }], { duration: BURN, delay: t0 });
-    an(el, kf, { duration: BURN, delay: t0, fill: 'forwards' });
+  /* the burn (29 Dec 2026, his "can it have the burn effect on flash instead of just blinking white?", then "more like a
+     wave of heat coming out of the lens vs a flash would fill a room all at once ... can the burn just heat up the space then
+     fade out? same burn as the bar with the hot contrast"): the Work card's flash is the band across the top (density/burn.js)
+     over the whole card, with the band's numbers: blur 4, saturate 8, contrast 3 and the melt (its five filters) at full heat.
+     It is at full heat in three frames, everywhere at once (over-exposed for the first tenth of a second), and cools. The camera fades while it is still hot and the opened
+     card comes up through the same heat (fo.js, res.burn), so one flash cools over both.
+     Filter lists holding a url() can't be blended by the browser, so the heat is written out frame by frame. */
+  const FLASH = { hold: -180, out: 320 }; // no fill to wait for: the camera starts to fade 200 ms after the flash and takes 320
+  const BURN = 980, heat = (q) => (q < 0.05 ? q / 0.05 : q < 0.16 ? 1 : Math.pow(1 - (q - 0.16) / 0.84, 1.5));
+  const burn = (el, t0) => {
+    const melt = !!document.getElementById('burnMelt4'), kf = [], N = 48;
+    for (let i = 0; i <= N; i++) { const h = heat(i / N), m = Math.min(4, Math.floor(h * 5)), pop = Math.max(0, h * (1 - i / N / 0.2)); kf.push({ filter: h < 0.004 ? 'none' : (melt && h > 0.06 ? `url(#burnMelt${m}) ` : '') + `blur(${(4 * h).toFixed(2)}px) brightness(${(1 + 0.7 * pop).toFixed(2)}) saturate(${(1 + 7 * h).toFixed(2)}) contrast(${(1 + 2 * h).toFixed(2)})` }); }
+    el.animate(kf, { duration: BURN, delay: t0, easing: 'linear' });
   };
   const circle = (p, url, x, y, r, css = '') => crop(p, url, x - r, y - r, 2 * r, 2 * r, 'border-radius:50%;' + css);
 
@@ -68,11 +66,11 @@
       an(run, { translate: ['0 0', `0 ${u(332)}`] }, { duration: T - 260, delay: t0 + 240, easing: 'steps(26)' });
       return { out: 'wipe', x: 506, y: 86 };
     },
-    work: ({ p, I, t0, T, A, k }) => {
+    work: ({ p, I, t0, T }) => {
       const ir = circle(p, I, 492, 190, 62); an(ir, [{ scale: 1, rotate: '0deg' }, { scale: 0.7, rotate: '38deg', offset: 0.35 }, { scale: 1.04, rotate: '-6deg', offset: 0.7 }, { scale: 0.62, rotate: '44deg' }], { duration: T * 0.8, delay: t0, easing: 'ease-in-out' });
       an(mk(p, '', at(430, 128, 124, 124) + 'border-radius:50%;box-shadow:inset 0 0 3cqw 2.2cqw #08080a'), { opacity: [0, 1] }, { duration: 120, delay: t0 });
-      burn(p, A, 492 * k, 190 * k, 1500 * k, t0 + T - 440);
-      return { out: 'fade', bg: 'card', x: 492, y: 190, fill: 150, burn: 1 };
+      burn(p, t0 + T);
+      return { out: 'fade', x: 492, y: 190, burn: t0 + T };
     },
     capabilities: ({ p, t0, T }) => {
       for (let i = 0; i < 63; i++) { const [x, y] = jack(i), d = Math.hypot(i % 9, Math.floor(i / 9)) / 10; an(mk(p, 'lamp', at(x - 19, y - 19, 38, 38)), [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.25, offset: 0.4 }, { opacity: 0.95, scale: 1 }], { duration: 260, delay: t0 + d * (T - 260), easing: E.out }); }
@@ -106,7 +104,7 @@
   const next = () => { if (wait.length) fetchOne(wait[0]).then(next); };
 
   window.FOB = {
-    burn, // fo.js's own camera, the css one, flashes the same way
+    burn, FLASH, // fo.js's own camera, the css one, flashes the same way
     // what fo.js calls once, when the cards have become objects
     load() {
       if (navigator.connection && navigator.connection.saveData) return;
@@ -116,11 +114,11 @@
       document.addEventListener('pointerover', soon, { passive: true }); document.addEventListener('focusin', soon);
     },
     // the start of a turn: settles whether this turn wears the picture, so it cannot change half way round
-    use(g) { used[g] = !!here[g]; return used[g] ? { act: ACT, body: BODY[g] } : null; },
+    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? FLASH : null) : null; },
     on: (g) => !!used[g],
     html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}"><i class="bk-foot"></i>${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
-      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT, A: a.A, k });
+      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT });
       return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };
