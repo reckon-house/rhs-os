@@ -23,7 +23,7 @@
   // the picture's edge colour, for the device's sides
   const BODY = { lines: [227, 225, 218], figures: [48, 47, 46], work: [226, 224, 217], capabilities: [226, 223, 216], tools: [49, 49, 47], credits: [227, 225, 218], about: [52, 52, 50] };
   const IRIS = DIR + 'iris.webp'; let blades = null;
-  const here = {}, used = {};
+  const here = {}, used = {}, sets = {}; // sets: a card's picture and its moving parts, for acts.js
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
   const an = (e, kf, o) => e.animate(kf, Object.assign({ fill: 'both', easing: 'linear' }, o));
@@ -50,26 +50,8 @@
   };
   const circle = (p, url, x, y, r, css = '') => crop(p, url, x - r, y - r, 2 * r, 2 * r, 'border-radius:50%;' + css);
 
-  /* ── the acts ── each gets the back (p), its picture (I), t0 when it has landed and T how long it has */
-  const jack = (i) => [66 + (i % 9) * 67.25, 134 + Math.floor(i / 9) * 106];
+  /* ── the camera's act ── gets the back (p), t0 when it has landed and T how long it has. The other six are in acts.js */
   const DEV = {
-    lines: ({ p, I, t0, T }) => {
-      an(p.querySelector('.needle'), { translate: ['0 0', `${u(84)} 0`, `${u(-62)} 0`, `${u(30)} 0`] }, { duration: T, delay: t0, easing: 'ease-in-out' });
-      const g = circle(p, I, 474, 238, 164);
-      an(g, [{ scale: 1 }, { scale: 1.07, offset: 0.16 }, { scale: 1, offset: 0.62 }, { scale: 1 }], { duration: T / 3, iterations: 3, delay: t0, easing: 'ease-out', fill: 'none' });
-      for (let i = 0; i < 3; i++) an(mk(p, 'wave', at(302, 66, 344, 344)), [{ scale: 0.95, opacity: 0 }, { scale: 1.02, opacity: 0.55, offset: 0.1 }, { scale: 1.75, opacity: 0 }], { duration: 620, delay: t0 + i * T / 3, easing: 'ease-out' });
-      an(g, [{ scale: 1 }, { scale: 6 }], { duration: 380, delay: t0 + T, easing: E.in, fill: 'forwards' });
-      return { out: 'split', x: 474, y: 238 };
-    },
-    figures: ({ p, I, t0, T }) => {
-      // the equals key goes down, the total blinks, and the tape runs
-      const k = circle(p, I, 306, 432, 31); an(k, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1 }], { duration: 220, delay: t0, fill: 'none' });
-      an(mk(p, '', at(204, 38, 140, 102) + 'background:#070404'), { opacity: [0, 0.94, 0, 0.94, 0, 0] }, { duration: 420, delay: t0 + 120, easing: 'steps(6)', fill: 'none' });
-      const w = mk(p, '', at(386, 80, 240, 392) + 'overflow:hidden', 'div'), run = mk(w, '', `position:absolute;left:0;top:0;width:${u(240)};height:${u(720)}`, 'div');
-      const bit = (y) => mk(run, 'cr', `position:absolute;left:0;top:${u(y)};width:${u(240)};height:${u(y ? 392 : 340)};background-image:url("${I}");background-position:${u(-386)} ${u(-80)}`); bit(332); bit(0); bit(-332);
-      an(run, { translate: ['0 0', `0 ${u(332)}`] }, { duration: T - 260, delay: t0 + 240, easing: 'steps(26)' });
-      return { out: 'wipe', x: 506, y: 86 };
-    },
     work: ({ p, t0, T, A }) => {
       // the blades: sixteen small pictures of the glass, wide open to shut (iris.webp); the still picture is the fourth
       const N = 16, w = mk(p, '', at(430, 127.5, 125, 125) + `border-radius:50%;background:url("${IRIS}") 0 0 / ${N * 100}% 100% no-repeat`);
@@ -82,36 +64,16 @@
       burn(p, t0 + T, A);
       return { out: 'fade', x: 492, y: 190, burn: t0 + T };
     },
-    capabilities: ({ p, t0, T }) => {
-      for (let i = 0; i < 63; i++) { const [x, y] = jack(i), d = Math.hypot(i % 9, Math.floor(i / 9)) / 10; an(mk(p, 'lamp', at(x - 19, y - 19, 38, 38)), [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.25, offset: 0.4 }, { opacity: 0.95, scale: 1 }], { duration: 260, delay: t0 + d * (T - 260), easing: E.out }); }
-      const [x, y] = jack(35); return { out: 'fade', x, y, fill: 280 };
-    },
-    tools: ({ p, I, t0, T }) => {
-      const r = (i) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
-      // forty keys, the last two of them two wide
-      for (let i = 0; i < 40; i++) { const hot = i === 39, wide = i > 37, c = hot ? 4 : i % 6, w = Math.floor(i / 6), x = 33 + c * 100.8, y = 232 + w * 100.8, W = wide ? 195.6 : 94.8, d = t0 + (hot ? T - 150 : r(i) * (T - 320));
-        an(crop(p, I, x, y, W, 94.8, `border-radius:${u(12)};`), [{ scale: 1, translate: '0 0' }, { scale: 0.93, translate: `0 ${u(3)}`, offset: 0.45 }, { scale: 1, translate: '0 0' }], { duration: 170, delay: d, fill: 'backwards' });
-        if (!hot) an(mk(p, '', at(x + 3, y + 3, W - 6, 88) + `border-radius:${u(12)};background:${[5, 7, 11, 20, 27, 31].includes(i) ? '#C4571C;mix-blend-mode:multiply' : '#D98A2E;mix-blend-mode:hard-light'}`), { opacity: [0, 1] }, { duration: 60, delay: d + 70 }); }
-      return { out: 'wipe', bg: '#CC6324', x: 535, y: 884, fill: 260 };
-    },
-    credits: ({ p, I, t0, T }) => {
-      [[335, 316, 240, 1.05], [335, 800, 60, 1.12]].forEach(([x, y, r, k], j) => { const e = circle(p, I, x, y, r); an(e, [{ scale: 1 }, { scale: k, offset: 0.18 }, { scale: 0.99, offset: 0.55 }, { scale: 1 }], { duration: T / 3, iterations: 3, delay: t0 + j * 70, easing: 'ease-out', fill: 'none' }); });
-      for (let i = 0; i < 3; i++) an(mk(p, 'wave', at(103, 84, 464, 464) + 'border-color:rgb(255 255 255 / .55)'), [{ scale: 0.35, opacity: 0 }, { scale: 0.5, opacity: 0.8, offset: 0.2 }, { scale: 1.02, opacity: 0 }], { duration: 560, delay: t0 + i * T / 3, easing: 'ease-out' });
-      return { x: 335, y: 316 };
-    },
-    about: ({ p, I, t0, T }) => {
-      const f = mk(p, '', at(66, 164, 208, 208) + 'border-radius:50%;background:repeating-conic-gradient(rgb(255 255 255 / .16) 0 14deg, transparent 26deg 51.4deg)');
-      an(f, { rotate: ['0deg', '1500deg'] }, { duration: T + 500, delay: t0, easing: 'cubic-bezier(.5,0,1,1)' }); an(f, { opacity: [0, 1] }, { duration: 200, delay: t0 });
-      an(mk(p, '', at(552, 174, 56, 80) + `border-radius:${u(6)};background:#ffb060;mix-blend-mode:plus-lighter`), { opacity: [0, 0.75] }, { duration: 80, delay: t0 + 40 });
-      for (let i = 0; i < 5; i++) an(mk(p, 'lamp', at(62 + i * 124.5 - 26, 433, 52, 52)), { opacity: [0, 1] }, { duration: 90, delay: t0 + 200 + i * (T - 340) / 5 });
-      return { x: 170, y: 268 };
-    },
   };
 
   /* ── loading ── one at a time, decoded before it is used, a hovered or focused card first */
   const wait = Object.keys(BODY), url = (g) => DIR + g + '.webp';
-  const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); let d = i.decode(); if (g === 'work') { const b = new Image(); b.src = IRIS; d = Promise.all([d, b.decode().then(() => { blades = b; }, () => {})]); } return d.then(() => { here[g] = i; }, () => {}); };
+  const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); let d = i.decode(); const P = (window.FOACT && FOACT.parts[g]) || {}, S = { I: i }, more = Object.keys(P).map((k) => { const e = new Image(); e.src = url(P[k]); S[k] = e; return e.decode(); });
+    if (more.length) d = Promise.all([d, ...more]); sets[g] = S; if (g === 'work') { const b = new Image(); b.src = IRIS; d = Promise.all([d, b.decode().then(() => { blades = b; }, () => {})]); } return d.then(() => { here[g] = i; }, () => {}); };
   const next = () => { if (wait.length) fetchOne(wait[0]).then(next); };
+
+  // the others: how long they work, no fill to wait for, and how long the way out takes
+  const tm = (g) => { const q = FOACT.time(g); return { act: q.act, hold: -380, out: q.cut }; };
 
   window.FOB = {
     burn, FLASH, // fo.js's own camera, the css one, flashes the same way
@@ -124,11 +86,13 @@
       document.addEventListener('pointerover', soon, { passive: true }); document.addEventListener('focusin', soon);
     },
     // the start of a turn: settles whether this turn wears the picture, so it cannot change half way round
-    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? { ...FLASH, act: 860 } : null) : null; },
-    on: (g) => !!used[g],
+    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? { ...FLASH, act: 860 } : tm(g)) : null; },
+    on: (g) => !!used[g], ready: (g) => !!here[g],
     html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}"><i class="bk-foot"></i>${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
-      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT, A: a.A });
+      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670;
+      if (!DEV[g]) { FOACT.play({ g, tile: a.tile, S: sets[g], obj: a.obj, rig: a.rig, W: a.W, H: a.full, t0: a.t0, dur: a.dur, body: BODY[g], paper: a.paper, radius: a.radius }); return { bg: 'card', fg: '#141210', out: 'own' }; }
+      const r = DEV[g]({ p, t0: a.t0, T: a.ACT, A: a.A });
       return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };
