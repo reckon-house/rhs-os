@@ -87,7 +87,9 @@
 
 /* ── the work itself, filling the first card ── */
 .iv-im { background: #16181A; } .iv-im > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
-.im-lap > img { object-position: 42% 40%; transform-origin: 48% 38%; } .im-sign > img { height: auto; } .im-sign > img { translate: 0 -23%; }
+.im-lap > img { object-position: 42% 40%; transform-origin: 48% 38%; } .im-lap .lp { position: absolute; left: 0; top: 0; overflow: hidden; background: linear-gradient(#FFF 2%, #101315 2%); transform-origin: 0 0; backface-visibility: hidden; } .im-lap .lp img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; display: block; translate: 0 -.673%; will-change: translate; } .im-lap .lp::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .115); box-shadow: inset 0 1px 0 rgb(0 0 0 / .2); }
+.iv-ph { position: absolute; inset: 0; } .iv-ph img { width: 100%; height: 100%; object-fit: cover; display: block; } .iv-ph + h4 { position: relative; }
+.im-sign > img { height: auto; } .im-sign > img { translate: 0 -23%; }
 .im-col { background: #fff; } .iv-im.im-col > img { position: absolute; max-width: none; left: 0; top: 0; width: 100%; height: auto; will-change: transform; }
 /* a face sits under the title on this one, so the title steps out while it is up */
 .iv-os .sb-id { transition: opacity .35s, color .4s .3s; } .iv-os > .sb-in[data-s=grid] .sb-id { opacity: 0; }

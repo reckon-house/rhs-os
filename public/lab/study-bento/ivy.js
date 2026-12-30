@@ -46,9 +46,18 @@
      far down it starts]. A picture: [line, its class, its html, what it does while it is up]; every one rests in its last state. */
   const INK = '#157CA3', PALE = '#F4F6F6';
   const SOFT = 'cubic-bezier(.3,.1,.15,1)', SHOT = ['o-pink', .8105, .575, .29, .42];
+  /* where the laptop's page stops, in the page picture's own pixels (1100 x 12335), and back to the top */
+  const LSTOPS = [83, 800, 1560, 2080, 2960, 4110, 5420, 8600, 9690, 83];
+  /* its screen in the photograph (1900 x 1150), under the bar: top left, top right, bottom right, bottom left */
+  const LQUAD = [[494.2, 307.2], [1285.2, 136.6], [1395.2, 604.4], [607.6, 800.2]];
+  /* a flat W x H box laid onto four corners */
+  const lay = (W, H, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) => { const a1 = x1 - x2, b1 = y1 - y2, a2 = x3 - x2, b2 = y3 - y2, a3 = x0 - x1 + x2 - x3, b3 = y0 - y1 + y2 - y3, d = a1 * b2 - a2 * b1, g = (a3 * b2 - a2 * b3) / d, q = (a1 * b3 - a3 * b1) / d;
+    return `matrix3d(${[(x1 - x0 + g * x1) / W, (y1 - y0 + g * y1) / W, 0, g / W, (x3 - x0 + q * x3) / H, (y3 - y0 + q * y3) / H, 0, q / H, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => +v.toFixed(9)).join(',')})`; };
   const SC = [
     ['os', 'fig-skate', '', PALE, 0, 0, 0],
-    ['page', 'im-lap', `<img src="${src('h-laptop')}" alt="">`, () => []],
+    /* the whole launch page scrolls on the laptop's screen, under the photograph's own Nordstrom bar, which stays put (his "have it scroll on
+       the screen here? leaving the nordstrom nav bar persistent?", 29 Dec 2026) */
+    ['page', 'im-lap', `<img src="${src('h-laptop')}" alt=""><div class="lp"><img src="${src('page')}" alt=""></div>`, (p) => { const n = LSTOPS.length - 1, k = []; LSTOPS.forEach((y, i) => { const t = { translate: `0 ${-y / 123.35}%` }; k.push({ ...t, offset: i / n }); if (i < n) k.push({ ...t, offset: (i + .4) / n, easing: 'cubic-bezier(.55,0,.2,1)' }); }); return [p('.lp img', k, { duration: 10000, delay: 1000, iterations: Infinity })]; }],
     /* the hexagon page's own picture: the portrait, the seven outlines and the field behind them */
     ['hex', 'im-hex', () => hexHtml(), () => []],
     /* the whole collection, row by row: "can we use this new one so we can scroll vertically and not have to zoom in?" (23 Dec 2026, 12:03 AM) */
@@ -66,6 +75,7 @@
       + ['Digital', 'Campaigns'].map((x) => `<span class="sb-on sp-line">${x}</span>`).join('') + '<span class="sp-meta"><span class="sp-kk"><span class="sb-on y">2016</span></span></span>',
     size(e, w, h) { e.dataset.s = e.dataset.s || 'os'; { const l = e.closest('.sb-rest'), f = l && l.querySelector('.sb-fa[data-f=os]'); f && burst(f); }
       { const t = e.querySelector('.im-col > img'), k = w / 1754, end = 3914 - h / k; [0, 1222, 1902, 3914].forEach((y, i) => t.style.setProperty('--y' + i, -Math.min(y, end) * k + 'px')); }
+      { const t = e.querySelector('.im-lap .lp'), k = Math.max(w / 1900, h / 1150), X = (w - 1900 * k) * .42, Y = (h - 1150 * k) * .4, W = Math.round(1240 * k), H = Math.round(W * .582); t.style.width = W + 'px'; t.style.height = H + 'px'; t.style.transform = lay(W, H, LQUAD.map(([x, y]) => [X + x * k, Y + y * k])); }
       /* the studio photograph whole on the left half, and the crop made from it on the right */
       { const [n, a, cx, cy, hf] = SHOT, c = e.querySelector('.im-crop'), un = c.querySelector('.un'), fm = c.querySelector('.fm'), w2 = w / 2 - 2, f = w2 / h, W = Math.max(w2, h * a), H = W / a, L = (w2 - W) / 2, T = Math.min(0, Math.max(h - H, h * .5 - cy * H)), fw = hf * f / a;
         un.style.cssText = `position:absolute;max-width:none;width:${W}px;height:${H}px;left:${L}px;top:${T}px`; fm.style.cssText = `left:${L + (cx - fw / 2) * W}px;top:${T + (cy - hf / 2) * H}px;width:${fw * W}px;height:${hf * H}px;visibility:${fm.style.visibility}`;
@@ -156,7 +166,7 @@ var IVT = { logo: `<svg class="iv-lg" viewBox="0 0 752.4 539.2" role="img" aria-
 run: (e) => burst(e) },
     launch: { html: () => `<h4>Six weeks</h4><div class="iv-one">${sheet(still() ? 6 : 1)}</div><div class="sb-ft">${still() ? 'Live<em>Weeks five and six</em>' : 'Moodboards<em>Week one</em>'}</div>`,
       run(e) { const g = e.querySelector('.iv-pg'), t = e.querySelector('.sb-ft'); return loop(1500, (i) => { const k = i % 8; if (k > 5) return; g.dataset.s = k + 1; t.innerHTML = `${WEEKS[k][0]}<em>${WEEKS[k][1]}</em>`; }); } },
-    page: { html: () => `<h4>Online</h4><div class="iv-scr">${im('page')}</div>`, run: (e) => tour(e.querySelector('.iv-scr img'), e.querySelector('.iv-scr'), 34000) },
+    page: { html: () => `<div class="iv-ph">${im('m-phone', '49% 50%')}</div><h4>On a phone</h4>` },
     hex: { html: () => `<div class="iv-hxf">${turnHtml('Online')}</div>`, run: (e) => turnRun(e, 2300) },
     type: { html: () => `<h4>In mixed weights</h4>${LK.join('')}`, run(e) { const L = [...e.querySelectorAll('.iv-lk')]; return loop(4600, (i) => { L.forEach((x, j) => { x.style.visibility = j === i % 2 ? 'visible' : 'hidden'; }); letter(L[i % 2], 1); }); } },
     camp: { html: () => `<h4>One picture</h4>${frame}<div class="sb-ft">Banner<em>Wide and shallow</em></div>`, run: reshape },
@@ -164,7 +174,7 @@ brief: { html: () => contact + '<h4>As supplied</h4>' },
     grid: { html: () => contact + '<h4>Studio photos</h4>' },
     crop: { html: () => `<h4>The crop</h4><div class="iv-cw"><div>${win('o-duo', .8291, .36, .24, .46, .71)}</div></div>` },
   };
-  const COLOR = { os: [INK, PALE], page: ['#C9D1D5', '#111'], brief: ['rgb(17 17 17)', '#fff'], grid: ['rgb(17 17 17)', '#fff'], hex: ['#AEB7BB', '#fff'], crop: ['#F6F6F4', '#111'], type: ['#fff', '#111'], camp: ['#E8D9D5', '#111'], launch: ['#F6F6F4', '#111'] };
+  const COLOR = { os: [INK, PALE], page: ['#3E4147', '#fff'], brief: ['rgb(17 17 17)', '#fff'], grid: ['rgb(17 17 17)', '#fff'], hex: ['#AEB7BB', '#fff'], crop: ['#F6F6F4', '#111'], type: ['#fff', '#111'], camp: ['#E8D9D5', '#111'], launch: ['#F6F6F4', '#111'] };
 
   /* the parts below: black and white until it is their turn, the way the page went from grey into colour as it scrolled */
   const TILE = { page: ['ph-arms', '55% 0', 1.35], grid: ['ph-hoodie', '18% 4%', 1.74], hex: ['ph-pink', '50% 14%', 1], crop: ['ph-duo', '24% 4%', 1.5], type: ['ph-cobalt', '48% 6%', 2.2], camp: ['ph-vest', '50% 11%', 1.5] };
@@ -276,7 +286,7 @@ brief: { html: () => contact + '<h4>As supplied</h4>' },
       f2: fact([4, 4, 3, 1], 'Ivy Park never had a master design file.', 'The look held because one team built all of it.'), next: { c: [8, 4, 3, 1], cls: 'sb-nx sb-go sb-wp', study: true } } },
   };
 
-  SB.BOARDS['ivy-park'] = { STORY: TELL, FACE, NAMES, HOST, ALSO, cap: '', rest: REST, open: S, story: TELL.map((_, i) => i), order: ['os', 'page', 'hex', 'wall', 'grid', 'studio', 'crop', 'type', 'rain', 'camp'],
+  SB.BOARDS['ivy-park'] = { STORY: TELL, beats: { page: 10800 }, FACE, NAMES, HOST, ALSO, cap: '', rest: REST, open: S, story: TELL.map((_, i) => i), order: ['os', 'page', 'hex', 'wall', 'grid', 'studio', 'crop', 'type', 'rain', 'camp'],
     keys: { os: ['Campaigns', 'Digital', 'Creative Direction', '2016', 'Nordstrom'], page: ['Digital', 'Experience Design', 'Ecommerce Design'], grid: ['Experience Design', 'Digital'], hex: ['Experience Design', 'Creative Direction'], crop: ['Creative Direction'], type: ['Copywriting', 'Creative Direction'], wall: ['Creative Direction'], studio: ['Creative Direction'], rain: ['Creative Direction'], camp: ['Campaigns', 'Campaign Design'] },
     cardOf(f) { const s = ((f.value || '') + ' ' + (f.text || '')).toLowerCase(); if (/copywrit/.test(s)) return 'type'; if (/campaign|signage|email/.test(s)) return 'camp'; if (/ecommerce|component|cms|digital/.test(s)) return 'page'; if (/experience/.test(s)) return 'grid'; return 'os'; } };
   /* the left, page by page: [the Say hi card, the words on it, the giant word] */
