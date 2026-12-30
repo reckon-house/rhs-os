@@ -717,7 +717,8 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
                 const W = big.width, H = big.height, VH = Math.min(H, innerHeight - 100), f = feat(c, W, H), back = o.rig.querySelector('.fo-back');
                 const far = Math.ceil(Math.max(Math.hypot(f.x, f.y), Math.hypot(W - f.x, f.y), Math.hypot(f.x, VH - f.y), Math.hypot(W - f.x, VH - f.y))) + 6;
                 const A = mk(back, 'fo-act', '', 'div');
-                const res = (bk ? FOB.act : ACTS[c.back])({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT });
+                const cs = getComputedStyle(t), rgbOf = (s) => { const m = (s.match(/[\d.]+/g) || []).map(Number); return m.length > 2 && m[3] !== 0 ? m.slice(0, 3) : [246, 246, 244]; };
+                const res = (bk ? FOB.act : ACTS[c.back])({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT, tile: t, obj: o.obj, rig: o.rig, full: H, dur: D, paper: rgbOf(cs.backgroundColor), radius: cs.borderRadius });
                 // the fill: the device's colour takes the card from its feature, and the card's name sets on it
                 if (res.at) { f.x = res.at.x; f.y = res.at.y; }
                 if (res.bg === 'card') { const cb = getComputedStyle(t).backgroundColor; res.bg = /rgba?\(.*,\s*0\)$|transparent/.test(cb) ? '#F6F6F4' : cb; window.__foFill = res.bg; }
@@ -725,12 +726,13 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
                 const cov = mk(A, 'fo-cov', `background:${res.bg};color:${res.fg}`, 'div');
                 /* no headline on any fill (his 9 Dec "across all the back animations we drop the 'headline/section'"); TUNE word: true brings one back */
                 cov.innerHTML = tn.word !== true ? '<b hidden></b>' : `<b style="top:${(Math.min(VH, H) / 2).toFixed(0)}px;font-size:${Math.max(40, Math.min(150, W / (c.name.length * 0.66))).toFixed(0)}px">${esc(c.name)}</b>`;
-                if (res.burn) cov.remove(); // a flash has no fill: the heat is the cut
+                if (res.burn || res.out === 'own') cov.remove(); // a flash has no fill: the heat is the cut. The acts in acts.js make their own way out
                 else an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
-                an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                if (res.out !== 'own') an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
                 // the cut
                 if (res.burn) FOB.burn(t, res.burn); // the opened card comes up through the same heat
-                if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUTC, delay: tOut, easing: 'ease-out' });
+                if (res.out === 'own') { /* acts.js */ }
+                else if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUTC, delay: tOut, easing: 'ease-out' });
                 else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
                 else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
                 const rows = [...t.querySelectorAll('.body .rw, .body .long')].filter((e) => { const r = R(e); return r.top < innerHeight && r.bottom > 0; }).slice(0, 60);
