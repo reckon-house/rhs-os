@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sally demo · Intelligence, the week's market (Portal B)</title>
+<link rel="stylesheet" href="sally-demo.css">
+<link rel="stylesheet" href="sally-intel.css">
+<link rel="stylesheet" href="sally-intel-demo.css">
+</head>
+<body>
+
+<!-- Portal B's Intelligence page, frozen from its own index.html (branch
+     portal-b, 10 Dec 2026), scripts and handlers removed: the Market
+     section's This week and Homepage watch panes as the local copy drew
+     them. Today's signals and the reports list are left out. -->
+<template id="iv-week-nav"><div class="campaign-panel-content" id="campaignListContainer"><button aria-expanded="true" class="campaign-list-item is-sec open" data-iv-sec="market" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="45" cy="15" r="3.6" style="--i:5"></circle><circle cx="5" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="25" r="3.6" style="--i:7"></circle><circle cx="25" cy="25" r="3.6" style="--i:8"></circle><circle cx="35" cy="25" r="3.6" style="--i:9"></circle><circle cx="45" cy="25" r="3.6" style="--i:10"></circle><circle cx="5" cy="35" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="45" cy="35" r="3.6" style="--i:13"></circle><circle cx="15" cy="45" r="3.6" style="--i:14"></circle><circle cx="25" cy="45" r="3.6" style="--i:15"></circle><circle cx="35" cy="45" r="3.6" style="--i:16"></circle></svg><span class="item-text">Market</span><span class="item-count">92</span></button><button aria-current="page" class="campaign-list-item is-sub selected" data-iv-part="week" tabindex="-1"><span>This week</span></button><button class="campaign-list-item is-sub" data-iv-part="homepage" tabindex="-1"><span>Homepage watch</span></button><button class="campaign-list-item is-sub" data-iv-part="reports" tabindex="-1"><span>Reports</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="customer" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 110 90"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="75" cy="5" r="3.6" style="--i:3"></circle><circle cx="85" cy="5" r="3.6" style="--i:4"></circle><circle cx="95" cy="5" r="3.6" style="--i:5"></circle><circle cx="5" cy="15" r="3.6" style="--i:6"></circle><circle cx="45" cy="15" r="3.6" style="--i:7"></circle><circle cx="65" cy="15" r="3.6" style="--i:8"></circle><circle cx="105" cy="15" r="3.6" style="--i:9"></circle><circle cx="5" cy="25" r="3.6" style="--i:10"></circle><circle cx="55" cy="25" r="3.6" style="--i:11"></circle><circle cx="105" cy="25" r="3.6" style="--i:12"></circle><circle cx="5" cy="35" r="3.6" style="--i:13"></circle><circle cx="105" cy="35" r="3.6" style="--i:14"></circle><circle cx="15" cy="45" r="3.6" style="--i:15"></circle><circle cx="95" cy="45" r="3.6" style="--i:16"></circle><circle cx="25" cy="55" r="3.6" style="--i:17"></circle><circle cx="85" cy="55" r="3.6" style="--i:18"></circle><circle cx="35" cy="65" r="3.6" style="--i:19"></circle><circle cx="75" cy="65" r="3.6" style="--i:20"></circle><circle cx="45" cy="75" r="3.6" style="--i:21"></circle><circle cx="65" cy="75" r="3.6" style="--i:22"></circle><circle cx="55" cy="85" r="3.6" style="--i:23"></circle></svg><span class="item-text">Customer</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="demand" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 60 60"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="45" cy="15" r="3.6" style="--i:4"></circle><circle cx="5" cy="25" r="3.6" style="--i:5"></circle><circle cx="45" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="35" r="3.6" style="--i:7"></circle><circle cx="25" cy="35" r="3.6" style="--i:8"></circle><circle cx="35" cy="35" r="3.6" style="--i:9"></circle><circle cx="45" cy="45" r="3.6" style="--i:10"></circle><circle cx="55" cy="55" r="3.6" style="--i:11"></circle></svg><span class="item-text">Demand</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="campaigns" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 70 50"><circle cx="35" cy="5" r="3.6" style="--i:0"></circle><circle cx="35" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="35" cy="35" r="3.6" style="--i:6"></circle><circle cx="35" cy="45" r="3.6" style="--i:7"></circle></svg><span class="item-text">Campaigns</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="compare" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="5" cy="5" r="3.6" style="--i:0"></circle><circle cx="15" cy="5" r="3.6" style="--i:1"></circle><circle cx="25" cy="5" r="3.6" style="--i:2"></circle><circle cx="35" cy="5" r="3.6" style="--i:3"></circle><circle cx="45" cy="5" r="3.6" style="--i:4"></circle><circle cx="5" cy="15" r="3.6" style="--i:5"></circle><circle cx="45" cy="15" r="3.6" style="--i:6"></circle><circle cx="5" cy="25" r="3.6" style="--i:7"></circle><circle cx="15" cy="25" r="3.6" style="--i:8"></circle><circle cx="25" cy="25" r="3.6" style="--i:9"></circle><circle cx="35" cy="25" r="3.6" style="--i:10"></circle><circle cx="45" cy="25" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="15" cy="45" r="3.6" style="--i:13"></circle><circle cx="35" cy="45" r="3.6" style="--i:14"></circle></svg><span class="item-text">Compare</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="persona" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="15" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="35" cy="15" r="3.6" style="--i:5"></circle><circle cx="25" cy="25" r="3.6" style="--i:6"></circle><circle cx="5" cy="35" r="3.6" style="--i:7"></circle><circle cx="15" cy="35" r="3.6" style="--i:8"></circle><circle cx="25" cy="35" r="3.6" style="--i:9"></circle><circle cx="35" cy="35" r="3.6" style="--i:10"></circle><circle cx="45" cy="35" r="3.6" style="--i:11"></circle><circle cx="5" cy="45" r="3.6" style="--i:12"></circle><circle cx="45" cy="45" r="3.6" style="--i:13"></circle></svg><span class="item-text">Persona</span></button></div></template>
+<template id="iv-week-mast"><div id="ivMast"><div class="fl-mast c-ink"><div class="fl-mast-row"><div><span class="fl-mast-k">Intelligence · Market</span><h2 class="fl-mast-h">This week in the <em>market</em></h2></div><div class="fl-mast-acts"><button class="fl-btn" tabindex="-1" type="button">Ask Jim about this</button></div></div><div class="fl-mast-foot"><div aria-label="Market parts" class="fl-tabs" role="tablist"><button aria-selected="true" class="fl-chip on" role="tab" tabindex="-1">This week</button><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">Homepage watch</button><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">Reports</button></div><span class="fl-stamp"><i aria-hidden="true"></i>Scanned 13 hours ago · 92 reports this week, 6 competitors</span></div></div></div></template>
+<template id="iv-watch-nav"><div class="campaign-panel-content" id="campaignListContainer"><button aria-expanded="true" class="campaign-list-item is-sec open" data-iv-sec="market" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="45" cy="15" r="3.6" style="--i:5"></circle><circle cx="5" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="25" r="3.6" style="--i:7"></circle><circle cx="25" cy="25" r="3.6" style="--i:8"></circle><circle cx="35" cy="25" r="3.6" style="--i:9"></circle><circle cx="45" cy="25" r="3.6" style="--i:10"></circle><circle cx="5" cy="35" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="45" cy="35" r="3.6" style="--i:13"></circle><circle cx="15" cy="45" r="3.6" style="--i:14"></circle><circle cx="25" cy="45" r="3.6" style="--i:15"></circle><circle cx="35" cy="45" r="3.6" style="--i:16"></circle></svg><span class="item-text">Market</span><span class="item-count">92</span></button><button class="campaign-list-item is-sub" data-iv-part="week" tabindex="-1"><span>This week</span></button><button aria-current="page" class="campaign-list-item is-sub selected" data-iv-part="homepage" tabindex="-1"><span>Homepage watch</span></button><button class="campaign-list-item is-sub" data-iv-part="reports" tabindex="-1"><span>Reports</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="customer" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 110 90"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="75" cy="5" r="3.6" style="--i:3"></circle><circle cx="85" cy="5" r="3.6" style="--i:4"></circle><circle cx="95" cy="5" r="3.6" style="--i:5"></circle><circle cx="5" cy="15" r="3.6" style="--i:6"></circle><circle cx="45" cy="15" r="3.6" style="--i:7"></circle><circle cx="65" cy="15" r="3.6" style="--i:8"></circle><circle cx="105" cy="15" r="3.6" style="--i:9"></circle><circle cx="5" cy="25" r="3.6" style="--i:10"></circle><circle cx="55" cy="25" r="3.6" style="--i:11"></circle><circle cx="105" cy="25" r="3.6" style="--i:12"></circle><circle cx="5" cy="35" r="3.6" style="--i:13"></circle><circle cx="105" cy="35" r="3.6" style="--i:14"></circle><circle cx="15" cy="45" r="3.6" style="--i:15"></circle><circle cx="95" cy="45" r="3.6" style="--i:16"></circle><circle cx="25" cy="55" r="3.6" style="--i:17"></circle><circle cx="85" cy="55" r="3.6" style="--i:18"></circle><circle cx="35" cy="65" r="3.6" style="--i:19"></circle><circle cx="75" cy="65" r="3.6" style="--i:20"></circle><circle cx="45" cy="75" r="3.6" style="--i:21"></circle><circle cx="65" cy="75" r="3.6" style="--i:22"></circle><circle cx="55" cy="85" r="3.6" style="--i:23"></circle></svg><span class="item-text">Customer</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="demand" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 60 60"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="45" cy="15" r="3.6" style="--i:4"></circle><circle cx="5" cy="25" r="3.6" style="--i:5"></circle><circle cx="45" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="35" r="3.6" style="--i:7"></circle><circle cx="25" cy="35" r="3.6" style="--i:8"></circle><circle cx="35" cy="35" r="3.6" style="--i:9"></circle><circle cx="45" cy="45" r="3.6" style="--i:10"></circle><circle cx="55" cy="55" r="3.6" style="--i:11"></circle></svg><span class="item-text">Demand</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="campaigns" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 70 50"><circle cx="35" cy="5" r="3.6" style="--i:0"></circle><circle cx="35" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="35" cy="35" r="3.6" style="--i:6"></circle><circle cx="35" cy="45" r="3.6" style="--i:7"></circle></svg><span class="item-text">Campaigns</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="compare" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="5" cy="5" r="3.6" style="--i:0"></circle><circle cx="15" cy="5" r="3.6" style="--i:1"></circle><circle cx="25" cy="5" r="3.6" style="--i:2"></circle><circle cx="35" cy="5" r="3.6" style="--i:3"></circle><circle cx="45" cy="5" r="3.6" style="--i:4"></circle><circle cx="5" cy="15" r="3.6" style="--i:5"></circle><circle cx="45" cy="15" r="3.6" style="--i:6"></circle><circle cx="5" cy="25" r="3.6" style="--i:7"></circle><circle cx="15" cy="25" r="3.6" style="--i:8"></circle><circle cx="25" cy="25" r="3.6" style="--i:9"></circle><circle cx="35" cy="25" r="3.6" style="--i:10"></circle><circle cx="45" cy="25" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="15" cy="45" r="3.6" style="--i:13"></circle><circle cx="35" cy="45" r="3.6" style="--i:14"></circle></svg><span class="item-text">Compare</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="persona" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="15" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="35" cy="15" r="3.6" style="--i:5"></circle><circle cx="25" cy="25" r="3.6" style="--i:6"></circle><circle cx="5" cy="35" r="3.6" style="--i:7"></circle><circle cx="15" cy="35" r="3.6" style="--i:8"></circle><circle cx="25" cy="35" r="3.6" style="--i:9"></circle><circle cx="35" cy="35" r="3.6" style="--i:10"></circle><circle cx="45" cy="35" r="3.6" style="--i:11"></circle><circle cx="5" cy="45" r="3.6" style="--i:12"></circle><circle cx="45" cy="45" r="3.6" style="--i:13"></circle></svg><span class="item-text">Persona</span></button></div></template>
+<template id="iv-watch-mast"><div id="ivMast"><div class="fl-mast c-ink"><div class="fl-mast-row"><div><span class="fl-mast-k">Intelligence · Market</span><h2 class="fl-mast-h">This week in the <em>market</em></h2></div><div class="fl-mast-acts"><button class="fl-btn" tabindex="-1" type="button">Ask Jim about this</button></div></div><div class="fl-mast-foot"><div aria-label="Market parts" class="fl-tabs" role="tablist"><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">This week</button><button aria-selected="true" class="fl-chip on" role="tab" tabindex="-1">Homepage watch</button><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">Reports</button></div><span class="fl-stamp"><i aria-hidden="true"></i>Week of Dec 7, 2026 · 7 homepages captured</span></div></div></div></template>
+
+<div id="intelDemo">
+  <div class="sp-frame">
+  <div class="pb-scale" data-stage>
+  <div class="pb-body has-topbar">
+<div class="app">
+<nav class="icon-rail">
+<a aria-label="SALLY. Go to Jim's Start here" class="icon-rail-logo" tabindex="-1" title="Jim · Start here">
+<div class="icon-rail-logo-inner">
+<img alt="" src="assets/Sally-Logo.svg"/>
+</div>
+</a>
+<div class="icon-rail-nav">
+<button class="rail-icon-btn" id="railBriefing" style="position: relative; display: none;" tabindex="-1" title="Jim">
+<svg aria-hidden="true" class="lucide lucide-message-circle rail-icon" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span class="rail-icon-label">Jim</span>
+<span class="tc-rail-badge" hidden="" id="tcRailBadge"></span>
+</button>
+<button class="rail-icon-btn" id="railRequests" style="display:none" tabindex="-1" title="Requests">
+<svg aria-hidden="true" class="lucide lucide-clipboard-list rail-icon" data-lucide="clipboard-list" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+<span class="rail-icon-label">Requests</span>
+</button>
+<button class="rail-icon-btn active" id="railInsights" style="position:relative" tabindex="-1" title="Intelligence">
+<svg aria-hidden="true" class="lucide lucide-chart-line rail-icon" data-lucide="chart-line" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+<span class="rail-icon-label">Intelligence</span>
+<span class="rail-dot" id="insightsBadge" style="display: block;" title="7 high-relevance reports">7</span>
+</button>
+<button class="rail-icon-btn" id="railPlays" style="display:none" tabindex="-1" title="Campaigns">
+<svg aria-hidden="true" class="lucide lucide-radar rail-icon" data-lucide="radar" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"></path><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"></path><path d="M12 18h.01"></path><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg>
+<span class="rail-icon-label">Campaigns</span>
+</button>
+<button class="rail-icon-btn" id="railAssets" tabindex="-1" title="Assets">
+<svg aria-hidden="true" class="lucide lucide-image rail-icon" data-lucide="image" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+<span class="rail-icon-label">Assets</span>
+</button>
+<button class="rail-icon-btn" id="railSheets" tabindex="-1" title="Campaign Studio">
+<svg aria-hidden="true" class="lucide lucide-panels-top-left rail-icon" data-lucide="panels-top-left" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+<span class="rail-icon-label">Studio</span>
+</button>
+<button class="rail-icon-btn" id="railUtilities" tabindex="-1" title="Apps">
+<svg aria-hidden="true" class="lucide lucide-layout-grid rail-icon" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+<span class="rail-icon-label">Apps</span>
+</button>
+<button class="rail-icon-btn" id="railChat" style="display:none" tabindex="-1" title="Threads">
+<svg aria-hidden="true" class="lucide lucide-messages-square rail-icon" data-lucide="messages-square" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg>
+<span class="rail-icon-label">Chat</span>
+</button>
+<button class="rail-icon-btn" id="railProduction" style="display:none" tabindex="-1" title="Production">
+<svg aria-hidden="true" class="lucide lucide-clapperboard rail-icon" data-lucide="clapperboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg>
+<span class="rail-icon-label">Production</span>
+</button>
+<button class="rail-icon-btn" id="railDashboard" style="display:none" tabindex="-1" title="Dashboard">
+<svg aria-hidden="true" class="lucide lucide-layout-dashboard rail-icon" data-lucide="layout-dashboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg>
+<span class="rail-icon-label">Dashboard</span>
+</button>
+<button class="rail-icon-btn" id="railWorkspace" style="display:none;" tabindex="-1" title="Persona Intelligence">
+<svg aria-hidden="true" class="lucide lucide-library rail-icon" data-lucide="library" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>
+<span class="rail-icon-label">Persona Intelligence</span>
+</button>
+</div>
+<div class="rail-account" id="railAccount" style="">
+<button aria-label="Account menu" class="rail-account-btn" id="railAccountBtn" tabindex="-1" title="Guest">G</button>
+</div>
+<div class="rail-app-label" id="railAppLabel">
+<div class="rail-app-label-inner">
+<span class="rail-app-label-text">Intelligence</span>
+</div>
+</div>
+</nav>
+<div class="rail-separator visible"></div>
+<header class="header" style="display:none">
+<div class="header-right">
+<div class="user-menu" id="userMenu" style="display: flex;">
+<span class="user-name" id="userName">Guest</span>
+<a class="logout-link" tabindex="-1">Sign out</a>
+</div>
+</div>
+</header>
+<button class="header-tab active" id="tabInsights" style="display:none" tabindex="-1"></button>
+<button class="header-tab" id="tabBriefing" style="display:none" tabindex="-1"></button>
+<div class="app-main">
+<div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="true" class="tb-icon" id="topbarSide" tabindex="-1" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" tabindex="-1" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Intelligence</b><span class="tb-sep" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title="">This week</span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="false" class="tb-pill" hidden="" id="topbarJim" tabindex="-1" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" tabindex="-1" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" tabindex="-1" title="Guest" type="button">G</button>
+</div>
+</div>
+<div class="main-content">
+<div class="campaign-panel" id="campaignPanel">
+<div class="campaign-panel-header">
+<span class="campaign-panel-title"><em>Intelligence</em></span>
+<button aria-label="Hide sidebar" class="panel-toggle" tabindex="-1" title="Hide sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M15 10l-2 2 2 2"></path></svg></button>
+</div>
+<div class="campaign-panel-content" id="campaignListContainer"><button aria-expanded="true" class="campaign-list-item is-sec open" data-iv-sec="market" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="45" cy="15" r="3.6" style="--i:5"></circle><circle cx="5" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="25" r="3.6" style="--i:7"></circle><circle cx="25" cy="25" r="3.6" style="--i:8"></circle><circle cx="35" cy="25" r="3.6" style="--i:9"></circle><circle cx="45" cy="25" r="3.6" style="--i:10"></circle><circle cx="5" cy="35" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="45" cy="35" r="3.6" style="--i:13"></circle><circle cx="15" cy="45" r="3.6" style="--i:14"></circle><circle cx="25" cy="45" r="3.6" style="--i:15"></circle><circle cx="35" cy="45" r="3.6" style="--i:16"></circle></svg><span class="item-text">Market</span><span class="item-count">92</span></button><button aria-current="page" class="campaign-list-item is-sub selected" data-iv-part="week" tabindex="-1"><span>This week</span></button><button class="campaign-list-item is-sub" data-iv-part="homepage" tabindex="-1"><span>Homepage watch</span></button><button class="campaign-list-item is-sub" data-iv-part="reports" tabindex="-1"><span>Reports</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="customer" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 110 90"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="75" cy="5" r="3.6" style="--i:3"></circle><circle cx="85" cy="5" r="3.6" style="--i:4"></circle><circle cx="95" cy="5" r="3.6" style="--i:5"></circle><circle cx="5" cy="15" r="3.6" style="--i:6"></circle><circle cx="45" cy="15" r="3.6" style="--i:7"></circle><circle cx="65" cy="15" r="3.6" style="--i:8"></circle><circle cx="105" cy="15" r="3.6" style="--i:9"></circle><circle cx="5" cy="25" r="3.6" style="--i:10"></circle><circle cx="55" cy="25" r="3.6" style="--i:11"></circle><circle cx="105" cy="25" r="3.6" style="--i:12"></circle><circle cx="5" cy="35" r="3.6" style="--i:13"></circle><circle cx="105" cy="35" r="3.6" style="--i:14"></circle><circle cx="15" cy="45" r="3.6" style="--i:15"></circle><circle cx="95" cy="45" r="3.6" style="--i:16"></circle><circle cx="25" cy="55" r="3.6" style="--i:17"></circle><circle cx="85" cy="55" r="3.6" style="--i:18"></circle><circle cx="35" cy="65" r="3.6" style="--i:19"></circle><circle cx="75" cy="65" r="3.6" style="--i:20"></circle><circle cx="45" cy="75" r="3.6" style="--i:21"></circle><circle cx="65" cy="75" r="3.6" style="--i:22"></circle><circle cx="55" cy="85" r="3.6" style="--i:23"></circle></svg><span class="item-text">Customer</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="demand" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 60 60"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="5" cy="15" r="3.6" style="--i:3"></circle><circle cx="45" cy="15" r="3.6" style="--i:4"></circle><circle cx="5" cy="25" r="3.6" style="--i:5"></circle><circle cx="45" cy="25" r="3.6" style="--i:6"></circle><circle cx="15" cy="35" r="3.6" style="--i:7"></circle><circle cx="25" cy="35" r="3.6" style="--i:8"></circle><circle cx="35" cy="35" r="3.6" style="--i:9"></circle><circle cx="45" cy="45" r="3.6" style="--i:10"></circle><circle cx="55" cy="55" r="3.6" style="--i:11"></circle></svg><span class="item-text">Demand</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="campaigns" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 70 50"><circle cx="35" cy="5" r="3.6" style="--i:0"></circle><circle cx="35" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="35" cy="35" r="3.6" style="--i:6"></circle><circle cx="35" cy="45" r="3.6" style="--i:7"></circle></svg><span class="item-text">Campaigns</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="compare" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="5" cy="5" r="3.6" style="--i:0"></circle><circle cx="15" cy="5" r="3.6" style="--i:1"></circle><circle cx="25" cy="5" r="3.6" style="--i:2"></circle><circle cx="35" cy="5" r="3.6" style="--i:3"></circle><circle cx="45" cy="5" r="3.6" style="--i:4"></circle><circle cx="5" cy="15" r="3.6" style="--i:5"></circle><circle cx="45" cy="15" r="3.6" style="--i:6"></circle><circle cx="5" cy="25" r="3.6" style="--i:7"></circle><circle cx="15" cy="25" r="3.6" style="--i:8"></circle><circle cx="25" cy="25" r="3.6" style="--i:9"></circle><circle cx="35" cy="25" r="3.6" style="--i:10"></circle><circle cx="45" cy="25" r="3.6" style="--i:11"></circle><circle cx="25" cy="35" r="3.6" style="--i:12"></circle><circle cx="15" cy="45" r="3.6" style="--i:13"></circle><circle cx="35" cy="45" r="3.6" style="--i:14"></circle></svg><span class="item-text">Compare</span></button><button aria-expanded="false" class="campaign-list-item is-sec" data-iv-sec="persona" tabindex="-1"><svg aria-hidden="true" class="dots item-icon" focusable="false" viewbox="0 0 50 50"><circle cx="15" cy="5" r="3.6" style="--i:0"></circle><circle cx="25" cy="5" r="3.6" style="--i:1"></circle><circle cx="35" cy="5" r="3.6" style="--i:2"></circle><circle cx="15" cy="15" r="3.6" style="--i:3"></circle><circle cx="25" cy="15" r="3.6" style="--i:4"></circle><circle cx="35" cy="15" r="3.6" style="--i:5"></circle><circle cx="25" cy="25" r="3.6" style="--i:6"></circle><circle cx="5" cy="35" r="3.6" style="--i:7"></circle><circle cx="15" cy="35" r="3.6" style="--i:8"></circle><circle cx="25" cy="35" r="3.6" style="--i:9"></circle><circle cx="35" cy="35" r="3.6" style="--i:10"></circle><circle cx="45" cy="35" r="3.6" style="--i:11"></circle><circle cx="5" cy="45" r="3.6" style="--i:12"></circle><circle cx="45" cy="45" r="3.6" style="--i:13"></circle></svg><span class="item-text">Persona</span></button></div>
+<div aria-hidden="true" class="col-resize" data-col="panel" title="Drag to resize"></div>
+<div class="campaign-collapsed-label">
+<button class="collapsed-toggle" tabindex="-1" title="Expand panel">+</button>
+<div class="collapsed-vertical-text" id="collapsedCampaignLabel"></div>
+<div class="collapsed-campaign-icon" id="collapsedCampaignIcon"></div>
+</div>
+</div>
+<button aria-label="Show sidebar" class="panel-reopen" id="panelReopen" tabindex="-1" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<div class="view-content-area">
+<div class="view-container active" id="viewInsights">
+<div class="insights-v2" id="ivShell">
+<div class="insights-v2-scroll jim-dock-safe" data-mast-bar="" id="ivScroll"><div aria-hidden="true" class="fl-mast-bar"><div class="fl-mast-bar__in"></div></div>
+<div id="ivMast"><div class="fl-mast c-ink"><div class="fl-mast-row"><div><span class="fl-mast-k">Intelligence · Market</span><h2 class="fl-mast-h">This week in the <em>market</em></h2></div><div class="fl-mast-acts"><button class="fl-btn" tabindex="-1" type="button">Ask Jim about this</button></div></div><div class="fl-mast-foot"><div aria-label="Market parts" class="fl-tabs" role="tablist"><button aria-selected="true" class="fl-chip on" role="tab" tabindex="-1">This week</button><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">Homepage watch</button><button aria-selected="false" class="fl-chip" role="tab" tabindex="-1">Reports</button></div><span class="fl-stamp"><i aria-hidden="true"></i>Scanned 13 hours ago · 92 reports this week, 6 competitors</span></div></div></div>
+<div class="iv-sec" id="trendsMarketView">
+<div id="insightsV2Scroll"><div data-iv-pane="week"><div aria-label="Market pulse" class="fl-tick" role="marquee"><div><span>92 reports from 6 competitors</span><span>Target Beauty · Jane Iredale enters Target Beauty Studio, its first mass retail move</span><span>Industry · Marubeni acquires 85% of haircare brand Kitsch for ~$623M</span><span>Target Beauty · Sarelly rolling out into Target Beauty Studio</span><span>Target Beauty · K-beauty distributor Unlockt Brands raises $24M Series B</span><span>Walmart Beauty · Walmart overhauling beauty aisles to rival specialty retailers</span><span>Ulta Beauty · Glow Recipe ends Sephora exclusivity, launches in 1,000 Ulta stores Dec…</span></div><div aria-hidden="true"><span>92 reports from 6 competitors</span><span>Target Beauty · Jane Iredale enters Target Beauty Studio, its first mass retail move</span><span>Industry · Marubeni acquires 85% of haircare brand Kitsch for ~$623M</span><span>Target Beauty · Sarelly rolling out into Target Beauty Studio</span><span>Target Beauty · K-beauty distributor Unlockt Brands raises $24M Series B</span><span>Walmart Beauty · Walmart overhauling beauty aisles to rival specialty retailers</span><span>Ulta Beauty · Glow Recipe ends Sephora exclusivity, launches in 1,000 Ulta stores Dec…</span></div></div><div class="iv-cards n3" id="ivMarketCards"><button class="fl c-red hov" tabindex="-1" type="button"><span class="k">The Sally gap</span><ul class="bl"><li>Sally's 'up to 40%' headline is now the highest percentage on any loaded homepage, but every Sally offer is item- or brand-level ('select').</li><li>Sephora, Sephora at Kohl's and Ulta apply discounts to the whole basket via code or spend threshold, tied to loyalty.</li><li>Sally shows no spend-threshold discount, no loyalty-tiered discount (Sally Rewards appears only as a credit card card near the bottom), no dated daily-deal module, and no visible shipping-cutoff messaging, where Sephora shows a 12/24 deadline.</li></ul><span class="go"><span class="k">Homepage watch</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl c-blush hov" tabindex="-1" type="button"><span class="k">Biggest move</span><h3 class="is-clamp">Jane Iredale enters <em>Target Beauty</em> Studio, its first mass retail move</h3><p>Target Beauty · Editorial</p><span class="go"><span class="k">Yesterday</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl c-tan hov" tabindex="-1" type="button"><span class="k">Rising</span><h3 class="is-clamp">fall blonde <em>hair</em></h3><p>Up 1,704% over the last three months on Google, about 3.6K searches a month.</p><span class="go"><span class="k">Demand</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button></div><div class="iv-h"><h3>Top <em>stories</em></h3><button class="fl-btn sm" tabindex="-1" type="button">All 92 reports</button></div><div class="in-grid"><button class="fl story hov c-red80 tall" tabindex="-1" type="button"><span class="who"><span>Editorial</span><span>Target Beauty</span></span><h4>Jane Iredale enters Target Beauty Studio, its first mass retail move</h4><p>After 30 years in professional aesthetics and dermatology channels, mineral makeup brand Jane Iredale debuted a 100-product assortment at 600+ Target Beauty Studio…</p><span class="go"><span class="k">Yesterday</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl story hov c-natural" tabindex="-1" type="button"><span class="who"><span>Editorial</span><span>Industry</span></span><h4>Marubeni acquires 85% of haircare brand Kitsch for ~$623M</h4><span class="go"><span class="k">Dec 8</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl story hov c-white" tabindex="-1" type="button"><span class="who"><span>Editorial</span><span>Target Beauty</span></span><h4>Sarelly rolling out into Target Beauty Studio</h4><span class="go"><span class="k">Dec 8</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl story hov c-ink wide" tabindex="-1" type="button"><span class="who"><span>Editorial</span><span>Target Beauty</span></span><h4>K-beauty distributor Unlockt Brands raises $24M Series B</h4><p>Dealroom News reported that Unlockt Brands, a Korean-beauty distributor, raised a $24M Series B. It distributes about 20 K-beauty labels through roughly 2,000 Target…</p><span class="go"><span class="k">Dec 8</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl story hov c-mocha" tabindex="-1" type="button"><span class="who"><span>Strategy</span><span>Walmart Beauty</span></span><h4>Walmart overhauling beauty aisles to rival specialty retailers</h4><span class="go"><span class="k">Dec 8</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button><button class="fl story hov c-blush" tabindex="-1" type="button"><span class="who"><span>Products</span><span>Ulta Beauty</span></span><h4>Glow Recipe ends Sephora exclusivity, launches in 1,000 Ulta stores Dec 6</h4><span class="go"><span class="k">Dec 8</span><svg aria-hidden="true" class="dots" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.4" style="--i:0"></circle><circle cx="75" cy="15" r="3.4" style="--i:1"></circle><circle cx="5" cy="25" r="3.4" style="--i:2"></circle><circle cx="25" cy="25" r="3.4" style="--i:3"></circle><circle cx="45" cy="25" r="3.4" style="--i:4"></circle><circle cx="65" cy="25" r="3.4" style="--i:5"></circle><circle cx="85" cy="25" r="3.4" style="--i:6"></circle><circle cx="75" cy="35" r="3.4" style="--i:7"></circle><circle cx="65" cy="45" r="3.4" style="--i:8"></circle></svg></span></button></div><div class="iv2-digest">
+<div class="iv2-digest-header">
+<div class="iv2-digest-title">The <em>digest</em></div>
+<div class="iv2-digest-meta">92 insights · 6 competitors</div>
+</div>
+<div class="iv2-digest-items"><div class="iv2-digest-item open" id="iv2DigestItem0">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Jane Iredale enters Target Beauty Studio, its first mass retail move</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Target Beauty</span> — After 30 years in professional aesthetics and dermatology channels, mineral makeup brand Jane Iredale debuted a 100-product assortment at 600+ Target Beauty Studio locations and Target.com (PR Newswire/GCI Magazine, Dec 7, 2026). This professional-channel brand's mass retail entry is a direct competitive signal for Sally Beauty.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">PR Newswire / GCI Magazine</a></div>
+</div>
+</div>
+</div><div class="iv2-digest-item" id="iv2DigestItem1">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Marubeni acquires 85% of haircare brand Kitsch for ~$623M</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Industry</span> — Business Wire reported that Tokyo-based Marubeni Corporation acquired an 85% majority interest in Kitsch, a US haircare and accessories brand, for an estimated ¥100B+ (about $623.2M). Founder Cassandra Morales Thurswell will keep leading the company, which had over $500M in 2025 sales and is the #1 hair accessory brand at Ulta. The deal could affect Sally's hair accessory supplier landscape.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">Business Wire</a></div>
+</div>
+</div>
+</div><div class="iv2-digest-item" id="iv2DigestItem2">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Walmart overhauling beauty aisles to rival specialty retailers</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Walmart Beauty</span> — A Nov 13 Modern Retail briefing says Walmart is overhauling beauty, wellness and personal care aisles to compete with specialty players including Sally Beauty, Ulta and Sephora, and updating media opportunities for independent brands.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">Modern Retail</a></div>
+</div>
+</div>
+</div><div class="iv2-digest-item" id="iv2DigestItem3">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Glow Recipe ends Sephora exclusivity, launches in 1,000 Ulta stores Dec 6</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Ulta Beauty</span> — Glow Recipe ended its nearly decade-long Sephora exclusivity to launch in about 1,000 Ulta Beauty stores and online on Dec 6, 2026. Ulta pre-launched the Exopeptide Caffeine eye mask ($36, 60 patches) on its TikTok Shop on Nov 17.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">Stupiddope</a></div>
+</div>
+</div>
+</div><div class="iv2-digest-item" id="iv2DigestItem4">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Saie enters 317 Sephora doors across 19 European markets</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Sephora</span> — Cosmetics Business reports clean beauty brand Saie is expanding into 317 Sephora doors across 19 European markets. Founder and CEO Laney Crowell says she is growing the indie brand 'for the long haul'. It shows Sephora continuing to back indie brands internationally.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">Cosmetics Business</a></div>
+</div>
+</div>
+</div><div class="iv2-digest-item" id="iv2DigestItem5">
+<div class="iv2-digest-item-header">
+<div class="iv2-digest-item-headline">Rack courts textured-hair shoppers with Pattern Beauty, Living Proof, Drybar</div>
+<span class="iv2-digest-item-chevron">⌄</span>
+</div>
+<div class="iv2-digest-item-body">
+<div class="iv2-digest-item-content">
+<span class="digest-competitor">Nordstrom Rack</span> — TikTok store walkthroughs from late November show Nordstrom Rack stocking discounted Pattern Beauty, Living Proof, Eco Style and Drybar styling tools. A creator's curly-hair guide to Rack was part of the #nordstromrackpartner influencer activity. The evidence is anecdotal creator content, not a Rack announcement.
+                            <div class="iv2-digest-item-source"><a rel="noopener" tabindex="-1" target="_blank">TikTok (@amandapongallo)</a></div>
+</div>
+</div>
+</div></div>
+<div class="iv2-digest-sources">
+<span class="iv2-digest-sources-count">60 sources</span>
+</div>
+</div></div><div data-iv-pane="homepage" hidden=""><div id="competitorWatchPanel">
+<div class="chw-panel iv-hpw" id="chwPanel">
+<div class="iv-h"><h3>7 homepages, <em>week of Dec 7, 2026</em></h3>
+<div class="iv-h-acts"><button class="fl-btn sm" id="chwScanBtn" tabindex="-1" title="Re-run the homepage capture + synthesis (~5 min)" type="button">Run scan</button></div>
+</div>
+<p class="iv-lede">The headline-number gap from last week has reversed. Sally's hero now leads with 'Up to 40% off styling tools', while Sephora and Sephora at Kohl's dropped from 'up to 50%' to a 20%/30% loyalty-tiered code offer and Ulta moved to spend thresholds ($10 off $60 / $20 off $100). Sally's offers remain item-level ('select' brands and tools), while Sephora, Sephora at Kohl's and Ulta show basket-level, loyalty-gated or spend-gated mechanics. Target's page failed to load this week, so it cannot be compared.</p>
+<div class="iv-film"><div class="hp sally" role="button" tabindex="0">
+<div class="hp-n"><span>Sally Beauty</span><b class="hp-you">You</b></div>
+<button class="chw-replace-btn" tabindex="-1" title="Replace this week's screenshot">Replace</button>
+<div class="hp-shot"><img alt="Sally Beauty homepage" loading="lazy" src="assets/intel/68a98137025f.webp"/></div>
+<div class="hp-c"><b>What changed</b>Hero ceiling raised from 'up to 30% off' to 'up to 40% off styling tools'. The three-tile hero split is retained, and the center tile now promotes 15% off in-store pickup. Black Friday framing has been replaced by holiday gift framing ('Very merry deals', 'holiday gift edit').</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Dollar General</span><span class="hp-tone">value holiday</span></div>
+<div class="hp-shot"><img alt="Dollar General homepage" loading="lazy" src="assets/intel/cf283e388c99.webp"/></div>
+<div class="hp-c"><b>What changed</b>First appearance</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Sephora</span><span class="hp-tone">holiday-gifting</span></div>
+<div class="hp-shot"><img alt="Sephora homepage" loading="lazy" src="assets/intel/d9ba2c0a9b44.webp"/></div>
+<div class="hp-c"><b>What changed</b>Headline mechanic changed from 'up to 50%' sitewide tiered savings to a 20%/30% loyalty-tiered code offer (BIGDEAL, ends 12/13). Free same-day delivery code GIFTNOW and 12/24 delivery deadlines are new. The loyalty hook is retained.</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Sephora at Kohl's</span><span class="hp-tone">holiday-gifting</span></div>
+<div class="hp-shot"><img alt="Sephora at Kohl's homepage" loading="lazy" src="assets/intel/123037b030de.webp"/></div>
+<div class="hp-c"><b>What changed</b>Headline mechanic changed from 'up to 50%' to a 20%/30% tiered offer mirroring Sephora's. Loyalty linkage is retained via a Kohl's Rewards + Beauty Insider tile.</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Target Beauty</span><span class="hp-tone">error-state</span></div>
+<div class="hp-shot"><img alt="Target Beauty homepage" loading="lazy" src="assets/intel/9b4b2602e89c.webp"/></div>
+<div class="hp-c"><b>What changed</b>First appearance; the capture returned an error page, so there is no comparable content.</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Ulta Beauty</span><span class="hp-tone">holiday-sale</span></div>
+<div class="hp-shot"><img alt="Ulta Beauty homepage" loading="lazy" src="assets/intel/86e8942e069b.webp"/></div>
+<div class="hp-c"><b>What changed</b>Headline mechanic changed from 'up to 50%' to spend-threshold tiers ($10 off $60 / $20 off $100). A Today's deals module and an Ulta x TikTok Shop live-shopping banner are visible.</div>
+</div><div class="hp" role="button" tabindex="0">
+<div class="hp-n"><span>Walmart Beauty</span><span class="hp-tone">holiday-gifting</span></div>
+<div class="hp-shot"><img alt="Walmart Beauty homepage" loading="lazy" src="assets/intel/64d01e11e524.webp"/></div>
+<div class="hp-c"><b>What changed</b>First appearance</div>
+</div></div>
+<div class="iv-2"><div class="fl c-natural is-static"><span class="k">Common patterns</span><ul class="bl"><li>All six loaded homepages, Sally included, lead with holiday gifting, and five (Sally, Sephora, Sephora at Kohl's, Ulta, Walmart) segment gifts by price point or recipient.</li><li>Sephora, Sephora at Kohl's and Ulta now use basket-level mechanics: 20%/30% loyalty-tiered codes or $10 off $60 / $20 off $100 spend thresholds.</li><li>Fast fulfillment is prominent: Sephora's same-day code, Kohl's Instacart and pickup, DG's same-day stocking stuffers, and Sally's 2-hour delivery on $35+.</li></ul></div><div class="fl c-red is-static"><span class="k">Sally gap</span><ul class="bl"><li>Sally's 'up to 40%' headline is now the highest percentage on any loaded homepage, but every Sally offer is item- or brand-level ('select').</li><li>Sephora, Sephora at Kohl's and Ulta apply discounts to the whole basket via code or spend threshold, tied to loyalty.</li><li>Sally shows no spend-threshold discount, no loyalty-tiered discount (Sally Rewards appears only as a credit card card near the bottom), no dated daily-deal module, and no visible shipping-cutoff messaging, where Sephora shows a 12/24 deadline.</li></ul><span class="go"><span></span><button class="fl-btn" tabindex="-1" type="button">Ask Jim what to change</button></span></div><div class="fl c-tan is-static"><span class="k">Outliers</span><ul class="bl"><li>Ulta is the only retailer promoting live shopping (Ulta x TikTok Shop) and a dedicated 'Today's deals' module.</li><li>Dollar General is the only one anchored on a fixed $1 price point.</li><li>Target's page returned an error.</li></ul></div><div class="fl c-ink is-static"><span class="k">Promo and mechanic moves</span><ul class="bl"><li>Add a spend-threshold tier (e.g., $X off $Y) alongside the item-level % offers to match Ulta's basket-level mechanic.</li><li>Gate a deeper discount tier behind Sally Rewards membership, mirroring the 20%/30% Beauty Insider split at Sephora and Kohl's.</li><li>Introduce a dated daily-deals module through the holiday shipping cutoff to compete with Ulta's Today's deals and Walmart's rollbacks.</li><li>Attach a gift-with-purchase at a spend threshold and publish holiday delivery/pickup cutoff dates alongside the existing 2-hour delivery offer.</li></ul></div></div>
+<details class="iv-d"><summary>Vision notes: how each page is built<span>Detail</span></summary>
+<h5>How Sally's page is composed</h5><p>Sally's page has ~13 content modules: 8 product grids or product-tile rows, 2 model-bearing modules (Shop by category circles and one holiday gifts banner, both below the fold), and 3 promo strips or cards. The palette is crimson red and metallic gold on white. The first screen is a product-only three-tile hero on red.</p>
+<h5>Category positioning</h5><p>Sally (~15% lifestyle / ~70% product, red/gold, dense) is closest in structure to Dollar General (~10/70, yellow/red/green, dense) and Walmart (~25/65, red/green/blue, dense), all of which are product-grid dominant. Ulta is also dense but has a higher editorial share (~30/50) with people in 4+ modules. Sephora (~30% staged editorial, no people) and Sephora at Kohl's (~15% editorial, ~45% service and logo modules) are balanced density with fewer, larger modules. Sally, Sephora, Sephora at Kohl's and Walmart all use red as a dominant hue; Ulta (magenta/orange) and DG (yellow) do not.</p>
+<h5>Observed differences vs Sally</h5><ul><li>Sephora repeats its 20%/30% offer in the top banner and first hero tile, and adds a 'Beauty Offers (26)' carousel indexing all offers. Sally's offers are spread across three hero tiles and a 4-tile 'Very merry deals' row, with no consolidated offers index.</li><li>Ulta's lead hero tile states spend thresholds as large numerals ($10 off $60 / $20 off $100). Sally's lead hero tiles state 'Up to 40% off styling tools' and '15% off in-store pickup orders'.</li><li>Ulta runs a 'Today's deals' row of ~6 dated deal tiles in the top quarter of the page. Sally's deal module ('Very merry deals') has 4 tiles with no date or time framing.</li><li>Walmart places 3 model-led modules (hero, Get party ready, Winter beauty bag) in the top third of the page. Sally's first model imagery appears in the Shop by category circles, below five product modules.</li><li>Ulta (Ulta x TikTok Shop) and Sephora at Kohl's (Hot on Social) reference social platforms in dedicated modules. Sally's 'Trending' module is a product grid with no social-platform reference.</li></ul>
+</details>
+<details class="iv-d"><summary>Past 7 weeks<span>History</span></summary>
+<p><b>Week of Nov 16, 2026</b> Sally is still running item-level Black Friday mechanics (BOGO, $ off, up to 30% off) while Sephora, Sephora at Kohl's, and Ulta continue to lead with sitewide tiered savings (up to 50%) plus loyalty-linked GWP/points ho…</p><p><b>Week of Nov 9, 2026</b> Sally's first screen is still split across three equal-width tiles (BOGO 50% Early Black Friday deal, holiday gift edit, fresh beauty picks). Sephora and Sephora at Kohl's still lead with a single sitewide, loyalty-tiere…</p><p><b>Week of Nov 2, 2026</b> Sally's homepage splits its first screen across three equal messages (BOGO 50% styling tools, holiday gift edit, beauty picks) while Sephora, Sephora at Kohl's, and Ulta are leading with a single dominant tiered % saving…</p><p><b>Week of Oct 26, 2026</b> Sally's homepage this week spreads first-screen real estate across three equal messages (a $10/$20 savings code, up to 25% off men's grooming, and Halloween hair/nails) while four rivals — Sephora, Sephora at Kohl's, Tar…</p><p><b>Week of Oct 19, 2026</b> Sally's homepage this week leads with a three-tile hero split across a $10/$20 off savings code, men's grooming, and Halloween looks — a broader category spread than any single rival, but without the dominant single %-of…</p><p><b>Week of Oct 5, 2026</b> Sally's homepage is back online this week with a three-tile 'Big Deals' hero spanning savings, Halloween looks, and salon-free color — a broader category spread than Sephora, Sephora at Kohl's, and Ulta, who are all stil…</p><p><b>Week of Sep 28, 2026</b> Sally's homepage was inaccessible this week (security check page), so there is no observable creative to compare against rivals. Meanwhile Sephora, Sephora at Kohl's, and Ulta are all leading with 'up to 50% off hair' as…</p>
+</details>
+</div>
+<div class="chw-modal" id="chwModal">
+<div class="chw-modal-content" id="chwModalContent"></div>
+</div>
+</div></div></div>
+<div class="insights-view" id="insightsV1" style="display:none">
+<div class="insights-toolbar">
+<div class="insights-toolbar-left">
+<select class="insights-filter" id="filterCompetitor">
+<option value="">All Competitors</option>
+<option>Ulta Beauty</option>
+<option>Sephora</option>
+<option>Target Beauty</option>
+<option>Walmart Beauty</option>
+<option>Nordstrom Rack</option>
+<option>Industry</option>
+</select>
+<select class="insights-filter" id="filterCategory">
+<option value="">All Categories</option>
+<option>Pricing Changes</option>
+<option>New Promotions</option>
+<option>New Products/Brands</option>
+<option>Partnerships</option>
+<option>Social Trends</option>
+<option>Merchandising/Strategy</option>
+<option>Industry News</option>
+<option>Emerging Brands &amp; Editorial</option>
+</select>
+<select class="insights-filter" id="filterRelevance">
+<option value="">Any Relevance</option>
+<option value="4">High (4-5)</option>
+<option value="5">Critical Only</option>
+</select>
+<span class="insights-last-scan" id="lastScanTime">Last scan: 13h ago</span>
+</div>
+<div class="insights-toolbar-right">
+<button class="insights-scan-btn" id="scanBtn" tabindex="-1">Run Scan Now</button>
+</div>
+</div>
+<div class="insights-grid" id="insightsGrid">
+<div class="insights-empty">
+<div class="insights-empty-icon">📊</div>
+<div class="insights-empty-title">No insights yet</div>
+<div class="insights-empty-text">
+                                    Click "Run Scan Now" to fetch competitive intelligence,<br/>
+                                    or wait for the daily scan at 8:00 AM CST.
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="iv-sec" id="trendsCustomerView" style="display:none">
+<div id="customerInsightsScroll">
+</div>
+</div>
+<div class="iv-sec" id="trendsDemandView" style="display:none">
+<div id="demandScroll">
+</div>
+</div>
+<div class="iv-sec" id="trendsCompareView" style="display:none">
+<div id="compareScroll">
+</div>
+</div>
+<div class="iv-sec" id="trendsIntelView" style="display:none">
+<div id="intelBriefScroll">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="persistent-input-area" id="persistentInput">
+<div aria-hidden="true" class="col-resize" data-col="jim" title="Drag to resize"></div>
+<div class="jim-dock-card">
+<div class="jim-inline-panel" id="jimInlinePanel">
+<button class="jim-inline-collapse" tabindex="-1" title="Collapse — the thread stays right here">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+<div class="jim-inline-messages" id="jimInlineMessages"></div>
+</div>
+<div class="sheet-tb" data-sheet-tb="" hidden="">
+<span class="sheet-tb__grip" data-tb-grip="" title="Drag to move this bar. Double-click to let it follow the selection again.">⋮⋮</span>
+<span class="sheet-tb__kind" data-tb-kind=""></span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__grp" data-tb-group="text">
+<select class="sheet-tb__size" data-tb-size="" title="Type size"></select>
+<input class="sheet-tb__swatch" data-tb-color="" style="" tabindex="-1" title="Colour" type="color"/>
+<button data-tb-colorreset="" tabindex="-1" title="Put back the colour the design draws these words in">Design colour</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-weight="regular" tabindex="-1" title="Regular">R</button>
+<button data-tb-weight="medium" tabindex="-1" title="Medium">M</button>
+<button data-tb-weight="bold" tabindex="-1" title="Bold"><b>B</b></button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-align="left" tabindex="-1" title="Align left">⇤</button>
+<button data-tb-align="center" tabindex="-1" title="Align centre">↔</button>
+<button data-tb-align="right" tabindex="-1" title="Align right">⇥</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="image">
+<button data-tb-swap="" tabindex="-1" title="Choose a different picture from a DAM collection">Swap…</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-zoom="-0.1" tabindex="-1" title="Zoom out">−</button>
+<span class="sheet-tb__num" data-tb-zoomval="">1.00×</span>
+<button data-tb-zoom="0.1" tabindex="-1" title="Zoom in">+</button>
+<button data-tb-cropreset="" tabindex="-1" title="Put the picture back in the middle at 1×">Recentre</button>
+<button data-tb-flip="" tabindex="-1" title="Flip the picture left to right">Flip</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="ground">
+<input class="sheet-tb__swatch" data-tb-bgcolor="" style="" tabindex="-1" title="Background colour" type="color"/>
+<button data-tb-bgtexture="glitter" tabindex="-1" title="Fill this band with the gold glitter">Glitter</button>
+<button data-tb-bgpick="" tabindex="-1" title="Fill this band with a picture from a DAM collection">Picture…</button>
+<button data-tb-bgclear="" tabindex="-1" title="Take the picture back off — the colour stays">Clear</button>
+<button data-tb-bgreset="" hidden="" tabindex="-1" title="Put back the colour the design draws here">Design colour</button>
+</span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__hint" data-tb-hint="">alt+arrows to move</span>
+<button data-tb-ask="" tabindex="-1" title="Ask Jim about what is selected">Ask Jim</button>
+<button data-tb-askimg="" data-tb-only="image" tabindex="-1" title="Ask Jim to edit this picture itself">Edit picture</button>
+<button data-tb-only="text" data-tb-reset="" tabindex="-1" title="Put this line back the way the template draws it">Reset</button>
+</div>
+<input accept=".pdf,.docx,.pptx,.xlsx,.md,.txt,.csv,.zip,.jpg,.jpeg,.png,.webp,.gif" id="docFileInput" style="display: none;" tabindex="-1" type="file"/>
+<div aria-live="polite" class="jim-point" id="jimPoint"></div>
+<div class="input-row">
+<div class="doc-chips" id="docChips"></div>
+<div class="textarea-wrap">
+<div class="jim-ghost" id="jimGhost" style="display:none">
+<span id="jimGhostText"></span><span class="tabkey">TAB</span>
+</div>
+<textarea aria-label="Reply to Jim" class="input-field" id="userInput" placeholder="Ask Jim about the market, customers, demand..." rows="2" style="" tabindex="-1"></textarea>
+<div class="type-chips" id="typeChips"></div>
+</div>
+<div class="input-actions">
+<div class="input-actions-left">
+<button class="upload-btn" tabindex="-1" title="Upload a document or image for this session">
+<svg aria-hidden="true" class="lucide lucide-paperclip" data-lucide="paperclip" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg>
+</button>
+<div aria-pressed="false" class="pro-mode-toggle" id="sallyOnlyToggle" role="button" tabindex="0" title="Sally Data Only: Constrain Jim to only use Sally's own data — no outside knowledge">
+<div class="pro-toggle-track" id="sallyOnlyTrack">
+<div class="pro-toggle-thumb"></div>
+</div>
+<span class="pro-toggle-label" id="sallyOnlyLabel">Sally only</span>
+</div>
+</div>
+<div class="input-actions-right">
+<button class="clear-btn" id="clearBtn" tabindex="-1" title="Clear conversation and start over">Clear</button>
+<button class="generate-brief-btn" id="generateBtn" style="display:none;" tabindex="-1" title="Generate a brief from this conversation">Generate Brief</button>
+<button class="ask-jim-btn" id="askJimBtn" style="display:none" tabindex="-1" title="Ask Jim about these assets">
+<svg aria-hidden="true" class="lucide lucide-message-circle" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:13px;height:13px;margin-right:4px" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> Ask Jim
+                            </button>
+<button aria-label="Send" class="send-btn hov" id="sendBtn" tabindex="-1" title="Send"><span class="send-btn-label">Send</span><svg aria-hidden="true" class="dots send-arrow" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.6" style="--i:0"></circle><circle cx="75" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="85" cy="25" r="3.6" style="--i:6"></circle><circle cx="75" cy="35" r="3.6" style="--i:7"></circle><circle cx="65" cy="45" r="3.6" style="--i:8"></circle></svg><span aria-hidden="true" class="send-stop"></span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </div>
+  </div>
+  <p class="sp-caption">Intelligence, rebuilt on Portal B's own interface code (December 2026). The week's market page and the homepage watch as the portal showed them on Dec 10, 2026.</p>
+</div>
+
+<script src="sally-demo-kit.js"></script>
+<script>
+/* The portal lays out at 1400px; the frame shows it scaled, never reflowed. */
+(function () {
+  var frame = document.querySelector("#intelDemo .sp-frame"), box = frame.querySelector(".pb-scale");
+  function fit() {
+    var s = frame.clientWidth / 1400;
+    box.style.setProperty("--pbs", s);
+    box.style.setProperty("--pbh", (frame.clientHeight / s).toFixed(1) + "px");
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
+})();
+
+new SallyDemo(document.getElementById("intelDemo"), async function (t) {
+  var sc = t.$("#ivScroll");
+  t.scrollEl = null;
+  function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+  async function glide(el, prop, to, ms) {
+    var from = el[prop], n = Math.max(1, Math.round(ms / 16));
+    if (t.instant) { el[prop] = to; return; }
+    for (var i = 1; i <= n; i++) { el[prop] = from + (to - from) * ease(i / n); await t.wait(16); }
+  }
+  function tpl(id) { return document.getElementById(id).innerHTML; }
+  function swap(sel, html) {
+    var old = t.$(sel), w = document.createElement("div");
+    w.innerHTML = html; var nu = w.firstElementChild; old.replaceWith(nu); return nu;
+  }
+  function chip(label) { return Array.prototype.find.call(t.$("#ivMast").querySelectorAll(".fl-chip"), function (b) { return b.textContent.trim() === label; }); }
+  sc.scrollTop = 0;
+
+  // 1. This week: the market ticker, the three cards, then the top stories.
+  await t.wait(2600);
+  await glide(sc, "scrollTop", 260, 1400);
+  await t.wait(2400);
+  var top = t.$("[data-iv-pane=week] .iv-h");
+  await glide(sc, "scrollTop", top ? top.offsetTop - 40 : 700, 1800);
+  await t.wait(2600);
+  await glide(sc, "scrollTop", 0, 1200);
+  await t.wait(500);
+
+  // 2. Homepage watch: the week's competitor homepages, and what changed on each.
+  await t.press(chip("Homepage watch"));
+  swap("#ivMast", tpl("iv-watch-mast"));
+  swap("#campaignListContainer", tpl("iv-watch-nav"));
+  t.$("#topbarDoc").textContent = "Homepage watch";
+  t.$("[data-iv-pane=week]").hidden = true;
+  t.$("[data-iv-pane=homepage]").hidden = false;
+  await t.wait(2200);
+  var film = t.$(".iv-film");
+  await glide(sc, "scrollTop", 150, 1200);
+  await t.wait(1600);
+  if (film && film.scrollWidth > film.clientWidth) {
+    await glide(film, "scrollLeft", film.scrollWidth - film.clientWidth, 4200);
+    await t.wait(1800);
+    await glide(film, "scrollLeft", 0, 1400);
+  }
+  var pat = t.$(".chw-panel .iv-2");
+  await glide(sc, "scrollTop", pat ? pat.offsetTop - 30 : 900, 1800);
+  await t.wait(3000);
+});
+</script>
+
+</body>
+</html>

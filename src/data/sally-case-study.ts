@@ -55,12 +55,12 @@ export const sallyCaseStudy: CaseStudy = {
         caption: "Preview · 6 frames",
         colors: ["#D2C6C7", "#C8C8C9", "#C18E7C", "#C08861", "#2C312F"],
         images: [
-          "/case-studies/sally-os/heroes/sally-os-asset-hub-platform-hero.jpg",
-          "/case-studies/sally-os/heroes/sally-os-platform-hero.jpg",
-          "/case-studies/sally-os/heroes/sally-os-brand-brain-hero.jpg",
-          "/case-studies/sally-os/heroes/sally-os-asset-hub-hero.jpg",
-          "/case-studies/sally-os/heroes/sally-os-asset-hub-detail.jpg",
-          "/case-studies/sally-os/heroes/sally-os-utilities-marketplace-hero.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-asset-hub-platform-hero.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-platform-hero.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-brand-brain-hero.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-asset-hub-hero.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-asset-hub-detail.jpg",
+          "/case-studies/sally-os/heroes-2/sally-os-utilities-marketplace-hero.jpg",
         ],
       },
       field: "Marketing Technology  AI Strategy  Enterprise Tools",
@@ -90,27 +90,9 @@ export const sallyCaseStudy: CaseStudy = {
     {
       id: "hero-1",
       type: "hero",
-      image: "/case-studies/sally-os/heroes/sally-os-asset-hub-platform-hero.jpg",
-      alt: "The Sally Marketing OS Asset Hub open on a laptop, the tagged library filling the screen",
+      image: "/case-studies/sally-os/heroes-2/sally-os-asset-hub-platform-hero.jpg",
+      alt: "The Sally Marketing OS open on a laptop, on the agent's home screen",
       pressing: { choreo: { rise: true } },
-    },
-
-    // ── PROBLEM STATEMENT - grouped in ECE6E1 container ──
-    /* the opening grid, moving (3 Oct 2026, Jeremy: "the first image you
-       could take a bunch of screenshots of the app or live builds and do an
-       animation of that grid - a continuous flow of screens - maybe it stops
-       for a second but then animates through continuously with some
-       movement on each one"). screen-flow.html: fifteen moments captured
-       from the live demos, in three columns that travel and breathe. It took
-       the place of sally-os-dashboard-grid-overview.png, at its proportion */
-    {
-      id: "problem-flow",
-      type: "product-demo",
-      demo: "screen-flow",
-      mode: "fit",
-      bleed: true,
-      title: "Sally Marketing OS",
-      note: "each card is a moment from a live demo further down the page.",
     },
     {
       id: "problem-header",
@@ -168,6 +150,25 @@ export const sallyCaseStudy: CaseStudy = {
       ],
       group: { name: "problem" },
     },
+    // ── 03 INTELLIGENCE (the study rebuild, 10 Dec 2026: the sketch's spine) ──
+    {
+      id: "hear-header",
+      type: "section-header",
+      label: "SECTION 03: INTELLIGENCE",
+      title: "Intelligence keeps up with the market",
+      pressing: {
+        mark: { n: "03", name: "Intelligence" },
+        heldLine: "and six competitors' homepages.",
+        choreo: { pin: true },
+      },
+    },
+    {
+      id: "hear-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "Intelligence has six pages: Market, Customer, Demand, Campaigns, Compare and Persona. The Market page says what moved this week across six competitors, and Homepage watch captures each competitor's homepage once a week and notes what changed.",
+    },
 
     // ── TRENDS FEED / INTELLIGENCE ──
     /* the Trends page, live (3 Oct 2026, Jeremy: "second image could show
@@ -179,6 +180,442 @@ export const sallyCaseStudy: CaseStudy = {
        mockups we can use...maybe on some of the sally os screen we just
        made fake mockups?"): m-photo.html lays the same replay onto the
        record console shot, edge to edge */
+    /* Intelligence today (10 Dec 2026, the study rebuild): intel.html replays
+       the Market page's This week and Homepage watch, frozen from Portal B.
+       The old Trends demo below stays until he is happy with the new one. */
+    {
+      id: "intel-demo",
+      type: "product-demo",
+      demo: "intel",
+      query: "laptop=1",
+      stageWidth: 1320,
+      title: "Intelligence",
+      note: "the week's market and the competitor homepage watch, as the portal showed them on Dec 10, 2026.",
+    },
+    // ── 04 CAMPAIGN STUDIO ──
+    {
+      id: "make-header",
+      type: "section-header",
+      label: "SECTION 04: CAMPAIGN STUDIO",
+      title: "Campaign Studio lays out the work",
+      pressing: {
+        mark: { n: "04", name: "Campaign Studio" },
+        heldLine: "from the team's briefs.",
+        choreo: { pin: true },
+      },
+    },
+    {
+      id: "make-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "Campaign sheets, homepages, landing pages and store sign kits are built in Campaign Studio. The agent builds them from the team's briefs, and every change saves as a new version.",
+    },
+    /* brief to campaign suite (10 Dec 2026, his pick): campaign.html replays
+       the December holiday campaign in Campaign Studio, frozen from Portal B */
+    {
+      id: "campaign-demo",
+      type: "product-demo",
+      demo: "campaign",
+      query: "laptop=1",
+      stageWidth: 1320,
+      title: "Campaign Studio",
+      note: "Campaign Studio replays the two ColorFest homepage concepts as saved in the portal, desktop and phone.",
+    },
+    // a link to the creative these requests fill (2 Oct 2026, his "we
+    // could maybe link each case study to each other")
+    {
+      id: "brain-design-system-link",
+      type: "study-link",
+      study: "sally-design-system",
+      label: "The creative it builds",
+      note: "The Sally design system: the homepages, the emails and the templates these requests fill.",
+    },
+
+    // ── ASSET HUB ──
+    // Same problem as Brand Brain above, answered a different way so the
+    // two sections do not read as one recipe: the quote poster before
+    // this holds nothing, so the establishing plate moves below the two
+    // library views and climbs the PAIR instead of the brief.
+    // Reordered 2026-08-15: Assets and Utilities now sit AFTER Campaigns,
+    // so the study runs the way the loop runs (signal, strategy,
+    // proposal, then the production and asset layer underneath), and the
+    // most autonomous thing it does is not the last thing before the
+    // closing. Assets and Utilities stay adjacent because the utilities
+    // hero rises across the held Asset Hub zoom. Across the study that puts
+    // each of the four things that can hold to work once: the cover, a
+    // brief, a pinned pair, a zoom.
+    {
+      id: "asset-header",
+      type: "section-header",
+      label: "SECTION 05: ASSET HUB",
+      title: "Sally's old asset library was bloated,",
+      pressing: {
+        mark: { n: "05", name: "Digital Asset Management" },
+        heldLine: "and nobody wanted to use it.",
+        choreo: { pin: true },
+      },
+    },
+    {
+      id: "asset-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "The team needed two things from the old library, tagging and search, and neither worked well, so I built the Asset Hub from the ground up.",
+    },
+    {
+      id: "asset-footnote",
+      type: "text",
+      size: "base",
+      fullWidth: true,
+      content:
+        "AI tags every image on upload, so nobody catalogs anything by hand. The right asset comes up in search in seconds.",
+    },
+    {
+      id: "asset-columns-1",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "AI Auto-Tagging",
+          content:
+            "Claude looks at every uploaded image and returns a description, tags, product category, dominant colors, campaign suggestions, and a confidence score. It tells lifestyle shots from product shots, and any asset can be re-tagged with one click, one at a time or in a batch.\n\nAI tags and manual tags are tracked separately, so there is a record of what Claude tagged and what a person corrected, and the corrections improve the next round of tagging.",
+        },
+        {
+          title: "AI Studio Photography",
+          content:
+            "The studio photography tool makes two passes through OpenAI's GPT-Image-2.5. The first strips the background to pure white and leaves the product alone. The second lights it like a studio shot, working from a reference photograph: white cyclorama sweep with a warm-to-cool gradient, directional key light with specular highlights, fill, rim, contact shadow.\n\nThe team uses the results for product pages and social.",
+        },
+        {
+          title: "Search Architecture",
+          content:
+            "The Asset Hub uses Postgres full-text search with tsvector and websearch_to_tsquery, and GIN indexes on the FTS column and the AI-tags JSONB. Relevance is weighted: full text at 2.0x, tag match at 1.5x, title at 1.0x, brand at 0.9x, AI description at 0.8x.\n\nSearch runs as you type with a 300ms debounce, infinite scroll at 24 per page, and an ILIKE fallback across every text field.",
+        },
+      ],
+    },
+    /* the Asset Hub, live, on his oak desk photograph (3 Oct 2026, his "here
+       are two mockups we can use...maybe on some of the sally os screen we
+       just made fake mockups?"): asset-hub.html replays the DAM app the
+       portal frames, a search, one asset with its AI tags, and an export.
+       It ended on the Email Hero, whose attention crop cut her face off;
+       since his "can we select maybe the square and make sure it's nicely
+       centered?" it ends on an Instagram Square cut on her face. It took the place of
+       the two asset detail screenshots */
+    {
+      id: "asset-hub-demo",
+      type: "product-demo",
+      demo: "m-photo",
+      query: "shot=oak&demo=asset-hub",
+      mode: "fit",
+      bleed: true,
+      title: "The Asset Hub",
+      note: "a search for curly hair, one asset opened with its AI tags, and an Instagram Square cut from it.",
+    },
+    {
+      id: "asset-hero-image",
+      type: "hero",
+      image: "/case-studies/sally-os/heroes-2/sally-os-asset-hub-hero.jpg",
+      alt: "Asset Hub, AI-powered digital asset management",
+      inline: true,
+      pressing: { choreo: { rise: true } },
+    },
+    {
+      id: "asset-columns-2",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "Vendor Upload Portal",
+          content:
+            "Vendors get a public upload form with no login. The vendor enters name, email, company, product name, SKU, brand, asset type, and confirms usage rights. An admin review dashboard updates live over Supabase Realtime.\n\nApproving an upload pushes the asset into the library and kicks off AI tagging, and rejecting one sends the vendor a reason.",
+        },
+        {
+          title: "Workflow & Collections",
+          content:
+            "Campaign templates come with configurable stages, and every job has a destination, priority, due date, and assignee. Review is per asset, so you can approve some and reject others in the same job, each with its own note. Statuses run Draft, In Review, Approved, Sent, Completed.\n\nA collection gets a name, a description, and a cover image. You add assets from the library in batches, drag them to reorder, and toggle the collection public or private, with a shareable link that needs no login.",
+        },
+        {
+          title: "Embedding & File Handling",
+          content:
+            "The Asset Hub runs inside the portal in an iframe with its own sidebar stripped, syncing routes over postMessage, with search and filters passed through as URL params.\n\nOn upload, the hub reads dimensions, DPI, and color space, writes a compressed JPEG for fast loading, and makes the ecommerce PNG at 1000x1500 or 1500x1000 on white. PDFs get a branded thumbnail.",
+        },
+      ],
+    },
+    {
+      id: "asset-hub-alt",
+      type: "image",
+      src: "/case-studies/sally-os/heroes-2/sally-os-asset-hub-detail.jpg",
+      alt: "Asset Hub, full interface overview with AI tagging and search",
+      aspect: "native",
+      // The zoom, and this study's only available hold. Every dual-image
+      // here is followed by a chart, a quote or a column grid, none of
+      // which can rise — so the climb below had to be built on a zoom.
+      // A full interface overview also earns it: the tagging and search
+      // controls are the content, and they are a blur at plate size.
+      pressing: {
+        plate: "05",
+        captions: [
+          "Asset Hub",
+          "Full interface overview",
+          "AI tagging and search",
+        ],
+        instruction: "Scroll. It fills the mat, then travels the frame",
+        choreo: { zoom: true },
+      },
+    },
+    // ── 06 CHAT ──
+    {
+      id: "chat-header",
+      type: "section-header",
+      label: "SECTION 06: CHAT",
+      title: "Teammates and the agent work",
+      pressing: {
+        mark: { n: "06", name: "Chat" },
+        heldLine: "in the same thread.",
+        choreo: { pin: true },
+      },
+    },
+    {
+      id: "chat-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "Threads hold people and the agent together, filed in projects. Mentioning the agent in a message brings it in. It reads the thread, answers in it, and works with the tools of the person who asked.",
+    },
+    /* team chat with Jim (10 Dec 2026, his ask "Chat/chatting with JIM and
+       team members"; his pick: a sample thread, labelled as one) */
+    {
+      id: "chat-demo",
+      type: "product-demo",
+      demo: "chat",
+      query: "laptop=1",
+      stageWidth: 1320,
+      title: "Chat",
+      note: "teammates and the agent in one thread. This thread is a sample written for this page.",
+    },
+    {
+      id: "utilities-header",
+      type: "section-header",
+      label: "SECTION 07: APPS",
+      title: "Fourteen apps each handle a job",
+      pressing: {
+        mark: { n: "07", name: "A Growing Library" },
+        heldLine: "that used to take hours.",
+        choreo: { pin: true },
+      },
+    },
+    {
+      id: "utilities-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "The Apps page holds the team's apps, among them Copy Compare, Mood Radio, PDP Copy Studio, Voiceover, Clip Studio, Sizzle Reel and Meeting Recorder. Each one opens inside the portal.",
+    },
+
+    // ── UTILITIES MARKETPLACE — climbs across the held Asset Hub zoom
+    /* the marketplace, live (3 Oct 2026, his "i would love to take the
+       screenshots and designs and bring them to live"): utilities.html
+       replays the Utilities grid and opens Shelf Talker Generator, the
+       Streamlit app the portal frames, through to its print sheet. It took
+       the place of sally-os-utilities-marketplace-hero.jpg */
+    {
+      id: "utilities-demo",
+      type: "product-demo",
+      demo: "apps",
+      query: "laptop=1",
+      stageWidth: 1320,
+      title: "Apps",
+      note: "the team's apps in one place. In Sizzle Reel, the agent writes a reel as code; this is the saved COLORfest type sizzle.",
+    },
+    {
+      id: "utilities-footnote",
+      type: "text",
+      size: "base",
+      fullWidth: true,
+      content:
+        "Each tool is hosted separately and loaded in an iframe. The tool list is a JavaScript array, so registering a new one takes minutes, and a Streamlit app, a Next.js dashboard, and a static PDF generator all register the same way. The marketplace is designed so anyone on the team can build a tool, deploy it, and share it without engineering support.",
+    },
+    {
+      id: "utilities-columns-1",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "Shelf Talker Generator",
+          content:
+            "Upload the creative brief spreadsheet and download print-ready 9-up PDFs. It handles every Sally promotion format, Spanish and bilingual included, sets Founders Grotesk at the right weights, wraps text on real font metrics, and is pixel-accurate to the 3.667\" card. That used to be hours of InDesign layout every promo cycle.",
+        },
+        {
+          title: "Campaign Performance Analyzer",
+          content:
+            "Upload the campaign data export and get dashboards back: ROAS, conversion funnels, channel attribution. Strategists pull their own numbers mid-cycle instead of waiting on the analytics team for a deck.",
+        },
+        {
+          title: "Exec Deck Builder",
+          content:
+            "The deck builder turns the campaign brief into the executive deck: it pulls the brand template, fills in the key metrics, and exports a PPTX. The job went from half a day of a designer's time to one click and three minutes.",
+        },
+      ],
+    },
+    // Breaks up what the portfolio audit flagged as three consecutive
+    // three-column blocks, and earns the break rather than just taking it:
+    // the columns list what each tool does, this shows one of them doing it.
+    {
+      id: "utilities-pdp-demo",
+      type: "product-demo",
+      demo: "pdp-studio",
+      query: "laptop=1",
+      stageWidth: 1320,
+      title: "Utilities · PDP Copy Studio",
+      note: "Paste a product URL. The tool audits the live page, pulls search demand, looks for whitespace in the category that no competitor owns, and rewrites the copy against what it found. Then Gemini and Perplexity grade the rewrite in parallel, and neither one is shown Claude's reasoning.",
+    },
+    {
+      id: "utilities-columns-2",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "Image Compliance Scanner",
+          content:
+            "The scanner checks logo placement, color accuracy, fonts, and legal disclaimers against the brand guidelines before creative ships. The problems it catches used to turn up in legal review, weeks after production wrapped.",
+        },
+        {
+          title: "Social Copy Generator",
+          content:
+            "The generator writes social copy from the campaign brief in the brand voice, character-counted and formatted for Instagram, TikTok, Facebook, and X, hashtags included. It takes about a minute to turn one brief into four channels.",
+        },
+        {
+          title: "SKU Lookup & Enrichment",
+          content:
+            "Paste a list of SKUs and get the product data back: images, descriptions, pricing, brand, category, ready to drop into a brief, a deck, or an email template. It pulls from Sally's product database, so the numbers are current and nobody is working off an old spreadsheet.",
+        },
+      ],
+    },
+    {
+      id: "utilities-columns-3",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "Email Template Previewer",
+          content:
+            "Upload HTML or pick from the template library and see how it renders in Gmail, Outlook, Apple Mail, and on mobile. It replaces the send-test-check-fix loop that used to add days to every email campaign.",
+        },
+        {
+          title: "Promo Calendar Sync",
+          content:
+            "Import the promo calendars from Excel or Google Sheets and get one consolidated view back, with the conflicts flagged: overlapping promotions, channel collisions, regional scheduling gaps. It's the one place to check what's running where and when.",
+        },
+        {
+          title: "Competitor Ad Tracker",
+          content:
+            "The tracker captures competitor advertising across digital channels (display ads, promoted social posts, email campaigns) and files it into a searchable library. The team can look up what Ulta, Sephora, and Target ran last quarter without anyone taking screenshots.",
+        },
+      ],
+    },
+
+    // These two run in sequence and have to stay adjacent: the first ends on
+    // "ready for the Figma build" and the second starts there. Split across
+    // other sections they read as two tools; together they read as the
+    // handoff, which is the thing that used to be a person.
+
+
+
+    // ── CLOSING: BUILD + RESULT ──
+    {
+      id: "closing-header",
+      type: "section-header",
+      label: "SECTION 08: CLOSING",
+      title: "The team that needed the Marketing OS\ncould not wait for a vendor evaluation.",
+      pressing: { mark: { n: "08", name: "What Shipped" } },
+    },
+    {
+      id: "closing-text",
+      type: "text",
+      size: "subhead",
+      content:
+        "Six applications are in daily use, and Sally's IT team is now moving them onto the company's own cloud.",
+    },
+    {
+      id: "closing-footnote",
+      type: "text",
+      size: "base",
+      fullWidth: true,
+      content:
+        "I designed, engineered, and deployed all six by myself, working alongside AI tools throughout.",
+    },
+    {
+      id: "closing-columns",
+      type: "three-column-text",
+      columns: [
+        {
+          title: "Inside the Team",
+          content:
+            "I use Sally's marketing workflows every day, so there was no requirements document to write and nobody to translate it.\n\nWhen something was slow I could see it and change it, and the time between spotting a problem and shipping the fix went from months to days.",
+        },
+        {
+          title: "AI as Engineering Partner",
+          content:
+            "Claude Code was my development environment for all of it. I describe what a tool should do, read the code it writes, test it against the team's real workflows, talk through what's off, and deploy.\n\nThe judgment calls are still mine: the data model comes from knowing how a marketing team works, and the architecture from knowing the problem. The AI handles the part that used to be slow: turning a clear description into working code.",
+        },
+        {
+          title: "The Stack",
+          content:
+            "The portal is a single-page app in plain HTML and JavaScript on a Python server, hosted on Railway. It has no framework and no build step on purpose, so it can change fast.\n\nThe asset hub, the associate site, and the scoreboard are Next.js on Vercel. Supabase holds all of it, with pgvector for a single embedding index that covers documents, product photography, and video scenes at once, so one search runs across text and pictures.\n\nThe Marketing OS uses five AI providers, each routed to what it is best at: Claude for reasoning, strategy, and copy; Gemini for embeddings and grounded research; Perplexity for live web search; OpenAI's GPT-Image-2.5 for studio photography; a vision model for video. Nothing sits between the code and the providers. Each part of the app names the model it calls, and strategy work and copywriting run on different Claude models on purpose.",
+        },
+      ],
+    },
+    {
+      id: "closing",
+      type: "closing",
+      services: [
+        "Product Management",
+        "Product Design",
+        "Engineering (AI-assisted)",
+        "AI Strategy",
+        "Design System",
+      ],
+      stack: [
+        "Claude",
+        "Gemini",
+        "Perplexity",
+        "OpenAI",
+        "Python",
+        "Next.js",
+        "Supabase + pgvector",
+        "Railway",
+        "Vercel",
+        "Claude Code",
+      ],
+      links: [],
+      content:
+        "Every app in the Marketing OS shares data, context, and a design language. A signal caught in the morning can be a proposed campaign by the afternoon and a production request by the end of the day, with the same brand voice and the same product data at every step.\n\nThe people at Sally call the Marketing OS their marketing and ecommerce brain.",
+    },
+    // ── THE EARLIER VERSION: kept until he is happy with the new sections (his
+    //    "we can keep until we're happy with the new", 10 Dec 2026) ──
+    {
+      id: "old-header",
+      type: "section-header",
+      label: "SECTION 09: EARLIER VERSION (TO REMOVE)",
+      title: "The study as it was",
+      pressing: {
+        mark: { n: "09", name: "Earlier Version" },
+        heldLine: "before the rebuild.",
+      },
+    },
+
+    // ── PROBLEM STATEMENT - grouped in ECE6E1 container ──
+    /* the opening grid, moving (3 Oct 2026, Jeremy: "the first image you
+       could take a bunch of screenshots of the app or live builds and do an
+       animation of that grid - a continuous flow of screens - maybe it stops
+       for a second but then animates through continuously with some
+       movement on each one"). screen-flow.html: fifteen moments captured
+       from the live demos, in three columns that travel and breathe. It took
+       the place of sally-os-dashboard-grid-overview.png, at its proportion */
+    {
+      id: "problem-flow",
+      type: "product-demo",
+      demo: "screen-flow",
+      mode: "fit",
+      bleed: true,
+      title: "Sally Marketing OS",
+      note: "each card is a moment from a live demo further down the page.",
+    },
     {
       id: "trends-page-demo",
       type: "product-demo",
@@ -378,8 +815,8 @@ export const sallyCaseStudy: CaseStudy = {
     {
       id: "brain-hero",
       type: "image",
-      src: "/case-studies/sally-os/heroes/sally-os-brand-brain-hero.jpg",
-      alt: "Brand Brain, AI strategy interface for Sally Beauty",
+      src: "/case-studies/sally-os/heroes-2/sally-os-brand-brain-hero.jpg",
+      alt: "Campaign Studio, the 2027 master templates",
       aspect: "native",
       bleedTop: true,
       pressing: { choreo: { rise: true } },
@@ -466,15 +903,6 @@ export const sallyCaseStudy: CaseStudy = {
       title: "From email to Figma",
       note: "The Figma plugin builds the four requested emails in one press. It clones an artboard per request, places each image and then that image's copy, and fills the headers last. Images go first because the plugin uses each image's position to find its section, and the text follows from there.",
     },
-    // a link to the creative these requests fill (2 Oct 2026, his "we
-    // could maybe link each case study to each other")
-    {
-      id: "brain-design-system-link",
-      type: "study-link",
-      study: "sally-design-system",
-      label: "The creative it builds",
-      note: "The Sally design system: the homepages, the emails and the templates these requests fill.",
-    },
 
     // ── INTELLIGENCE PIPELINE SANKEY ──
     {
@@ -552,331 +980,6 @@ export const sallyCaseStudy: CaseStudy = {
       id: "thinks-editorial",
       type: "editorial-headline",
       text: "I built the whole Marketing OS\nin about four months",
-    },
-
-    // ── ASSET HUB ──
-    // Same problem as Brand Brain above, answered a different way so the
-    // two sections do not read as one recipe: the quote poster before
-    // this holds nothing, so the establishing plate moves below the two
-    // library views and climbs the PAIR instead of the brief.
-    // Reordered 2026-08-15: Assets and Utilities now sit AFTER Campaigns,
-    // so the study runs the way the loop runs (signal, strategy,
-    // proposal, then the production and asset layer underneath), and the
-    // most autonomous thing it does is not the last thing before the
-    // closing. Assets and Utilities stay adjacent because the utilities
-    // hero rises across the held Asset Hub zoom. Across the study that puts
-    // each of the four things that can hold to work once: the cover, a
-    // brief, a pinned pair, a zoom.
-    {
-      id: "asset-header",
-      type: "section-header",
-      label: "SECTION 06: ASSET HUB",
-      title: "Sally's old asset library was bloated,",
-      pressing: {
-        mark: { n: "06", name: "Digital Asset Management" },
-        heldLine: "and nobody wanted to use it.",
-        choreo: { pin: true },
-      },
-    },
-    {
-      id: "asset-text",
-      type: "text",
-      size: "subhead",
-      content:
-        "The team needed two things from the old library, tagging and search, and neither worked well, so I built the Asset Hub from the ground up.",
-    },
-    {
-      id: "asset-footnote",
-      type: "text",
-      size: "base",
-      fullWidth: true,
-      content:
-        "AI tags every image on upload, so nobody catalogs anything by hand. The right asset comes up in search in seconds.",
-    },
-    {
-      id: "asset-columns-1",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "AI Auto-Tagging",
-          content:
-            "Claude looks at every uploaded image and returns a description, tags, product category, dominant colors, campaign suggestions, and a confidence score. It tells lifestyle shots from product shots, and any asset can be re-tagged with one click, one at a time or in a batch.\n\nAI tags and manual tags are tracked separately, so there is a record of what Claude tagged and what a person corrected, and the corrections improve the next round of tagging.",
-        },
-        {
-          title: "AI Studio Photography",
-          content:
-            "The studio photography tool makes two passes through OpenAI's GPT-Image-2.5. The first strips the background to pure white and leaves the product alone. The second lights it like a studio shot, working from a reference photograph: white cyclorama sweep with a warm-to-cool gradient, directional key light with specular highlights, fill, rim, contact shadow.\n\nThe team uses the results for product pages and social.",
-        },
-        {
-          title: "Search Architecture",
-          content:
-            "The Asset Hub uses Postgres full-text search with tsvector and websearch_to_tsquery, and GIN indexes on the FTS column and the AI-tags JSONB. Relevance is weighted: full text at 2.0x, tag match at 1.5x, title at 1.0x, brand at 0.9x, AI description at 0.8x.\n\nSearch runs as you type with a 300ms debounce, infinite scroll at 24 per page, and an ILIKE fallback across every text field.",
-        },
-      ],
-    },
-    /* the Asset Hub, live, on his oak desk photograph (3 Oct 2026, his "here
-       are two mockups we can use...maybe on some of the sally os screen we
-       just made fake mockups?"): asset-hub.html replays the DAM app the
-       portal frames, a search, one asset with its AI tags, and an export.
-       It ended on the Email Hero, whose attention crop cut her face off;
-       since his "can we select maybe the square and make sure it's nicely
-       centered?" it ends on an Instagram Square cut on her face. It took the place of
-       the two asset detail screenshots */
-    {
-      id: "asset-hub-demo",
-      type: "product-demo",
-      demo: "m-photo",
-      query: "shot=oak&demo=asset-hub",
-      mode: "fit",
-      bleed: true,
-      title: "The Asset Hub",
-      note: "a search for curly hair, one asset opened with its AI tags, and an Instagram Square cut from it.",
-    },
-    {
-      id: "asset-hero-image",
-      type: "hero",
-      image: "/case-studies/sally-os/heroes/sally-os-asset-hub-hero.jpg",
-      alt: "Asset Hub, AI-powered digital asset management",
-      inline: true,
-      pressing: { choreo: { rise: true } },
-    },
-    {
-      id: "asset-columns-2",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "Vendor Upload Portal",
-          content:
-            "Vendors get a public upload form with no login. The vendor enters name, email, company, product name, SKU, brand, asset type, and confirms usage rights. An admin review dashboard updates live over Supabase Realtime.\n\nApproving an upload pushes the asset into the library and kicks off AI tagging, and rejecting one sends the vendor a reason.",
-        },
-        {
-          title: "Workflow & Collections",
-          content:
-            "Campaign templates come with configurable stages, and every job has a destination, priority, due date, and assignee. Review is per asset, so you can approve some and reject others in the same job, each with its own note. Statuses run Draft, In Review, Approved, Sent, Completed.\n\nA collection gets a name, a description, and a cover image. You add assets from the library in batches, drag them to reorder, and toggle the collection public or private, with a shareable link that needs no login.",
-        },
-        {
-          title: "Embedding & File Handling",
-          content:
-            "The Asset Hub runs inside the portal in an iframe with its own sidebar stripped, syncing routes over postMessage, with search and filters passed through as URL params.\n\nOn upload, the hub reads dimensions, DPI, and color space, writes a compressed JPEG for fast loading, and makes the ecommerce PNG at 1000x1500 or 1500x1000 on white. PDFs get a branded thumbnail.",
-        },
-      ],
-    },
-    {
-      id: "asset-hub-alt",
-      type: "image",
-      src: "/case-studies/sally-os/heroes/sally-os-asset-hub-detail.jpg",
-      alt: "Asset Hub, full interface overview with AI tagging and search",
-      aspect: "native",
-      // The zoom, and this study's only available hold. Every dual-image
-      // here is followed by a chart, a quote or a column grid, none of
-      // which can rise — so the climb below had to be built on a zoom.
-      // A full interface overview also earns it: the tagging and search
-      // controls are the content, and they are a blur at plate size.
-      pressing: {
-        plate: "05",
-        captions: [
-          "Asset Hub",
-          "Full interface overview",
-          "AI tagging and search",
-        ],
-        instruction: "Scroll. It fills the mat, then travels the frame",
-        choreo: { zoom: true },
-      },
-    },
-
-    // ── UTILITIES MARKETPLACE — climbs across the held Asset Hub zoom
-    /* the marketplace, live (3 Oct 2026, his "i would love to take the
-       screenshots and designs and bring them to live"): utilities.html
-       replays the Utilities grid and opens Shelf Talker Generator, the
-       Streamlit app the portal frames, through to its print sheet. It took
-       the place of sally-os-utilities-marketplace-hero.jpg */
-    {
-      id: "utilities-demo",
-      type: "product-demo",
-      demo: "utilities",
-      query: "laptop=1",
-      stageWidth: 1320,
-      title: "Utilities",
-      note: "the team's tools on one shelf. Shelf Talker Generator runs from brief to the English sheet of one past ion promo.",
-    },
-    {
-      id: "utilities-header",
-      type: "section-header",
-      label: "SECTION 07: UTILITIES MARKETPLACE",
-      title: "Ten tools each handle a job",
-      pressing: {
-        mark: { n: "07", name: "A Growing Library" },
-        heldLine: "that used to take hours.",
-        choreo: { pin: true },
-      },
-    },
-    {
-      id: "utilities-text",
-      type: "text",
-      size: "subhead",
-      content:
-        "Every tool in the Utilities Marketplace was built inside the marketing team. Click a card and the tool loads inline, without onboarding, a separate login or an IT ticket. The marketplace grows every month as the team finds the next thing worth automating.",
-    },
-    {
-      id: "utilities-footnote",
-      type: "text",
-      size: "base",
-      fullWidth: true,
-      content:
-        "Each tool is hosted separately and loaded in an iframe. The tool list is a JavaScript array, so registering a new one takes minutes, and a Streamlit app, a Next.js dashboard, and a static PDF generator all register the same way. The marketplace is designed so anyone on the team can build a tool, deploy it, and share it without engineering support.",
-    },
-    {
-      id: "utilities-columns-1",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "Shelf Talker Generator",
-          content:
-            "Upload the creative brief spreadsheet and download print-ready 9-up PDFs. It handles every Sally promotion format, Spanish and bilingual included, sets Founders Grotesk at the right weights, wraps text on real font metrics, and is pixel-accurate to the 3.667\" card. That used to be hours of InDesign layout every promo cycle.",
-        },
-        {
-          title: "Campaign Performance Analyzer",
-          content:
-            "Upload the campaign data export and get dashboards back: ROAS, conversion funnels, channel attribution. Strategists pull their own numbers mid-cycle instead of waiting on the analytics team for a deck.",
-        },
-        {
-          title: "Exec Deck Builder",
-          content:
-            "The deck builder turns the campaign brief into the executive deck: it pulls the brand template, fills in the key metrics, and exports a PPTX. The job went from half a day of a designer's time to one click and three minutes.",
-        },
-      ],
-    },
-    // Breaks up what the portfolio audit flagged as three consecutive
-    // three-column blocks, and earns the break rather than just taking it:
-    // the columns list what each tool does, this shows one of them doing it.
-    {
-      id: "utilities-pdp-demo",
-      type: "product-demo",
-      demo: "pdp-studio",
-      query: "laptop=1",
-      stageWidth: 1320,
-      title: "Utilities · PDP Copy Studio",
-      note: "Paste a product URL. The tool audits the live page, pulls search demand, looks for whitespace in the category that no competitor owns, and rewrites the copy against what it found. Then Gemini and Perplexity grade the rewrite in parallel, and neither one is shown Claude's reasoning.",
-    },
-    {
-      id: "utilities-columns-2",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "Image Compliance Scanner",
-          content:
-            "The scanner checks logo placement, color accuracy, fonts, and legal disclaimers against the brand guidelines before creative ships. The problems it catches used to turn up in legal review, weeks after production wrapped.",
-        },
-        {
-          title: "Social Copy Generator",
-          content:
-            "The generator writes social copy from the campaign brief in the brand voice, character-counted and formatted for Instagram, TikTok, Facebook, and X, hashtags included. It takes about a minute to turn one brief into four channels.",
-        },
-        {
-          title: "SKU Lookup & Enrichment",
-          content:
-            "Paste a list of SKUs and get the product data back: images, descriptions, pricing, brand, category, ready to drop into a brief, a deck, or an email template. It pulls from Sally's product database, so the numbers are current and nobody is working off an old spreadsheet.",
-        },
-      ],
-    },
-    {
-      id: "utilities-columns-3",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "Email Template Previewer",
-          content:
-            "Upload HTML or pick from the template library and see how it renders in Gmail, Outlook, Apple Mail, and on mobile. It replaces the send-test-check-fix loop that used to add days to every email campaign.",
-        },
-        {
-          title: "Promo Calendar Sync",
-          content:
-            "Import the promo calendars from Excel or Google Sheets and get one consolidated view back, with the conflicts flagged: overlapping promotions, channel collisions, regional scheduling gaps. It's the one place to check what's running where and when.",
-        },
-        {
-          title: "Competitor Ad Tracker",
-          content:
-            "The tracker captures competitor advertising across digital channels (display ads, promoted social posts, email campaigns) and files it into a searchable library. The team can look up what Ulta, Sephora, and Target ran last quarter without anyone taking screenshots.",
-        },
-      ],
-    },
-
-    // These two run in sequence and have to stay adjacent: the first ends on
-    // "ready for the Figma build" and the second starts there. Split across
-    // other sections they read as two tools; together they read as the
-    // handoff, which is the thing that used to be a person.
-
-
-
-    // ── CLOSING: BUILD + RESULT ──
-    {
-      id: "closing-header",
-      type: "section-header",
-      label: "SECTION 08: CLOSING",
-      title: "The team that needed the Marketing OS\ncould not wait for a vendor evaluation.",
-      pressing: { mark: { n: "08", name: "What Shipped" } },
-    },
-    {
-      id: "closing-text",
-      type: "text",
-      size: "subhead",
-      content:
-        "Six applications are in daily use, and Sally's IT team is now moving them onto the company's own cloud.",
-    },
-    {
-      id: "closing-footnote",
-      type: "text",
-      size: "base",
-      fullWidth: true,
-      content:
-        "I designed, engineered, and deployed all six by myself, working alongside AI tools throughout.",
-    },
-    {
-      id: "closing-columns",
-      type: "three-column-text",
-      columns: [
-        {
-          title: "Inside the Team",
-          content:
-            "I use Sally's marketing workflows every day, so there was no requirements document to write and nobody to translate it.\n\nWhen something was slow I could see it and change it, and the time between spotting a problem and shipping the fix went from months to days.",
-        },
-        {
-          title: "AI as Engineering Partner",
-          content:
-            "Claude Code was my development environment for all of it. I describe what a tool should do, read the code it writes, test it against the team's real workflows, talk through what's off, and deploy.\n\nThe judgment calls are still mine: the data model comes from knowing how a marketing team works, and the architecture from knowing the problem. The AI handles the part that used to be slow: turning a clear description into working code.",
-        },
-        {
-          title: "The Stack",
-          content:
-            "The portal is a single-page app in plain HTML and JavaScript on a Python server, hosted on Railway. It has no framework and no build step on purpose, so it can change fast.\n\nThe asset hub, the associate site, and the scoreboard are Next.js on Vercel. Supabase holds all of it, with pgvector for a single embedding index that covers documents, product photography, and video scenes at once, so one search runs across text and pictures.\n\nThe Marketing OS uses five AI providers, each routed to what it is best at: Claude for reasoning, strategy, and copy; Gemini for embeddings and grounded research; Perplexity for live web search; OpenAI's GPT-Image-2.5 for studio photography; a vision model for video. Nothing sits between the code and the providers. Each part of the app names the model it calls, and strategy work and copywriting run on different Claude models on purpose.",
-        },
-      ],
-    },
-    {
-      id: "closing",
-      type: "closing",
-      services: [
-        "Product Management",
-        "Product Design",
-        "Engineering (AI-assisted)",
-        "AI Strategy",
-        "Design System",
-      ],
-      stack: [
-        "Claude",
-        "Gemini",
-        "Perplexity",
-        "OpenAI",
-        "Python",
-        "Next.js",
-        "Supabase + pgvector",
-        "Railway",
-        "Vercel",
-        "Claude Code",
-      ],
-      links: [],
-      content:
-        "Every app in the Marketing OS shares data, context, and a design language. A signal caught in the morning can be a proposed campaign by the afternoon and a production request by the end of the day, with the same brand voice and the same product data at every step.\n\nThe people at Sally call the Marketing OS their marketing and ecommerce brain.",
     },
   ],
 };

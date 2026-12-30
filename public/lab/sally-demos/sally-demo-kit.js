@@ -35,6 +35,10 @@
      The React port can drop this. */
   var FORCE = /[?&]force=1/.test(window.location.search);
 
+  /* ?speed=1.6 (19 Dec 2026, his "they run slow and dont feel like a sizzle reel"): the script's waits run that much
+     faster; typing and streaming ride the same clock. CSS transitions keep their own times. */
+  var SPEED = Math.min(4, Math.max(0.25, parseFloat((window.location.search.match(/[?&]speed=([\d.]+)/) || [])[1]) || 1));
+
   /* ?framed=1 — the demo is running inside a host page that carries its
      own chrome (the case study frames these in PressingProductDemo). The
      standalone caption is written for someone who arrived at this URL
@@ -136,7 +140,7 @@
     this._last = now;
     if (dt > 250) dt = 250; // tab was backgrounded — don't jump
     if (this._paused()) return;
-    this._advance(dt);
+    this._advance(dt * SPEED);
   };
 
   SallyDemo.prototype._advance = function (dt) {

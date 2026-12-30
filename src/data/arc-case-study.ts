@@ -112,7 +112,7 @@ export const arcCaseStudy: CaseStudy = {
     "Full-Stack Engineering",
     "Go-to-Market Strategy",
   ],
-  stack: ["Python", "Streamlit", "Gemini 2.5 Flash", "Supabase", "Vercel", "Claude Code"],
+  stack: ["React", "TypeScript", "Claude Sonnet 5.5", "Supabase", "Railway", "Claude Code"],
   links: [
     { label: "arcready.app", url: "https://arcready.app" },
     { label: "heythere@arcready.app", url: "mailto:heythere@arcready.app" },
@@ -169,11 +169,11 @@ export const arcCaseStudy: CaseStudy = {
       summary: [
         { label: "Built", value: "Camera-scan home inventory app. Vision recognition, value estimation, insurance gap analysis." },
         { label: "Scope", value: "Solo, end to end. Concept, code, brand, go-to-market." },
-        { label: "Stack", value: "Python, Streamlit, Gemini 2.5 Flash, Perceptron Mk1, Supabase, Vercel, Claude Code." },
+        { label: "Stack", value: "React, TypeScript, Capacitor, Node, Claude Sonnet 5.5, Perceptron Mk1, Supabase, Railway, Claude Code." },
         { label: "Angle", value: "People skip home inventory because every app makes them type each item in by hand. A.R.C. works from the camera instead." },
       ],
       abstract:
-        "Home inventory is an old problem. The average American household holds around 300,000 items, with a combined insurable value most homeowners have never added up. Home inventory apps ask you to type every item in by hand, and about 60% of homeowners are still underinsured because they have never cataloged what they own.\n\nA.R.C. works from the camera. Point it at a room, take a photo or a video, and the app identifies what is there, estimates replacement value, and categorizes everything in the same pass. Video scanning runs on Perceptron's Mk1 model: sweep a room and Mk1 reasons across the footage in real time. Then A.R.C. compares what you have documented against your policy limit and shows the gap as a dollar amount.\n\nI built A.R.C. end to end: concept, code, brand, go-to-market. The backend is Python and the frontend Streamlit, with Gemini 2.5 Flash and Perceptron Mk1 for recognition, Supabase for the data, and Vercel for deployment. A.R.C. went from concept to live product in ten weeks.",
+        "Home inventory is an old problem. The average American household holds around 300,000 items, with a combined insurable value most homeowners have never added up. Home inventory apps ask you to type every item in by hand, and about 60% of homeowners are still underinsured because they have never cataloged what they own.\n\nA.R.C. works from the camera. Point it at a room, take a photo or a video, and the app identifies what is there, estimates replacement value, and categorizes everything in the same pass. Video scanning runs on Perceptron's Mk1 model: sweep a room and Mk1 reasons across the footage in real time. Then A.R.C. compares what you have documented against your policy limit and shows the gap as a dollar amount.\n\nI built A.R.C. end to end: concept, code, brand, go-to-market. The app is React and TypeScript in Capacitor on a Node server, with Claude Sonnet 5.5 and Perceptron Mk1 for recognition, Supabase for the data, and Railway for hosting. A.R.C. went from concept to live product in ten weeks.",
       pressing: { mark: { n: "02", name: "Statement" } },
     },
 
@@ -393,7 +393,7 @@ export const arcCaseStudy: CaseStudy = {
             height: 388,
           },
           content:
-            "Gemini 2.5 Flash takes the image and returns a structured read: what the object is, what it is made of, its style, its condition, and a rough era or manufacture period.\n\nFinancial Analysis updates the documented total as you go and compares it against your policy limit.",
+            "Claude Sonnet 5.5 takes the image and returns a structured read: what the object is, what it is made of, its style, its condition, and a rough era or manufacture period.\n\nFinancial Analysis updates the documented total as you go and compares it against your policy limit.",
         },
         {
           title: "Value Estimation",
@@ -622,7 +622,7 @@ export const arcCaseStudy: CaseStudy = {
          $49,630 and 73 items the sections above count. */
       poster: `${IMG}/demo/stills/arc-dashboard-800.jpg`,
       posterAlt:
-        "A.R.C.'s whole-home dashboard: $49,630 documented across 8 rooms and 73 items",
+        "A.R.C.'s whole-home dashboard in the live demo: $49,630 across 73 items",
       instruction: "Open a room, tap an item, then try the AI scan.",
       /* A.R.C. is a phone app, so it is shown as one. The stage is
          height-driven and the device derives its width from that, so
@@ -773,7 +773,7 @@ export const arcCaseStudy: CaseStudy = {
       type: "text",
       size: "base",
       fullWidth: true,
-      content: "A.R.C. runs on a Python backend and a Streamlit frontend, deployed on Vercel.",
+      content: "A.R.C. is a React and TypeScript app in Capacitor, on a Node server hosted on Railway.",
     },
     {
       id: "build-text",
@@ -892,15 +892,15 @@ export const arcCaseStudy: CaseStudy = {
          seems low - it's probably 73 items per room, honestly...let's
          calculate something higher", then the home: "5 bedrooms, living
          room, kitchen, game room, a garage, 4 closets and 3 bathrooms").
-         The app's pace stays the study's own, 73 items in under 30
-         minutes, and by hand 8 to 12 hours for the same 73; his home is
-         sixteen rooms of 73, so 1,168 items: 16 x 30 minutes is under
-         eight hours, and 16 x 8-12 hours is 128 to 192. The ratio, 16 to
-         24 times, is the same. The footnote says how it was worked out. */
+         By hand it is 8 to 12 hours for 73 items; his home is sixteen
+         rooms of 73, so 1,168 items, and 16 x 8-12 hours is 128 to 192.
+         The app's time is his own number (26 Dec 2026): "honestly it
+         would only take 2 hours or so". It replaces under eight hours
+         and the 16 to 24 times that came from it. */
       title: "Documenting a 1,168-item home",
       pressing: {
         mark: { n: "13", name: "Usage data" },
-        heldLine: "in A.R.C. takes under eight hours.",
+        heldLine: "in A.R.C. takes about two hours.",
         /* Pinned: the headline holds while the reduction numbers travel,
            and the pin reserves ClimbRoom for the plate below. */
         choreo: { pin: true },
@@ -911,7 +911,7 @@ export const arcCaseStudy: CaseStudy = {
       type: "text",
       size: "xl",
       content:
-        "By hand, a 1,168-item inventory is an estimated 128 to 192 hours of work, so the app is 16 to 24 times faster.",
+        "By hand, a 1,168-item inventory is an estimated 128 to 192 hours of work.",
     },
     {
       id: "usage-footnote",
@@ -919,7 +919,7 @@ export const arcCaseStudy: CaseStudy = {
       size: "base",
       fullWidth: true,
       content:
-        "A.R.C. documents 73 items, about one room, in under 30 minutes. The home above is sixteen rooms of 73 items, by hand and in the app: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage. The usage numbers are V1 figures from launch onward, and it is still early.",
+        "You photograph or film each room, then check the list. The home above is sixteen rooms of 73 items, by hand and in the app: five bedrooms, three bathrooms, four closets, a living room, kitchen, game room and garage. The usage numbers are V1 figures from launch onward, and it is still early.",
     },
     /* ── FLOW PLATE — the last photograph, climbing the usage brief ──
        Moved up over the two charts it used to follow. A chart holds
@@ -962,10 +962,10 @@ export const arcCaseStudy: CaseStudy = {
       title: "DOCUMENTATION SPEED",
       items: [
         { label: "Manual Inventory", value: "128-192 hours", width: 95, color: "#9a9a92" },
-        { label: "A.R.C. Documentation", value: "~8 hours", width: 6, color: "#B1BC94" },
+        { label: "A.R.C. Documentation", value: "~2 hours", width: 2, color: "#B1BC94" },
       ],
-      callout: "16-24x",
-      calloutSuffix: "faster",
+      callout: "~2 hours",
+      calloutSuffix: "for a whole home",
     },
     {
       id: "dev-timeline",
@@ -1030,7 +1030,7 @@ export const arcCaseStudy: CaseStudy = {
         "Full-Stack Engineering",
         "Go-to-Market Strategy",
       ],
-      stack: ["Python", "Streamlit", "Gemini 2.5 Flash", "Perceptron Mk1", "Supabase", "Vercel", "Claude Code"],
+      stack: ["React", "TypeScript", "Claude Sonnet 5.5", "Perceptron Mk1", "Supabase", "Railway", "Claude Code"],
       /* Country-neutral App Store form. The link as handed over was
          .../pl/app/..., which pins every reader to the Polish
          storefront; /app/id<ID> lets Apple route to the reader's own. */

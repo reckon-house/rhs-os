@@ -72,7 +72,7 @@ export const ivyParkCaseStudy: CaseStudy = {
         { label: "Angle", value: "No other US retailer had the product, so Nordstrom's website was the launch. Six weeks was the whole Ivy Park schedule, with the photography supplied and everything else open." },
       ],
       abstract:
-        "Ivy Park was Beyoncé's first activewear line. Nordstrom had the exclusive US partnership, so its launch page had to be the store, the lookbook and the campaign at the same time.\n\nFour weeks went to moodboards, wireframes and a concept pitch, then two weeks to building and shipping. The brief came in under NDA before the team had cleared their schedules, and there were daily calls with Ivy Park while the creative direction got locked in. The photography was supplied: black-and-white athlete portraits, and color product shots on blue and gray. Typography, layout, copy, animation and interaction were all open.\n\nThe polygon, a hexagon, showed up during concepting as a way to break the rectangular grid the photography came in. Angled, rotated and animated on scroll, the polygon ran from the hero banner through the product carousels into the email headers. The custom CMS components built for the project went into Nordstrom's shared library and powered other launches for two years. 95% of the product sold out within days.",
+        "Ivy Park was Beyoncé's first activewear line. Nordstrom had the exclusive US partnership, so its launch page had to be the store, the lookbook and the campaign at the same time.\n\nFour weeks went to moodboards, wireframes and a concept pitch, then two weeks to building and shipping. The brief came in under NDA before the team had cleared their schedules, and there were daily calls with Ivy Park while the creative direction got locked in. The photography was supplied: black-and-white athlete portraits, and color product shots on blue and gray. Typography, layout, copy, animation and interaction were all open.\n\nThe polygon, a hexagon, came from the garments. Angled, rotated and animated on scroll, the polygon ran from the hero banner through the product carousels into the email headers. The custom CMS components built for the project went into Nordstrom's shared library and powered other launches for two years. 95% of the product sold out within days.",
     },
 
         // ── HERO ──
@@ -182,7 +182,7 @@ export const ivyParkCaseStudy: CaseStudy = {
       // Copy pass, Aug 2026: "One Shape Led. The Rest Backed It Up." was
       // an aphorism about the thing. The headline now names the thing on
       // the page (the hexagon, and what it does). Reasoning above kept.
-      title: "The hexagon started as a way",
+      title: "The hexagon came from the garments",
       // Brief-form crossing, matching black-white-type and Sally: the
       // headline still cuts in from the right (crossing), then pins while
       // the copy AND the nested three-column grid travel past it — one
@@ -191,7 +191,7 @@ export const ivyParkCaseStudy: CaseStudy = {
       // supporting columns.
       pressing: {
         mark: { n: "03", name: "The Polygon" },
-        heldLine: "to break the photography's grid.",
+        heldLine: "and became part of the brand.",
         choreo: { pin: true, crossing: true },
       },
     },
@@ -200,7 +200,7 @@ export const ivyParkCaseStudy: CaseStudy = {
       type: "text",
       size: "subhead",
       content:
-        "Every photo came in as a rectangle, and the hexagon ended up on everything.",
+        "The same outline ran behind the portraits and through the whole launch.",
     },
     {
       id: "experience-footnote",

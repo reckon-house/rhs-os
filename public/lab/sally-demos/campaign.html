@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sally demo · Campaign Studio, ColorFest homepages (Portal B)</title>
+<link rel="stylesheet" href="sally-demo.css">
+<link rel="stylesheet" href="sally-studio.css">
+<link rel="stylesheet" href="sally-studio-demo.css">
+</head>
+<body>
+
+<!-- Portal B's Campaign Studio, frozen from its own index.html (branch
+     portal-b, 10 Dec 2026), scripts and handlers removed. The canvases are
+     the portal's own preview documents for the two saved ColorFest
+     homepage concepts, with their pictures saved beside them. -->
+<template id="cs-lobby-mast"><header class="studio-mast fl-mast c-ink" id="studioMast">
+<div class="studio-mast__top">
+<button aria-label="Show sidebar" class="studio-mast__fold" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<span class="studio-mast__eyebrow fl-mast-k" id="studioMastEyebrow" title="Library">Library</span>
+</div>
+<div class="studio-mast__row fl-mast-row">
+<h1 class="studio-mast__title fl-mast-h" id="campaignSheetTitle" title="Master templates · 2027">Master templates · <em>2027</em></h1>
+<div class="studio-mast__acts fl-mast-acts" id="studioMastActs"></div>
+</div>
+<div class="studio-mast__sub" id="studioMastSub" title="52 master templates · 2 not drawable · web and paid on the 2027 masters, for work from January 2027 on · read-only · placeholder copy · renderer sheet-r32">52 master templates · 2 not drawable · web and paid on the 2027 masters, for work from January 2027 on · read-only · placeholder copy · renderer sheet-r32</div>
+<div class="studio-mast__line fl-callouts" id="studioMastLine"></div>
+<div class="sheet-controls studio-mast__form" id="sheetsConceptPromote"></div>
+<div class="studio-ready-pop" hidden="" id="studioReadyPop">
+<div class="sheet-controls__findings" id="campaignSheetFindings"></div>
+</div>
+</header></template>
+<template id="cs-lobby-topbar"><div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="false" class="tb-icon" id="topbarSide" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Studio</b><span class="tb-sep" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title="">Master templates · 2027</span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="true" class="tb-pill" id="topbarJim" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" title="Guest" type="button">G</button>
+</div>
+</div></template>
+<template id="cs-spectrum-mast"><header class="studio-mast fl-mast c-red" id="studioMast">
+<div class="studio-mast__top">
+<button aria-label="Show sidebar" class="studio-mast__fold" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<span class="studio-mast__eyebrow fl-mast-k" id="studioMastEyebrow" title="Homepage">Homepage</span>
+</div>
+<div class="studio-mast__row fl-mast-row">
+<h1 class="studio-mast__title fl-mast-h" id="campaignSheetTitle" title="ColorFest concept — the spectrum">ColorFest concept — the <em>spectrum</em></h1>
+<div class="studio-mast__acts fl-mast-acts" id="studioMastActs"><span aria-label="View" class="studio-view" hidden="" id="sheetViewToggle" role="group"><button aria-pressed="true" class="fl-chip" data-view="review" title="Just the assets, large, by story and channel" type="button">Review</button><button aria-pressed="false" class="fl-chip" data-view="board" title="The full board, laid out as Figma draws it: headers, offer and market bars, briefs" type="button">Board</button></span><button class="studio-act fl-btn solid" id="sheetEditToggle" title="Type straight into the assets, move and crop pictures. Changes are yours until you press Save, and Save writes a new version." type="button"><svg aria-hidden="true" class="lucide lucide-pencil" data-lucide="pencil" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg><span>Edit by hand</span></button><button class="studio-act fl-btn studio-act--fold" title="Open this version full-size in a new tab" type="button"><span>Open</span></button><button class="studio-act fl-btn studio-act--fold" title="Copy a link that opens without a portal login, for people outside the team" type="button"><span>Share</span></button><button aria-haspopup="menu" aria-label="More: re-render, archive" class="studio-act fl-btn sheet-controls__more" title="More: re-render, archive" type="button"><span>More</span><svg aria-hidden="true" class="lucide lucide-chevron-down" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+</div>
+<div class="studio-mast__sub" id="studioMastSub" title="">8 modules · desktop and mobile · No dates set</div>
+<div class="studio-mast__line fl-callouts" id="studioMastLine"><span class="fl-callout studio-mast__bit studio-ver" title="Which version you are looking at"><span id="studioVerLabel">v3</span><select aria-label="Version" id="campaignSheetVersionSelect"><option selected="" title="v3: re-rendered (hp-r6)" value="3">Latest · Jim: re-rendered (hp-r6) · Oct 8, 3:13 PM</option><option title="v2: ColorFest rebuilt around a red-to-blue spectrum: custom kinetic hero, a shade wall that moves like a wave, Version B billboards as 'ways in', offers panel cut until there's a real offer" value="2">Jim: ColorFest rebuilt around a red-to-blue spectrum: custom… · Oct 8, 3:10 PM</option><option title="v1: started from the ColorFest sample" value="1">Started from the ColorFest sample · Oct 8, 3:10 PM</option></select></span><span class="fl-callout studio-mast__bit studio-mast__editing">editing by hand</span><span class="fl-callout studio-mast__bit studio-mast__facts" id="campaignSheetSummary"><span>Drawn by an older renderer: More → Re-render</span></span><span class="fl-callout studio-mast__bit studio-mast__status" id="studioMastNote"></span></div>
+<div class="sheet-controls studio-mast__form" id="sheetsConceptPromote"></div>
+<div class="studio-ready-pop" hidden="" id="studioReadyPop">
+<div class="sheet-controls__findings" id="campaignSheetFindings"></div>
+</div>
+</header></template>
+<template id="cs-spectrum-topbar"><div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="false" class="tb-icon" id="topbarSide" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Studio</b><span class="tb-sep" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title="">ColorFest concept — the spectrum</span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="true" class="tb-pill" id="topbarJim" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" title="Guest" type="button">G</button>
+</div>
+</div></template>
+<template id="cs-every-mast"><header class="studio-mast fl-mast c-red" id="studioMast">
+<div class="studio-mast__top">
+<button aria-label="Show sidebar" class="studio-mast__fold" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<span class="studio-mast__eyebrow fl-mast-k" id="studioMastEyebrow" title="Homepage">Homepage</span>
+</div>
+<div class="studio-mast__row fl-mast-row">
+<h1 class="studio-mast__title fl-mast-h" id="campaignSheetTitle" title="ColorFest homepage concept — every shade">ColorFest homepage concept — every <em>shade</em></h1>
+<div class="studio-mast__acts fl-mast-acts" id="studioMastActs"><span aria-label="View" class="studio-view" hidden="" id="sheetViewToggle" role="group"><button aria-pressed="true" class="fl-chip" data-view="review" title="Just the assets, large, by story and channel" type="button">Review</button><button aria-pressed="false" class="fl-chip" data-view="board" title="The full board, laid out as Figma draws it: headers, offer and market bars, briefs" type="button">Board</button></span><button class="studio-act fl-btn solid" id="sheetEditToggle" title="Type straight into the assets, move and crop pictures. Changes are yours until you press Save, and Save writes a new version." type="button"><svg aria-hidden="true" class="lucide lucide-pencil" data-lucide="pencil" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg><span>Edit by hand</span></button><button class="studio-act fl-btn studio-act--fold" title="Open this version full-size in a new tab" type="button"><span>Open</span></button><button class="studio-act fl-btn studio-act--fold" title="Copy a link that opens without a portal login, for people outside the team" type="button"><span>Share</span></button><button aria-haspopup="menu" aria-label="More: re-render, archive" class="studio-act fl-btn sheet-controls__more" title="More: re-render, archive" type="button"><span>More</span><svg aria-hidden="true" class="lucide lucide-chevron-down" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+</div>
+<div class="studio-mast__sub" id="studioMastSub" title="">8 modules · desktop and mobile · No dates set</div>
+<div class="studio-mast__line fl-callouts" id="studioMastLine"><span class="fl-callout studio-mast__bit studio-ver" title="Which version you are looking at"><span id="studioVerLabel">v13</span><select aria-label="Version" id="campaignSheetVersionSelect"><option selected="" title="v13: Hero motion: All of it" value="13">Latest · Jim: Hero motion: All of it · Oct 15, 1:20 PM</option><option title="v12: Hero motion: Photo push-in
+v11: Hero motion: Words rise in
+v10: Hero motion: Confetti pops in" value="12">Jim: Hero motion: Photo push-in (+2 more) · Oct 15, 1:20 PM</option><option title="v9: Edited on the page: 1 field" value="9">Jprasatik’s edits · 1 change · Oct 15, 1:20 PM</option><option title="v8: Bring the poster hero to life: photo settles in, confetti pops, words rise
+v7: Poster headline restored to the CMO's line, 'Every shade. Your rules. No salon required.'" value="8">Jim: Bring the poster hero to life: photo settles in, confet… (+1 more) · Oct 8, 12:52 PM</option><option title="v6: Poster photo swapped from a holiday shot to the purple curly hair portrait from 2026 Q1 Homepage Billboards" value="6">Jim: Poster photo swapped from a holiday shot to the purple… · Oct 7, 3:18 PM</option><option title="v5: Poster headline leads with vivid color; drops 'No salon required' since many shoppers are salon pros
+v4: Second hero button points to the shade finder; ion Luxe swapped for ion Color Brilliance in the lineup
+v3: Shorten the coverage row header so it fits on mobile
+v2: ColorFest concept: vivids lead for Statement Engineers, coverage row for the color-maintenance personas, LCOD as the confidence hook" value="5">Jim: Poster headline leads with vivid color; drops 'No salon… (+3 more) · Oct 7, 10:50 AM</option><option title="v1: started from the ColorFest sample" value="1">Started from the ColorFest sample · Oct 7, 10:45 AM</option><option value="__older">Show all versions (13)…</option></select></span><span class="fl-callout studio-mast__bit studio-mast__editing">editing by hand</span><span class="fl-callout studio-mast__bit studio-mast__facts" id="campaignSheetSummary"><span>Drawn by an older renderer: More → Re-render</span></span><span class="fl-callout studio-mast__bit studio-mast__status" id="studioMastNote"></span></div>
+<div class="sheet-controls studio-mast__form" id="sheetsConceptPromote"></div>
+<div class="studio-ready-pop" hidden="" id="studioReadyPop">
+<div class="sheet-controls__findings" id="campaignSheetFindings"></div>
+</div>
+</header></template>
+<template id="cs-every-topbar"><div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="false" class="tb-icon" id="topbarSide" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Studio</b><span class="tb-sep" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title="">ColorFest homepage concept — every shade</span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="true" class="tb-pill" id="topbarJim" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" title="Guest" type="button">G</button>
+</div>
+</div></template>
+
+<div id="campaignDemo">
+  <div class="sp-frame">
+  <div class="pb-scale" data-stage>
+  <div class="pb-body has-topbar jim-col">
+<div class="app">
+<nav class="icon-rail">
+<a aria-label="SALLY. Go to Jim's Start here" class="icon-rail-logo" title="Jim · Start here">
+<div class="icon-rail-logo-inner">
+<img alt="" src="assets/Sally-Logo.svg"/>
+</div>
+</a>
+<div class="icon-rail-nav">
+<button class="rail-icon-btn" id="railBriefing" style="position: relative; display: none;" title="Jim">
+<svg aria-hidden="true" class="lucide lucide-message-circle rail-icon" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span class="rail-icon-label">Jim</span>
+<span class="tc-rail-badge" hidden="" id="tcRailBadge"></span>
+</button>
+<button class="rail-icon-btn" id="railRequests" style="display:none" title="Requests">
+<svg aria-hidden="true" class="lucide lucide-clipboard-list rail-icon" data-lucide="clipboard-list" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+<span class="rail-icon-label">Requests</span>
+</button>
+<button class="rail-icon-btn" id="railInsights" style="position:relative" title="Intelligence">
+<svg aria-hidden="true" class="lucide lucide-chart-line rail-icon" data-lucide="chart-line" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+<span class="rail-icon-label">Intelligence</span>
+<span class="rail-dot" id="insightsBadge" style="display: block;" title="7 high-relevance reports">7</span>
+</button>
+<button class="rail-icon-btn" id="railPlays" style="display:none" title="Campaigns">
+<svg aria-hidden="true" class="lucide lucide-radar rail-icon" data-lucide="radar" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"></path><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"></path><path d="M12 18h.01"></path><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg>
+<span class="rail-icon-label">Campaigns</span>
+</button>
+<button class="rail-icon-btn" id="railAssets" title="Assets">
+<svg aria-hidden="true" class="lucide lucide-image rail-icon" data-lucide="image" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+<span class="rail-icon-label">Assets</span>
+</button>
+<button class="rail-icon-btn active" id="railSheets" title="Campaign Studio">
+<svg aria-hidden="true" class="lucide lucide-panels-top-left rail-icon" data-lucide="panels-top-left" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+<span class="rail-icon-label">Studio</span>
+</button>
+<button class="rail-icon-btn" id="railUtilities" title="Apps">
+<svg aria-hidden="true" class="lucide lucide-layout-grid rail-icon" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+<span class="rail-icon-label">Apps</span>
+</button>
+<button class="rail-icon-btn" id="railChat" style="display:none" title="Threads">
+<svg aria-hidden="true" class="lucide lucide-messages-square rail-icon" data-lucide="messages-square" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg>
+<span class="rail-icon-label">Chat</span>
+</button>
+<button class="rail-icon-btn" id="railProduction" style="display:none" title="Production">
+<svg aria-hidden="true" class="lucide lucide-clapperboard rail-icon" data-lucide="clapperboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg>
+<span class="rail-icon-label">Production</span>
+</button>
+<button class="rail-icon-btn" id="railDashboard" style="display:none" title="Dashboard">
+<svg aria-hidden="true" class="lucide lucide-layout-dashboard rail-icon" data-lucide="layout-dashboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg>
+<span class="rail-icon-label">Dashboard</span>
+</button>
+<button class="rail-icon-btn" id="railWorkspace" style="display:none;" title="Persona Intelligence">
+<svg aria-hidden="true" class="lucide lucide-library rail-icon" data-lucide="library" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>
+<span class="rail-icon-label">Persona Intelligence</span>
+</button>
+</div>
+<div class="rail-account" id="railAccount" style="">
+<button aria-label="Account menu" class="rail-account-btn" id="railAccountBtn" title="Guest">G</button>
+</div>
+<div class="rail-app-label" id="railAppLabel">
+<div class="rail-app-label-inner">
+<span class="rail-app-label-text">Campaign Studio</span>
+</div>
+</div>
+</nav>
+<div class="rail-separator"></div>
+<header class="header" style="display:none">
+<div class="header-right">
+<div class="user-menu" id="userMenu" style="display: flex;">
+<span class="user-name" id="userName">Guest</span>
+<a class="logout-link">Sign out</a>
+</div>
+</div>
+</header>
+<button class="header-tab" id="tabInsights" style="display:none"></button>
+<button class="header-tab" id="tabBriefing" style="display:none"></button>
+<div class="app-main">
+<div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="false" class="tb-icon" id="topbarSide" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Studio</b><span class="tb-sep" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title="">Master templates · 2027</span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="true" class="tb-pill" id="topbarJim" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" title="Guest" type="button">G</button>
+</div>
+</div>
+<div class="main-content">
+<div class="campaign-panel folded" id="campaignPanel">
+<div class="campaign-panel-header">
+<span class="campaign-panel-title">Campaign <em>Studio</em></span>
+<button aria-label="Hide sidebar" class="panel-toggle" title="Hide sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M15 10l-2 2 2 2"></path></svg></button>
+</div>
+<div class="campaign-panel-content" id="campaignListContainer"><div class="dam-filters-section sheets-library"><div class="dam-filters-label">Library</div><div class="dam-filter-group"><select class="dam-filter-select" id="sheetsLookSelect" title="Every template at true size — the campaign templates on their own or in one of the Nov/Dec toolkit looks, or the homepage"><optgroup label="Templates"><option value="">Master templates · 2027</option><option value="masters-2026">Master templates · 2026</option><option value="homepage">Homepage</option><option value="homepage-colorfest">Homepage · ColorFest</option></optgroup><optgroup label="2027 sales and January concepts"><option value="january-winter-sale">Winter Sale</option><option value="january-big-bottle">Big Bottle Sale</option><option value="january-limited-time-only">Limited Time Only</option><option value="january-flash-sale">Flash Sale</option><option value="january-winter-solutions">Winter Solutions</option><option value="january-now-trending">Now Trending</option><option value="january-valentines">Valentine's Day</option><option value="january-k-beauty">K-Beauty</option></optgroup><optgroup label="Holiday looks"><option value="hair-nails">Holiday Hair &amp; Nails Routine</option><option value="new-at-sally">Holiday New At Sally</option><option value="black-friday">Black Friday</option><option value="cyber-week">Cyber Week</option><option value="gifting">Holiday Gifting</option><option value="nye">NYE</option></optgroup></select></div></div><button aria-expanded="false" aria-haspopup="menu" class="campaign-list-item is-new" data-studio-new="" title="Make a campaign sheet, a homepage, a campaign concept or a month’s store signs"><span>New</span><svg aria-hidden="true" class="lucide lucide-plus item-icon" data-lucide="plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button><div id="sheetsFirstPass"></div><div class="sheets-acc" data-acc="m:2027-01"><button aria-expanded="false" class="campaign-list-item sheets-acc__head" title="January 2027: 8 campaigns, 11 homepages, store signs
+8 with work to do · 1 clean"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="m:2027-01" title="8 with work to do · 1 clean"></i><span class="sheets-acc__name">January 2027</span><span class="sheets-acc__count">20</span></button><div class="sheets-acc__body"><div class="sheets-acc__sub"><a class="sheets-month__act" title="Download the questions only planners can answer for this month, keyed to their intake workbook">Planner calls</a></div><button class="campaign-list-item" title="Big Bottle Sale
+1 fix to make · copy not written for 1 request · 12 planner calls to answer (v10, Dec 10) · Pulled into Figma at v2 (the latest is v10)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-winter-solutions-big-bottle-sale" title="1 fix to make · copy not written for 1 request · 12 planner calls to answer (v10, Dec 10) · Pulled into Figma at v2 (the latest is v10)"></i><span>Big Bottle Sale</span></button><button class="campaign-list-item" title="Black History Month
+1 fix to make (v2, Dec 10) · Pulled into Figma at v2"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-black-history-month" title="1 fix to make (v2, Dec 10) · Pulled into Figma at v2"></i><span>Black History Month</span></button><button class="campaign-list-item" title="K-Beauty
+10 fixes to make (v17, Dec 10) · Pulled into Figma at v2 (the latest is v17)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-new-at-sally-k-beauty" title="10 fixes to make (v17, Dec 10) · Pulled into Figma at v2 (the latest is v17)"></i><span>K-Beauty</span></button><button class="campaign-list-item" title="New at Sally
+1 fix to make (v2, Dec 10) · Pulled into Figma at v2"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-new-at-sally" title="1 fix to make (v2, Dec 10) · Pulled into Figma at v2"></i><span>New at Sally</span></button><button class="campaign-list-item" title="Red Carpet Styling
+6 fixes to make · 1 planner call to answer (v5, Dec 10) · Pulled into Figma at v5"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-optional-micro-stories-red-carpet-styling" title="6 fixes to make · 1 planner call to answer (v5, Dec 10) · Pulled into Figma at v5"></i><span>Red Carpet Styling</span></button><button class="campaign-list-item" title="Valentine's
+6 fixes to make · 10 planner calls to answer (v7, Dec 10) · Pulled into Figma at v7"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-valentine-s" title="6 fixes to make · 10 planner calls to answer (v7, Dec 10) · Pulled into Figma at v7"></i><span>Valentine's</span></button><button class="campaign-list-item" title="Winter Sale
+Ready check: nothing provably wrong (v3, Dec 10) · Pulled into Figma at v2 (the latest is v3)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-01-mlk-day-winter-sale" title="Ready check: nothing provably wrong (v3, Dec 10) · Pulled into Figma at v2 (the latest is v3)"></i><span>Winter Sale</span></button><button class="campaign-list-item" title="Winter Solutions
+43 fixes to make · copy not written for 1 request · 23 planner calls to answer (v42, Dec 10) · Pulled into Figma at v42"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-01-winter-solutions" title="43 fixes to make · copy not written for 1 request · 23 planner calls to answer (v42, Dec 10) · Pulled into Figma at v42"></i><span>Winter Solutions</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 1-14 · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>Jan 1-14</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 1-14 (CAN) · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Jan 1-14</span></button><button class="campaign-list-item is-kind" title="Homepage · Winter Must-Haves · Jan 1–31"><i aria-hidden="true" class="sheets-dot"></i><span>Winter Must-Haves</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 15-18 · Jan 15–18"><i aria-hidden="true" class="sheets-dot"></i><span>Jan 15-18</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 15-18 (CAN) · Jan 15–18"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Jan 15-18</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 19-27 · Jan 19–27"><i aria-hidden="true" class="sheets-dot"></i><span>Jan 19-27</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 19-27 (CAN) · Jan 19–27"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Jan 19-27</span></button><button class="campaign-list-item is-kind" title="Homepage · BHM Rooted in Success · Jan 27–Feb 28"><i aria-hidden="true" class="sheets-dot"></i><span>BHM Rooted in Success</span></button><button class="campaign-list-item is-kind" title="Homepage · Valentine Gifts · Jan 27–Feb 14"><i aria-hidden="true" class="sheets-dot"></i><span>Valentine Gifts</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 28-31 · Jan 28–31"><i aria-hidden="true" class="sheets-dot"></i><span>Jan 28-31</span></button><button class="campaign-list-item is-kind" title="Homepage · January HP Jan. 28-31 (CAN) · Jan 28–31"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Jan 28-31</span></button><button class="campaign-list-item is-kind" title="January 2027 store signs · 20 of 187 ready
+20 ready · 61 to check first · 82 need answers · 1 don't fit · 3 need a design · 36 not built · 20 waiting on the vendor · 4 carried over · 7 not printing"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="kit:2027-01-store-signs" title="20 ready · 61 to check first · 82 need answers · 1 don't fit · 3 need a design · 36 not built · 20 waiting on the vendor · 4 carried over · 7 not printing"></i><span>Store signs</span></button></div></div><div class="sheets-acc" data-acc="m:2026-12"><button aria-expanded="false" class="campaign-list-item sheets-acc__head" title="December 2026: 10 campaigns, 15 homepages, store signs
+9 with work to do · 1 clean · 1 with no current check"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="m:2026-12" title="9 with work to do · 1 clean · 1 with no current check"></i><span class="sheets-acc__name">December 2026</span><span class="sheets-acc__count">26</span></button><div class="sheets-acc__body"><div class="sheets-acc__sub"><a class="sheets-month__act" title="Download the questions only planners can answer for this month, keyed to their intake workbook">Planner calls</a></div><button class="campaign-list-item" title="Cyber Week
+9 fixes to make · copy not written for 2 requests · 16 planner calls to answer (v22, Dec 10) · Pulled into Figma at v20 (the latest is v22)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-cyber-week-2026-12-cyber-week" title="9 fixes to make · copy not written for 2 requests · 16 planner calls to answer (v22, Dec 10) · Pulled into Figma at v20 (the latest is v22)"></i><span>Cyber Week</span></button><button class="campaign-list-item" title="Holiday Gifting And Convenience
+3 fixes to make · 4 planner calls to answer (v11, Dec 10) · Pulled into Figma at v11"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-holiday-gifting-and-convenience-2026-12-holiday-gifting-and-convenience" title="3 fixes to make · 4 planner calls to answer (v11, Dec 10) · Pulled into Figma at v11"></i><span>Holiday Gifting And Convenience</span></button><button class="campaign-list-item" title="Holiday Hair Color
+19 fixes to make · 2 planner calls to answer (v5, Dec 4) · Pulled into Figma at v5"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-holiday-hair-color-2026-12-holiday-hair-color" title="19 fixes to make · 2 planner calls to answer (v5, Dec 4) · Pulled into Figma at v5"></i><span>Holiday Hair Color</span></button><button class="campaign-list-item" title="Holiday Last Minute Gifting And Convenience
+Copy not written for 2 requests · 6 planner calls to answer (v7, Nov 22) · Pulled into Figma at v7"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-holiday-last-minute-gifting-and-convenience-2026-12-holiday-last-minute-" title="Copy not written for 2 requests · 6 planner calls to answer (v7, Nov 22) · Pulled into Figma at v7"></i><span>Holiday Last Minute Gifting And Convenience</span></button><button class="campaign-list-item" title="Holiday Nails
+Ready check: nothing provably wrong (v11, Nov 22) · Pulled into Figma at v11"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2026-12-holiday-nails-2026-12-holiday-nails" title="Ready check: nothing provably wrong (v11, Nov 22) · Pulled into Figma at v11"></i><span>Holiday Nails</span></button><button class="campaign-list-item" title="Holiday Routine
+45 fixes to make · 21 planner calls to answer (v46, Dec 5) · Pulled into Figma at v46"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-holiday-routine-2026-12-holiday-routine" title="45 fixes to make · 21 planner calls to answer (v46, Dec 5) · Pulled into Figma at v46"></i><span>Holiday Routine</span></button><button class="campaign-list-item" title="IT TEST NYE GLAM
+6 fixes to make (v56, Dec 5) · Pulled into Figma at v56"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-it-test-nye-glam-it-test-nye-glam" title="6 fixes to make (v56, Dec 5) · Pulled into Figma at v56"></i><span>IT TEST NYE GLAM</span></button><button class="campaign-list-item" title="Nye Glam
+13 fixes to make · 5 planner calls to answer (v27, Dec 10) · Pulled into Figma at v27"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-nye-glam-2026-12-nye-glam" title="13 fixes to make · 5 planner calls to answer (v27, Dec 10) · Pulled into Figma at v27"></i><span>Nye Glam</span></button><button class="campaign-list-item" title="Quick Turn — Cyber Week CRM
+Checked at v32; the latest, v36, is not checked yet · Pulled into Figma at v36"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-12-cyber-week-quick-turn-cyber-week-crm" title="Checked at v32; the latest, v36, is not checked yet · Pulled into Figma at v36"></i><span>Quick Turn — Cyber Week CRM</span></button><button class="campaign-list-item" title="Quick Turn — Holiday Branding CRM
+4 fixes to make · 5 planner calls to answer (v31, Nov 24)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-12-holiday-branding-to-use-post-cyber-week-quick-turn-holiday-branding-crm" title="4 fixes to make · 5 planner calls to answer (v31, Nov 24)"></i><span>Quick Turn — Holiday Branding CRM</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 1-4 (CAN) · Dec 1–4"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 1-4</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 5-13 · Dec 5–13"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 5-13</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 5-13 (CAN) · Dec 5–13"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 5-13</span></button><button class="campaign-list-item is-kind" title="Homepage · December HP Dec. 5-13 · Dec 5–13"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 5-13</span></button><button class="campaign-list-item is-kind" title="Homepage · Holiday gifts · Dec 5–24"><i aria-hidden="true" class="sheets-dot"></i><span>Holiday gifts</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 14-21 · Dec 14–21"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 14-21</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 14-21 (CAN) · Dec 14–21"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 14-21</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 22-24 · Dec 22–24"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 22-24</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 22-24 (CAN) · Dec 22–24"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 22-24</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 25 · Dec 25–25"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 25</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 25 (CAN) · Dec 25–25"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 25</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 26 · Dec 26–26"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 26</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 26 (CAN) · Dec 26–26"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 26</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 27-31 · Dec 27–31"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 27-31</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 27-31 (CAN) · Dec 27–31"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Dec 27-31</span></button><button class="campaign-list-item is-kind" title="December 2026 store signs · 27 of 86 ready
+27 ready · 4 to check first · 52 need answers · 3 need the photo · 1 not built"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="kit:2026-12-store-signs" title="27 ready · 4 to check first · 52 need answers · 3 need the photo · 1 not built"></i><span>Store signs</span></button></div></div><div class="sheets-acc" data-acc="m:2026-11"><button aria-expanded="false" class="campaign-list-item sheets-acc__head" title="November 2026: 6 campaigns, 10 homepages, store signs
+7 with work to do"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="m:2026-11" title="7 with work to do"></i><span class="sheets-acc__name">November 2026</span><span class="sheets-acc__count">17</span></button><div class="sheets-acc__body"><div class="sheets-acc__sub"><a class="sheets-month__act" title="Download the questions only planners can answer for this month, keyed to their intake workbook">Planner calls</a></div><button class="campaign-list-item" title="Black Friday
+31 fixes to make · copy not written for 1 request · 35 planner calls to answer (v30, Nov 24) · Pulled into Figma at v10 (the latest is v30)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-black-friday-2026-11-black-friday" title="31 fixes to make · copy not written for 1 request · 35 planner calls to answer (v30, Nov 24) · Pulled into Figma at v10 (the latest is v30)"></i><span>Black Friday</span></button><button class="campaign-list-item" title="Cyber Week
+5 fixes to make · copy not written for 2 requests · 27 planner calls to answer (v6, Nov 10) · Pulled into Figma at v6"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-cyber-week-2026-11-cyber-week" title="5 fixes to make · copy not written for 2 requests · 27 planner calls to answer (v6, Nov 10) · Pulled into Figma at v6"></i><span>Cyber Week</span></button><button class="campaign-list-item" title="Holiday Gifting
+1 fix to make · 4 planner calls to answer (v8, Oct 26) · Pulled into Figma at v8"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-holiday-gifting-2026-11-holiday-gifting" title="1 fix to make · 4 planner calls to answer (v8, Oct 26) · Pulled into Figma at v8"></i><span>Holiday Gifting</span></button><button class="campaign-list-item" title="Holiday Hair Color
+4 fixes to make (v7, Nov 11) · Pulled into Figma at v7"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-holiday-hair-color-2026-11-holiday-hair-color" title="4 fixes to make (v7, Nov 11) · Pulled into Figma at v7"></i><span>Holiday Hair Color</span></button><button class="campaign-list-item" title="Holiday Nails
+1 fix to make (v3, Nov 11) · Pulled into Figma at v3"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-holiday-nails-2026-11-holiday-nails" title="1 fix to make (v3, Nov 11) · Pulled into Figma at v3"></i><span>Holiday Nails</span></button><button class="campaign-list-item" title="Holiday Routine
+4 fixes to make · 3 planner calls to answer (v5, Nov 11) · Pulled into Figma at v5"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-11-holiday-routine-2026-11-holiday-routine" title="4 fixes to make · 3 planner calls to answer (v5, Nov 11) · Pulled into Figma at v5"></i><span>Holiday Routine</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 8-14 · Nov 8–14"><i aria-hidden="true" class="sheets-dot"></i><span>Nov 8-14</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 8-14 (CAN) · Nov 8–14"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Nov 8-14</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 15-21 · Nov 15–21"><i aria-hidden="true" class="sheets-dot"></i><span>Nov 15-21</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 15-21 (CAN) · Nov 15–21"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Nov 15-21</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 22-25 · Nov 22–25"><i aria-hidden="true" class="sheets-dot"></i><span>Nov 22-25</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 22-25 (CAN) · Nov 22–25"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Nov 22-25</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 26-29 · Nov 26–29"><i aria-hidden="true" class="sheets-dot"></i><span>Nov 26-29</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 26-29 (CAN) · Nov 26–29"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Nov 26-29</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 30 · Nov 30–30"><i aria-hidden="true" class="sheets-dot"></i><span>Nov 30</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief November 30 (CAN) · Nov 30–30"><i aria-hidden="true" class="sheets-dot"></i><span>CAN · Nov 30</span></button><button class="campaign-list-item is-kind" title="November 2026 store signs · 0 of 88 ready
+88 need answers · 51 not built · 16 carried over · 10 not printing"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="kit:2026-11-store-signs" title="88 need answers · 51 not built · 16 carried over · 10 not printing"></i><span>Store signs</span></button></div></div><div class="sheets-acc" data-acc="m:2026-10"><button aria-expanded="false" class="campaign-list-item sheets-acc__head" title="October 2026: 1 campaign
+1 with work to do"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="m:2026-10" title="1 with work to do"></i><span class="sheets-acc__name">October 2026</span><span class="sheets-acc__count">1</span></button><div class="sheets-acc__body"><div class="sheets-acc__sub"><a class="sheets-month__act" title="Download the questions only planners can answer for this month, keyed to their intake workbook">Planner calls</a></div><button class="campaign-list-item" title="Big Deals
+45 fixes to make · 18 planner calls to answer (v16, Dec 5) · Pulled into Figma at v16"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2026-10-big-deals-2026-10-big-deals" title="45 fixes to make · 18 planner calls to answer (v16, Dec 5) · Pulled into Figma at v16"></i><span>Big Deals</span></button></div></div><div class="dam-filters-divider"></div><div class="sheets-acc is-open" data-acc="concepts"><button aria-expanded="true" class="campaign-list-item sheets-acc__head" title="Campaign and homepage concepts, and homepages with no live dates yet"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot"></i><span class="sheets-acc__name">Concepts</span><span class="sheets-acc__count">14</span></button><div id="sheetsConceptBuilds"><div class="sheet-controls__meta" style="padding:6px 10px"><strong>Women's History Month: The Women Behind Bright Hair</strong><br/>Interrupted — ask Jim to build it again</div></div><div class="sheets-acc__body"><button class="campaign-list-item" title="Women S History Month The Women Behind The Color
+Checked at v1; the latest, v10, is not checked yet"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-03-concept-women-s-history-month-the-women-behind-the-color" title="Checked at v1; the latest, v10, is not checked yet"></i><span>Women S History Month The Women Behind The Color <span style="opacity:.5">Mar 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R5B
+1 fix to make (v1, Nov 19) · Pulled into Figma at v1"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r5b" title="1 fix to make (v1, Nov 19) · Pulled into Figma at v1"></i><span>Loop Glow Getters R5B <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R5
+Ready check: nothing provably wrong (v1, Oct 29)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r5" title="Ready check: nothing provably wrong (v1, Oct 29)"></i><span>Loop Glow Getters R5 <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R4B
+Ready check: nothing provably wrong (v1, Oct 29)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r4b" title="Ready check: nothing provably wrong (v1, Oct 29)"></i><span>Loop Glow Getters R4B <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R4
+Ready check: nothing provably wrong (v1, Oct 29)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r4" title="Ready check: nothing provably wrong (v1, Oct 29)"></i><span>Loop Glow Getters R4 <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R3
+Ready check: nothing provably wrong (v1, Oct 29)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r3" title="Ready check: nothing provably wrong (v1, Oct 29)"></i><span>Loop Glow Getters R3 <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="Loop Glow Getters R2
+1 planner call to answer (v1, Oct 29)"><i aria-hidden="true" class="sheets-dot sheets-dot--amber" data-dot-for="sheet:2027-02-concept-loop-glow-getters-r2" title="1 planner call to answer (v1, Oct 29)"></i><span>Loop Glow Getters R2 <span style="opacity:.5">Feb 2027</span></span></button><button class="campaign-list-item" title="April 2027 Gtm As Planned
+Ready check: nothing provably wrong (v4, Oct 27)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-04-concept-april-2027-gtm-as-planned" title="Ready check: nothing provably wrong (v4, Oct 27)"></i><span>April 2027 Gtm As Planned <span style="opacity:.5">Apr 2027</span></span></button><button class="campaign-list-item" title="May 2027 Gtm As Planned
+1 fix to make (v5, Oct 27)"><i aria-hidden="true" class="sheets-dot sheets-dot--red" data-dot-for="sheet:2027-05-concept-may-2027-gtm-as-planned" title="1 fix to make (v5, Oct 27)"></i><span>May 2027 Gtm As Planned <span style="opacity:.5">May 2027</span></span></button><button class="campaign-list-item" title="April May 2027 Jim S Picks
+Ready check: nothing provably wrong (v2, Oct 27)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2027-04-concept-april-may-2027-jim-s-picks" title="Ready check: nothing provably wrong (v2, Oct 27)"></i><span>April May 2027 Jim S Picks <span style="opacity:.5">Apr 2027</span></span></button><button class="campaign-list-item" title="Glow Getter Holiday Color Start To Finish
+Ready check: nothing provably wrong (v4, Oct 27)"><i aria-hidden="true" class="sheets-dot sheets-dot--green" data-dot-for="sheet:2026-11-concept-glow-getter-holiday-color-start-to-finish-2026-11-concept-glow-g" title="Ready check: nothing provably wrong (v4, Oct 27)"></i><span>Glow Getter Holiday Color Start To Finish <span style="opacity:.5">Nov 2026</span></span></button><button class="campaign-list-item selected is-kind" title="Homepage · ColorFest homepage concept — every shade"><i aria-hidden="true" class="sheets-dot"></i><span>ColorFest homepage concept — every shade</span></button><button class="campaign-list-item is-kind" title="Homepage · Hair care homepage concept — wash-day reset"><i aria-hidden="true" class="sheets-dot"></i><span>Hair care homepage concept — wash-day reset</span></button><button class="campaign-list-item is-kind" title="Homepage · ColorFest concept — the spectrum"><i aria-hidden="true" class="sheets-dot"></i><span>ColorFest concept — the spectrum</span></button></div></div><div class="sheets-acc" data-acc="archived"><button aria-expanded="false" class="campaign-list-item sheets-acc__head" title="Archived: off the list and out of the Figma plugin; nothing is deleted"><svg aria-hidden="true" class="lucide lucide-chevron-down item-icon sheets-acc__chev sheets-acc__chev--open" data-lucide="chevron-down" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg><svg aria-hidden="true" class="lucide lucide-chevron-right item-icon sheets-acc__chev sheets-acc__chev--shut" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg><i aria-hidden="true" class="sheets-dot"></i><span class="sheets-acc__name">Archived</span><span class="sheets-acc__count">54</span></button><div class="sheets-acc__body"><button class="campaign-list-item is-kind" title="Homepage · UFT TEST January hero options · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>UFT TEST January hero options</span></button><button class="campaign-list-item is-kind" title="Homepage · UFT TEST January hero options · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>UFT TEST January hero options</span></button><button class="campaign-list-item is-kind" title="Homepage · UFT TEST January hero options · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>UFT TEST January hero options</span></button><button class="campaign-list-item is-kind" title="Homepage · UFT TEST January hero options · Jan 1–14"><i aria-hidden="true" class="sheets-dot"></i><span>UFT TEST January hero options</span></button><button class="campaign-list-item is-kind" title="Homepage · December 2026 HP brief Dec. 1-4 · Dec 1–4"><i aria-hidden="true" class="sheets-dot"></i><span>Dec 1-4</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R5b · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R5b</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R5 · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R5</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R4b · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R4b</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R4 · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R4</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R3 · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R3</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts R2 · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts R2</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST Holiday gifts · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST Holiday gifts</span></button><button class="campaign-list-item is-kind" title="Homepage · Holiday gifts 2026 (live test 2) · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>Holiday gifts 2026 (live test 2)</span></button><button class="campaign-list-item is-kind" title="Homepage · Holiday gifts 2026 (live test) · Nov 20–Dec 24"><i aria-hidden="true" class="sheets-dot"></i><span>Holiday gifts 2026 (live test)</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST colorfest concept"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST colorfest concept</span></button><button class="campaign-list-item is-kind" title="Homepage · Test homepage concept · Jim acts (archive me)"><i aria-hidden="true" class="sheets-dot"></i><span>Test homepage concept · Jim acts (archive me)</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST hair care R5"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST hair care R5</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST hair care R4"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST hair care R4</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST hair care R3"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST hair care R3</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST hair care R2"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST hair care R2</span></button><button class="campaign-list-item is-kind" title="Homepage · LOOP TEST hair care"><i aria-hidden="true" class="sheets-dot"></i><span>LOOP TEST hair care</span></button><button class="campaign-list-item is-kind" title="Homepage · Holiday texture billboard — animation test"><i aria-hidden="true" class="sheets-dot"></i><span>Holiday texture billboard — animation test</span></button><button class="campaign-list-item is-kind" title="Homepage · Hair care homepage concept"><i aria-hidden="true" class="sheets-dot"></i><span>Hair care homepage concept</span></button><button class="campaign-list-item" title="2026-10 — Halloween"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-10-halloween-2026-10-halloween"></i><span>2026-10 — Halloween</span></button><button class="campaign-list-item" title="2026-12 — It Test Nye Glam"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-12-it-test-nye-glam-2"></i><span>2026-12 — It Test Nye Glam</span></button><button class="campaign-list-item" title="2027-02 — Concept It Test NYE Glam February Copy"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-02-concept-it-test-nye-glam-february-copy"></i><span>2027-02 — Concept It Test NYE Glam February Copy</span></button><button class="campaign-list-item" title="2027-02 — Concept Uft Test K Beauty Feb Concept"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-02-concept-uft-test-k-beauty-feb-concept"></i><span>2027-02 — Concept Uft Test K Beauty Feb Concept</span></button><button class="campaign-list-item" title="2027-02 — Concept Uft Test K Beauty Feb Concept 2"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-02-concept-uft-test-k-beauty-feb-concept-2"></i><span>2027-02 — Concept Uft Test K Beauty Feb Concept 2</span></button><button class="campaign-list-item" title="2027-02 — Concept Uft Test K Beauty Feb Concept 3"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-02-concept-uft-test-k-beauty-feb-concept-3"></i><span>2027-02 — Concept Uft Test K Beauty Feb Concept 3</span></button><button class="campaign-list-item" title="2027-02 — Concept UFT Test K Beauty Feb Concept 4"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-02-concept-uft-test-k-beauty-feb-concept-4"></i><span>2027-02 — Concept UFT Test K Beauty Feb Concept 4</span></button><button class="campaign-list-item" title="Black Friday — sandbox"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:reference-black-friday-black-friday-sandbox"></i><span>Black Friday — sandbox</span></button><button class="campaign-list-item" title="Holiday Hair &amp; Nails Routine — sandbox"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:reference-hair-nails-holiday-hair-nails-routine-sandbox"></i><span>Holiday Hair &amp; Nails Routine — sandbox</span></button><button class="campaign-list-item" title="Holiday New At Sally — sandbox"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:reference-new-at-sally-holiday-new-at-sally-sandbox"></i><span>Holiday New At Sally — sandbox</span></button><button class="campaign-list-item" title="IT TEST Big Bottle Sale"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-winter-solutions-it-test-big-bottle-sale"></i><span>IT TEST Big Bottle Sale</span></button><button class="campaign-list-item" title="IT TEST MLK Day"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-mlk-day"></i><span>IT TEST MLK Day</span></button><button class="campaign-list-item" title="IT TEST New at Sally"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-new-at-sally"></i><span>IT TEST New at Sally</span></button><button class="campaign-list-item" title="IT TEST New at Sally — January 2027"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-new-at-sally-january-2027"></i><span>IT TEST New at Sally — January 2027</span></button><button class="campaign-list-item" title="It Test Nye Glam"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-12-it-test-nye-glam"></i><span>It Test Nye Glam</span></button><button class="campaign-list-item" title="IT TEST Valentines"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-valentines"></i><span>IT TEST Valentines</span></button><button class="campaign-list-item" title="IT TEST Valentines — January 2027"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-valentines-january-2027"></i><span>IT TEST Valentines — January 2027</span></button><button class="campaign-list-item" title="IT TEST Winter Solutions"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-winter-solutions"></i><span>IT TEST Winter Solutions</span></button><button class="campaign-list-item" title="IT TEST Winter Solutions — January 2027"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2027-01-it-test-winter-solutions-january-2027"></i><span>IT TEST Winter Solutions — January 2027</span></button><button class="campaign-list-item" title="Jim edit test — gifting sandbox"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:reference-gifting-jim-edit-test-gifting-sandbox"></i><span>Jim edit test — gifting sandbox</span></button><button class="campaign-list-item" title="NYE Glam Final"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-12-it-test-nye-glam-nye-glam-final"></i><span>NYE Glam Final</span></button><button class="campaign-list-item" title="OLD Black Friday 1"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-black-friday-2026-11-black-friday-old"></i><span>OLD Black Friday 1</span></button><button class="campaign-list-item" title="OLD Black Friday 2"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-black-friday-2026-11-black-friday-old2"></i><span>OLD Black Friday 2</span></button><button class="campaign-list-item" title="OLD Black Friday 3"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-black-friday-2026-11-black-friday-old3"></i><span>OLD Black Friday 3</span></button><button class="campaign-list-item" title="OLD Cyber Week"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-cyber-week-2026-11-cyber-week-old"></i><span>OLD Cyber Week</span></button><button class="campaign-list-item" title="OLD Hair Color 1"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-hair-color-2026-11-holiday-hair-color-old"></i><span>OLD Hair Color 1</span></button><button class="campaign-list-item" title="OLD Hair Color 2"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-hair-color-2026-11-holiday-hair-color-old2"></i><span>OLD Hair Color 2</span></button><button class="campaign-list-item" title="OLD Hair Color 3"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-hair-color-2026-11-holiday-hair-color-old3"></i><span>OLD Hair Color 3</span></button><button class="campaign-list-item" title="OLD Holiday Gifting"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-gifting-2026-11-holiday-gifting-old"></i><span>OLD Holiday Gifting</span></button><button class="campaign-list-item" title="OLD Holiday Nails"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-nails-2026-11-holiday-nails-old"></i><span>OLD Holiday Nails</span></button><button class="campaign-list-item" title="OLD Holiday Routine"><i aria-hidden="true" class="sheets-dot" data-dot-for="sheet:2026-11-holiday-routine-2026-11-holiday-routine-old"></i><span>OLD Holiday Routine</span></button></div></div></div>
+<div aria-hidden="true" class="col-resize" data-col="panel" title="Drag to resize"></div>
+<div class="campaign-collapsed-label">
+<button class="collapsed-toggle" title="Expand panel">+</button>
+<div class="collapsed-vertical-text" id="collapsedCampaignLabel"></div>
+<div class="collapsed-campaign-icon" id="collapsedCampaignIcon"></div>
+</div>
+</div>
+<button aria-label="Show sidebar" class="panel-reopen" id="panelReopen" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<div class="view-content-area">
+<div class="view-container active" id="viewSheets">
+<div class="app-shell">
+<header class="studio-mast fl-mast c-ink" id="studioMast">
+<div class="studio-mast__top">
+<button aria-label="Show sidebar" class="studio-mast__fold" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<span class="studio-mast__eyebrow fl-mast-k" id="studioMastEyebrow" title="Library">Library</span>
+</div>
+<div class="studio-mast__row fl-mast-row">
+<h1 class="studio-mast__title fl-mast-h" id="campaignSheetTitle" title="Master templates · 2027">Master templates · <em>2027</em></h1>
+<div class="studio-mast__acts fl-mast-acts" id="studioMastActs"></div>
+</div>
+<div class="studio-mast__sub" id="studioMastSub" title="52 master templates · 2 not drawable · web and paid on the 2027 masters, for work from January 2027 on · read-only · placeholder copy · renderer sheet-r32">52 master templates · 2 not drawable · web and paid on the 2027 masters, for work from January 2027 on · read-only · placeholder copy · renderer sheet-r32</div>
+<div class="studio-mast__line fl-callouts" id="studioMastLine"></div>
+<div class="sheet-controls studio-mast__form" id="sheetsConceptPromote"></div>
+<div class="studio-ready-pop" hidden="" id="studioReadyPop">
+<div class="sheet-controls__findings" id="campaignSheetFindings"></div>
+</div>
+</header>
+<div class="campaign-sheet-panel" id="campaignSheetPanel" style="display: flex;">
+<div class="campaign-sheet-panel__body">
+<div class="campaign-sheet-panel__frame" id="campaignSheetFrame"><div class="sheet-stage"><iframe aria-hidden="true" class="cs-canvas on" data-k="lobby" scrolling="no" src="assets/campaign/templates.html" style="width: 9911px; height: 5193px; transform: translate(25.8182px, 25.8182px) scale(0.363636);" tabindex="-1"></iframe><iframe aria-hidden="true" class="cs-canvas" data-k="spectrum" scrolling="no" src="assets/colorfest/spectrum.html" style="width: 2016px; height: 7110px; transform: translate(24.4115px, 24.4115px) scale(0.59808);" tabindex="-1"></iframe><iframe aria-hidden="true" class="cs-canvas" data-k="every" scrolling="no" src="assets/colorfest/every.html" style="width: 2016px; height: 7361px; transform: translate(24.4115px, 24.4115px) scale(0.59808);" tabindex="-1"></iframe><div class="sheet-cam"><button data-cam="out" title="Zoom out">−</button><span class="sheet-cam__pct">60%</span><button data-cam="in" title="Zoom in">+</button><span class="sheet-cam__sep"></span><button data-cam="fit" title="Fit the board you can see (on a homepage: one page wide, again for the whole board)">Fit</button><button data-cam="reset" title="Actual size">1:1</button></div></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="persistent-input-area" id="persistentInput">
+<div aria-hidden="true" class="col-resize" data-col="jim" title="Drag to resize"></div>
+<div class="jim-dock-card">
+<div class="jim-inline-panel" id="jimInlinePanel">
+<button class="jim-inline-collapse" title="Collapse — the thread stays right here">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+<div class="jim-inline-messages" id="jimInlineMessages"></div>
+</div>
+<div class="sheet-tb" data-sheet-tb="" hidden="">
+<span class="sheet-tb__grip" data-tb-grip="" title="Drag to move this bar. Double-click to let it follow the selection again.">⋮⋮</span>
+<span class="sheet-tb__kind" data-tb-kind=""></span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__grp" data-tb-group="text">
+<select class="sheet-tb__size" data-tb-size="" title="Type size"></select>
+<input class="sheet-tb__swatch" data-tb-color="" style="" title="Colour" type="color"/>
+<button data-tb-colorreset="" title="Put back the colour the design draws these words in">Design colour</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-weight="regular" title="Regular">R</button>
+<button data-tb-weight="medium" title="Medium">M</button>
+<button data-tb-weight="bold" title="Bold"><b>B</b></button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-align="left" title="Align left">⇤</button>
+<button data-tb-align="center" title="Align centre">↔</button>
+<button data-tb-align="right" title="Align right">⇥</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="image">
+<button data-tb-swap="" title="Choose a different picture from a DAM collection">Swap…</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-zoom="-0.1" title="Zoom out">−</button>
+<span class="sheet-tb__num" data-tb-zoomval="">1.00×</span>
+<button data-tb-zoom="0.1" title="Zoom in">+</button>
+<button data-tb-cropreset="" title="Put the picture back in the middle at 1×">Recentre</button>
+<button data-tb-flip="" title="Flip the picture left to right">Flip</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="ground">
+<input class="sheet-tb__swatch" data-tb-bgcolor="" style="" title="Background colour" type="color"/>
+<button data-tb-bgtexture="glitter" title="Fill this band with the gold glitter">Glitter</button>
+<button data-tb-bgpick="" title="Fill this band with a picture from a DAM collection">Picture…</button>
+<button data-tb-bgclear="" title="Take the picture back off — the colour stays">Clear</button>
+<button data-tb-bgreset="" hidden="" title="Put back the colour the design draws here">Design colour</button>
+</span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__hint" data-tb-hint="">alt+arrows to move</span>
+<button data-tb-ask="" title="Ask Jim about what is selected">Ask Jim</button>
+<button data-tb-askimg="" data-tb-only="image" title="Ask Jim to edit this picture itself">Edit picture</button>
+<button data-tb-only="text" data-tb-reset="" title="Put this line back the way the template draws it">Reset</button>
+</div>
+<input accept=".pdf,.docx,.pptx,.xlsx,.md,.txt,.csv,.zip,.jpg,.jpeg,.png,.webp,.gif" id="docFileInput" style="display: none;" type="file"/>
+<div aria-live="polite" class="jim-point" id="jimPoint"></div>
+<div class="input-row">
+<div class="doc-chips" id="docChips"></div>
+<div class="textarea-wrap">
+<div class="jim-ghost" id="jimGhost" style="display:none">
+<span id="jimGhostText"></span><span class="tabkey">TAB</span>
+</div>
+<textarea aria-label="Reply to Jim" class="input-field" id="userInput" placeholder="Ask Jim to change this campaign — copy, colour, imagery..." rows="2" style=""></textarea>
+<div class="type-chips" id="typeChips"></div>
+</div>
+<div class="input-actions">
+<div class="input-actions-left">
+<button class="upload-btn" title="Upload a document or image for this session">
+<svg aria-hidden="true" class="lucide lucide-paperclip" data-lucide="paperclip" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg>
+</button>
+<div aria-pressed="false" class="pro-mode-toggle" id="sallyOnlyToggle" role="button" tabindex="0" title="Sally Data Only: Constrain Jim to only use Sally's own data — no outside knowledge">
+<div class="pro-toggle-track" id="sallyOnlyTrack">
+<div class="pro-toggle-thumb"></div>
+</div>
+<span class="pro-toggle-label" id="sallyOnlyLabel">Sally only</span>
+</div>
+</div>
+<div class="input-actions-right">
+<button class="clear-btn" id="clearBtn" title="Clear conversation and start over">Clear</button>
+<button class="generate-brief-btn" id="generateBtn" style="display:none;" title="Generate a brief from this conversation">Generate Brief</button>
+<button class="ask-jim-btn" id="askJimBtn" style="display:none" title="Ask Jim about these assets">
+<svg aria-hidden="true" class="lucide lucide-message-circle" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:13px;height:13px;margin-right:4px" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> Ask Jim
+                            </button>
+<button aria-label="Send" class="send-btn hov" id="sendBtn" title="Send"><span class="send-btn-label">Send</span><svg aria-hidden="true" class="dots send-arrow" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.6" style="--i:0"></circle><circle cx="75" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="85" cy="25" r="3.6" style="--i:6"></circle><circle cx="75" cy="35" r="3.6" style="--i:7"></circle><circle cx="65" cy="45" r="3.6" style="--i:8"></circle></svg><span aria-hidden="true" class="send-stop"></span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </div>
+  </div>
+  </div>
+  <p class="sp-caption">Campaign Studio, rebuilt on Portal B's own interface code (December 2026). The two homepages are the ColorFest concepts as saved in the portal; Jim's status lines are the portal's own.</p>
+</div>
+
+<script src="sally-demo-kit.js"></script>
+<script>
+/* The portal lays out at 1400px; the frame shows it scaled, never reflowed. */
+(function () {
+  var frame = document.querySelector("#campaignDemo .sp-frame"), box = frame.querySelector(".pb-scale");
+  function fit() {
+    var s = frame.clientWidth / 1400;
+    box.style.setProperty("--pbs", s);
+    box.style.setProperty("--pbh", (frame.clientHeight / s).toFixed(1) + "px");
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
+})();
+
+/* Copied from the portal's index.html (portal-b, 10 Dec 2026): how the dock draws
+   a long tool's status line and progress bar. formatMessage is only ever given ''. */
+function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function formatMessage(t) { return t ? "<p>" + escapeHtml(t) + "</p>" : ""; }
+function jimProgressFraction(p) {
+  if (!p) return null;
+  const inStep = p.total ? (p.done || 0) / p.total : 0;
+  if (p.steps) return ((p.step || 1) - 1 + inStep) / p.steps;
+  return p.total ? inStep : null;
+}
+function jimProgressHtml(p) {
+  if (!p) return '';
+  const words = [];
+  if (p.steps) words.push('Step ' + p.step + ' of ' + p.steps);
+  if (p.label) words.push(p.label);
+  if (p.total) words.push(p.done + ' of ' + p.total + (p.unit ? ' ' + p.unit : ''));
+  const f = jimProgressFraction(p);
+  const pct = f == null ? null : Math.max(2, Math.min(100, Math.round(f * 100)));
+  return '<div class="jim-progress">'
+    + (pct == null ? '' : '<div class="jim-progress-track" role="progressbar" aria-valuemin="0"'
+        + ' aria-valuemax="100" aria-valuenow="' + pct + '"><div class="jim-progress-fill" style="width:'
+        + pct + '%"></div></div>')
+    + '<div class="jim-progress-text">' + escapeHtml(words.join(' · ')) + '</div></div>';
+}
+function jimDockToolHtml(text, verb, prog) {
+  return formatMessage(text)
+    + (verb ? '<div class="thinking-status jim-tool-verb">' + escapeHtml(verb) + '</div>' : '')
+    + jimProgressHtml(prog);
+}
+
+var PH = {"lobby": "Ask Jim to change this campaign — copy, colour, imagery...", "spectrum": "Ask Jim about this homepage — words, pictures…", "every": "Ask Jim about this homepage — words, pictures…"};
+
+new SallyDemo(document.getElementById("campaignDemo"), async function (t) {
+  var stage  = t.$("#campaignSheetFrame .sheet-stage");
+  var pct    = t.$(".sheet-cam__pct");
+  var input  = t.$("#userInput");
+  var send   = t.$("#sendBtn");
+  var msgs   = t.$("#jimInlineMessages");
+  var panel  = t.$("#jimInlinePanel");
+  var frames = {};
+  stage.querySelectorAll("iframe.cs-canvas").forEach(function (f) { frames[f.dataset.k] = f; });
+  t.scrollEl = null;
+
+  function tpl(id) { return document.getElementById(id).innerHTML; }
+  function swap(sel, html) {
+    var old = t.$(sel), w = document.createElement("div");
+    w.innerHTML = html;
+    var nu = w.firstElementChild;
+    old.replaceWith(nu);
+    return nu;
+  }
+  // the canvas camera: the transform the portal's own camera writes on the frame
+  function cam(k, x, y, s, ms) {
+    var f = frames[k];
+    f.style.transition = ms && !t.instant ? "transform " + ms + "ms cubic-bezier(0.45, 0, 0.2, 1)" : "none";
+    f.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+    if (pct) pct.textContent = Math.round(s * 100) + "%";
+  }
+  async function open(k) {
+    var mast = t.$("#studioMast");
+    mast.classList.add("cs-out");
+    frames[k].classList.add("on");
+    await t.wait(260);
+    swap("#studioMast", tpl("cs-" + k + "-mast")).classList.add("cs-in");
+    swap("#appTopbar", tpl("cs-" + k + "-topbar"));
+    input.placeholder = PH[k];
+    Object.keys(frames).forEach(function (o) { if (o !== k) frames[o].classList.remove("on"); });
+    void t.$("#studioMast").offsetHeight;
+    t.$("#studioMast").classList.remove("cs-in");
+  }
+  async function ask(text) {
+    for (var i = 1; i <= text.length; i++) { input.value = text.slice(0, i); if (!t.instant) await t.wait(26); }
+    await t.wait(300);
+    await t.press(send);
+    input.value = "";
+    var u = t.el("div", "jim-msg jim-msg-user", text);
+    msgs.appendChild(u); t.reveal(u);
+    panel.classList.remove("peek"); panel.classList.add("expanded");
+    var r = t.el("div", "jim-msg");
+    r.innerHTML = '<span class="thinking-status">Thinking...</span>';
+    msgs.appendChild(r);
+    msgs.scrollTop = msgs.scrollHeight;
+    await t.wait(700);
+    return r;
+  }
+
+  // 0. Campaign Studio's front door: the master templates every piece is drawn from.
+  cam("lobby", 25.8, 25.8, 0.3636, 0);
+  await t.wait(1400);
+
+  // 1. A ColorFest homepage (create_homepage's status line).
+  var r = await ask("Lay out a ColorFest homepage");
+  r.innerHTML = jimDockToolHtml("", "Laying out the homepage", null); await t.wait(1500);
+  r.remove();
+  cam("spectrum", 24.4, 24.4, 0.59808, 0);
+  await open("spectrum");
+  await t.wait(1500);
+  cam("spectrum", 24.4, -1300, 0.59808, 2600);
+  await t.wait(3000);
+
+  // 2. A second take.
+  r = await ask("Try another direction");
+  r.innerHTML = jimDockToolHtml("", "Laying out the homepage", null); await t.wait(1500);
+  r.remove();
+  cam("every", 24.4, 24.4, 0.59808, 0);
+  await open("every");
+  await t.wait(2400);
+  cam("every", 24.4, -1250, 0.59808, 2600);      // the colour zone and products
+  await t.wait(2800);
+  cam("every", 24.4, -2500, 0.59808, 2200);      // free hair color advice, New
+  await t.wait(2600);
+  cam("every", -1159, -80, 0.9, 1800);         // the phone page
+  await t.wait(1800);
+  cam("every", -1159, -1400, 0.9, 3000);
+  await t.wait(3000);
+});
+</script>
+
+</body>
+</html>

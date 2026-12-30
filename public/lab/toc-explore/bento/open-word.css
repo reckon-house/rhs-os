@@ -53,3 +53,17 @@ html.ow-on.ow-under .tile.open .ol-lead { position: relative; z-index: 1; }
 
 /* the Figures lead columns answer as a whole (open-hit.js) */
 .td-fb.fb-hit, .ol-fr .fb-hit { cursor: pointer; }
+
+/* one header height on every opened card (18 Dec 2026, his "these headers with the large faded word and then statement
+   on top are all inconsistent in height ... i like some breathing room 'make' has"): the faint word is one size on
+   every card (a long word crops further off the right), and the one-line statement sits in the middle of the word's
+   band, which ends at the same depth on every card, so each body starts at the same place */
+html.ow-on.ow-under .tile.open .ow, html.ow-on.ow-under .tile.open .ow.ow-dk { font-size: 34cqw; }
+html.ow-on.ow-under .tile.open .ol-lead {
+  /* the line about a third of the way down the word, and the body starting just under the word (his 19 Dec "bring the
+     copy line up to maybe a third of the large text and bring the content below up some") */
+  display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 0.28em;
+  box-sizing: border-box; padding-top: max(0px, calc(13.5cqw - 61px)); min-height: max(48px, calc(21cqw - 61px));
+  margin-top: 0; margin-bottom: clamp(20px, 2vw, 28px);
+}
+html.ow-on.ow-under .tile.open .ol-lead > span:empty { display: none; }

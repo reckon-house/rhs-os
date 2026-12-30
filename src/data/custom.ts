@@ -108,7 +108,7 @@ export const PIECES: Piece[] = [
     line: "It answers with the context a new hire takes months to pick up.",
     href: "/case-studies/sally",
     image: {
-      src: "/case-studies/sally-os/heroes/sally-os-brand-brain-hero.jpg",
+      src: "/case-studies/sally-os/heroes-2/sally-os-brand-brain-hero.jpg",
       alt: "Brand Brain, the strategy interface",
       w: 3120,
       h: 1974,
@@ -121,7 +121,7 @@ export const PIECES: Piece[] = [
     line: "Ten apps, each one for a job that used to take hours.",
     href: "/case-studies/sally",
     image: {
-      src: "/case-studies/sally-os/heroes/sally-os-utilities-marketplace-hero.jpg",
+      src: "/case-studies/sally-os/heroes-2/sally-os-utilities-marketplace-hero.jpg",
       alt: "The utilities marketplace",
       w: 3120,
       h: 1756,
@@ -399,7 +399,7 @@ export const WORK: Run = {
     w: 1920,
     h: 1254,
     name: "Sally Marketing OS",
-    cat: "Product design, engineering",
+    cat: "AI strategy, product, engineering",
   },
 };
 export const WORK_PICKS = ["dsc-booking", "arc-gap", "capitan", "dsc-owner", "j-christianson", "arc-inventory"];

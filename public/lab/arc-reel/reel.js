@@ -170,7 +170,9 @@
         w = Math.round(w / 2); h = Math.round(h / 2);
         const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, w, h); L.push(c); src = c;
       }
-      return { L, w: w0, h: h0 };
+      /* a picture with see-through corners (the screen composites) gets no slab under it: the wall would show through */
+      let alpha = false; try { const t = L[L.length - 1], x = (t.getContext ? t : null); if (x) { const d = x.getContext("2d").getImageData(0, 0, 1, 1).data; alpha = d[3] < 250; } } catch (e) { /* tainted */ }
+      return { L, w: w0, h: h0, alpha };
     };
     const MB = {}; for (const k of Object.keys(PICS)) if (k !== "lockup") MB[k] = mipOf(ims[k]);
     const MI = items.map(mipOf);
@@ -254,6 +256,10 @@
       r.x = X0 + r.col * PIT; r.y = Y0 + r.row * R2; r.pic = +r.pic.slice(1);
       r.items.forEach((it, j) => { it.x = r.x; it.y = r.y + HEAD + (j + 0.5) * ROW; it.room = r; });
     }
+    /* ?ph3d=1 (19 Dec 2026): the design system's corners on every picture (his "round the corners of the images in the
+       background too so they feel like the design system") and depth on the floating things; see drawPhone */
+    const D3 = new URLSearchParams(location.search).get("ph3d") !== "0"; /* on by default since 19 Dec 2026; ?ph3d=0 = the flat look */
+    const RAD = D3 ? CW * 0.05 : u(0.006), RTH = D3 ? TH * 0.24 : u(0.008);
     /* the case study's pictures, a card each under six rooms' items, the field's own shape */
     const CARDS = [["select", "Kitchen"], ["vinyl", "Family Room"], ["leather", "Patio"], ["multi", "Garage"], ["three", "Bedroom 3"], ["cards", "Bedroom 2"]].map(([k, n]) => {
       const r = roomOf(n); return { k, x: r.x + CW / 2, y: r.y + HEAD + r.items.length * ROW + u(0.07) + CHh / 2 };
@@ -275,15 +281,15 @@
       const hc = HEAD + n * ROW + (card ? u(0.07) + CHh : 0);
       c.width = Math.round(CW * FK); c.height = Math.round(FB * FK); x.imageSmoothingQuality = "high"; x.scale(FK, FK);
       const s = FK / DPR, M = MB[k];
-      x.save(); x.beginPath(); x.roundRect(0, 0, CW, RPH, u(0.006)); x.clip(); blit(x, M, ...crop(M, CW, RPH), 0, 0, CW, RPH, s); x.restore();
+      x.save(); x.beginPath(); x.roundRect(0, 0, CW, RPH, RAD); x.clip(); blit(x, M, ...crop(M, CW, RPH), 0, 0, CW, RPH, s); x.restore();
       x.fillStyle = CREAM; x.font = "600 " + u(0.034).toFixed(2) + "px " + SANS; x.fillText(XNAME[k], 0, RPH + u(0.06));
       for (let j = 0; j < n; j++) {
         const it = home.items[(v * 7 + j * 3) % home.items.length], y = HEAD + (j + 0.5) * ROW, P0 = MI[+it.pic.slice(1)], tx = TH + u(0.018);
-        x.save(); x.beginPath(); x.roundRect(0, y - TH / 2, TH, TH, u(0.008)); x.clip(); blit(x, P0, ...crop(P0, TH, TH), 0, y - TH / 2, TH, TH, s); x.restore();
+        x.save(); x.beginPath(); x.roundRect(0, y - TH / 2, TH, TH, RTH); x.clip(); blit(x, P0, ...crop(P0, TH, TH), 0, y - TH / 2, TH, TH, s); x.restore();
         x.globalAlpha = 0.92; x.fillStyle = CREAM; x.font = "500 " + u(0.021).toFixed(2) + "px " + SANS; x.fillText(it.name.replace(/\d+$/, "").trim(), tx, y - u(0.002));
         x.globalAlpha = 1; x.fillStyle = GREY; x.font = "600 " + u(0.0135).toFixed(2) + "px " + SANS; x.letterSpacing = (0.1 * u(0.0135)).toFixed(2) + "px"; x.fillText(it.cat.toUpperCase(), tx, y + u(0.023)); x.letterSpacing = "0px";
       }
-      if (card) { const C = MB[card], y = HEAD + n * ROW + u(0.07); blit(x, C, ...crop(C, CW, CHh), 0, y, CW, CHh, s); }
+      if (card) { const C = MB[card], y = HEAD + n * ROW + u(0.07); x.save(); if (D3) { x.beginPath(); x.roundRect(0, y, CW, CHh, RAD); x.clip(); } blit(x, C, ...crop(C, CW, CHh), 0, y, CW, CHh, s); x.restore(); }
       const m = mipOf(c); m.ns = Math.min(NS, Math.ceil(hc / SHS)); return m;
     });
     /* which room a place in the field gets, so neighbours seldom match */
@@ -572,7 +578,7 @@
         const A = AF(V, r.x + CW / 2, r.y + RPH / 2, 0, 1, 0, CW / 2, RPH / 2);
         if (A && seen(A, CW)) {
           put(A); const M = r === living && q >= FILED ? MB.living : MB[ROOMPIC[r.name]] || MI[r.pic], s = scl(A);
-          rr(-CW / 2, -RPH / 2, CW, RPH, u(0.006)); g.save(); g.clip(); blit(g, M, ...crop(M, CW, RPH), -CW / 2, -RPH / 2, CW, RPH, s); g.restore();
+          rr(-CW / 2, -RPH / 2, CW, RPH, RAD); g.save(); g.clip(); blit(g, M, ...crop(M, CW, RPH), -CW / 2, -RPH / 2, CW, RPH, s); g.restore();
           text(r.name, 600, u(0.034), -CW / 2, RPH / 2 + u(0.06), CREAM, 1, s);
         }
         for (const it of r.items) {
@@ -580,13 +586,13 @@
           put(B); const s = scl(B), x0 = -CW / 2, tx = x0 + TH + u(0.018);
           if (it.find != null) {
             const lq = LANDQ(it.find);
-            if (q < lq) { g.globalAlpha = 0.28; g.strokeStyle = CREAM; g.lineWidth = 1 / (s * DPR); g.setLineDash([u(0.006), u(0.006)]); rr(x0, -TH / 2, TH, TH, u(0.008)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; continue; }
+            if (q < lq) { g.globalAlpha = 0.28; g.strokeStyle = CREAM; g.lineWidth = 1 / (s * DPR); g.setLineDash([u(0.006), u(0.006)]); rr(x0, -TH / 2, TH, TH, RTH); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; continue; }
             const k = mix(1.3, 1, PUNCH(sp(q, lq, lq + 0.9))); g.transform(k, 0, 0, k, x0 * (1 - k), 0);
             const hl = 1 - sp(q, lq, lq + 3); if (hl > 0) { g.globalAlpha = 0.22 * hl; g.fillStyle = CREAM; g.fillRect(x0 - u(0.01), -ROW / 2 + u(0.004), CW + u(0.02), ROW - u(0.008)); g.globalAlpha = 1; }
             const f = FINDS[it.find], M = MB.living, z = 0.2 * M.w;
-            rr(x0, -TH / 2, TH, TH, u(0.008)); g.save(); g.clip(); blit(g, M, cl(f.dot[0] * M.w - z / 2, 0, M.w - z), cl(f.dot[1] * M.h - z / 2, 0, M.h - z), z, z, x0, -TH / 2, TH, TH, s); g.restore();
+            rr(x0, -TH / 2, TH, TH, RTH); g.save(); g.clip(); blit(g, M, cl(f.dot[0] * M.w - z / 2, 0, M.w - z), cl(f.dot[1] * M.h - z / 2, 0, M.h - z), z, z, x0, -TH / 2, TH, TH, s); g.restore();
           } else {
-            const M = MI[it.pic]; rr(x0, -TH / 2, TH, TH, u(0.008)); g.save(); g.clip(); blit(g, M, ...crop(M, TH, TH), x0, -TH / 2, TH, TH, s); g.restore();
+            const M = MI[it.pic]; rr(x0, -TH / 2, TH, TH, RTH); g.save(); g.clip(); blit(g, M, ...crop(M, TH, TH), x0, -TH / 2, TH, TH, s); g.restore();
           }
           text(it.name, 500, u(0.021), tx, -u(0.002), CREAM, 0.92, s);
           text(it.cat.toUpperCase(), 600, u(0.0135), tx, u(0.023), GREY, 1, s, 0.1);
@@ -594,7 +600,18 @@
       }
       for (const c of CARDS) {
         const A = AF(V, c.x, c.y, 0, 1, 0, CW / 2, CHh / 2); if (!A || !seen(A, CHh)) continue;
-        put(A); const M = MB[c.k]; blit(g, M, ...crop(M, CW, CHh), -CW / 2, -CHh / 2, CW, CHh, scl(A));
+        const M = MB[c.k], solid = D3 && !M.alpha;
+        if (solid) slab(V, c.x, c.y, 0, CW, CHh, RAD, CW * 0.035);
+        /* see-through screens: the wall is the picture itself, darkened, so it follows each screen's own shape */
+        else if (D3) for (let i = 10; i >= 1; i--) {
+          const kk = CW * 0.03 * (i / 10), Ai = AF(V, c.x + kk * 0.42, c.y + kk * 0.62, -kk, 1, 0, CW / 2, CHh / 2); if (!Ai) continue;
+          put(Ai); g.filter = "brightness(" + (0.18 + 0.4 * Math.pow(1 - i / 10, 1.6)).toFixed(3) + ")";
+          blit(g, M, ...crop(M, CW, CHh), -CW / 2, -CHh / 2, CW, CHh, scl(Ai)); g.filter = "none";
+        }
+        put(A);
+        if (D3) { rr(-CW / 2, -CHh / 2, CW, CHh, RAD); g.save(); g.clip(); }
+        blit(g, M, ...crop(M, CW, CHh), -CW / 2, -CHh / 2, CW, CHh, scl(A));
+        if (D3) { g.restore(); if (solid) rim(A, CW, CHh, RAD, 1); }
       }
     };
     /* a floating thing's shadow on the home, the light from above and a little behind */
@@ -604,15 +621,63 @@
       for (let i = 0; i < 4; i++) { const e = u(0.012) * (1 + i * 1.7); g.globalAlpha = 0.1 * k; rr(-w / 2 - e, -h / 2 - e, w + 2 * e, h + 2 * e, r + e); g.fill(); }
       g.globalAlpha = 1;
     };
+    /* ?ph3d=1 (19 Dec 2026, his "the floating phone screens ... look very flat ... give them a 3D look, kind of like the
+       bento boxes"): each phone gets a body, slices of its outline stacked under the face down to its thickness (the
+       camera's tilt shows them as a side wall), a lit chamfer at the face's rim, a face graded from the light (top
+       left, as the shadows fall), and a pane of glass over the screen with a soft sheen */
+    const PH3D = D3;
+    /* a slab's side wall: its outline in slices, leaning to the lower right away from the light, darkest at the back */
+    const slab = (V, x, y, z, w, h, r, t, e = 1, c = 1, s = 0, n = 12, lo = 10, hi = 44) => {
+      for (let i = n; i >= 1; i--) {
+        const kk = t * e * (i / n), Ai = AF(V, x + kk * 0.42, y + kk * 0.62, z - kk, c, s, w / 2, h / 2); if (!Ai) continue;
+        put(Ai); g.transform(e, 0, 0, e, 0, 0); g.globalAlpha = 1;
+        const v = Math.round(lo + (hi - lo) * Math.pow(1 - i / n, 1.6));
+        rr(-w / 2, -h / 2, w, h, r); g.fillStyle = "rgb(" + v + "," + v + "," + (v + 1) + ")"; g.fill();
+      }
+    };
+    /* the lit chamfer round a face, brightest at the top left (call with the face's transform set) */
+    const rim = (A, w, h, r, e) => {
+      const cg = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      cg.addColorStop(0, "rgba(255,255,255,0.55)"); cg.addColorStop(0.35, "rgba(255,255,255,0.16)"); cg.addColorStop(0.7, "rgba(255,255,255,0.06)"); cg.addColorStop(1, "rgba(255,255,255,0.22)");
+      const lw = Math.min(2 / (scl(A) * e), Math.min(w, h) * 0.1); g.strokeStyle = cg; g.lineWidth = lw; rr(-w / 2 + lw / 2, -h / 2 + lw / 2, w - lw, h - lw, Math.max(0, r - lw / 2)); g.stroke();
+    };
+    const THK = PW * 0.075, NSL = 16;
     const drawPhone = (V, p, e) => {
       const c = Math.cos(p.rz), s = Math.sin(p.rz), A = AF(V, p.x, p.y, p.z * e, c, s, PW / 2, PHt / 2);
       if (!A || !seen(A, PHt)) return;
+      const R = 66 * PK;
+      if (PH3D) {
+        /* the side wall, back to front: darkest at the back, a lit band at the top edge */
+        for (let i = NSL; i >= 1; i--) {
+          const kk = THK * e * (i / NSL), Ai = AF(V, p.x + kk * 0.42, p.y + kk * 0.62, p.z * e - kk, c, s, PW / 2, PHt / 2); if (!Ai) continue; /* the wall leans to the lower right, away from the light, so it reads at any camera tilt */
+          put(Ai); g.transform(e, 0, 0, e, 0, 0); g.globalAlpha = 1;
+          const k = i / NSL, v = Math.round(10 + 34 * Math.pow(1 - k, 1.6));
+          rr(-PW / 2, -PHt / 2, PW, PHt, R); g.fillStyle = "rgb(" + v + "," + v + "," + (v + 1) + ")"; g.fill();
+        }
+      }
       put(A); g.transform(e, 0, 0, e, 0, 0); g.globalAlpha = 1;
-      rr(-PW / 2, -PHt / 2, PW, PHt, 66 * PK); g.fillStyle = "#0c0c0c"; g.fill();
-      g.strokeStyle = "rgba(255,255,255,0.16)"; g.lineWidth = 1 / (scl(A) * e); g.stroke();
+      if (PH3D) {
+        const fg = g.createLinearGradient(-PW / 2, -PHt / 2, PW / 2, PHt / 2);
+        fg.addColorStop(0, "#2a2a2c"); fg.addColorStop(0.45, "#121213"); fg.addColorStop(1, "#060606");
+        rr(-PW / 2, -PHt / 2, PW, PHt, R); g.fillStyle = fg; g.fill();
+        /* the chamfer: a light line round the rim, brightest at the top left */
+        const cg = g.createLinearGradient(-PW / 2, -PHt / 2, PW / 2, PHt / 2);
+        cg.addColorStop(0, "rgba(255,255,255,0.55)"); cg.addColorStop(0.35, "rgba(255,255,255,0.16)"); cg.addColorStop(0.7, "rgba(255,255,255,0.06)"); cg.addColorStop(1, "rgba(255,255,255,0.22)");
+        const lw = Math.min(2.2 / (scl(A) * e), R); g.strokeStyle = cg; g.lineWidth = lw; rr(-PW / 2 + lw / 2, -PHt / 2 + lw / 2, PW - lw, PHt - lw, Math.max(0, R - lw / 2)); g.stroke();
+      } else {
+        rr(-PW / 2, -PHt / 2, PW, PHt, R); g.fillStyle = "#0c0c0c"; g.fill();
+        g.strokeStyle = "rgba(255,255,255,0.16)"; g.lineWidth = 1 / (scl(A) * e); g.stroke();
+      }
       g.save(); rr(-SW / 2, -SH / 2, SW, SH, 55 * PK); g.clip();
       const src = p.v && p.v.readyState >= 2 ? p.v : p.poster;
       if (src) g.drawImage(src, -SW / 2, -SH / 2, SW, SH);
+      if (PH3D) {
+        /* the glass: a broad soft sheen from the top left, and a faint edge shade so the screen sits under it */
+        const sg = g.createLinearGradient(-SW / 2, -SH / 2, SW * 0.1, SH * 0.05);
+        sg.addColorStop(0, "rgba(255,255,255,0.16)"); sg.addColorStop(0.55, "rgba(255,255,255,0.05)"); sg.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = sg; g.fillRect(-SW / 2, -SH / 2, SW, SH);
+        g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 3 / (scl(A) * e); rr(-SW / 2, -SH / 2, SW, SH, 55 * PK); g.stroke();
+      }
       g.restore();
     };
     /* the photo: out of the phone (26–29.5), then, its finds filed, down into the living room as its picture (57–61) */
@@ -625,7 +690,8 @@
     };
     const drawPlane = (V, pl) => {
       const A = AF(V, pl.x, pl.y, pl.z, 1, 0, pl.w / 2, pl.h / 2); if (!A || !seen(A, pl.w)) return;
-      put(A); const M = MB.living; rr(-pl.w / 2, -pl.h / 2, pl.w, pl.h, u(0.007)); g.save(); g.clip(); blit(g, M, ...crop(M, pl.w, pl.h), -pl.w / 2, -pl.h / 2, pl.w, pl.h, scl(A)); g.restore();
+      if (D3) slab(V, pl.x, pl.y, pl.z, pl.w, pl.h, Math.min(pl.w, pl.h) * 0.05, pl.w * 0.03);
+      put(A); const M = MB.living; rr(-pl.w / 2, -pl.h / 2, pl.w, pl.h, D3 ? Math.min(pl.w, pl.h) * 0.05 : u(0.007)); g.save(); g.clip(); blit(g, M, ...crop(M, pl.w, pl.h), -pl.w / 2, -pl.h / 2, pl.w, pl.h, scl(A)); g.restore();
     };
     const world = (q) => {
       const V = view(camAt(q));
@@ -838,6 +904,20 @@
     })();
     const FURN = [...new Set(home.items.filter((i) => i.cat === "Furniture").map((i) => +i.pic.slice(1)))].slice(0, 6);
     const SLAT = bez(0.6, 0, 0.15, 1);
+    /* the feature screens in 3D (?ph3d=1): a picture's wall is the picture itself, darkened, stacked to the lower right; a lit rim round its face */
+    const wall2 = (x, M, c, X, Y, w, h, r, T, k, n = 10) => {
+      for (let j = n; j >= 1; j--) {
+        const kk = T * (j / n); x.save();
+        if (j === n) { x.shadowColor = "rgba(40,30,18,0.26)"; x.shadowBlur = 30 * DPR; x.shadowOffsetY = 10 * DPR; x.beginPath(); x.roundRect(X + kk * 0.42, Y + kk * 0.62, w, h, r); x.fillStyle = "#8a7f70"; x.fill(); x.shadowColor = "transparent"; }
+        x.beginPath(); x.roundRect(X + kk * 0.42, Y + kk * 0.62, w, h, r); x.clip();
+        x.filter = "brightness(" + (0.3 + 0.4 * Math.pow(1 - j / n, 1.6)).toFixed(3) + ")"; blit(x, M, ...c, X + kk * 0.42, Y + kk * 0.62, w, h, k); x.restore();
+      }
+    };
+    const rim2 = (x, X, Y, w, h, r, a = 0.7) => {
+      const cg = x.createLinearGradient(X, Y, X + w, Y + h);
+      cg.addColorStop(0, "rgba(255,255,255," + a + ")"); cg.addColorStop(0.35, "rgba(255,255,255," + a * 0.3 + ")"); cg.addColorStop(0.7, "rgba(255,255,255," + a * 0.08 + ")"); cg.addColorStop(1, "rgba(255,255,255," + a * 0.3 + ")");
+      const lw = 1.6; x.strokeStyle = cg; x.lineWidth = lw; x.beginPath(); x.roundRect(X + lw / 2, Y + lw / 2, w - lw, h - lw, Math.max(0, r - lw / 2)); x.stroke();
+    };
     const feature = (i, t) => {
       const h = HL[i], s = INS[i], x = o2, D = DPR;
       clear(x); x.fillStyle = CREAM; x.fillRect(0, 0, W, H);
@@ -850,9 +930,12 @@
         /* the photo the scan took, its finds dotted on it */
         const M = MB.living, bw = LY.photo[0] * W, bh = LY.photo[1] * W, bx = HT.x0, by = top0 + LY.photo[2] * H, mx = bx + bw / 2, my = by + bh / 2;
         if (t >= 3.5) {
-          const k = grow(3.5), [sx, sy, sW, sH] = crop(M, bw, bh);
+          const k = grow(3.5), [sx, sy, sW, sH] = crop(M, bw, bh), R = D3 ? Math.min(bw, bh) * 0.07 : u(0.008);
           x.save(); x.translate(mx, my); x.scale(k, k); x.translate(-mx, -my);
-          x.beginPath(); x.roundRect(bx, by, bw, bh, u(0.008)); x.clip(); blit(x, M, sx, sy, sW, sH, bx, by, bw, bh, k); x.restore();
+          if (D3) wall2(x, M, [sx, sy, sW, sH], bx, by, bw, bh, R, bw * 0.045, k);
+          x.save(); x.beginPath(); x.roundRect(bx, by, bw, bh, R); x.clip(); blit(x, M, sx, sy, sW, sH, bx, by, bw, bh, k); x.restore();
+          if (D3) rim2(x, bx, by, bw, bh, R);
+          x.restore();
           FINDS.forEach((f, j) => {
             const fx = (f.dot[0] * M.w - sx) / sW, fy = (f.dot[1] * M.h - sy) / sH, px = mx + (bx + fx * bw - mx) * k, py = my + (by + fy * bh - my) * k;
             if (j === 0) from = [px, py];
@@ -865,7 +948,12 @@
         FURN.forEach((p, j) => {
           const t0 = 3.5 + 0.3 * j; if (t < t0) return;
           const k = grow(t0), X = bx + (j % n) * (cs + gp), Y = by + ((j / n) | 0) * (cs + gp), M = MI[p];
-          x.save(); x.translate(X + cs / 2, Y + cs / 2); x.scale(k, k); x.beginPath(); x.roundRect(-cs / 2, -cs / 2, cs, cs, u(0.008)); x.clip(); blit(x, M, ...crop(M, cs, cs), -cs / 2, -cs / 2, cs, cs, k); x.restore();
+          const R = D3 ? cs * 0.14 : u(0.008), cc = crop(M, cs, cs);
+          x.save(); x.translate(X + cs / 2, Y + cs / 2); x.scale(k, k);
+          if (D3) wall2(x, M, cc, -cs / 2, -cs / 2, cs, cs, R, cs * 0.07, k, 8);
+          x.save(); x.beginPath(); x.roundRect(-cs / 2, -cs / 2, cs, cs, R); x.clip(); blit(x, M, ...cc, -cs / 2, -cs / 2, cs, cs, k); x.restore();
+          if (D3) rim2(x, -cs / 2, -cs / 2, cs, cs, R, 0.6);
+          x.restore();
         });
         if (t >= 3.5) from = [bx + n * cs + (n - 1) * gp, by + (rows * cs + (rows - 1) * gp) / 2];
         if (t >= 5.5) pill(bx + (pillW("Furniture") + PX * 1.8) / 2, by - PX * 2.2, "Furniture", 1, POP(sp(t, 5.5, 6)), x);
@@ -873,9 +961,31 @@
       /* the phone, its film running on from the stop */
       const p = h.ph, src = p.v && p.v.readyState >= 2 ? p.v : p.poster;
       x.setTransform(D, 0, 0, D, 0, 0);
-      x.save(); x.shadowColor = "rgba(40,30,18,0.32)"; x.shadowBlur = 46 * D; x.shadowOffsetY = 16 * D;
-      x.beginPath(); x.roundRect(cx - pw / 2, top, pw, ph, 66 * kp); x.fillStyle = "#0c0c0c"; x.fill(); x.restore();
-      x.save(); x.beginPath(); x.roundRect(cx - sw / 2, top + (ph - sh) / 2, sw, sh, 55 * kp); x.clip(); if (src) x.drawImage(src, cx - sw / 2, top + (ph - sh) / 2, sw, sh); x.restore();
+      if (D3) {
+        /* the side wall, back to front, leaning to the lower right like the field's phones */
+        const T = pw * 0.075;
+        for (let j = 16; j >= 1; j--) {
+          const kk = T * (j / 16), v = Math.round(10 + 34 * Math.pow(1 - j / 16, 1.6)); x.save();
+          if (j === 16) { x.shadowColor = "rgba(40,30,18,0.32)"; x.shadowBlur = 46 * D; x.shadowOffsetY = 16 * D; }
+          x.beginPath(); x.roundRect(cx - pw / 2 + kk * 0.42, top + kk * 0.62, pw, ph, 66 * kp); x.fillStyle = "rgb(" + v + "," + v + "," + (v + 1) + ")"; x.fill(); x.restore();
+        }
+        const fg = x.createLinearGradient(cx - pw / 2, top, cx + pw / 2, top + ph);
+        fg.addColorStop(0, "#2a2a2c"); fg.addColorStop(0.45, "#121213"); fg.addColorStop(1, "#060606");
+        x.beginPath(); x.roundRect(cx - pw / 2, top, pw, ph, 66 * kp); x.fillStyle = fg; x.fill();
+        rim2(x, cx - pw / 2, top, pw, ph, 66 * kp, 0.55);
+      } else {
+        x.save(); x.shadowColor = "rgba(40,30,18,0.32)"; x.shadowBlur = 46 * D; x.shadowOffsetY = 16 * D;
+        x.beginPath(); x.roundRect(cx - pw / 2, top, pw, ph, 66 * kp); x.fillStyle = "#0c0c0c"; x.fill(); x.restore();
+      }
+      x.save(); x.beginPath(); x.roundRect(cx - sw / 2, top + (ph - sh) / 2, sw, sh, 55 * kp); x.clip(); if (src) x.drawImage(src, cx - sw / 2, top + (ph - sh) / 2, sw, sh);
+      if (D3) {
+        /* the glass */
+        const X = cx - sw / 2, Y = top + (ph - sh) / 2, sg = x.createLinearGradient(X, Y, X + sw * 0.6, Y + sh * 0.55);
+        sg.addColorStop(0, "rgba(255,255,255,0.16)"); sg.addColorStop(0.55, "rgba(255,255,255,0.05)"); sg.addColorStop(1, "rgba(255,255,255,0)");
+        x.fillStyle = sg; x.fillRect(X, Y, sw, sh);
+        x.strokeStyle = "rgba(0,0,0,0.35)"; x.lineWidth = 3; x.beginPath(); x.roundRect(X, Y, sw, sh, 55 * kp); x.stroke();
+      }
+      x.restore();
       /* the claim, a word at a time, pressed on and growing on */
       const gs = 1 + 0.025 * glide(1.2)(sp(t, 2.25, s.L));
       x.save(); x.translate(HT.x0, HT.top); x.scale(gs, gs); x.translate(-HT.x0, -HT.top);

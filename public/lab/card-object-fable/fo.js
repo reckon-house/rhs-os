@@ -506,7 +506,9 @@
       // the lens hunts for focus, the aperture stops down, two pre-flashes, then the flash takes the card
       camera: ({ A, back, f, t0 }) => {
         const l = back.querySelector('.fo-lens'); if (l) an(l, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: ACT0 * 0.75, delay: t0, easing: 'ease-in-out', fill: 'none' });
-        an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.3, offset: 0.35 }, { scale: 1, offset: 0.7 }, { scale: 0.45 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
+        an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.02, offset: 0.55 }, { scale: 0.02, offset: 0.74 }, { scale: 1.2 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
+        const lit = back.querySelector('.fo-in');
+if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: 'card', fg: '#141210', out: 'fade', burn: t0 + ACT0 }; } // the flash burns (backs.js)
         const fl = mk(A, 'fo-fl', `background:radial-gradient(circle at ${f.x}px ${f.y}px, #fff 0, rgb(255 255 255 / .55) 30%, transparent 70%)`);
         an(fl, [{ opacity: 0 }, { opacity: 0.9, offset: 0.08 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 0.9, offset: 0.63 }, { opacity: 0 }], { duration: 420, delay: t0 + ACT0 * 0.5, fill: 'both' });
         return { bg: '#FFFFFF', fg: '#141210', out: 'fade', fill: 150 };
@@ -563,11 +565,16 @@
         back.querySelectorAll('.fo-xp > span > i').forEach((b, i) => { if (i < 2) an(b, [{ translate: '0 0' }, { translate: '0 2px', offset: 0.2 }, { translate: '0 1px' }], { duration: 200, delay: t0 + i * 90, fill: 'forwards' }); });
         // the grille: an orange level meter lit in its own holes, columns two holes wide, jumping on each beat
         const cols = Math.max(3, Math.floor((gx1 - gx0 + P) / 24));
+        const ACC = [1, 0.55, 0.82, 0.55], EB = 4, beatE = (b, n = EB) => { const k = Math.floor((b - 1) / 2), on = (b - 1) % 2 === 0, last = k >= n - 1; return (last ? 1 : ACC[k % 4]) * (on ? 1 : 0.5); }; // EB: the bars keep four slower beats while the screen keeps its own count
         for (let i = 0; i < cols; i++) {
           const col = mk(A, 'fo-eq', `left:${gx0 + i * 24}px;top:${gy0}px;width:16px;height:${rowsN * P}px`), kf = [], mid = 1 - Math.abs(i / Math.max(1, cols - 1) - 0.4) * 0.9;
-          for (let b = 0; b <= B * 2; b++) { const lv = b === 0 || b === B * 2 ? 0 : Math.max(1, Math.round(rowsN * (0.18 + 0.82 * mid * (0.35 + 0.65 * r())) * (b === B * 2 - 1 ? 1.1 : 1)));
-            kf.push({ offset: b / (B * 2), clipPath: `inset(${Math.max(0, rowsN - lv) * P}px 0 0 0)`, easing: 'step-end' }); }
-          an(col, kf, { duration: ACT + 60, delay: t0 + 80, fill: 'both' });
+          // on a beat, not at random (19 Dec 2026, his "when this plays it feels chaotic - can it look like it has a little more
+          // rhythm to it?"): every column jumps together on the count (strong one, light two, firm three, light four), drops
+          // back on the off-beat, a gentle wave rolls across the bars, and only a hair of jitter is left
+          for (let b = 0; b <= EB * 2; b++) { const lv = b === 0 || b === EB * 2 ? 0 : Math.max(1, Math.round(rowsN * Math.min(1, Math.max(0.08, 0.1 + 0.82 * mid * beatE(b) + 0.1 * Math.sin(i * 0.55 - b * 0.8) + 0.14 * (r() - 0.5)))));
+            kf.push({ offset: b / (EB * 2), clipPath: `inset(${Math.max(0, rowsN - lv) * P}px 0 0 0)`, easing: 'step-end' }); }
+          // a little variance (his "so they dont all move at the same time"): each column a few ms behind or ahead of the beat
+          an(col, kf, { duration: ACT + 60, delay: t0 + 80 + Math.round(r() * 60), fill: 'both' });
         }
         // the screen: the tools go by, the count climbs to the total
         const L = listOf('tools'), N = L.length, nm = (x) => (typeof x === 'string' ? x : x && (x.name || x.label || x.title || x.n || x.t)) || '', K = Math.max(1, Math.min(N, B * 2));
@@ -581,7 +588,7 @@
             const a1 = mk(em, '', 'position:absolute;left:0;top:0;white-space:nowrap;opacity:0', 'span'); a1.textContent = nm(L[Math.floor(k * N / K)]); an(a1, on, o);
             const a2 = mk(nb, '', 'position:absolute;left:0;top:0;opacity:0', 'span'); a2.textContent = String(Math.round((k + 1) * N / K)); an(a2, on, o);
           }
-          if (lv) an(lv, Array.from({ length: B * 2 + 1 }, (_, b) => ({ offset: b / (B * 2), scale: `${(0.3 + 0.7 * r()).toFixed(2)} 1`, easing: 'step-end' })), { duration: ACT, delay: t0, fill: 'none' });
+          if (lv) an(lv, Array.from({ length: B * 2 + 1 }, (_, b) => ({ offset: b / (B * 2), scale: `${b === 0 || b === B * 2 ? '0.30' : (0.3 + 0.7 * beatE(b, B)).toFixed(2)} 1`, easing: 'step-end' })), { duration: ACT, delay: t0, fill: 'none' });
         }
         // the big orange key, struck on every beat, held down on the last
         an(tk, [{ scale: 1 }, { scale: 0.8, offset: 0.25 }, { scale: 1 }], { duration: step, iterations: B - 1, delay: t0, easing: 'ease-out', fill: 'none' });
@@ -638,7 +645,7 @@
       const bd = opening && st.mat === 'board';
       const DOTS = 420; // the dotted build takes longer than the iris did
       const wk = opening && st.mat !== 'board' && st.act === 'works' && !!ACTS[c.back], T1 = M.dur * FL + 60;
-      const tn = bk || TUNE[c.back] || {}, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
+      const tn = bk || (c.back === 'camera' && window.FOB && FOB.FLASH) || TUNE[c.back] || {}, OUTC = tn.out || OUT, ACT = tn.act || ACT0, HOLD = tn.hold != null ? tn.hold : HOLD0;
       const hold = M.dur * M.hold, inDelay = bd ? (M.dur + 800) * 0.74 - 160 : wk ? T1 + ACT + FILL + HOLD - 40 : M.dur * FL + 120;
       let dur = M.dur, rv = FL;
       const undo = () => { Element.prototype.animate = oa; BX.measure = om; BX.place = op; MO.end = oe; };
@@ -668,7 +675,7 @@
             const none = { ax: 0, ay: 0, z: 0 }, ax = M.axis === 'x' ? 'rx' : 'ry', sg = M.axis === 'x' ? -1 : 1;
             const board = st.mat === 'board', mr = board ? moduleRect(big) : null;
             // the board takes longer on the way in: the flight, then it builds itself, then the module opens
-            const D = wk ? T1 + ACT + FILL + HOLD + OUT : opening ? M.dur + (board ? 800 : DOTS) : M.dur, FE = wk ? (T1 - 60) / D : opening ? (board ? 0.4 : M.dur * FL / D) : FL, RV = wk ? (D - OUT) / D : opening ? (board ? 0.74 : M.dur * FL / D) : FL;
+            const D = wk ? T1 + ACT + FILL + HOLD + OUTC : opening ? M.dur + (board ? 800 : DOTS) : M.dur, FE = wk ? (T1 - 60) / D : opening ? (board ? 0.4 : M.dur * FL / D) : FL, RV = wk ? (D - OUTC) / D : opening ? (board ? 0.74 : M.dur * FL / D) : FL;
             dur = D; rv = RV;
             const ez = 'cubic-bezier(.5,0,.2,1)';
             let o, refresh = null;
@@ -710,7 +717,8 @@
                 const W = big.width, H = big.height, VH = Math.min(H, innerHeight - 100), f = feat(c, W, H), back = o.rig.querySelector('.fo-back');
                 const far = Math.ceil(Math.max(Math.hypot(f.x, f.y), Math.hypot(W - f.x, f.y), Math.hypot(f.x, VH - f.y), Math.hypot(W - f.x, VH - f.y))) + 6;
                 const A = mk(back, 'fo-act', '', 'div');
-                const res = (bk ? FOB.act : ACTS[c.back])({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT });
+                const cs = getComputedStyle(t), rgbOf = (s) => { const m = (s.match(/[\d.]+/g) || []).map(Number); return m.length > 2 && m[3] !== 0 ? m.slice(0, 3) : [246, 246, 244]; };
+                const res = (bk ? FOB.act : ACTS[c.back])({ A, back, f, t0: T1, W, H: Math.min(H, VH), far, seed: c.no, n: listOf(c.g).length || 12, ACT, tile: t, obj: o.obj, rig: o.rig, full: H, dur: D, paper: rgbOf(cs.backgroundColor), radius: cs.borderRadius });
                 // the fill: the device's colour takes the card from its feature, and the card's name sets on it
                 if (res.at) { f.x = res.at.x; f.y = res.at.y; }
                 if (res.bg === 'card') { const cb = getComputedStyle(t).backgroundColor; res.bg = /rgba?\(.*,\s*0\)$|transparent/.test(cb) ? '#F6F6F4' : cb; window.__foFill = res.bg; }
@@ -718,12 +726,15 @@
                 const cov = mk(A, 'fo-cov', `background:${res.bg};color:${res.fg}`, 'div');
                 /* no headline on any fill (his 9 Dec "across all the back animations we drop the 'headline/section'"); TUNE word: true brings one back */
                 cov.innerHTML = tn.word !== true ? '<b hidden></b>' : `<b style="top:${(Math.min(VH, H) / 2).toFixed(0)}px;font-size:${Math.max(40, Math.min(150, W / (c.name.length * 0.66))).toFixed(0)}px">${esc(c.name)}</b>`;
-                an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
-                an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                if (res.burn || res.out === 'own') cov.remove(); // a flash has no fill: the heat is the cut. The acts in acts.js make their own way out
+                else an(cov, { clipPath: [`circle(0px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`, `circle(${res.at ? Math.hypot(W, H) : Math.hypot(far, Math.max(0, H - VH))}px at ${f.x.toFixed(1)}px ${f.y.toFixed(1)}px)`] }, { duration: fd, delay: T1 + ACT + FILL - fd, easing: 'cubic-bezier(.7,0,.9,.5)' });
+                if (res.out !== 'own') an(cov.firstChild, [{ scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, offset: 0.45 }, { scale: 0.97, opacity: 1 }], { duration: fd * 0.5 + HOLD, delay: T1 + ACT + FILL - fd * 0.5, easing: 'cubic-bezier(.2,.8,.2,1)' });
                 // the cut
-                if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUT, delay: tOut, easing: 'ease-out' });
-                else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
-                else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUT, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                if (res.burn) FOB.burn(t, res.burn); // the opened card comes up through the same heat
+                if (res.out === 'own') { /* acts.js */ }
+                else if (res.out === 'fade') an(o.obj, { opacity: [1, 0] }, { duration: OUTC, delay: tOut, easing: 'ease-out' });
+                else if (res.out === 'split') rectCut(o, [-2, Math.min(VH, H) / 2, W + 2, Math.min(VH, H) / 2], [-2, -2, W + 2, H + 2], { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
+                else rectCut(o, [-2, -2, -2, H + 2], [W + 2, -2 - 0, W + 2, H + 2].map((v, i) => (i === 0 ? -2 : v)), { duration: OUTC, delay: tOut, easing: 'cubic-bezier(.7,0,.2,1)' });
                 const rows = [...t.querySelectorAll('.body .rw, .body .long')].filter((e) => { const r = R(e); return r.top < innerHeight && r.bottom > 0; }).slice(0, 60);
                 rows.forEach((e, i) => e.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 300, delay: tOut + 40 + (i / Math.max(1, rows.length)) * 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
               } else {

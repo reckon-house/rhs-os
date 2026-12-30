@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sally demo · Team chat with Jim (Portal B, sample thread)</title>
+<link rel="stylesheet" href="sally-demo.css">
+<link rel="stylesheet" href="sally-chat.css">
+<link rel="stylesheet" href="sally-chat-demo.css">
+</head>
+<body>
+
+<!-- Portal B's team chat, frozen from its own index.html (branch portal-b,
+     10 Dec 2026), scripts and handlers removed. The messages are a SAMPLE
+     (his pick, 10 Dec 2026): the portal's own renderers drew them from
+     scripts/edits/.chat-sample.json in a local page, nothing was sent. -->
+<div id="chatDemo">
+  <div class="sp-frame">
+  <div class="pb-scale" data-stage>
+  <div class="pb-body has-topbar">
+<div class="app">
+<nav class="icon-rail">
+<a aria-label="SALLY. Go to Jim's Start here" class="icon-rail-logo" tabindex="-1" title="Jim · Start here">
+<div class="icon-rail-logo-inner">
+<img alt="" src="assets/Sally-Logo.svg"/>
+</div>
+</a>
+<div class="icon-rail-nav">
+<button class="rail-icon-btn active" id="railBriefing" style="position: relative; display: none;" tabindex="-1" title="Jim">
+<svg aria-hidden="true" class="lucide lucide-message-circle rail-icon" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+<span class="rail-icon-label">Jim</span>
+<span class="tc-rail-badge" hidden="" id="tcRailBadge"></span>
+</button>
+<button class="rail-icon-btn" id="railRequests" style="display:none" tabindex="-1" title="Requests">
+<svg aria-hidden="true" class="lucide lucide-clipboard-list rail-icon" data-lucide="clipboard-list" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+<span class="rail-icon-label">Requests</span>
+</button>
+<button class="rail-icon-btn" id="railInsights" style="position:relative" tabindex="-1" title="Intelligence">
+<svg aria-hidden="true" class="lucide lucide-chart-line rail-icon" data-lucide="chart-line" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+<span class="rail-icon-label">Intelligence</span>
+<span class="rail-dot" id="insightsBadge" style="display: block;" title="7 high-relevance reports">7</span>
+</button>
+<button class="rail-icon-btn" id="railPlays" style="display:none" tabindex="-1" title="Campaigns">
+<svg aria-hidden="true" class="lucide lucide-radar rail-icon" data-lucide="radar" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path><path d="M4 6h.01"></path><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"></path><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"></path><path d="M12 18h.01"></path><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"></path><circle cx="12" cy="12" r="2"></circle><path d="m13.41 10.59 5.66-5.66"></path></svg>
+<span class="rail-icon-label">Campaigns</span>
+</button>
+<button class="rail-icon-btn" id="railAssets" tabindex="-1" title="Assets">
+<svg aria-hidden="true" class="lucide lucide-image rail-icon" data-lucide="image" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+<span class="rail-icon-label">Assets</span>
+</button>
+<button class="rail-icon-btn" id="railSheets" tabindex="-1" title="Campaign Studio">
+<svg aria-hidden="true" class="lucide lucide-panels-top-left rail-icon" data-lucide="panels-top-left" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+<span class="rail-icon-label">Studio</span>
+</button>
+<button class="rail-icon-btn" id="railUtilities" tabindex="-1" title="Apps">
+<svg aria-hidden="true" class="lucide lucide-layout-grid rail-icon" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+<span class="rail-icon-label">Apps</span>
+</button>
+<button class="rail-icon-btn" id="railChat" style="display:none" tabindex="-1" title="Threads">
+<svg aria-hidden="true" class="lucide lucide-messages-square rail-icon" data-lucide="messages-square" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg>
+<span class="rail-icon-label">Chat</span>
+</button>
+<button class="rail-icon-btn" id="railProduction" style="display:none" tabindex="-1" title="Production">
+<svg aria-hidden="true" class="lucide lucide-clapperboard rail-icon" data-lucide="clapperboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg>
+<span class="rail-icon-label">Production</span>
+</button>
+<button class="rail-icon-btn" id="railDashboard" style="display:none" tabindex="-1" title="Dashboard">
+<svg aria-hidden="true" class="lucide lucide-layout-dashboard rail-icon" data-lucide="layout-dashboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg>
+<span class="rail-icon-label">Dashboard</span>
+</button>
+<button class="rail-icon-btn" id="railWorkspace" style="display:none;" tabindex="-1" title="Persona Intelligence">
+<svg aria-hidden="true" class="lucide lucide-library rail-icon" data-lucide="library" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg>
+<span class="rail-icon-label">Persona Intelligence</span>
+</button>
+</div>
+<div class="rail-account" id="railAccount" style="">
+<button aria-label="Account menu" class="rail-account-btn" id="railAccountBtn" tabindex="-1" title="Guest">G</button>
+</div>
+<div class="rail-app-label" id="railAppLabel">
+<div class="rail-app-label-inner">
+<span class="rail-app-label-text">Team chat</span>
+</div>
+</div>
+</nav>
+<div class="rail-separator visible"></div>
+<header class="header" style="display:none">
+<div class="header-right">
+<div class="user-menu" id="userMenu" style="display: flex;">
+<span class="user-name" id="userName">Guest</span>
+<a class="logout-link" tabindex="-1">Sign out</a>
+</div>
+</div>
+</header>
+<button class="header-tab" id="tabInsights" style="display:none" tabindex="-1"></button>
+<button class="header-tab" id="tabBriefing" style="display:none" tabindex="-1"></button>
+<div class="app-main">
+<div class="app-topbar" id="appTopbar">
+<div class="tb-left">
+<button aria-label="Show or hide the sidebar" aria-pressed="true" class="tb-icon" id="topbarSide" tabindex="-1" title="Sidebar (⌘B)" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16"></path></svg></button>
+<button aria-label="Back to Apps" class="tb-back" hidden="" id="topbarBack" tabindex="-1" title="Back to Apps" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg><span>Apps</span></button>
+<span class="tb-crumb"><b id="topbarSection">Jim</b><span class="tb-sep" hidden="" id="topbarSep">/</span><span class="tb-doc" id="topbarDoc" role="none" title=""></span></span>
+<span class="tb-line" id="topbarLine"></span>
+</div>
+<div aria-label="View" class="tb-mid" data-group="" data-sig="#" id="topbarMid" role="group"></div>
+<div class="tb-right">
+<span class="tb-acts" id="topbarActs"></span>
+<span aria-hidden="true" class="tb-acts tb-app-acts" id="topbarAppActs"></span>
+<button aria-pressed="false" class="tb-pill" hidden="" id="topbarJim" tabindex="-1" title="Show or hide Jim's column" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Jim</span></button>
+<button class="tb-pill" id="topbarNewChat" tabindex="-1" title="Start a new chat with Jim" type="button">+ New chat</button>
+<button aria-label="Account menu" class="tb-account" id="topbarAccount" tabindex="-1" title="Guest" type="button">G</button>
+</div>
+</div>
+<div class="main-content">
+<div class="campaign-panel" id="campaignPanel">
+<div class="campaign-panel-header">
+<span class="campaign-panel-title"><em>Jim</em></span>
+<button aria-label="Hide sidebar" class="panel-toggle" tabindex="-1" title="Hide sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M15 10l-2 2 2 2"></path></svg></button>
+</div>
+<div class="campaign-panel-content" id="campaignListContainer"><input aria-label="Search" autocomplete="off" class="dam-filter-select is-field is-search" id="chatSearch" placeholder="Search threads and chats" style="" tabindex="-1" type="search" value=""/><button class="campaign-list-item" tabindex="-1" title="Start a new thread with Jim" type="button"><svg aria-hidden="true" class="lucide lucide-plus item-icon" data-lucide="plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span>New thread</span></button><button class="campaign-list-item" tabindex="-1" title="A project keeps related threads together, with the same people, instructions for Jim, memory and files" type="button"><svg aria-hidden="true" class="lucide lucide-folder-plus item-icon" data-lucide="folder-plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span>New project</span></button><div id="thHomeList"><div class="dam-filters-label">Projects</div><button class="campaign-list-item" tabindex="-1"><svg aria-hidden="true" class="lucide lucide-users item-icon" data-lucide="users" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Sally team</span></button><div class="dam-filters-label">Recent</div><div class="dam-filters-label">No threads yet</div></div><div class="dam-filters-divider"></div><div id="thPanelActs"><button class="campaign-list-item" tabindex="-1" type="button"><svg aria-hidden="true" class="lucide lucide-user-plus item-icon" data-lucide="user-plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" x2="19" y1="8" y2="14"></line><line x1="22" x2="16" y1="11" y2="11"></line></svg><span>Add people</span></button><button class="campaign-list-item" tabindex="-1" type="button"><svg aria-hidden="true" class="lucide lucide-bell-off item-icon" data-lucide="bell-off" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"></path><path d="m2 2 20 20"></path><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"></path></svg><span>Turn on notifications</span></button></div><div class="dam-filters-label" hidden="" id="chatHistoryLabel">Earlier Jim chats</div><div class="chat-history-list" id="chatHistoryList" role="list"></div></div>
+<div aria-hidden="true" class="col-resize" data-col="panel" title="Drag to resize"></div>
+<div class="campaign-collapsed-label">
+<button class="collapsed-toggle" tabindex="-1" title="Expand panel">+</button>
+<div class="collapsed-vertical-text" id="collapsedCampaignLabel"></div>
+<div class="collapsed-campaign-icon" id="collapsedCampaignIcon"></div>
+</div>
+</div>
+<button aria-label="Show sidebar" class="panel-reopen" id="panelReopen" tabindex="-1" title="Show sidebar" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="16" rx="3" width="18" x="3" y="4"></rect><path d="M9 4v16M13 10l2 2-2 2"></path></svg></button>
+<div class="view-content-area">
+<div class="view-container active" id="viewChat">
+<style>
+                .tc-shell{position:relative;display:flex;flex-direction:column;}
+                .tc-head{padding:22px 36px 0;flex:0 0 auto;}
+                @media (max-width:720px){.tc-head{padding:14px 16px 0;}}
+                .tc-head .fl-mast{margin-bottom:0;padding:16px 22px;}
+                .tc-head .fl-mast-h{font-size:clamp(32px,3.4vw,48px);}
+                .tc-topic{margin:6px 0 0;font-size:14px;line-height:1.4;opacity:.9;max-width:70ch;overflow-wrap:anywhere;}
+                .tc-check{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0 8px;cursor:pointer;}
+                .tc-scroll{flex:1 1 auto;min-height:0;padding:18px 36px 12px !important;display:flex;flex-direction:column;}
+                @media (max-width:720px){.tc-scroll{padding:12px 16px 8px !important;}}
+                .tc-msgs{display:flex;flex-direction:column;gap:2px;max-width:980px;width:100%;margin-top:auto;}
+                .tc-item{display:contents;}
+                .tc-day{align-self:center;margin:14px 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sally-ink-3);}
+                .tc-row{display:flex;gap:10px;align-items:flex-end;margin-top:10px;max-width:100%;}
+                .tc-row.is-cont{margin-top:2px;}
+                .tc-row.is-mine{flex-direction:row-reverse;}
+                .tc-av{flex:0 0 32px;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:500;background:var(--sally-tan);color:var(--sally-dark);}
+                .tc-row.is-cont .tc-av{visibility:hidden;}
+                .tc-row.is-jim .tc-av{background:var(--sally-dark);color:var(--sally-natural);font-family:var(--cond);font-size:16px;}
+                .tc-col{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:min(70%,640px);}
+                .tc-row.is-jim .tc-col{max-width:min(86%,780px);}
+                .tc-row.is-mine .tc-col{align-items:flex-end;}
+                .tc-who{font-size:12.5px;color:var(--sally-plum);padding:0 4px;}
+                .tc-who b{font-weight:500;color:var(--sally-dark);}
+                .tc-who time{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--sally-ink-3);margin-left:6px;}
+                .tc-bub{font-size:15px;line-height:1.4;padding:10px 14px;border-radius:20px 20px 20px 6px;background:var(--sally-stone);color:var(--sally-dark);white-space:pre-wrap;overflow-wrap:anywhere;}
+                .tc-row.is-mine .tc-bub{background:var(--sally-red);color:var(--sally-white);border-radius:20px 20px 6px 20px;}
+                .tc-row.is-mine .tc-bub a{color:var(--sally-white);}
+                .tc-row.is-jim .tc-bub{background:transparent;padding:4px 2px;white-space:normal;border-radius:0;}
+                .tc-row.is-jim .tc-bub.is-failed{background:var(--sally-blush);padding:10px 14px;border-radius:16px;}
+                .tc-bub .tc-at{font-weight:500;}
+                .tc-row:not(.is-mine) .tc-bub .tc-at.is-me{background:var(--sally-blush);border-radius:6px;padding:0 3px;}
+                .tc-bub.is-removed{background:transparent;border:1.5px dashed var(--sally-stone-2);color:var(--sally-ink-3);font-size:13.5px;}
+                .tc-edited{font-size:11.5px;color:var(--sally-ink-3);padding:0 4px;}
+                .tc-bub a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;}
+                .tc-bub code{font-family:var(--mono);font-size:.88em;background:rgba(0,0,0,.06);border-radius:5px;padding:1px 5px;}
+                .tc-row.is-mine .tc-bub code{background:rgba(255,255,255,.18);}
+                .tc-bub pre.tc-code{white-space:pre;overflow-x:auto;margin:6px 0;padding:10px 12px;background:rgba(0,0,0,.06);border-radius:10px;font-size:13px;line-height:1.45;}
+                .tc-row.is-mine .tc-bub pre.tc-code{background:rgba(255,255,255,.16);}
+                .tc-bub pre.tc-code code{background:none;padding:0;font-size:inherit;}
+                .tc-bub ul,.tc-bub ol{margin:4px 0;padding-left:22px;white-space:normal;}
+                .tc-bub li{margin:2px 0;}
+                .tc-reacts{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+                .tc-row.is-mine .tc-reacts{justify-content:flex-end;}
+                .tc-react{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--sally-stone-2);background:var(--sally-white);border-radius:999px;padding:2px 9px;font-size:14px;line-height:1.4;cursor:pointer;color:var(--sally-dark);}
+                .tc-react span{font-family:var(--mono);font-size:11px;}
+                .tc-react.is-mine{border-color:var(--sally-red);background:var(--sally-blush);}
+                .tc-react:hover{border-color:var(--sally-dark);}
+                .tc-pick{display:inline-flex;gap:2px;border:1.5px solid var(--sally-stone-2);background:var(--sally-white);border-radius:999px;padding:2px 6px;}
+                .tc-pick button{border:0;background:none;cursor:pointer;font-size:17px;line-height:1;padding:3px 4px;border-radius:8px;color:var(--sally-ink-3);}
+                .tc-pick button:hover{background:var(--sally-stone);}
+                .tc-react:focus-visible,.tc-pick button:focus-visible{outline:2px solid var(--sally-red);outline-offset:2px;}
+                .tc-pic{cursor:zoom-in;}
+                .tc-viewer{position:fixed;inset:0;z-index:10000;background:rgba(20,6,8,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px;}
+                .tc-viewer img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;background:var(--sally-white);}
+                .tc-viewer-bar{display:flex;align-items:center;gap:8px;width:100%;max-width:1200px;color:var(--sally-white);font-size:14px;}
+                .tc-viewer-bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                .tc-viewer-x{border:0;background:var(--sally-white);color:var(--sally-dark);width:36px;height:36px;border-radius:999px;font-size:22px;line-height:1;cursor:pointer;}
+                .tc-viewer-x:focus-visible{outline:2px solid var(--sally-red);outline-offset:3px;}
+                .tc-files{display:flex;flex-wrap:wrap;gap:6px;}
+                .tc-row.is-mine .tc-files{justify-content:flex-end;}
+                .tc-file{display:inline-flex;align-items:center;gap:8px;max-width:320px;background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:14px;padding:8px 12px;font-size:13.5px;color:var(--sally-dark);text-decoration:none;}
+                .tc-file:hover{border-color:var(--sally-dark);}
+                .tc-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                .tc-file small{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sally-ink-3);flex:0 0 auto;}
+                .tc-file svg{width:16px;height:16px;flex:0 0 auto;}
+                .tc-pic{display:block;max-width:280px;max-height:220px;border-radius:14px;border:1.5px solid var(--sally-stone-2);background:var(--sally-stone);}
+                .tc-acts{display:none;gap:4px;padding:0 4px;}
+                .tc-row:hover .tc-acts,.tc-row:focus-within .tc-acts{display:flex;}
+                .tc-acts button{font:inherit;font-size:12px;background:none;border:0;color:var(--sally-ink-3);cursor:pointer;padding:2px 4px;border-radius:6px;}
+                .tc-acts button:hover{color:var(--sally-dark);background:var(--sally-stone);}
+                .tc-acts button:focus-visible,.tc-file:focus-visible,.tc-send:focus-visible,.tc-tool:focus-visible{outline:2px solid var(--sally-red);outline-offset:3px;}
+                .tc-older{align-self:center;margin:6px 0;}
+                .tc-empty{margin:auto 0 8px;max-width:560px;font-size:14px;line-height:1.5;color:var(--sally-plum);}
+                .tc-empty b{font-weight:500;color:var(--sally-dark);}
+                .tc-compose{flex:0 0 auto;padding:0 36px 18px;}
+                @media (max-width:720px){.tc-compose{padding:0 12px 12px;}}
+                .tc-box{max-width:980px;background:var(--sally-natural);border-radius:22px;box-shadow:0 12px 40px rgba(20,0,2,.1);padding:10px 10px 10px 16px;display:flex;flex-direction:column;gap:8px;}
+                .tc-box.is-drop{box-shadow:0 0 0 2px rgba(220,30,53,.5),0 12px 40px rgba(20,0,2,.1);}
+                .tc-box textarea{border:0;background:transparent;resize:none;font:inherit;font-size:15px;line-height:1.4;color:var(--sally-dark);min-height:24px;max-height:220px;outline:none;padding:6px 0;}
+                .tc-box-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+                .tc-box-row .tc-grow{flex:1;min-width:60px;}
+                .th-mode{display:inline-flex;align-items:center;gap:2px;background:rgba(20,0,2,.05);border-radius:999px;padding:2px;}
+                .th-mode-k{font-size:12px;color:var(--sally-plum);padding:0 6px 0 8px;}
+                .th-mode button{font:inherit;font-size:12.5px;border:0;background:transparent;color:var(--sally-plum);border-radius:999px;padding:5px 10px;cursor:pointer;}
+                .th-mode button[aria-pressed="true"]{background:var(--sally-dark);color:var(--sally-natural);}
+                .th-mode button:focus-visible{outline:2px solid var(--sally-red);outline-offset:2px;}
+                .th-reply{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sally-plum);background:rgba(20,0,2,.05);border-radius:12px;padding:6px 10px;}
+                .th-reply b{font-weight:500;color:var(--sally-dark);}
+                .th-reply span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                .th-reply button{border:0;background:none;cursor:pointer;color:var(--sally-ink-3);font-size:16px;line-height:1;}
+                .tc-compose.is-draft .tc-box-row .tc-tool{display:none;}
+                .th-pick{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sally-plum);}
+                .th-pick .fl-field{min-width:160px;}
+                .th-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;max-width:1100px;}
+                @media (max-width:900px){.th-grid{grid-template-columns:1fr;}}
+                .th-col{display:grid;gap:16px;align-content:start;}
+                .th-pane{background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:20px;padding:14px 16px;display:grid;gap:8px;}
+                .th-pane textarea{width:100%;box-sizing:border-box;min-height:120px;font:inherit;font-size:14px;line-height:1.45;}
+                .th-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sally-plum);}
+                .th-k span{text-transform:none;letter-spacing:0;font-family:inherit;}
+                .th-row{display:flex;align-items:baseline;gap:8px;font-size:14px;padding:4px 0;border-top:1px solid var(--sally-stone);}
+                .th-row:first-of-type{border-top:0;}
+                .th-row b{font-weight:500;color:var(--sally-dark);}
+                .th-row span{color:var(--sally-plum);font-size:12.5px;margin-left:auto;}
+                .th-row button{font:inherit;border:0;background:none;padding:0;cursor:pointer;color:var(--sally-dark);text-align:left;}
+                .th-row button:hover{text-decoration:underline;}
+                .th-p{margin:0;font-size:13.5px;line-height:1.45;color:var(--sally-plum);}
+                .th-p.is-memory{white-space:pre-wrap;color:var(--sally-dark);}
+                button.th-row,a.th-row{width:100%;font:inherit;border:0;border-top:1px solid var(--sally-stone);background:none;text-align:left;cursor:pointer;text-decoration:none;color:inherit;}
+                .tc-tool{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;color:var(--sally-plum);background:transparent;border:0;border-radius:999px;padding:7px 10px;cursor:pointer;}
+                .tc-tool:hover{background:rgba(20,0,2,.06);color:var(--sally-dark);}
+                .tc-tool svg{width:16px;height:16px;}
+                .tc-send{width:42px;height:42px;border-radius:999px;border:0;background:var(--sally-red);color:var(--sally-white);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+                .tc-send:disabled{opacity:.45;cursor:default;}
+                .tc-send svg{width:18px;height:18px;}
+                .tc-pending{display:flex;flex-wrap:wrap;gap:6px;}
+                .tc-pending .tc-file button{border:0;background:none;cursor:pointer;color:var(--sally-ink-3);font-size:16px;line-height:1;padding:0 0 0 4px;}
+                .tc-say{font-size:13px;color:var(--sally-plum);padding:0 4px;}
+                .tc-say.is-err{color:var(--sally-red80);}
+                .tc-mine-pick{max-height:220px;overflow-y:auto;display:grid;gap:4px;}
+                .tc-mine-pick button{text-align:left;font:inherit;font-size:13.5px;background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:12px;padding:7px 10px;cursor:pointer;color:var(--sally-dark);}
+                .tc-mine-pick button:hover{border-color:var(--sally-dark);}
+                .tc-form{max-width:640px;background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:20px;padding:16px 18px;margin:14px 36px 0;display:grid;gap:10px;}
+                @media (max-width:720px){.tc-form{margin:12px 16px 0;}}
+                .tc-form h3{font-family:var(--cond);font-weight:500;font-size:28px;line-height:.95;margin:0;}
+                .tc-form h3 em{font-style:normal;font-weight:700;}
+                .tc-form p{margin:0;font-size:13.5px;line-height:1.45;color:var(--sally-plum);}
+                .tc-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sally-plum);}
+                .tc-form .fl-field{width:100%;box-sizing:border-box;}
+                .tc-to{position:relative;}
+                .tc-to-box{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:14px;padding:6px 10px;cursor:text;}
+                .tc-to-box:focus-within{border-color:var(--sally-dark);}
+                .tc-to-lab{font-size:13px;color:var(--sally-plum);}
+                .tc-to-chip{display:inline-flex;align-items:center;gap:4px;background:var(--sally-dark);color:var(--sally-natural);border-radius:999px;padding:3px 6px 3px 10px;font-size:13px;}
+                .tc-to-chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:15px;line-height:1;padding:0 2px;}
+                .tc-to-in{flex:1 1 140px;min-width:120px;border:0;outline:0;font:inherit;font-size:14px;padding:4px 0;background:transparent;color:var(--sally-dark);}
+                .tc-to-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--sally-white);border:1.5px solid var(--sally-stone-2);border-radius:14px;padding:4px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(20,0,2,.12);}
+                .tc-to-opt{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;border:0;background:none;border-radius:10px;padding:7px 10px;cursor:pointer;color:var(--sally-dark);}
+                .tc-to-opt.is-active,.tc-to-opt:hover{background:var(--sally-stone);}
+                .tc-to-opt small{font-size:12px;color:var(--sally-plum);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+                .tc-to-none{font-size:13px;color:var(--sally-plum);padding:7px 10px;margin:0;}
+                .tc-form-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+                .tc-rail-badge{position:absolute;top:6px;right:14px;min-width:16px;height:16px;border-radius:999px;background:var(--sally-red);color:var(--sally-white);font-size:10px;font-weight:500;line-height:16px;text-align:center;padding:0 4px;box-sizing:border-box;}
+                .tc-unread{margin-left:auto;min-width:18px;height:18px;border-radius:999px;background:var(--sally-red);color:var(--sally-white);font-size:11px;font-weight:500;line-height:18px;text-align:center;padding:0 5px;box-sizing:border-box;flex:0 0 auto;}
+                #viewChat [hidden]{display:none !important;}
+              </style>
+<div class="app-shell tc-shell">
+<div class="tc-head" id="tcHead">
+<div class="fl-mast c-ink" id="tcMast">
+<div class="fl-mast-row">
+<div>
+<span class="fl-mast-k" id="tcKicker">Everyone</span>
+<h1 class="fl-mast-h" id="tcTitle">colorfest</h1>
+<p class="tc-topic" id="tcTopic">Everyone in team chat can read this. Type @Jim to bring Jim in.</p>
+</div>
+<div class="fl-mast-acts" id="tcHeadActs"><button class="fl-btn sm" tabindex="-1">Rename</button><button class="fl-btn sm" tabindex="-1">About</button></div>
+</div>
+</div>
+</div>
+<div aria-live="polite" class="fl-notice" hidden="" id="tcNote" role="status" style="margin:12px 36px 0"></div>
+<form class="tc-form" hidden="" id="tcForm"></form>
+<div class="app-shell-scroll tc-scroll" id="tcScroll">
+<div aria-live="polite" class="tc-msgs" id="tcMsgs"><div class="tc-item" data-k="m1"><div class="tc-day">Today</div><div class="tc-row" data-id="1"><div aria-hidden="true" class="tc-av">MR</div><div class="tc-col"><div class="tc-who"><b>Maya R.</b><time>10:02 AM</time></div><div class="tc-bub">The ColorFest homepage is up in Studio: "every shade". Anything this week we should lead with?</div><div class="tc-acts"><button aria-expanded="false" tabindex="-1">React</button></div></div></div></div><div class="tc-item" data-k="m2"><div class="tc-row" data-id="2"><div aria-hidden="true" class="tc-av">CT</div><div class="tc-col"><div class="tc-who"><b>Chris T.</b><time>10:04 AM</time></div><div class="tc-bub"><span class="tc-at">@Jim</span> what's rising in hair color this week?</div><div class="tc-acts"><button aria-expanded="false" tabindex="-1">React</button></div></div></div></div><div class="tc-item" data-k="m3"><div class="tc-row is-jim" data-id="3"><div aria-hidden="true" class="tc-av">J</div><div class="tc-col"><div class="tc-who"><b>Jim</b><time>10:04 AM</time></div><div class="tc-bub"><p>Fall blonde is the one rising: up 1,704% on Google over the last three months, about 3.6K searches a month. It's on this week's Intelligence page under Rising.</p></div><div class="tc-acts"><button aria-expanded="false" tabindex="-1">React</button><button tabindex="-1" title="Ask Jim about this answer">Reply</button></div></div></div></div><div class="tc-item" data-k="m4"><div class="tc-row is-mine" data-id="4"><div aria-hidden="true" class="tc-av">Y</div><div class="tc-col"><div class="tc-who"><b>You</b><time>10:06 AM</time></div><div class="tc-bub"><span class="tc-at">@Jim</span> add a blonde module to "every shade" so we can look at it</div><div class="tc-acts"><button aria-expanded="false" tabindex="-1">React</button><button tabindex="-1">Edit</button><button tabindex="-1">Remove</button></div></div></div></div><div class="tc-item" data-k="m5"><div class="tc-row is-jim" data-id="5"><div aria-hidden="true" class="tc-av">J</div><div class="tc-col"><div class="tc-who"><b>Jim</b><time>10:06 AM</time></div><div class="tc-bub"><div class="tc-say">Jim is working · reading the conversation</div></div></div></div></div></div>
+</div>
+<div class="tc-compose" id="tcCompose">
+<div class="tc-box" id="tcBox">
+<div class="tc-pending" hidden="" id="tcPending"></div>
+<div class="tc-mine-pick" hidden="" id="tcMinePick"></div>
+<textarea aria-label="Message" id="tcInput" placeholder="Message colorfest" rows="1" style="" tabindex="-1"></textarea>
+<div class="th-reply" hidden="" id="tcReply"></div>
+<div class="tc-box-row">
+<button class="tc-tool" tabindex="-1" title="Attach from your computer" type="button"><svg aria-hidden="true" class="lucide lucide-paperclip" data-lucide="paperclip" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg><span>Attach</span></button>
+<button class="tc-tool" tabindex="-1" title="Attach one of your files" type="button"><svg aria-hidden="true" class="lucide lucide-folder-open" data-lucide="folder-open" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg><span>My files</span></button>
+<button class="tc-tool" tabindex="-1" title="Bring Jim into this conversation" type="button"><svg aria-hidden="true" class="lucide lucide-at-sign" data-lucide="at-sign" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg><span>Jim</span></button>
+<span class="th-mode" hidden="" id="tcJimMode"></span>
+<span aria-live="polite" class="tc-say tc-grow" id="tcSay" role="status"></span>
+<button aria-label="Send" class="tc-send" disabled="" id="tcSend" tabindex="-1" type="button"><svg aria-hidden="true" class="lucide lucide-arrow-up" data-lucide="arrow-up" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+</div>
+</div>
+<input accept=".pdf,.docx,.pptx,.xlsx,.md,.txt,.csv,.zip,.png,.jpg,.jpeg,.webp,.gif" hidden="" id="tcFileInput" multiple="" style="" tabindex="-1" type="file"/>
+</div>
+</div>
+</div>
+<div class="persistent-input-area" id="persistentInput" style="display: none;">
+<div aria-hidden="true" class="col-resize" data-col="jim" title="Drag to resize"></div>
+<div class="jim-dock-card">
+<div class="jim-inline-panel" id="jimInlinePanel">
+<button class="jim-inline-collapse" tabindex="-1" title="Collapse — the thread stays right here">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="16"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+<div class="jim-inline-messages" id="jimInlineMessages"></div>
+</div>
+<div class="sheet-tb" data-sheet-tb="" hidden="">
+<span class="sheet-tb__grip" data-tb-grip="" title="Drag to move this bar. Double-click to let it follow the selection again.">⋮⋮</span>
+<span class="sheet-tb__kind" data-tb-kind=""></span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__grp" data-tb-group="text">
+<select class="sheet-tb__size" data-tb-size="" title="Type size"></select>
+<input class="sheet-tb__swatch" data-tb-color="" style="" tabindex="-1" title="Colour" type="color"/>
+<button data-tb-colorreset="" tabindex="-1" title="Put back the colour the design draws these words in">Design colour</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-weight="regular" tabindex="-1" title="Regular">R</button>
+<button data-tb-weight="medium" tabindex="-1" title="Medium">M</button>
+<button data-tb-weight="bold" tabindex="-1" title="Bold"><b>B</b></button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-align="left" tabindex="-1" title="Align left">⇤</button>
+<button data-tb-align="center" tabindex="-1" title="Align centre">↔</button>
+<button data-tb-align="right" tabindex="-1" title="Align right">⇥</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="image">
+<button data-tb-swap="" tabindex="-1" title="Choose a different picture from a DAM collection">Swap…</button>
+<span class="sheet-tb__sep"></span>
+<button data-tb-zoom="-0.1" tabindex="-1" title="Zoom out">−</button>
+<span class="sheet-tb__num" data-tb-zoomval="">1.00×</span>
+<button data-tb-zoom="0.1" tabindex="-1" title="Zoom in">+</button>
+<button data-tb-cropreset="" tabindex="-1" title="Put the picture back in the middle at 1×">Recentre</button>
+<button data-tb-flip="" tabindex="-1" title="Flip the picture left to right">Flip</button>
+</span>
+<span class="sheet-tb__grp" data-tb-group="ground">
+<input class="sheet-tb__swatch" data-tb-bgcolor="" style="" tabindex="-1" title="Background colour" type="color"/>
+<button data-tb-bgtexture="glitter" tabindex="-1" title="Fill this band with the gold glitter">Glitter</button>
+<button data-tb-bgpick="" tabindex="-1" title="Fill this band with a picture from a DAM collection">Picture…</button>
+<button data-tb-bgclear="" tabindex="-1" title="Take the picture back off — the colour stays">Clear</button>
+<button data-tb-bgreset="" hidden="" tabindex="-1" title="Put back the colour the design draws here">Design colour</button>
+</span>
+<span class="sheet-tb__sep"></span>
+<span class="sheet-tb__hint" data-tb-hint="">alt+arrows to move</span>
+<button data-tb-ask="" tabindex="-1" title="Ask Jim about what is selected">Ask Jim</button>
+<button data-tb-askimg="" data-tb-only="image" tabindex="-1" title="Ask Jim to edit this picture itself">Edit picture</button>
+<button data-tb-only="text" data-tb-reset="" tabindex="-1" title="Put this line back the way the template draws it">Reset</button>
+</div>
+<input accept=".pdf,.docx,.pptx,.xlsx,.md,.txt,.csv,.zip,.jpg,.jpeg,.png,.webp,.gif" id="docFileInput" style="display: none;" tabindex="-1" type="file"/>
+<div aria-live="polite" class="jim-point" id="jimPoint"></div>
+<div class="input-row">
+<div class="doc-chips" id="docChips"></div>
+<div class="textarea-wrap">
+<div class="jim-ghost" id="jimGhost" style="display:none">
+<span id="jimGhostText"></span><span class="tabkey">TAB</span>
+</div>
+<textarea aria-label="Reply to Jim" class="input-field" id="userInput" placeholder="Ask Jim..." rows="2" style="" tabindex="-1"></textarea>
+<div class="type-chips" id="typeChips"></div>
+</div>
+<div class="input-actions">
+<div class="input-actions-left">
+<button class="upload-btn" tabindex="-1" title="Upload a document or image for this session">
+<svg aria-hidden="true" class="lucide lucide-paperclip" data-lucide="paperclip" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:16px;height:16px;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg>
+</button>
+<div aria-pressed="false" class="pro-mode-toggle" id="sallyOnlyToggle" role="button" tabindex="0" title="Sally Data Only: Constrain Jim to only use Sally's own data — no outside knowledge">
+<div class="pro-toggle-track" id="sallyOnlyTrack">
+<div class="pro-toggle-thumb"></div>
+</div>
+<span class="pro-toggle-label" id="sallyOnlyLabel">Sally only</span>
+</div>
+</div>
+<div class="input-actions-right">
+<button class="clear-btn" id="clearBtn" tabindex="-1" title="Clear conversation and start over">Clear</button>
+<button class="generate-brief-btn" id="generateBtn" style="display:none;" tabindex="-1" title="Generate a brief from this conversation">Generate Brief</button>
+<button class="ask-jim-btn" id="askJimBtn" style="display:none" tabindex="-1" title="Ask Jim about these assets">
+<svg aria-hidden="true" class="lucide lucide-message-circle" data-lucide="message-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="width:13px;height:13px;margin-right:4px" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg> Ask Jim
+                            </button>
+<button aria-label="Send" class="send-btn hov" id="sendBtn" tabindex="-1" title="Send"><span class="send-btn-label">Send</span><svg aria-hidden="true" class="dots send-arrow" focusable="false" viewbox="0 0 90 50"><circle cx="65" cy="5" r="3.6" style="--i:0"></circle><circle cx="75" cy="15" r="3.6" style="--i:1"></circle><circle cx="5" cy="25" r="3.6" style="--i:2"></circle><circle cx="25" cy="25" r="3.6" style="--i:3"></circle><circle cx="45" cy="25" r="3.6" style="--i:4"></circle><circle cx="65" cy="25" r="3.6" style="--i:5"></circle><circle cx="85" cy="25" r="3.6" style="--i:6"></circle><circle cx="75" cy="35" r="3.6" style="--i:7"></circle><circle cx="65" cy="45" r="3.6" style="--i:8"></circle></svg><span aria-hidden="true" class="send-stop"></span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+  </div>
+  </div>
+  <p class="sp-caption">Team chat in Portal B, drawn by the portal's own code (December 2026). The thread is a sample written for this page; the people in it are not real.</p>
+</div>
+
+<script src="sally-demo-kit.js"></script>
+<script>
+(function () {
+  var frame = document.querySelector("#chatDemo .sp-frame"), box = frame.querySelector(".pb-scale");
+  function fit() {
+    var s = frame.clientWidth / 1080;
+    box.style.setProperty("--pbs", s);
+    box.style.setProperty("--pbh", (frame.clientHeight / s).toFixed(1) + "px");
+  }
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
+})();
+
+new SallyDemo(document.getElementById("chatDemo"), async function (t) {
+  var items = Array.prototype.slice.call(t.$("#tcMsgs").children);
+  var input = t.$("#tcInput"), send = t.$("#tcSend"), sc = t.$("#tcScroll");
+  t.scrollEl = sc;
+  items.forEach(function (it) { it.style.display = "none"; });
+  var WORK = '<div class="tc-say">Jim is working · reading the conversation</div>';
+  async function show(i) { var it = items[i]; it.style.display = ""; t.reveal(it); await t.wait(80); }
+  async function typeSend(text) {
+    for (var i = 1; i <= text.length; i++) { input.value = text.slice(0, i); if (!t.instant) await t.wait(28); }
+    await t.wait(350);
+    await t.press(send);
+    input.value = "";
+  }
+  await t.wait(1200);
+  await show(0); await t.wait(1900);           // a teammate asks the room
+  await show(1); await t.wait(900);            // another brings Jim in
+  var jimBub = items[2].querySelector(".tc-bub"), answer = jimBub.innerHTML;
+  jimBub.innerHTML = WORK;
+  await show(2); await t.wait(1800);
+  jimBub.innerHTML = answer; t.reveal(jimBub); t._pin();
+  await t.wait(3600);
+  await typeSend(items[3].querySelector(".tc-bub").textContent.trim());
+  await show(3); await t.wait(700);
+  await show(4); await t.wait(3400);
+});
+</script>
+
+</body>
+</html>

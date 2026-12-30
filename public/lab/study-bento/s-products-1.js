@@ -1,0 +1,154 @@
+/* A.R.C. The point: one photo of a room turns into a list with values on it, and the list says whether the policy covers it. So the board
+   reads a real photo, stacks the home up in dollars and holds it against the line. */
+KX.study('arc', ({ cam, ph, on, flip, set, sw, num, dom, loop, script, still }) => {
+  const C = { sage: '#B1BC94', gold: '#C4A265', deep: '#5F6F43', ink: '#1C1E16', cream: '#F1EEE2', sand: '#DCD6C2', black: '#20231A' };
+  /* a line goes across the photograph once and everything it passes gets its name. items: name, category, x, y, w, h, where the name goes */
+  const scan = (n, a, items, o = {}) => dom(`<div class="kx-mv axs"><img src="${n}" alt=""><div class="axs-l"></div>${items.map(([m, c, x, y, w, h, s]) => `<div class="axs-b ${s || ''}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;--d:${Math.round(260 + (x + w / 2) * 2300)}ms"><b>${m}<em>${c}</em></b></div>`).join('')}</div>`, { bg: '#CFC6B2', ...o,
+    size(e, w, h) { const m = e.querySelector('.axs'), W = Math.max(w, h * a), H = W / a; m.style.cssText = `width:${W}px;height:${H}px;transform:translate(${Math.min(0, Math.max(w - W, w / 2 - (o.x || .5) * W))}px,${Math.min(0, Math.max(h - H, h / 2 - (o.y || .5) * H))}px);visibility:${m.style.visibility}`; m._w = W; },
+    run(e) { const m = e.querySelector('.axs'), l = m.querySelector('.axs-l'), L = loop(6400, () => { if (still()) { m.classList.add('all'); return; } m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); l.animate([{ transform: 'translateX(0)', opacity: 0 }, { opacity: 1, offset: .06 }, { opacity: 1, offset: .94 }, { transform: `translateX(${m._w}px)`, opacity: 0 }], { duration: 2650, easing: 'linear' }); }); return { on() { m.style.visibility = 'visible'; L.on(); }, off() { L.off(); m.classList.remove('go'); m.style.visibility = ''; } }; } });
+  const ROOM = [['Painting', 'Artwork', .5, .174, .163, .236], ['Record player', 'Music', .443, .45, .052, .062, 'r'], ['Sofa', 'Furniture', .12, .575, .43, .375, 'i'], ['Armchair', 'Furniture', .676, .56, .22, .36, 'u'], ['Chandelier', 'Fixtures', .427, .03, .125, .19]];
+  const WALL = [['Painting', 'Artwork', .585, .005, .39, .19], ['Record player', 'Music', .335, .335, .18, .16, 'u'], ['Speaker', 'Electronics', .558, .397, .155, .098], ['Bookshelf', 'Furniture', .215, .478, .645, .465, 'u']];
+  /* the demo home by category, at the height each is worth. the four are on the app's own screen, the rest is what is left of the total */
+  const HOME = [['Everything else', '', 9405, C.sand, C.ink], ['Electronics', '7 items', 3900, C.cream, C.ink], ['Vehicles', '1 item', 5000, C.gold, C.ink], ['Artwork', '4 items', 8750, C.sage, C.ink], ['Furniture', '29 items', 22575, C.deep, '#F3F1E4']];
+  const worth = (o = {}) => dom(`<div class="axv">${HOME.map(([a, b, v, c, f]) => `<div style="background:${c};color:${f}"><span>${a}${b ? `<em>${b}</em>` : ''}</span><span>$${v.toLocaleString('en-US')}</span></div>`).join('')}</div>`, { bg: C.ink, ...o,
+    size(e, w, h) { const X = [...e.querySelector('.axv').children], T = HOME.reduce((n, x) => n + x[2], 0), lo = 40, free = h - lo * X.length; X.forEach((x, i) => { x.style.height = lo + free * HOME[i][2] / T + 1 + 'px'; }); },
+    run(e) { const X = [...e.querySelector('.axv').children].reverse(); return { on() { X.forEach((x) => { x.style.visibility = 'visible'; }); if (!still()) X.forEach((x, i) => x.animate([{ transform: `translateY(-${x.offsetTop + x.offsetHeight + 10}px)` }, { transform: 'none' }], { duration: 760, delay: 120 + i * 190, easing: 'cubic-bezier(.62,0,.12,1)', fill: 'backwards' })); }, off() { X.forEach((x) => { x.style.visibility = ''; }); } }; } });
+  /* a home that was covered when the policy was bought, and what has come into it since */
+  const NEW = ['New furniture', 'An upgraded appliance', 'Gifts', 'Pieces from your parents'];
+  const limit = (o = {}) => dom(`<div class="axp"><div class="axp-0" style="background:${C.deep};color:#F3F1E4"><span>What was in the house when you bought the policy</span></div>${NEW.map((n, i) => `<div class="axp-n" style="background:${i % 2 ? '#D3B478' : C.gold};color:${C.ink}">${n}</div>`).join('')}<div class="axp-r" style="color:${C.ink}"><span style="color:#F3F1E4">Your policy limit</span></div><div class="axp-t" style="color:${C.ink}">A larger home, $50,000 short after five years</div></div>`, { bg: C.cream, fg: C.ink, ...o,
+    size(e, w, h) { const a = h * .5, z = Math.max(30, h * .076), q = (s) => e.querySelector(s); q('.axp-0').style.cssText += `;bottom:0;height:${a}px;align-items:flex-end;padding-bottom:14px`; q('.axp-r').style.bottom = a - 1 + 'px'; e.querySelectorAll('.axp-n').forEach((x, i) => { x.style.bottom = a + i * z + 'px'; x.style.height = z + .5 + 'px'; x.style.transitionDelay = '0ms'; }); q('.axp-t').style.bottom = a + 4 * z + 12 + 'px'; q('.axp-t').style.fontSize = w < 380 ? (w - 34) / 13.6 + 'px' : ''; },
+    run(e) { const X = [...e.querySelectorAll('.axp-n')], t = e.querySelector('.axp-t'); return loop(900, (i) => { const k = still() ? 4 : i % 9; X.forEach((x, j) => x.classList.toggle('on', j < k)); t.classList.toggle('on', k > 3); }); } });
+  /* the time as a clock instead of a block for every hour (29 Dec 2026). 192 hours by hand is sixteen times
+     round a twelve-hour dial, drawn in like a record's groove; about two hours in the app is one short arc on the same groove, to scale.
+     The rooms go by in the middle while the app does its two hours. It rests, and prints, with both on the dial. */
+  const clock = () => { const N = 16, R0 = 440, R1 = 206, S = 6, pt = (d) => { const r = R0 + (R1 - R0) * d / (360 * N), a = (d - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; },
+      way = (to) => { let p = ''; for (let d = 0; d <= to; d += S) p += (d ? 'L' : 'M') + pt(d).map((v) => v.toFixed(1)).join(' '); return p; },
+      ROOMS = ['kitchen/main', 'living/wide', 'bath/main', 'kitchen/pantry'].map((x) => KXU('hill-country-' + x));
+    return dom(`<h4>Once around is 12 hours</h4><div class="axc"><svg viewBox="-500 -500 1000 1000" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => i % 3 ? `<path class="tk" d="M0 -470V-484" transform="rotate(${i * 30})"/>` : `<text x="${[0, 477, 0, -477][i / 3]}" y="${[-477, 0, 477, 0][i / 3]}">${i || 12}</text>`).join('')}<path class="gr" pathLength="1" d="${way(360 * N)}"/><path class="ar" pathLength="1" d="${way(60)}"/><circle class="nd" r="11" cx="0" cy="${-R0}"/></svg><div class="axc-m">${ROOMS.map((u) => `<img src="${u}" alt="">`).join('')}<div class="n"><b>192</b>hours</div></div></div><div class="sb-ft axc-h">By hand<em>192 hours</em></div><div class="sb-ft axc-a">In A.R.C.<em>About two hours</em></div>`, { bg: C.black, fg: C.cream,
+      size(e, w, h) { const z = Math.min(w, h) - 12; e.querySelector('.axc').style.cssText = `width:${z}px;height:${z}px;left:${(w - z) / 2}px;top:${(h - z) / 2}px;--z:${z}`; },
+      run(e) { const q = (x) => e.querySelector(x), gr = q('.gr'), ar = q('.ar'), nd = q('.nd'), b = q('.axc-m b'), n = q('.axc-m .n'), I = [...e.querySelectorAll('.axc-m img')], A = [], T = 4200, K = 160,
+          ez = (t) => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t), len = (u) => (R0 * u + (R1 - R0) * u * u / 2) / ((R0 + R1) / 2), go = (x, k, o) => { const a = x.animate(k, { fill: 'both', easing: 'linear', ...o }); A.push(a); return a; },
+          along = (to, u) => { const [x, y] = pt(to * u); return { transform: `translate(${x.toFixed(1)}px,${(y + R0).toFixed(1)}px)` }; }, steps = (f, m = K) => Array.from({ length: m + 1 }, (_, i) => f(ez(i / m)));
+        return script(async (w) => { for (;;) {
+          A.splice(0).forEach((a) => a.cancel()); e.classList.add('go'); e.classList.remove('app'); I.forEach((x) => { x.style.visibility = 'hidden'; x.style.zIndex = 0; }); n.style.visibility = 'visible'; b.textContent = '0';
+          go(ar, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 }); go(gr, steps((u) => ({ strokeDashoffset: 1 - len(u) })), { duration: T }); go(nd, steps((u) => along(360 * N, u), 640), { duration: T });
+          const t0 = performance.now(); for (let t = 0; t < 1;) { await w(48); t = Math.min(1, (performance.now() - t0) / T); b.textContent = Math.round(192 * ez(t)); }
+          await w(1300); go(nd, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); go(gr, [{ opacity: 1 }, { opacity: .34 }], { duration: 700 }); await w(500);
+          e.classList.add('app'); go(nd, [along(60, 0), along(60, 0)], { duration: 1 }); go(nd, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); go(ar, [{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
+          const D = I.length * 1000; go(ar, steps((u) => ({ strokeDashoffset: 1 - u }), 40), { duration: D }); go(nd, steps((u) => along(60, u), 40), { duration: D });
+          for (let i = 0; i < I.length; i++) { const x = I[i]; x.style.visibility = 'visible'; x.style.zIndex = i + 1; x.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: 'cubic-bezier(.62,0,.12,1)' }); await w(1000); }
+          await w(3600); } }); } }); };
+  /* the reports screen on a phone, running off the foot of the card */
+  const report = (o = {}) => set([['reports-r', { cx: .5, y: .1, w: .76, ar: 800 / 1738, ph: 1 }]], { bg: C.sage, ...o });
+  return {
+    name: 'A.R.C.', sub: 'Product, design and engineering', black: '#20231A', dot: C.sage, cream: C.cream, front: 'c', wipe: ['up', 'left'],
+    names: { scan: 'One photo', vinyl: 'Adding a record player', value: 'What it’s worth', cover: 'The policy', time: 'The time', kitchen: 'On the counter', made: 'Ten weeks' }, short: { value: 'Value', cover: 'Coverage' }, host: { vinyl: 'scan', kitchen: 'time' },
+    open: { word: 'A.R.C.', pic: ph('/case-studies/hp/rhs-arc-app-project-select-phone.jpg', .5, .5, 1, { ar: 1600 / 2169, flat: 1 }), bg: '#8E9090', wc: '#F6F2E4', ink: 'none', ls: '-.05em' },
+    story: [
+      ['os', 'A.R.C.', 'I designed and built A.R.C., an iPhone app that tells you', 'whether your insurance would cover what you own.', ''],
+      ['scan', 'One photo', 'Photograph a room', 'and get back a list of what’s in it.', [KXU('hill-country-living/player'), .4, .4]],
+      ['value', 'What it’s worth', 'Each item is priced at what it would cost to replace,', 'which is the number insurance works from.', ['dash', .6, .25]],
+      ['cover', 'The policy', 'It sets that total against your policy', 'and shows you what isn’t covered.', ['reports', .3, .12]],
+      ['time', 'The time', 'By hand, a whole house is 16 to 24 days of work.', 'With A.R.C. it’s about two hours.', ['kitchen', .5, .6]],
+      ['made', 'Ten weeks', 'I ran product, design and engineering,', 'with Claude writing the code.', ['grid', .5, .5]],
+    ],
+    copy: [['', 'Most homeowners have never added up what they own.', 'About 60% of them are underinsured.'], ['scan', 'I built an app that does it from a photo of the room,', 'down to the gap in the policy.'], ['time', 'A house that takes weeks by hand', 'takes about two hours.'], ['made', 'There was no agency and no engineering team.', 'I directed it, and Claude wrote the code.']],
+    notes: [['I downloaded every home inventory app I could find first.', 'They all start with typing.'], ['I named it, branded it and launched it.', 'It’s on the <a href="https://apps.apple.com/us/app/a-r-c-home-inventory-ai/id6762497959" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">App Store</a>.']],
+    scenes: { scan: scan(KXU('hill-country-living/player'), 1700 / 1617, WALL, { x: .53, ink: 'none' }), value: cam('rooms', [[.5, .3, 1, 1900], [.5, .8, 1]], { ink: 'none' }), cover: report({ ink: 'none' }), time: ph('kitchen', .52, .5, 1, { ink: 'none' }), made: ph('vinyl', .52, .5, 1, { ink: 'none' }) },
+    face: { os: ph('multi', .5, .5, 1), scan: ph('wood', .47, .4, 1.55), value: num(49630, { pre: '$', bg: C.sage, fg: C.ink, t: ['The demo home', 'To replace what’s in it'] }), cover: num(50000, { pre: '$', bg: C.gold, fg: C.ink, t: ['Short after five years', 'On a larger home'] }), time: num(2, { suf: ' hours', bg: C.cream, fg: C.deep, t: ['A 16-room house', 'By hand, 16 to 24 workdays'], ms: 700 }), made: ph('grid', .5, .5, 1) },
+    tiles: { scan: [KXU('hill-country-living/player'), .42, .42, 1.5, { ar: 1700 / 1617 }], value: ['rooms', .5, .35, 1.1], cover: ['dash', .5, .13, 1], time: ['kitchen', .51, .6, 1.4], made: ['grid', .5, .5, 1.1] }, quiet: false,
+    pages: ({ at, say, fact, next, end, line, full }) => ({
+      scan: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], scan(KXU('hill-country-living/wide'), 1700 / 1178, ROOM)), s: say([0, 7, 2, 1], ...line('scan')), b: at([7, 5, 2, 1], cam('wood', [[.47, .36, 1.5, 1900], [.47, .62, 1.5, 1700]])),
+        f1: fact([0, 5, 3, 1], 'It notes the material, the style', 'and the condition of each one.'), f2: fact([5, 4, 3, 1], 'Video works as well,', 'one sweep per room.'), next: next([9, 3, 3, 1], 'vinyl') } },
+      vinyl: full('vinyl', 'The A.R.C. app on a phone lying on black leather, with a record player being added to the inventory', [[.5, .5, 2700]], 'value'),
+      value: { main: 'a', cells: {
+        a: at([0, 7, 0, 3], cam('rooms', [[.5, .3, 1, 2100], [.5, .8, 1, 2100]])), b: at([7, 5, 0, 2], worth()), s: say([7, 5, 2, 1], ...line('value')),
+        f1: fact([0, 5, 3, 1], 'The home in this demo', 'comes to $49,630 in replacement value.'), f2: fact([5, 4, 3, 1], 'Items are sorted the way a claim is,', 'with none of the insurance vocabulary.'), next: next([9, 3, 3, 1], 'cover') } },
+      cover: { main: 'a', cells: {
+        s: say([7, 5, 2, 1], ...line('cover')), a: at([0, 7, 0, 3], set([['dash', { cx: .5, y: .1, w: .76, ar: 800 / 1738, ph: 1 }]], { bg: C.sage })), b: at([7, 5, 0, 2], limit()),
+        f1: fact([0, 5, 3, 1], 'Enter the policy limit', 'and the gap comes back in dollars.'), f2: fact([5, 4, 3, 1], 'The report goes to your agent,', 'one room or the whole house.'), next: next([9, 3, 3, 1], 'time') } },
+      time: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], clock()), s: say([0, 7, 2, 1], ...line('time')),
+        f1: fact([0, 5, 3, 1], 'The slow part is the spreadsheet,', 'where you describe, price and photograph every object.'), f2: fact([5, 4, 3, 1], 'The app drafts that list,', 'and you correct it.'), next: next([9, 3, 3, 1], 'made') } },
+      
+      made: { main: 'b', cells: {
+        a: at([9, 3, 2, 1], sw([{ c: C.sand, fg: C.ink, n: 'Weeks 1 and 2', s: 'Checking the idea' }, { c: C.sage, fg: C.ink, n: 'Weeks 3 and 4', s: 'Architecture' }, { c: C.deep, n: 'Weeks 5 and 6', s: 'Interface and build' }, { c: C.gold, fg: C.ink, n: 'Weeks 7 and 8', s: 'The financial layer' }, { c: C.ink, n: 'Weeks 9 and 10', s: 'Brand and launch' }], { ax: 'y', big: 2.8, ms: 1500 })),
+        b: at([0, 12, 0, 2], ph('tablet', .5, .5, 1)), c: at([6, 3, 2, 1], ph('grid', .5, .5, 1)), s: say([0, 6, 2, 1], 'Ten weeks', 'It took ten weeks', 'from first idea to launch.'),
+        f1: fact([0, 4, 3, 1], 'The first two weeks went to one question,', 'whether a phone could really tell what’s in a room.'), f2: fact([4, 4, 3, 1], 'It could.', 'Eight weeks later it was on the <a href="https://apps.apple.com/us/app/a-r-c-home-inventory-ai/id6762497959" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">App Store</a>.'), next: end([8, 4, 3, 1]) } },
+    }),
+    hues: { scan: [C.gold, '#241A08', '#8A6420'], vinyl: ['#20231A'], value: [C.sage, '#1D2213', '#5F6F43'], cover: ['#5F6F43'], time: [C.sand, C.ink, '#5F6F43'], kitchen: ['#9A6B3A', '#FFF6E8', '#8A5A28'], made: [C.sage, '#1D2213', '#5F6F43'] },
+    keys: { scan: ['Apps', 'Systems'], value: ['Apps'], cover: ['Apps', 'Systems'], time: ['Systems'], made: ['Branding', 'Apps'], vinyl: ['Apps'], kitchen: ['Apps'] },
+    of: [[/policy|coverage|limit|insur/, 'cover'], [/value|worth|categor|\$/, 'value'], [/photo|video|scan|recogni|vision/, 'scan'], [/hour|faster|by hand/, 'time'], [/week|claude|brand|app store|logo/, 'made']],
+  };
+});
+
+/* Dallas Sport Collective. The point: an athlete books by asking the AI they already use, and the owner says yes with one tap. The board is
+   his black and white, and the request goes across it. */
+KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still, wall }) => {
+  const K = '#0B0B0B', G = '#8E8E8E', L = '#E6E6E4';
+  /* the request, the tap and the session, in the words of his own screens */
+  const S0 = '<small>Athlete, in Claude, ChatGPT or Gemini</small><div class="dxc-m" style="right:0;background:#0B0B0B;color:#fff">Let’s request to book 8am on Monday!</div><div class="dxc-m" style="left:0;background:#EFEFED">Done, your request is in. Status: <b>pending Scott’s approval</b>.</div>';
+  const S1 = '<small>Booking requests · 1</small><p class="dxc-q"><b>Marcus Chen</b> <em>wants</em> <b>Scott</b></p><p><em>Mon, Jun 15 · 8:00 AM · 60 min</em></p><div class="dxc-a"><span class="dxc-b">Approve</span> <em style="margin-left:.9em">Decline</em></div>';
+  const S2 = '<small style="color:#8f8f8f">Up next</small><p class="dxc-w"><strong>Monday</strong></p><p>8:00 AM · 60 min · with Scott</p>';
+  const book = (o = {}) => dom(`<div class="dxc a">${S0}</div><div class="dxc b">${S1}</div><div class="dxc c" style="background:#0B0B0B;color:#fff;--fg:#fff">${S2}</div>`, { bg: G, fg: '#111', ...o,
+    size(e, w, h) { const X = [...e.children].filter((x) => x.classList.contains('dxc')), row = o.row, g = 12, P = o.pad || 18, W = row ? (w - 2 * P - 2 * g) / 3 : w - 2 * P, z = Math.min(1.35, W / (row ? 208 : 262), row ? 9 : (h - 2 * P) / 224); X.forEach((x, i) => { const H = row ? h - 2 * P : [Math.min(h - 2 * P, 232 * z), 176 * z, 138 * z][i]; x.style.cssText += `;--z:${z};left:${P + (row ? i * (W + g) : 0)}px;top:${row ? P : (h - H) / 2}px;width:${W}px;height:${H}px;padding:${16 * z}px`;
+        const q = (s) => x.querySelector(s); if (!i) { const m = x.querySelectorAll('.dxc-m'); x.querySelector('small').style.cssText = ''; m[0].style.cssText += `;top:${row ? H * .26 : 48 * z}px;right:${14 * z}px;left:${40 * z}px`; m[1].style.cssText += `;top:auto;bottom:${16 * z}px;left:${14 * z}px;right:${30 * z}px`; }
+        if (i === 1) { q('.dxc-q').style.cssText = `font-size:${22 * z}px;letter-spacing:-.02em;margin:${row ? H * .3 : 16 * z}px 0 ${4 * z}px;line-height:1.1`; q('.dxc-a').style.cssText = `position:absolute;left:${16 * z}px;bottom:${16 * z}px`; }
+        if (i === 2) q('.dxc-w').style.cssText = `font-size:${37 * z}px;line-height:1;margin:${row ? H * .5 : 26 * z}px 0 ${8 * z}px`; }); },
+    run(e) { const [a, b, c] = [...e.children].filter((x) => x.classList.contains('dxc')), M = [...a.querySelectorAll('.dxc-m')], show = (x, on, at) => { x.style.opacity = on ? 1 : at; x.style.visibility = 'visible'; }, end = () => { M.forEach((m) => m.classList.add('on')); };
+      const F = (i) => { const k = i % 7, row = o.row, st = k < 3 ? 0 : k < 5 ? 1 : 2; if (still()) { end(); [a, b, c].forEach((x, j) => show(x, row || j === 1, 0)); return; }
+        M[0].classList.toggle('on', k >= 0); M[1].classList.toggle('on', k >= 1); b.classList.toggle('tap', k === 4); if (row) [a, b, c].forEach((x, j) => show(x, j <= st, .16)); else [a, b, c].forEach((x, j) => { const on = j === st; if (on && x.style.opacity !== '1' && i) x.animate([{ transform: 'translateY(60px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)' }); show(x, on, 0); }); };
+      [a, b, c].forEach((x) => { x.style.transition = o.row ? 'opacity .35s' : 'opacity .18s'; }); const Lp = loop(1050, F); return { on() { Lp.on(); }, off() { Lp.off(); [a, b, c].forEach((x) => { x.style.visibility = 'hidden'; }); } }; } });
+  /* a month from one sentence: thirteen Mondays, Wednesdays and Fridays, three already taken, ten booked on "commit" */
+  const DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], WK = [[15, 16, 17, 18, 19], [22, 23, 24, 25, 26], [29, 30, 1, 2, 3], [6, 7, 8, 9, 10], [13, 14, 15, 16, 17]], CE = WK.flatMap((r, y) => r.map((d, x) => ({ d, x, y, s: x % 2 === 0 && !(y === 4 && x > 0), t: y === 0 }))), WHAT = ['Schedule Marcus with Scott every Monday, Wednesday and Friday at 3pm', '13 sessions proposed', '3 conflicts skipped, 10 ready', '“commit”', '10 sessions on the calendar'];
+  const month = (o = {}) => dom(`<div class="dxd">${CE.map((c) => `<i>${c.d}${c.s ? `<u>${c.t ? 'taken' : '3:00pm'}</u>` : ''}</i>`).join('')}</div>`, { bg: L, fg: '#111', t: [WHAT[0], ''], ...o,
+    size(e, w, h) { const P = 14, g = 5, F = o.foot || 74, T = o.top || P, W = (w - 2 * P - 4 * g) / 5, H = (h - T - F - 4 * g) / 5; [...e.querySelector('.dxd').children].forEach((x, i) => { const c = CE[i]; x.style.left = P + c.x * (W + g) + 'px'; x.style.top = T + c.y * (H + g) + 'px'; x.style.width = W + 'px'; x.style.height = H + 'px'; const lb = x.querySelector('u'); if (lb) lb.style.display = W < 66 || H < 44 ? 'none' : ''; x.style.transitionDelay = c.s ? (c.y * 3 + c.x / 2) * 45 + 'ms' : '0ms'; }); },
+    run(e) { const X = [...e.querySelector('.dxd').children], t = e.querySelector('.sb-ft'), paint = (q) => { X.forEach((x, j) => { const c = CE[j]; x.className = !c.s || !q ? '' : q > 1 && c.t ? 'x' : q > 2 ? 'k' : 'p'; }); if (t) t.textContent = WHAT[q]; };
+      /* beside the chat, the calendar waits for the chat to say where it is */
+      if (o.sync && !still()) { const f = (ev) => { if (ev.origin === location.origin && ev.data && ev.data.dscMonth != null) paint(ev.data.dscMonth); }; return { on() { paint(0); addEventListener('message', f); }, off() { removeEventListener('message', f); } }; }
+      return loop(1500, (i) => { const k = still() ? 4 : i % 6; paint(Math.min(k, 4)); }); } });
+  const phone = (n, cx, y, w) => [n, { cx, y, w, ar: 900 / 1394, ph: 1 }];
+  /* his two screens side by side: the request in the chat, and the owner's list with Approve on it */
+  const both = (o = {}) => set([['req', { cx: .275, y: .13, w: .43, ar: 900 / 1150, r: 14, sh: 1 }], ['home', { cx: .745, y: .13, w: .43, ar: 798 / 1234, r: 14, sh: 1 }]], { bg: '#BDBDBA', ...o });
+  return {
+    name: 'Dallas Sport Collective', sub: 'Brand, website and AI scheduling app', red: '#141414', black: K, dot: '#FFFFFF', cream: L, front: 'f', wipe: ['left', 'up'],
+    names: { ask: 'Ask your AI', chat: 'Mid-chat', ok: 'One tap', week: 'A month at once', app: 'The athlete app', phone: 'The site, on a phone', site: 'The site' }, short: { ask: 'Ask', week: 'The schedule', app: 'The app' }, host: { chat: 'ask', phone: 'site' },
+    open: { word: 'DSC', pic: ph('lap', .5, .5, 1, { flat: 1 }), bg: K, wc: '#FFFFFF', ink: 'w', wt: 900 },
+    story: [
+      ['os', 'Dallas Sport Collective', 'I designed and built the app that runs Dallas Sport Collective, a gym in North Texas, and the website in front of it.', 'One app replaced the notes, the texts and a stack of monthly subscriptions.', ''],
+      ['ask', 'Ask your AI', 'An athlete can ask Claude, ChatGPT or Gemini for a session', 'and get an answer from the gym’s live schedule.', ['chat', .5, .5]],
+      ['ok', 'One tap', 'The AI can request a session.', 'Approval is one tap, by a person at the gym.', ['home', .3, .15]],
+      ['week', 'A month at once', 'One sentence from the owner', 'puts a month of sessions on the calendar.', ['week', .5, .45]],
+      ['app', 'The athlete app', 'Athletes have an app of their own,', 'and it opens on their next session.', ['bio', .7, .2]],
+      ['site', 'The site', 'The website is heavy black type', 'around photographs of the gym’s own members.', ['fac', .3, .7]],
+    ],
+    copy: [['', 'The gym ran more than a hundred athletes on notes, texts and emails,', 'plus several apps with monthly fees.'], ['week', 'One app now covers sign-ups, waivers, scheduling and invoicing,', 'and the owner tells it what to do in a sentence.'], ['ask', 'Athletes can request sessions through their own AI,', 'and the gym approves each one.'], ['site', 'I set which decisions the AI could make', 'and which ones stay with a person.']],
+    notes: [['I designed the brand, the product and the app,', 'and built it with Claude Code.'], ['Invoicing and check-ins run in the app too,', 'and the old subscriptions are gone.']],
+    scenes: { ask: ph('chat', .52, .5, 1, { ink: 'none' }), ok: book({ row: 1, pad: 40, bg: '#BDBDBA', ink: 'none' }), week: set([['week', { cx: .5, y: .1, w: .46, ar: 725 / 1200, ph: 1 }]], { bg: '#DEDEDA', ink: 'none' }), app: set([phone('login-r', .29, .09, .48), phone('dash', .74, .2, .48)], { bg: '#BDBDBA', ink: 'none' }), site: wall(['g-racks', 'g-run', 'g-field'], { cols: 3, rows: 1, gap: 0, ink: 'none' }) },
+    face: { os: book({ bg: L, pad: 14 }), ask: tall('avail', [.03, .72], { hold: 1900 }), ok: ph('req', .5, .62, 1.15), week: month(), app: ph('bio', .5, .3, 1), site: ph('phone', .43, .5, 1) },
+    tiles: { ask: ['chat', .52, .45, 1.3], ok: ['home', .3, .13, 1.2], week: ['week', .5, .45, 1], app: ['bio', .6, .2, 1], site: ['g-run', .5, .45, 1] }, quiet: false,
+    pages: ({ at, say, fact, next, end, line, full }) => ({
+      ask: { main: 'a', cells: {
+        a: at([0, 7, 0, 3], demo('/lab/study-bento/dsc-ask.html?framed=1', 420, { poster: 'ath-18', title: 'An athlete asking an AI assistant for a session' })), b: at([7, 5, 2, 1], ph('conn', .5, .12, 1)), s: say([7, 5, 0, 2], ...line('ask'), 'sb-k'),
+        f1: fact([0, 5, 3, 1], 'Setup is one link,', 'pasted into the AI they already use.'), f2: fact([5, 4, 3, 1], 'They can find a time, request it or cancel', 'without leaving the chat.'), next: next([9, 3, 3, 1], 'chat') } },
+      chat: full('chat', 'The scheduling chat on a phone lying where concrete meets asphalt', [[.52, .5, 2700]], 'ok'),
+      ok: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], book({ row: 1, pad: 40, bg: '#BDBDBA' })), s: say([0, 7, 2, 1], 'One tap', 'I drew the line at booking.', 'Nothing goes on the calendar until a person at the gym says yes.'), b: at([7, 5, 2, 1], ph('req', .5, .52, 1.1)),
+        f1: fact([0, 5, 3, 1], 'Schedule questions get answered on the spot,', 'from the calendar the gym runs on.'), f2: fact([5, 4, 3, 1], 'Once it’s approved,', 'the athlete hears back and the session is booked.'), next: next([9, 3, 3, 1], 'week') } },
+      week: { main: 'b', cells: {
+        a: at([7, 5, 0, 2], month({ top: 58, foot: 62, sync: 1 })), b: at([0, 7, 0, 3], demo('/lab/study-bento/dsc-month.html?framed=1', 400, { poster: 'own-13', title: 'The owner scheduling a month in one message' })), s: say([7, 5, 2, 1], ...line('week')),
+        f1: fact([0, 5, 3, 1], 'The owner can type the request', 'or say it out loud.'), f2: fact([5, 4, 3, 1], 'Conflicts get flagged', 'and wait for the owner’s call.'), next: next([9, 3, 3, 1], 'app') } },
+      app: { main: 'a', cells: {
+        a: at([0, 12, 0, 2], set([phone('login-r', .19, .1, .285), phone('dash', .5, .1, .285), phone('bio', .81, .1, .285)], { bg: G })), s: say([0, 12, 2, 1], ...line('app')),
+        f1: fact([0, 5, 3, 1], 'New athletes sign up, sign the waiver and get a trainer', 'before their first session.'), f2: fact([5, 4, 3, 1], 'Every request is listed', 'with its answer beside it.'), next: next([9, 3, 3, 1], 'phone') } },
+      phone: full('phone', 'The Dallas Sport Collective site on a black phone on bare concrete', [[.45, .5, 2700]], 'site'),
+      site: { main: 'b', cells: {
+        s: say([7, 5, 2, 1], 'The site', 'The brand, the website and the app were designed as one job,', 'and they’re live at both of the gym’s locations.', 'sb-k'), a: at([0, 7, 2, 1], wall(['g-run', 'g-field', 'g-kit'], { cols: 3, rows: 1, gap: 6, bg: '#F6F6F4' })), b: at([0, 12, 0, 2], ph('rec', .5, .5, 1)),
+        f1: fact([0, 4, 3, 1], 'The photographs bring all the color,', 'and they were shot where the athletes train.'), f2: fact([4, 4, 3, 1], 'The black, the white and the heavy type', 'carry through to the login screen.'), next: end([8, 4, 3, 1]) } },
+    }),
+    hues: { ask: ['#141414'], chat: ['#8E8E8E', '#0B0B0B', '#141414'], ok: [L, '#111111', '#141414'], week: ['#141414'], app: ['#8E8E8E', '#0B0B0B', '#141414'], phone: [L, '#111111', '#141414'], site: ['#141414'] },
+    keys: { ask: ['Systems', 'Apps'], ok: ['Systems', 'Apps'], week: ['Systems'], app: ['Apps', 'Product Design'], site: ['Digital', 'Web Design'], chat: ['Apps'], phone: ['Digital'] },
+    of: [[/marketing site|black and white|photograph|brand/, 'site'], [/approve|request|consent/, 'ok'], [/month|week|schedul|batch|standing|voice/, 'week'], [/dashboard|trainer|program|sign|waiver|roster/, 'app'], [/mcp|claude|chatgpt|ask|ai/, 'ask']],
+  };
+});

@@ -165,7 +165,7 @@ export const fairviewEntryCaseStudy: CaseStudy = {
       // the whole of it.
       pressing: {
         mark: { n: "03", name: "The Pieces" },
-        heldLine: "had all been somewhere else first.",
+        heldLine: "soften all that iron and glass.",
         choreo: { pin: true },
       },
     },

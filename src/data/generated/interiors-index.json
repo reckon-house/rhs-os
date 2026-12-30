@@ -434,8 +434,8 @@
   "dir": "hill-country-bath",
   "materials": [
    {
-    "name": "Three marbles",
-    "src": "/case-studies/hill-country-bath/hill-country-bath-vanity-marble-globe-sconces-sage.jpg"
+    "name": "Tile and hexagons",
+    "src": "/case-studies/hill-country-bath/hill-country-bath-shower-niche-hex-tile-bench.jpg"
    },
    {
     "name": "Polished nickel",
@@ -447,7 +447,7 @@
    },
    {
     "name": "Wood plank ceiling",
-    "src": "/case-studies/hill-country-bath/hill-country-bath-detail-vase-botanicals-marble-sconce.jpg"
+    "src": "/case-studies/hill-country-bath/hill-country-bath-vanity-marble-globe-sconces-sage.jpg"
    }
   ],
   "textures": [

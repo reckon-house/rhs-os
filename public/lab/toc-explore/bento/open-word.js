@@ -27,7 +27,7 @@
     work: ['Favorites', 'A few favorite projects, from apps and platforms to campaigns and homes.'],
     capabilities: ['Range', 'Strategy, design and code stay in the same hands the whole way through.'],
     tools: ['Build', 'Most of my building happens with AI now, with the decisions still made by hand.'],
-    credits: ['Thanks', 'The retailers I’ve worked with, and the people who kindly shared the homes I’ve designed.'],
+    credits: ['Credits', 'The retailers I’ve worked with, and the people who kindly shared the homes I’ve designed.'],
     about: ['Jeremy', 'I started out writing code, spent twenty years in design, and now do both.'],
   };
 

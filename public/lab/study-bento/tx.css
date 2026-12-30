@@ -1,0 +1,43 @@
+/* LAB: the transition deck, its moves and its loaders (tx.js) */
+.tx-pan { position: absolute; inset: 0; z-index: 9; pointer-events: none; will-change: transform, clip-path; }
+.tx-one { position: absolute; z-index: 12; border-radius: 18px; pointer-events: none; }
+.tx-cv { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.tx-fx { position: absolute; pointer-events: none; z-index: 4; } canvas.tx-fx { left: 0; top: 0; }
+
+/* what every new loader shares: the pictures at the foot arrive on a cut, not a fade, and the word goes once the photo has it covered */
+.hx.sb-load .kx-pt .kx-th > * { transition: clip-path .26s cubic-bezier(.16, .84, .24, 1); clip-path: inset(0); opacity: 1; } .hx.sb-load .kx-pt:not(.lit) .kx-th > * { opacity: 1; clip-path: inset(100% 0 0 0); }
+.hx .kx-os .sb-word { transition: color .15s; } .hx .kx-os .kx-gone .sb-word { transition: visibility 0s var(--gone, 0s); } .hx .kx-os .kx-gone .kx-shd { transition: opacity .2s .45s; }
+
+/* 1 */
+.hx1.sb-load .sb-word:not(.sb-pale) { clip-path: inset(-60% calc(101% - var(--lv, 0) * 101%) -60% -5%); }
+/* 2 */
+.hx2.sb-load .sb-plate { opacity: 1; } .sb-rest.hx2 .kx-os .kx-gone .sb-word, .hx2.sb-load .sb-os .sb-word { visibility: hidden !important; transition: none !important; }
+/* 3 */
+.hx3.sb-load .sb-word:not(.sb-pale) { clip-path: inset(calc(50% - var(--lv, 0) * 110%) -5%); } .tx-ln { left: 0; width: 100%; height: 2px; transform-origin: 0 0; }
+.kx-os .kx-gone .sb-word.tx-half { visibility: visible; transition: none; z-index: 6; }
+/* 4 */
+.hx4.sb-load .sb-os .sb-word { visibility: hidden !important; transition: none !important; } .sb-rest.hx4 .kx-os .kx-gone .sb-word { visibility: hidden !important; transition: none !important; }
+.tx-rows { inset: 0; overflow: hidden; } .tx-row { position: absolute; left: 0; width: 100%; overflow: hidden; } .tx-row > div { position: absolute; top: 0; white-space: nowrap; }
+/* 5 */
+.tx-fl { overflow: hidden; border-radius: 10px; } .tx-fl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 6 */
+canvas.tx-fx + .sb-plate { z-index: auto; } .hx6.sb-load .sb-word:not(.sb-pale) { clip-path: inset(-60% calc(101% - var(--lv, 0) * 101%) -60% -5%); } .hx6 canvas.tx-fx { z-index: 0; }
+/* 7 */
+.hx7.sb-load .sb-os .sb-word { visibility: hidden !important; transition: none !important; } .sb-rest.hx7 .kx-os .kx-gone .sb-word { visibility: hidden !important; transition: none !important; }
+.tx-ct { bottom: 4px; display: flex; font-variant-numeric: tabular-nums; } .tx-ct > div { height: .84em; clip-path: inset(0 -1em); } .tx-ct > div[hidden] { display: none; } .tx-ct i { display: block; font-style: inherit; will-change: transform; } .tx-ct b { display: block; font-weight: inherit; line-height: .84; height: .84em; }
+/* 8 */
+.sb-rest.hx8.hx-in .kx-os .kx-gone .sb-word { visibility: hidden !important; transition: none; }
+
+/* 9-16, no headline: the finished hero waits under the cover, so nothing of it may fade in later, and the small label reads on the color */
+.hxs.sb-load .sb-os .sb-plate { opacity: 1; } .hxs.sb-load .sb-os .sb-word { clip-path: none; } .hxs .sb-os .sb-word.sb-pale { display: none; }
+.hxs.sb-load .kx-os .sb-word { color: var(--fin) !important; mix-blend-mode: var(--bl) !important; } .sb-rest.hxs .kx-os .kx-gone .sb-word { visibility: hidden !important; transition: none !important; } .hxs.sb-load .kx-os .kx-shd { opacity: var(--shd, 1) !important; } .sb-rest.hxs .kx-os .kx-gone .kx-shd { transition: none; }
+.hxs .sb-os :is(.sb-id, .sb-cap) { z-index: 5; } .sb-rest.hxs.hx-in .sb-os :is(.sb-id, .sb-id span) { transition: color calc(.2s * var(--slow, 1)) calc(.08s * var(--slow, 1)); } .hxs.sb-load .sb-os > .sb-in :is(.sb-id, .sb-cap) { color: var(--lab) !important; text-shadow: none; transition: color .15s; } .hxs.sb-load .sb-os > .sb-in :is(.sb-id span, .sb-cap) { color: color-mix(in srgb, var(--lab) 74%, transparent) !important; transition: color .15s; }
+
+/* the deck */
+.txd { position: fixed; left: 16px; bottom: 16px; z-index: 9000; width: 420px; box-sizing: border-box; padding: 14px 14px 12px; border-radius: 18px; background: #141413; color: #F3EDE4; font: 500 12.5px/1.35 'Avenir Next', AvenirNext, system-ui, sans-serif; letter-spacing: -.005em; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .5); }
+.txd.off { display: none; } .txd button { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 99px; padding: 5px 10px; background: rgba(243, 237, 228, .1); color: #F3EDE4; white-space: nowrap; transition: background .15s, color .15s; } .txd button:hover { background: rgba(243, 237, 228, .2); } .txd button:focus-visible { outline: 2px solid #F3EDE4; outline-offset: 1px; } .txd button.on { background: #F3EDE4; color: #141413; }
+.txd h6 { margin: 0 0 8px; font: inherit; font-weight: 600; display: flex; justify-content: space-between; align-items: center; } .txd-c { display: flex; flex-wrap: wrap; gap: 5px; } .txd-c i { font-style: normal; opacity: .5; margin-right: 5px; } .txd p { margin: 8px 0 14px; color: rgba(243, 237, 228, .62); min-height: 1.35em; }
+.txd-f { display: flex; gap: 5px; align-items: center; } .txd-f span { margin-right: 5px; font-weight: 600; } .txd-f .txd-x { margin-left: auto; }
+/* Ivy's own shade and its hexagons wait for the photo */
+.hx:not(.hxs) .iv-sc[data-s="os"]::after { transition: opacity .25s; } .hx:not(.hxs).sb-load .iv-sc[data-s="os"]::after, .hx:not(.hxs).hx-in .iv-sc[data-s="os"]::after { opacity: 0; transition: none; } .hx:not(.hxs) .iv-tn { transition: opacity .25s; } .hx:not(.hxs).hx-in .iv-tn { opacity: 0; transition: none; }
+.hxs.sb-load .iv-sc::after { opacity: 1; }

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Holiday gifts</title><style>@font-face{font-family:'Founders Grotesk';src:url('a/2aab3bbb1dcd.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Founders Grotesk';src:url('a/63b30c97b5bf.woff2') format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Founders Grotesk';src:url('a/fe3594ff1fca.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/2fe3d479077a.woff2') format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/455a35901942.woff2') format('woff2');font-weight:500;font-style:normal}
+@font-face{font-family:'Founders Grotesk Condensed';src:url('a/5dd67d744f74.woff2') format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Founders Grotesk Mono';src:url('a/b82eccfac89a.woff2') format('woff2');font-weight:500;font-style:normal}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:transparent;font-family:'Founders Grotesk',sans-serif;padding:34px 34px 60px;
+     width:max-content;min-width:100%}
+h1.hp-review-t{font-family:'Founders Grotesk Condensed',sans-serif;font-size:34px;line-height:1;color:#140002;
+               font-weight:500}
+.sub{font-family:'Founders Grotesk Mono',monospace;font-size:13px;text-transform:uppercase;
+     color:rgba(20,0,2,.45);margin:8px 0 30px;letter-spacing:.04em}
+.grp{font-family:'Founders Grotesk Condensed',sans-serif;font-size:72px;color:#140002;font-weight:500;
+     margin:0 0 28px;display:flex;align-items:baseline;gap:18px;line-height:1}
+.grp span{font-size:28px;font-family:'Founders Grotesk Mono',monospace;color:rgba(20,0,2,.5)}
+.board{display:flex;align-items:flex-start;gap:64px}
+.chan{flex:0 0 auto;background:#ffffff;border:1px solid rgba(20,0,2,.07);
+      border-radius:32px;padding:38px 40px 46px;box-shadow:0 2px 10px rgba(20,0,2,.04)}
+.asset{background:transparent}
+/* Native size: a homepage is reviewed at the width the site draws it, and the camera zooms. */
+.canvas{box-shadow:0 2px 6px rgba(20,0,2,.06), 0 12px 44px rgba(20,0,2,.13)}
+figcaption{font-family:'Founders Grotesk Mono',monospace;font-size:15px;text-transform:uppercase;
+           color:rgba(20,0,2,.65);margin-bottom:10px;letter-spacing:.03em}
+figcaption b{color:#140002}
+figcaption i.row{font-style:normal;margin-left:.7em;color:rgba(20,0,2,.5)}
+figcaption span{display:block;text-transform:none;font-family:'Founders Grotesk',sans-serif;
+                font-size:14px;color:rgba(20,0,2,.55);margin-top:3px}
+
+.hp{background:#fff;color:#140002;font-family:'Founders Grotesk',sans-serif;display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;font-kerning:normal;overflow:hidden}
+:where(.hp) *{box-sizing:border-box;margin:0;padding:0}
+:where(.hp) img{display:block}
+:where(.hp) p,:where(.hp) h2{font-weight:400;font-size:inherit}
+.hp-chrome{display:block}
+.hp-offer{font-weight:700;color:#dc1e35}
+.hp-red{color:#dc1e35}
+.hp-u{text-decoration:underline}
+.hp-arrow{position:absolute;width:56px;height:56px;border-radius:100px;background:#fff;
+  box-shadow:0 4px 12px -4px rgba(70,70,70,.5);display:block;z-index:2}
+.hp-arrow svg{display:block}
+.hp-dots{display:flex;gap:16px;justify-content:center;align-items:center}
+.hp-dots i{width:12px;height:12px;border-radius:24px;background:#d5d5d5;display:block}
+.hp-dots i.on{background:#909090}
+/* section header: Founders Grotesk Condensed Medium title, Medium underlined link on the same bottom line */
+.hp-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hp-sh-t{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;white-space:nowrap}
+.hp-sh-l{font-weight:500;color:#140002;text-decoration:underline;white-space:nowrap}
+.hp-sh-l.hp-plain{text-decoration:none}
+/* value props (0:1937) */
+.hp-vps-track{display:flex}
+.hp-vp{flex:none;height:56px;background:#f4f4f4;border-radius:7.65px;padding:12px;display:flex;gap:12px;overflow:hidden}
+.hp-vp-icon{width:32px;height:32px;flex:none}
+.hp-vp-t{display:flex;flex-direction:column;min-width:0}
+.hp-vp-1{font-weight:500;font-size:14px;line-height:16px;color:#000;white-space:nowrap}
+.hp-vp-2{font-size:14px;line-height:16px;color:#000;white-space:nowrap}
+/* billboard card (0:1939) */
+.hp-card{flex:none;border-radius:7.65px;overflow:hidden;display:flex;flex-direction:column;background:#fff0e0}
+.hp-card-pic{flex:none;overflow:hidden;background:#f4f4f4}
+.hp-card-pic img{width:100%;height:100%;object-fit:cover}
+.hp-panel{flex:1;background:#fff0e0;padding:19.14px;display:flex;flex-direction:column;gap:9.57px;min-height:0}
+.hp-copy{display:flex;flex-direction:column;gap:4px}
+.hp-eb{font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;line-height:20px;text-transform:uppercase;color:#dc1e35}
+.hp-hs{display:flex;flex-direction:column;gap:4px}
+.hp-hl{font-family:'Founders Grotesk Condensed';font-weight:400;font-size:32px;line-height:32px;color:#140002}
+.hp-sub{font-size:16px;line-height:20px;color:#140002}
+.hp-cta-row{flex:1;display:flex;align-items:flex-end;min-height:20px}
+.hp-cta{font-weight:500;font-size:16px;line-height:20px;text-decoration:underline;color:#140002;white-space:nowrap}
+/* deal tile (0:1977) */
+.hp-deal{flex:none;display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.hp-deal-pic{background:#fff;border-radius:8px;overflow:hidden}
+.hp-deal-pic img{width:100%;height:100%;object-fit:cover}
+.hp-deal-t{font-weight:500;color:#000;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+/* product card (PDP / Carousel / Item Card) */
+.hp-pc{flex:none;display:flex;flex-direction:column;gap:16px;border-radius:2px}
+.hp-pc-well{position:relative;background:#f5f5f5;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hp-pc-pic{width:100%;height:100%;object-fit:cover}
+.hp-ph{position:absolute;inset:0;background:#e6e6e6;display:flex;align-items:center;justify-content:center}
+/* the empty-picture icon scales with its well: 51px on 219.2, 56 on 239.25, 38 on 165.5 (measured) */
+.hp-ph-icon{width:23.4%;height:auto}
+.hp-badge{position:absolute;background:#9e4841;border-radius:4px;padding:4px 8px;font-family:'Founders Grotesk Mono';
+  font-weight:500;font-size:12px;line-height:12px;text-transform:uppercase;color:#fff}
+.hp-pc-info{display:flex;flex-direction:column;gap:8px}
+.hp-pc-eb{font-family:'Founders Grotesk Mono';font-weight:500;text-transform:uppercase;color:#6d6d6d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-pc-name{font-weight:500;color:#140002;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.hp-pc-name.hp-cut{white-space:nowrap}  /* fit_name set the lines; the ellipsis's empty edge may hang over */
+.hp-pc-desc{color:#464646;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp-pc-price{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-rating{display:flex;align-items:center;gap:4px}
+.hp-rating svg{display:block;flex:none}
+.hp-rating svg+svg{margin-left:-4px}
+.hp-rc{color:#140002}
+.hp-pc-promo{height:28px;display:flex;align-items:center;font-weight:500;color:#dc1e35;white-space:nowrap}
+.hp-btn{align-self:flex-start;height:48px;display:inline-flex;align-items:center;padding:8px 24px;border:1px solid #140002;
+  border-radius:8px;font-weight:500;color:#140002;white-space:nowrap}
+/* category tile (0:2064) */
+.hp-cat{flex:none;display:flex;flex-direction:column}
+.hp-cat-pic{border-radius:7.65px;overflow:hidden;background:#d9d9d9}
+.hp-cat-pic img{width:100%;height:100%;object-fit:cover}
+.hp-cat-t{font-weight:500;color:#140002;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* spotlight (0:2090) */
+.hp-spot{position:relative;background:#fff0e0;display:flex;flex-direction:column}
+.hp-spot-stripe{position:absolute;left:0;top:0;width:100%;height:12px;display:block;overflow:hidden}
+.hp-spot-badge{display:block;overflow:hidden}
+/* an empty badge stays in the markup (the editor's panel can still fill it) but takes no room */
+.hp-spot-badge.hp-empty{display:none}
+/* the stripe and badge pictures fill the span the editor picks; a badge is a logo, so it is never cropped */
+.hp-spot-stripe img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-spot-badge img{display:block;width:100%;height:100%;object-fit:contain}
+.hp-spot-t{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-spot-s{color:#140002}
+.hp-spot-rows{display:flex;flex-direction:column;gap:40px}
+.hp-spot-row{position:relative}
+.hp-spot-clip{overflow:hidden}
+.hp-spot-track{display:flex;gap:24px}
+.hp-brand{flex:none;display:flex;flex-direction:column;gap:16px}
+.hp-brand-pic{border-radius:8px;overflow:hidden;background:#e6e6e6}
+.hp-brand-pic img{width:100%;height:100%;object-fit:cover}
+.hp-brand-t{font-weight:500;font-size:23px;line-height:28px;color:#140002}
+/* More to love (0:2167) */
+.hp-mtl{flex:none;display:flex;border-radius:7.65px;overflow:hidden;background:#fff0e0}
+.hp-mtl-pic{flex:none;overflow:hidden}
+.hp-mtl-pic img{width:100%;height:100%;object-fit:cover}
+.hp-mtl-panel{flex:1;padding:19.14px;display:flex;flex-direction:column;gap:8px}
+/* measured from the render: the title sits 6px below the panel padding, the body 8px under the title */
+.hp-mtl-t{font-weight:500;font-size:20px;line-height:24px;color:#140002;margin-top:6px}
+.hp-mtl-b{font-size:12px;line-height:16px;color:#140002}
+.hp-mtl-cta{font-weight:500;text-decoration:underline;color:#140002;white-space:nowrap}
+
+.hp-d{width:1320px;gap:40px}
+.hp-d .hp-top{width:1216px;margin-left:52px;display:flex;flex-direction:column;gap:12px}
+.hp-d .hp-vps-track{gap:24px}
+.hp-d .hp-vp{width:389.33px}
+.hp-d .hp-vp-t{width:321.33px}
+.hp-d .hp-bb{display:flex;gap:24px;width:1216px;overflow:hidden}
+/* the design's 472, as a MINIMUM: copy that runs long grows every card in the row together instead of
+   pushing the link onto the card's edge (fit_report says when, so the words can be cut to fit) */
+.hp-d .hp-card{width:389.33px;min-height:472px}
+.hp-d .hp-card-pic{height:324px}
+.hp-d .hp-sh-t{font-size:41px;line-height:44px}
+.hp-d .hp-sh-l{font-size:18px;line-height:20px}
+/* deals (0:1969): 1320 band, padding 40/64, 32 between header, row and dots */
+.hp-d .hp-deals{background:#fff0e0;padding:40px 64px;display:flex;flex-direction:column;gap:32px}
+.hp-d .hp-deals-track{display:flex;gap:24px;overflow:hidden}
+.hp-d .hp-deal{width:280px;height:352px}
+.hp-d .hp-deal-pic{height:280px}
+.hp-d .hp-deal-t{font-size:23px;line-height:28px;-webkit-line-clamp:2}
+/* new arrivals (0:2015): the 1216 frame at x=52, header then cards 12 apart */
+.hp-d .hp-na{position:relative;width:1216px;margin-left:52px;display:flex;flex-direction:column;gap:12px}
+.hp-d .hp-na .hp-sh-l{font-size:16px}
+/* product carousel (0:2055): padding 0/64/16/64, 32 apart, 219.2px cards 24 apart */
+.hp-d .hp-prod{padding:0 64px 16px;display:flex;flex-direction:column;gap:32px;overflow:hidden}
+.hp-d .hp-prod-row{position:relative}
+.hp-d .hp-prod-track{display:flex;gap:24px;overflow:hidden}
+.hp-d .hp-badge{left:9px;top:11px}
+.hp-d .hp-pc-eb{font-size:16px;line-height:20px}
+.hp-d .hp-pc-desc{font-size:18px;line-height:20px}
+.hp-d .hp-pc-price{font-size:32px;line-height:36px}
+.hp-d .hp-rating{height:20px}
+.hp-d .hp-rc{font-size:18px;line-height:20px}
+.hp-d .hp-pc-promo{font-size:14px;line-height:16px}
+.hp-d .hp-btn{font-size:23px;line-height:28px}
+/* categories (0:2056): header at (64,40), tiles at (62.5,116) 223 wide 20 apart, dots at y=401 */
+.hp-d .hp-cats{height:453px;padding-top:40px;display:flex;flex-direction:column}
+.hp-d .hp-cats .hp-sh{margin:0 64px}
+.hp-d .hp-cats-track{display:flex;gap:20px;width:1195px;margin:32px 0 0 62.5px;overflow:hidden}
+.hp-d .hp-cat{width:223px;gap:17px}
+.hp-d .hp-cat-pic{height:223px}
+.hp-d .hp-cat-t{font-size:18px;line-height:20px}
+.hp-d .hp-cats .hp-dots{margin-top:25px}
+/* spotlight (0:2090): padding 80/64/40/64, 80 between header and rows; 1192 rows of 453.33, 40 apart */
+.hp-d .hp-spot{padding:80px 64px 40px;gap:80px}
+.hp-d .hp-spot-h{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.hp-d .hp-spot-badge{width:102px;height:103px}
+.hp-d .hp-spot-t{font-size:41px;line-height:44px}
+.hp-d .hp-spot-s{font-size:18px;line-height:20px}
+.hp-d .hp-spot-row{width:1192px;height:453.33px}
+.hp-d .hp-brand{width:381.33px}
+.hp-d .hp-brand-pic{height:381.33px}
+.hp-d .hp-pc-compact .hp-pc-info{height:128px}
+/* More to love (0:2160): padding 40/64, header and cards 32 apart, 381.33 x 200 cards 24 apart */
+.hp-d .hp-more{padding:40px 64px;display:flex;flex-direction:column;gap:32px}
+.hp-d .hp-more-track{display:flex;gap:24px}
+.hp-d .hp-mtl{width:381.33px;min-height:200px}
+.hp-d .hp-mtl-pic{width:190.67px}
+.hp-d .hp-mtl-cta{font-size:18px;line-height:20px}
+
+.hp-m{width:400px;gap:40px}
+.hp-m .hp-top{display:flex;flex-direction:column;gap:20px}
+.hp-m .hp-vps{overflow:hidden}
+.hp-m .hp-vps-track{gap:12px;padding-left:10px}
+.hp-m .hp-vp{width:268.67px}
+.hp-m .hp-vp-t{width:200.67px}
+.hp-m .hp-card{width:380px;min-height:460px}
+.hp-m .hp-card-pic{height:312px}
+.hp-m .hp-snap{display:flex;gap:20px;padding:0 10px;overflow:hidden}
+.hp-m .hp-mhero{display:flex;flex-direction:column;gap:20px;min-height:496px}
+.hp-m .hp-mdots{display:flex;gap:15px;justify-content:center}
+.hp-m .hp-mdots i{width:15px;height:15px;border-radius:15px;background:#d5d5d5;display:block}
+.hp-m .hp-mdots i.on{background:#909090}
+.hp-m .hp-sh{padding:0 12px}
+.hp-m .hp-sh-t{font-size:32px;line-height:36px}
+.hp-m .hp-sh-l{font-size:16px;line-height:20px}
+.hp-m .hp-msb{height:6px;position:relative}
+.hp-m .hp-msb i{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:#b1b1b1}
+/* deals (Fresh Deals Carousel, mobile): padding 40/0/40/0, 166px tiles 12 apart from x=12, a 100px thumb */
+.hp-m .hp-deals{background:#fff0e0;padding:40px 0;display:flex;flex-direction:column;gap:20px}
+.hp-m .hp-deals-track{display:flex;gap:12px;padding-left:12px;overflow:hidden}
+.hp-m .hp-deal{width:166px;height:254px}
+.hp-m .hp-deal-pic{height:166px}
+.hp-m .hp-deal-t{font-size:20px;line-height:24px;-webkit-line-clamp:3;min-height:48px}
+.hp-m .hp-msb-deals{margin:-4px 0 0 12px;width:100px}
+.hp-m .hp-msb-deals i{width:100px}
+/* new arrivals (M - Billboard Hero Section): padding 40/0/20/0, header, card, dots 20 apart */
+.hp-m .hp-na{padding:40px 0 20px;display:flex;flex-direction:column;gap:20px}
+/* product carousel (mobile): 368 inner column, 165.5px cards 12 apart, header/row/bar 16 apart */
+.hp-m .hp-prod{padding:0 16px}
+.hp-m .hp-prod-in{display:flex;flex-direction:column;gap:16px}
+.hp-m .hp-prod .hp-sh{padding:0}
+.hp-m .hp-prod-track{display:flex;gap:12px;overflow:hidden}
+.hp-m .hp-badge{left:7px;top:9px}
+.hp-m .hp-pc-eb{font-size:14px;line-height:20px}
+.hp-m .hp-pc-desc{font-size:14px;line-height:16px}
+.hp-m .hp-pc-price{font-size:26px;line-height:28px}
+.hp-m .hp-rating{height:20px}
+.hp-m .hp-rc{font-size:16px;line-height:20px}
+.hp-m .hp-pc-promo{font-size:12px;line-height:16px}
+.hp-m .hp-btn{font-size:20px;line-height:24px}
+.hp-m .hp-msb-prod{width:368px;height:6px}
+.hp-m .hp-msb-prod i{width:100px}
+/* categories (mobile): padding-left 12, 179px tiles 12 apart, an 80px thumb on a 388 track */
+.hp-m .hp-cats{padding-left:12px;display:flex;flex-direction:column;gap:16px}
+.hp-m .hp-cats .hp-sh{padding:0 16px 0 0}
+.hp-m .hp-cats-track{display:flex;gap:12px;overflow:hidden}
+.hp-m .hp-cat{width:179px;gap:8px}
+.hp-m .hp-cat-pic{height:179px}
+.hp-m .hp-cat-t{font-size:16px;line-height:20px}
+.hp-m .hp-msb-cat{width:388px;height:4px}
+.hp-m .hp-msb-cat i{width:80px}
+/* spotlight (mobile, measured): padding 60/12/40/12, 40 apart; badge beside a two-line title */
+.hp-m .hp-spot{padding:60px 12px 40px;gap:40px}
+.hp-m .hp-spot-h{display:flex;flex-direction:column;gap:12px}
+.hp-m .hp-spot-hr{display:flex;align-items:center;gap:12px}
+.hp-m .hp-spot-badge{width:72px;height:72px;flex:none}
+.hp-m .hp-spot-t{font-size:32px;line-height:36px}
+.hp-m .hp-spot-s{font-size:16px;line-height:20px}
+/* the brand rows run to the frame's right edge, past the section's 12px padding (measured) */
+.hp-m .hp-spot-rows{margin-right:-12px}
+.hp-m .hp-spot-row{height:453px}
+.hp-m .hp-brand{width:319px}
+.hp-m .hp-brand-pic{height:319px}
+.hp-m .hp-pc-compact .hp-badge{left:9px;top:11px}
+.hp-m .hp-pc-compact .hp-pc-eb{font-size:16px;line-height:20px}
+.hp-m .hp-pc-compact .hp-pc-price{font-size:32px;line-height:36px}
+.hp-m .hp-pc-compact .hp-rc{font-size:18px;line-height:20px}
+.hp-m .hp-pc-compact .hp-btn{font-size:23px;line-height:28px}
+.hp-m .hp-pc-compact .hp-pc-info{height:128px}
+/* More to love (mobile, measured): header, then 380 x 200 cards 24 apart from x=10 */
+.hp-m .hp-more{display:flex;flex-direction:column;gap:20px;padding-bottom:20px}
+.hp-m .hp-more-track{display:flex;flex-direction:column;gap:24px;padding-left:10px}
+.hp-m .hp-mtl{width:380px;min-height:200px}
+.hp-m .hp-mtl-pic{width:190px}
+.hp-m .hp-mtl-cta{font-size:16px;line-height:20px}
+.hp-m .hp-mtl-panel{padding-bottom:15.14px}
+.hp-d .hp-pc{width:219.2px}
+.hp-d .hp-pc .hp-pc-well{height:219.2px}
+.hp-d .hp-pc .hp-pc-name{font-size:23px;line-height:28px;height:60px;-webkit-line-clamp:2}
+.hp-d .hp-pc-compact{width:239.25px}
+.hp-d .hp-pc-compact .hp-pc-well{height:239.25px}
+.hp-d .hp-pc-compact .hp-pc-name{font-size:23px;line-height:28px;height:28px;-webkit-line-clamp:1}
+.hp-m .hp-pc{width:165.5px}
+.hp-m .hp-pc .hp-pc-well{height:165.5px}
+.hp-m .hp-pc .hp-pc-name{font-size:20px;line-height:24px;height:76px;-webkit-line-clamp:3}
+.hp-m .hp-pc-compact{width:239.25px}
+.hp-m .hp-pc-compact .hp-pc-well{height:239.25px}
+.hp-m .hp-pc-compact .hp-pc-name{font-size:23px;line-height:28px;height:28px;-webkit-line-clamp:1}
+
+.hp-lp{position:relative}
+.hp-lp-t1{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;text-align:center}
+.hp-lp-tsub{text-align:center;color:#140002}
+.hp-lp-hero{display:grid;overflow:hidden;border-radius:8px}
+.hp-lp-hcopy{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hp-lp-h1{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-lp-body{color:#140002}
+.hp-lp-btn{align-self:flex-start;display:inline-flex;align-items:center;height:48px;padding:0 24px;margin-top:8px;
+  border-radius:8px;background:#140002;color:#fff;font-weight:500;font-size:16px;line-height:20px;white-space:nowrap}
+.hp-lp-hpic,.hp-lp-lpic,.hp-lp-clpic,.hp-lp-vpic,.hp-lp-cpic,.hp-lp-clpack{position:relative;overflow:hidden;background:#f4f4f4}
+.hp-lp-hpic img,.hp-lp-lpic img,.hp-lp-clpic img,.hp-lp-vpic img,.hp-lp-cpic img{width:100%;height:100%;object-fit:cover}
+.hp-lp-circles{display:flex;flex-direction:column}
+.hp-lp-ctrack{display:flex;overflow:hidden}
+.hp-lp-circ{flex:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hp-lp-cpic{border-radius:50%}
+.hp-lp-clabel{font-weight:500;color:#140002;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hp-lp-lifestyle{display:flex;flex-direction:column;gap:32px}
+.hp-lp-lrow{display:flex}
+.hp-lp-ltrack{display:flex;overflow:hidden}
+.hp-lp .hp-ph-icon{width:min(23.4%,72px)}
+.hp-lp-vpic .hp-ph-icon{display:none}
+.hp-lp-life{flex:none;display:flex;flex-direction:column;gap:8px}
+.hp-lp-lpic{border-radius:8px}
+.hp-lp-lhl{font-family:'Founders Grotesk Condensed';font-weight:500;font-size:24px;line-height:26px;color:#140002;margin-top:8px}
+.hp-lp-lsub{font-size:16px;line-height:20px;color:#140002}
+.hp-lp-claims{display:grid;overflow:hidden;border-radius:8px}
+.hp-lp-cl{display:flex;flex-direction:column;gap:12px}
+.hp-lp-mono{font-family:'Founders Grotesk Mono';font-weight:500;font-size:12px;line-height:16px;letter-spacing:.09em;
+  text-transform:uppercase;color:#140002}
+.hp-lp-clt{font-family:'Founders Grotesk';font-weight:500;color:#140002}
+.hp-lp-link{font-weight:500;font-size:16px;line-height:20px;text-decoration:underline;color:#140002;white-space:nowrap;align-self:flex-start}
+.hp-lp-clpack{flex:1;min-height:0;display:flex;align-items:flex-end;background:transparent;margin-bottom:40px}
+.hp-lp-clpack img{max-width:100%;max-height:100%;object-fit:contain}
+.hp-lp-video{display:flex;flex-direction:column;align-items:center;gap:24px}
+.hp-lp-vhead{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hp-lp-vt{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;text-align:center}
+.hp-lp-vhead .hp-lp-link{align-self:center}
+.hp-lp-vpic{position:relative;width:100%;border-radius:8px}
+.hp-lp-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hp-lp-lcod{background:#9a0819;color:#fff;display:flex;align-items:center;justify-content:center}
+.hp-lp-lcod .hp-lp-link{color:#fff}
+.hp-lp-lcl{color:#fff}
+.hp-lp-lcb{display:flex;align-items:center;gap:12px}
+.hp-lp-lcs{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;
+  background:#dc1e35;color:#fff;font-weight:700;font-size:11px;letter-spacing:.02em}
+.hp-lp-lcb p{display:flex;flex-direction:column;font-family:'Founders Grotesk Condensed';font-size:22px;line-height:22px}
+.hp-lp-lc2{font-weight:700;font-style:italic}
+.hp-lp-split{display:grid;overflow:hidden}
+.hp-lp-scopy{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.hp-lp-st{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-lp-spic{position:relative;overflow:hidden;background:#f4f4f4;border-radius:50% 0 0 50%/50% 0 0 50%;
+  box-shadow:-6px 0 0 #e0782b,-12px 0 0 #f2c94c}
+.hp-lp-spic img,.hp-lp-epic img,.hp-lp-colpic img,.hp-lp-ptpic img{width:100%;height:100%;object-fit:cover}
+.hp-lp-ct{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;text-align:center}
+.hp-lp-experts,.hp-lp-price,.hp-lp-pills,.hp-lp-collections,.hp-lp-events{display:flex;flex-direction:column;align-items:center}
+.hp-lp-etrack,.hp-lp-ptrack,.hp-lp-pltrack{display:flex;justify-content:center;flex-wrap:wrap}
+.hp-lp-exp{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hp-lp-epic{position:relative;overflow:hidden;border-radius:50%;background:#9a0819}
+.hp-lp-ename{font-weight:500;text-decoration:underline;color:#140002;text-align:center}
+.hp-lp-pt{font-family:'Founders Grotesk Condensed';font-weight:500;color:#9a0819;text-align:center}
+.hp-lp-psub{color:#140002;text-align:center}
+.hp-lp-pc{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;
+  background:#9a0819;color:#fff;box-shadow:0 0 0 7px #c9a23a;text-align:center;font-weight:500}
+.hp-lp-pc span{display:block;white-space:nowrap}
+.hp-lp-pc-big .hp-lp-p1,.hp-lp-pc-small .hp-lp-p2{font-weight:700}
+.hp-lp-pnote{font-weight:500;color:#9a0819;text-align:center}
+.hp-lp-pills .hp-lp-pnote{color:#140002;font-weight:400}
+.hp-lp-pill{display:inline-flex;align-items:center;border-radius:999px;background:#dedcf6;font-family:'Founders Grotesk Mono';
+  font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#140002;white-space:nowrap}
+.hp-lp-colgrid{display:grid;width:100%}
+.hp-lp-col{display:flex;flex-direction:column;gap:10px}
+.hp-lp-colpic{position:relative;overflow:hidden;background:#f4f4f4}
+.hp-lp-colt{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002;margin-top:8px}
+.hp-lp-colb{color:#140002}
+.hp-lp-small{font-size:13px;line-height:16px}
+.hp-lp-deals{display:flex;flex-direction:column}
+.hp-lp-dhead{display:flex;justify-content:space-between;align-items:baseline}
+.hp-lp-dt{font-family:'Founders Grotesk Condensed';font-weight:500;color:#9a0819}
+.hp-lp-dtrack{display:flex;overflow:hidden}
+.hp-lp-deals .hp-pc-well{background:#fff}
+.hp-lp-promos{display:grid}
+.hp-lp-pt1{display:flex;overflow:hidden;border-radius:8px}
+.hp-lp-ptc{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.hp-lp-ptt{font-family:'Founders Grotesk Condensed';font-weight:500;color:#140002}
+.hp-lp-ptb{color:#140002}
+.hp-lp-ptpic{position:relative;overflow:hidden;background:#f4f4f4;flex:none}
+.hp-lp-evsub{color:#140002;text-align:center}
+.hp-lp-evgrid{display:grid;width:100%}
+.hp-lp-ev{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.hp-lp-evd{font-family:'Founders Grotesk Mono';font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#140002;
+  padding:3px 10px;margin-bottom:6px}
+.hp-lp-evp{font-weight:700;color:#140002}
+.hp-lp-eva{color:#140002}
+.hp-lp-evh{font-weight:500;color:#140002;font-size:12px;line-height:16px}
+.hp-lp-brands{display:flex;flex-direction:column;align-items:center}
+.hp-lp-brhead{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hp-lp-brhead .hp-lp-link,.hp-lp-br .hp-lp-link{align-self:center}
+.hp-lp-brgrid{display:grid}
+.hp-lp-br{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hp-lp-brlogo{position:relative;display:flex;align-items:center;justify-content:center;background:transparent}
+.hp-lp-brlogo img{max-width:100%;max-height:100%;object-fit:contain}
+.hp-lp-brf{font-weight:700;color:#140002}
+.hp-lp-brb{color:#140002}
+.hp-lp-grid{display:flex;align-items:flex-start}
+.hp-lp-gfil{flex:none;display:flex;flex-direction:column;gap:10px}
+.hp-lp-gfh{font-weight:500;color:#140002}
+.hp-lp-gf{border:1px solid #e6e6e6;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.hp-lp-gf b{font-weight:500;font-size:13px;line-height:16px;color:#140002}
+.hp-lp-gf i{display:block;height:6px;border-radius:3px;background:#eee}
+.hp-lp-gf i:nth-child(3){width:75%}.hp-lp-gf i:nth-child(4){width:55%}
+.hp-lp-gmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.hp-lp-ghead{display:flex;justify-content:space-between;align-items:baseline;color:#140002}
+.hp-lp-gsort{font-size:13px;color:#140002}
+.hp-lp-ggrid{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:28px}
+.hp-lp-gmore{align-self:center}
+
+.hp-d .hp-lp{width:1216px;margin-left:52px}
+.hp-d .hp-lp-t1{font-size:44px;line-height:48px}
+.hp-d .hp-lp-tsub{font-size:18px;line-height:24px;margin-top:8px}
+.hp-d .hp-lp-hero{grid-template-columns:440px 776px;height:420px}
+.hp-d .hp-lp-hcopy{padding:48px}
+.hp-d .hp-lp-h1{font-size:52px;line-height:52px}
+.hp-d .hp-lp-body{font-size:18px;line-height:24px}
+.hp-d .hp-lp-circles{gap:32px}
+.hp-d .hp-lp-ctrack{gap:24px;justify-content:center}
+.hp-d .hp-lp-circ{width:185px}
+.hp-d .hp-lp-cpic{width:185px;height:185px}
+.hp-d .hp-lp-clabel{font-size:18px;line-height:22px}
+.hp-d .hp-lp-lrow{gap:24px;align-items:flex-start}
+.hp-d .hp-lp-ltrack{gap:24px}
+.hp-d .hp-lp-life{width:243.2px}
+.hp-d .hp-lp-lpic{height:340px}
+.hp-d .hp-lp-claims{grid-template-columns:1fr 1fr;height:600px}
+.hp-d .hp-lp-cl{padding:56px 72px 0}
+.hp-d .hp-lp-clt{font-size:32px;line-height:38px}
+.hp-d .hp-lp-vt{font-size:36px;line-height:40px}
+.hp-d .hp-lp-vpic{height:684px}
+.hp-d .hp-lp-play{width:120px;height:120px}
+.hp-d .hp-lp-lcod{height:104px;gap:48px;border-radius:8px}
+.hp-d .hp-lp-lcl{font-size:20px;line-height:24px;display:flex;gap:24px;align-items:baseline}
+.hp-d .hp-lp-split{grid-template-columns:600px 616px;height:412px}
+.hp-d .hp-lp-scopy{padding:48px 56px}
+.hp-d .hp-lp-st{font-size:36px;line-height:40px}
+.hp-d .hp-lp-ct{font-size:32px;line-height:38px}
+.hp-d .hp-lp-experts{padding:28px 0 32px;gap:28px}
+.hp-d .hp-lp-etrack{gap:84px}
+.hp-d .hp-lp-epic{width:150px;height:150px}
+.hp-d .hp-lp-ename{font-size:13px;line-height:16px}
+.hp-d .hp-lp-price{padding:36px 0;gap:6px}
+.hp-d .hp-lp-pt{font-size:28px;line-height:32px}
+.hp-d .hp-lp-psub{font-size:18px;line-height:22px}
+.hp-d .hp-lp-ptrack{gap:44px;margin:28px 0}
+.hp-d .hp-lp-pc{width:136px;height:136px;font-size:20px;line-height:22px}
+.hp-d .hp-lp-pc-big .hp-lp-p1,.hp-d .hp-lp-pc-small .hp-lp-p2{font-size:48px;line-height:46px}
+.hp-d .hp-lp-pc-small .hp-lp-p2{font-size:30px;line-height:34px}
+.hp-d .hp-lp-pnote{font-size:18px;line-height:22px}
+.hp-d .hp-lp-pills{padding:32px 0;gap:32px}
+.hp-d .hp-lp-pltrack{gap:56px}
+.hp-d .hp-lp-pill{height:48px;padding:0 28px;font-size:16px}
+.hp-d .hp-lp-pills .hp-lp-pnote{font-size:14px;line-height:18px}
+.hp-d .hp-lp-collections{gap:40px}
+.hp-d .hp-lp-colgrid{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:28px}
+.hp-d .hp-lp-colpic{height:340px}
+.hp-d .hp-lp-colt{font-size:28px;line-height:30px}
+.hp-d .hp-lp-colb{font-size:15px;line-height:20px}
+.hp-d .hp-lp-deals{padding:20px 64px 24px;gap:20px}
+.hp-d .hp-lp-dt{font-size:36px;line-height:40px}
+.hp-d .hp-lp-dtrack{gap:44px}
+.hp-d .hp-lp-promos{grid-template-columns:1fr 1fr;gap:72px;padding:40px 72px}
+.hp-d .hp-lp-pt1{height:212px}
+.hp-d .hp-lp-ptc{padding:24px 24px 24px 24px}
+.hp-d .hp-lp-ptt{font-size:30px;line-height:32px}
+.hp-d .hp-lp-ptb{font-size:14px;line-height:18px}
+.hp-d .hp-lp-ptpic{width:150px;margin:8px;border-radius:4px}
+.hp-d .hp-lp-events{padding:24px 0 40px;gap:8px}
+.hp-d .hp-lp-evsub{font-size:16px;line-height:20px;margin-bottom:40px}
+.hp-d .hp-lp-evgrid{grid-template-columns:repeat(3,1fr);padding:0 180px;row-gap:40px;column-gap:40px}
+.hp-d .hp-lp-evd{font-size:12px;line-height:16px}
+.hp-d .hp-lp-evp,.hp-d .hp-lp-eva{font-size:16px;line-height:22px}
+.hp-d .hp-lp-brands{padding:40px 0;gap:48px}
+.hp-d .hp-lp-brgrid{grid-template-columns:420px 420px;column-gap:80px;row-gap:56px}
+.hp-d .hp-lp-brlogo{width:240px;height:72px}
+.hp-d .hp-lp-brf{font-size:16px;line-height:20px}
+.hp-d .hp-lp-brb{font-size:16px;line-height:22px}
+.hp-d .hp-lp-grid{gap:24px}
+.hp-d .hp-lp-gfil{width:180px}
+.hp-d .hp-lp-gcount{font-size:14px}
+
+.hp-m .hp-lp{width:368px;margin-left:16px}
+.hp-m .hp-lp-t1{font-size:34px;line-height:38px}
+.hp-m .hp-lp-tsub{font-size:16px;line-height:20px;margin-top:6px}
+.hp-m .hp-lp-hero{grid-template-columns:1fr}
+.hp-m .hp-lp-hcopy{padding:28px 22px;order:2}
+.hp-m .hp-lp-hpic{height:300px}
+.hp-m .hp-lp-h1{font-size:40px;line-height:40px}
+.hp-m .hp-lp-body{font-size:16px;line-height:21px}
+.hp-m .hp-lp-circles{gap:24px}
+.hp-m .hp-lp-circles .hp-sh{padding:0}
+.hp-m .hp-lp-ctrack{gap:16px}
+.hp-m .hp-lp-circ{width:112px}
+.hp-m .hp-lp-cpic{width:112px;height:112px}
+.hp-m .hp-lp-clabel{font-size:15px;line-height:18px}
+.hp-m .hp-lp-lrow{flex-direction:column;gap:24px}
+.hp-m .hp-lp-ltrack{gap:16px;flex-wrap:wrap}
+.hp-m .hp-lp-life{width:368px}
+.hp-m .hp-lp-lpic{height:368px}
+.hp-m .hp-lp-lifestyle .hp-dots{display:none}
+.hp-m .hp-lp-claims{grid-template-columns:1fr}
+.hp-m .hp-lp-cl{padding:32px 22px 0;min-height:420px}
+.hp-m .hp-lp-clt{font-size:26px;line-height:31px}
+.hp-m .hp-lp-clpic{height:368px}
+.hp-m .hp-lp-vt{font-size:28px;line-height:32px}
+.hp-m .hp-lp-vpic{height:220px}
+.hp-m .hp-lp-play{width:72px;height:72px}
+.hp-m .hp-lp-lcod{flex-direction:column;gap:14px;padding:22px 16px;width:400px;margin-left:0}
+.hp-m .hp-lp-lcl{font-size:17px;line-height:22px;text-align:center}
+.hp-m .hp-lp-split{grid-template-columns:1fr}
+.hp-m .hp-lp-scopy{padding:28px 22px;order:2}
+.hp-m .hp-lp-spic{height:280px;border-radius:0 0 50% 50%/0 0 22% 22%;box-shadow:0 6px 0 #e0782b,0 12px 0 #f2c94c;margin-bottom:12px}
+.hp-m .hp-lp-st{font-size:30px;line-height:34px}
+.hp-m .hp-lp-ct{font-size:26px;line-height:31px}
+.hp-m .hp-lp-experts{padding:24px 0;gap:22px}
+.hp-m .hp-lp-etrack{gap:16px}
+.hp-m .hp-lp-epic{width:108px;height:108px}
+.hp-m .hp-lp-exp{width:112px}
+.hp-m .hp-lp-ename{font-size:13px;line-height:16px}
+.hp-m .hp-lp-price{padding:28px 0;gap:6px}
+.hp-m .hp-lp-pt{font-size:24px;line-height:28px}
+.hp-m .hp-lp-psub{font-size:15px;line-height:20px;padding:0 12px}
+.hp-m .hp-lp-ptrack{gap:22px;margin:22px 0}
+.hp-m .hp-lp-pc{width:98px;height:98px;font-size:15px;line-height:17px}
+.hp-m .hp-lp-pc-big .hp-lp-p1{font-size:36px;line-height:36px}
+.hp-m .hp-lp-pc-small .hp-lp-p2{font-size:24px;line-height:26px}
+.hp-m .hp-lp-pnote{font-size:15px;line-height:20px}
+.hp-m .hp-lp-pills{padding:24px 0;gap:22px}
+.hp-m .hp-lp-pltrack{gap:12px}
+.hp-m .hp-lp-pill{height:40px;padding:0 20px;font-size:13px}
+.hp-m .hp-lp-pills .hp-lp-pnote{font-size:13px;line-height:17px}
+.hp-m .hp-lp-collections{gap:28px}
+.hp-m .hp-lp-colgrid{grid-template-columns:1fr;row-gap:28px}
+.hp-m .hp-lp-colpic{height:240px}
+.hp-m .hp-lp-colt{font-size:24px;line-height:26px}
+.hp-m .hp-lp-colb{font-size:15px;line-height:20px}
+.hp-m .hp-lp-deals{padding:20px 16px;gap:16px;width:400px;margin-left:0}
+.hp-m .hp-lp-dt{font-size:28px;line-height:32px}
+.hp-m .hp-lp-dtrack{gap:16px}
+.hp-m .hp-lp-promos{grid-template-columns:1fr;gap:16px}
+.hp-m .hp-lp-pt1{height:190px}
+.hp-m .hp-lp-ptc{padding:18px}
+.hp-m .hp-lp-ptt{font-size:24px;line-height:26px}
+.hp-m .hp-lp-ptb{font-size:13px;line-height:17px}
+.hp-m .hp-lp-ptpic{width:128px;margin:8px;border-radius:4px}
+.hp-m .hp-lp-events{padding:20px 0;gap:6px}
+.hp-m .hp-lp-evsub{font-size:15px;line-height:20px;text-align:center;margin-bottom:24px}
+.hp-m .hp-lp-evgrid{grid-template-columns:1fr 1fr;row-gap:28px;column-gap:20px}
+.hp-m .hp-lp-evd{font-size:11px;line-height:15px}
+.hp-m .hp-lp-evp,.hp-m .hp-lp-eva{font-size:15px;line-height:20px}
+.hp-m .hp-lp-brands{padding:28px 0;gap:32px}
+.hp-m .hp-lp-brgrid{grid-template-columns:1fr;row-gap:40px}
+.hp-m .hp-lp-brlogo{width:200px;height:60px}
+.hp-m .hp-lp-brf{font-size:15px;line-height:19px}
+.hp-m .hp-lp-brb{font-size:15px;line-height:21px}
+.hp-m .hp-lp-gfil{display:none}
+.hp-m .hp-lp-ggrid{grid-template-columns:repeat(2,auto);row-gap:24px}
+.hp-m .hp-lp-gcount{font-size:14px}
+</style><style>html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}</style></head><body><h1 class="hp-review-t" style="display: none !important;">Holiday gifts</h1><div class="sub" style="display: none !important;">Landing page · Dec 5 – Dec 24, 2026 · 6 modules</div><div class="board"><section class="chan"><h2 class="grp">Desktop <span>1320</span></h2><figure class="asset" data-asset-type="Homepage desktop" data-request-id="desktop" style="--nw:1320"><figcaption><b>Homepage desktop</b><span>1320 px wide</span></figcaption><div class="canvas"><div class="hp hp-d"><img class="hp-chrome" src="a/1327c483353a.webp" alt=""><section class="hp-lp hp-lp-title" data-module="lp_title"><h1 class="hp-lp-t1" data-edit="modules[0].title">Holiday gifts</h1><p class="hp-lp-tsub" data-edit="modules[0].sub">Hair, nails &amp; more for everyone on your list.</p></section><section class="hp-lp hp-lp-hero" data-module="lp_hero" style="background:#fff0e0"><div class="hp-lp-hcopy"><p class="hp-eb" data-edit="modules[1].eyebrow">HOLIDAY GIFTS</p><h2 class="hp-lp-h1" data-edit="modules[1].headline">Gifts for everyone<br>on your list.</h2><p class="hp-lp-body" data-edit="modules[1].subcopy">Holiday hair &amp; nails in every color. No salon required.</p><span class="hp-lp-btn" data-edit="modules[1].cta">Shop now</span></div><div class="hp-lp-hpic" data-edit-crop="modules[1]" data-edit-src="modules[1].image"><img class="" src="a/93d5bee79746.webp" alt="Gifts for everyone
+on your list." style="object-position:50% 20.9%;"></div></section><section class="hp-lp hp-lp-circles" data-module="lp_circles"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[2].title">Shop gifts by category.</h2></div><div class="hp-lp-ctrack"><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[0]" data-edit-src="modules[2].tiles[0].image"><img class="" src="a/4565d944f1bf.webp" alt="Fragrance"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[0].label">Fragrance</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[1]" data-edit-src="modules[2].tiles[1].image"><img class="" src="a/b90d0ff6a197.webp" alt="Nails"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[1].label">Nails</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[2]" data-edit-src="modules[2].tiles[2].image"><img class="" src="a/d16a2278ef2d.webp" alt="Skin Care"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[2].label">Skin Care</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[3]" data-edit-src="modules[2].tiles[3].image"><img class="" src="a/0726ceec3180.webp" alt="Tools"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[3].label">Tools</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[4]" data-edit-src="modules[2].tiles[4].image"><img class="" src="a/cf0101d7f667.webp" alt="Hair Color"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[4].label">Hair Color</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[5]" data-edit-src="modules[2].tiles[5].image"><img class="" src="a/01da40a4e602.webp" alt="Stocking Stuffers"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[5].label">Stocking Stuffers</p></div></div></section><section class="hp-prod" data-module="product_carousel"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[3].title">The holiday gift edit.</h2><span class="hp-sh-l hp-plain" data-edit="modules[3].link">Shop all</span></div><div class="hp-prod-row"><div class="hp-prod-track"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[0]" data-edit-src="modules[3].products[0].image"><img class="hp-pc-pic" src="a/a8aff0fce4bd.webp" alt="SABRINA SWEET TOOTH 30ML EDP"></div><div class="hp-pc-info"><p class="hp-pc-eb">Sabrina Carpenter</p><p class="hp-pc-name">SABRINA SWEET TOOTH 30ML EDP</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[1]" data-edit-src="modules[3].products[1].image"><img class="hp-pc-pic" src="a/a21f74f66ec0.webp" alt="EXPRESS STARTER GEL KIT - NAILFLEX AND CHILL"></div><div class="hp-pc-info"><p class="hp-pc-eb">Nailboo</p><p class="hp-pc-name hp-cut">EXPRESS STARTER<br>GEL KIT - NAILFLEX…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[2]" data-edit-src="modules[3].products[2].image"><img class="hp-pc-pic" src="a/b5bb1f10f49c.webp" alt="ION TRAVEL HAIR DRYER"></div><div class="hp-pc-info"><p class="hp-pc-eb">ion</p><p class="hp-pc-name">ION TRAVEL HAIR DRYER</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[3]" data-edit-src="modules[3].products[3].image"><img class="hp-pc-pic" src="a/74895911179a.webp" alt="SAUCE CUCUMBER MINT FACE MASK 8OZ"></div><div class="hp-pc-info"><p class="hp-pc-eb">Sauce Beauty</p><p class="hp-pc-name hp-cut">SAUCE CUCUMBER<br>MINT FACE MASK 8O…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[4]" data-edit-src="modules[3].products[4].image"><img class="hp-pc-pic" src="a/a7601e608cd4.webp" alt="ALT CRYSTAL INSPIRED BY BACCARAT ROUGE 540"></div><div class="hp-pc-info"><p class="hp-pc-eb">ALT Fragrances</p><p class="hp-pc-name hp-cut">ALT CRYSTAL<br>INSPIRED BY BACCA…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div><span class="hp-arrow" style="left:-24px;top:97px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polyline points="31.5,20.5 24.5,28 31.5,35.5" fill="none" stroke="#140002" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></span><span class="hp-arrow" style="left:1272px;top:97px"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polyline points="24.5,20.5 31.5,28 24.5,35.5" fill="none" stroke="#140002" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></span></div><div class="hp-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></section><section class="hp-lp hp-lp-lifestyle" data-module="lp_lifestyle"><div class="hp-lp-lrow"><div class="hp-lp-life"><div class="hp-lp-lpic" data-edit-crop="modules[4]" data-edit-src="modules[4].image"><img class="" src="a/05fd68930c34.webp" alt="Last-minute gifts, covered."></div><p class="hp-lp-lhl" data-edit="modules[4].headline">Last-minute gifts, covered.</p><p class="hp-lp-lsub" data-edit="modules[4].subcopy">Pick up in-store or get free 2-hour delivery.</p></div><div class="hp-lp-ltrack"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[0]" data-edit-src="modules[4].products[0].image"><img class="hp-pc-pic" src="a/51d2505997e0.webp" alt="GOOD CHEMISTRY COFFEE CLOUD BODY MIST"></div><div class="hp-pc-info"><p class="hp-pc-eb">Good Chemistry</p><p class="hp-pc-name hp-cut">GOOD CHEMISTRY<br>COFFEE CLOUD BO…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[1]" data-edit-src="modules[4].products[1].image"><img class="hp-pc-pic" src="a/e78f65261c1a.webp" alt="DDIVA NB BITE TO IT"></div><div class="hp-pc-info"><p class="hp-pc-eb">Dashing Diva</p><p class="hp-pc-name">DDIVA NB BITE TO IT</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[2]" data-edit-src="modules[4].products[2].image"><img class="hp-pc-pic" src="a/79ca4530d7c0.webp" alt="KISS LASH COUTURE LUXTENSION STRIP 02"></div><div class="hp-pc-info"><p class="hp-pc-eb">KISS</p><p class="hp-pc-name hp-cut">KISS LASH COUTURE<br>LUXTENSION STRIP…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[3]" data-edit-src="modules[4].products[3].image"><img class="hp-pc-pic" src="a/5112de8fa6e3.webp" alt="PL LASH OBSESSED MASCARA-BLACK"></div><div class="hp-pc-info"><p class="hp-pc-eb">PALLADIO</p><p class="hp-pc-name">PL LASH OBSESSED MASCARA-BLACK</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div></div><div class="hp-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></section><section class="hp-lp hp-lp-lcod" data-module="lp_lcod"><p class="hp-lp-lcl"><span class="" data-edit="modules[5].text">Free hair color advice for your holiday shade.</span> <span class="hp-lp-link" data-edit="modules[5].link">Get started</span></p><div class="hp-lp-lcb"><span class="hp-lp-lcs">SALLY.</span><p><span class="hp-lp-lc1" data-edit="modules[5].line1">Licensed Colorist</span><b class="hp-lp-lc2" data-edit="modules[5].line2">OnDemand</b></p></div></section><img class="hp-chrome" src="a/7d44bc113447.webp" alt=""></div></div></figure></section><section class="chan"><h2 class="grp">Mobile <span>400</span></h2><figure class="asset" data-asset-type="Homepage mobile" data-request-id="mobile" style="--nw:400"><figcaption><b>Homepage mobile</b><span>400 px wide</span></figcaption><div class="canvas"><div class="hp hp-m"><div class="hp-top"><img class="hp-chrome" src="a/1aefd0ad9247.webp" alt=""></div><section class="hp-lp hp-lp-title" data-module="lp_title"><h1 class="hp-lp-t1" data-edit="modules[0].title">Holiday gifts</h1><p class="hp-lp-tsub" data-edit="modules[0].sub">Hair, nails &amp; more for everyone on your list.</p></section><section class="hp-lp hp-lp-hero" data-module="lp_hero" style="background:#fff0e0"><div class="hp-lp-hcopy"><p class="hp-eb" data-edit="modules[1].eyebrow">HOLIDAY GIFTS</p><h2 class="hp-lp-h1" data-edit="modules[1].headline">Gifts for everyone<br>on your list.</h2><p class="hp-lp-body" data-edit="modules[1].subcopy">Holiday hair &amp; nails in every color. No salon required.</p><span class="hp-lp-btn" data-edit="modules[1].cta">Shop now</span></div><div class="hp-lp-hpic" data-edit-crop="modules[1]" data-edit-src="modules[1].image"><img class="" src="a/93d5bee79746.webp" alt="Gifts for everyone
+on your list." style="object-position:50% 20.9%;"></div></section><section class="hp-lp hp-lp-circles" data-module="lp_circles"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[2].title">Shop gifts by category.</h2></div><div class="hp-lp-ctrack"><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[0]" data-edit-src="modules[2].tiles[0].image"><img class="" src="a/4565d944f1bf.webp" alt="Fragrance"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[0].label">Fragrance</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[1]" data-edit-src="modules[2].tiles[1].image"><img class="" src="a/b90d0ff6a197.webp" alt="Nails"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[1].label">Nails</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[2]" data-edit-src="modules[2].tiles[2].image"><img class="" src="a/d16a2278ef2d.webp" alt="Skin Care"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[2].label">Skin Care</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[3]" data-edit-src="modules[2].tiles[3].image"><img class="" src="a/0726ceec3180.webp" alt="Tools"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[3].label">Tools</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[4]" data-edit-src="modules[2].tiles[4].image"><img class="" src="a/cf0101d7f667.webp" alt="Hair Color"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[4].label">Hair Color</p></div><div class="hp-lp-circ"><div class="hp-lp-cpic" data-edit-crop="modules[2].tiles[5]" data-edit-src="modules[2].tiles[5].image"><img class="" src="a/01da40a4e602.webp" alt="Stocking Stuffers"></div><p class="hp-lp-clabel" data-edit="modules[2].tiles[5].label">Stocking Stuffers</p></div></div></section><section class="hp-prod" data-module="product_carousel"><div class="hp-prod-in"><div class="hp-sh"><h2 class="hp-sh-t" data-edit="modules[3].title">The holiday gift edit.</h2><span class="hp-sh-l hp-plain" data-edit="modules[3].link">Shop all</span></div><div class="hp-prod-track"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[0]" data-edit-src="modules[3].products[0].image"><img class="hp-pc-pic" src="a/a8aff0fce4bd.webp" alt="SABRINA SWEET TOOTH 30ML EDP"></div><div class="hp-pc-info"><p class="hp-pc-eb">Sabrina Carpenter</p><p class="hp-pc-name">SABRINA SWEET TOOTH 30ML EDP</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[1]" data-edit-src="modules[3].products[1].image"><img class="hp-pc-pic" src="a/a21f74f66ec0.webp" alt="EXPRESS STARTER GEL KIT - NAILFLEX AND CHILL"></div><div class="hp-pc-info"><p class="hp-pc-eb">Nailboo</p><p class="hp-pc-name hp-cut">EXPRESS<br>STARTER GEL KIT<br>- NAILFLEX AND…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[2]" data-edit-src="modules[3].products[2].image"><img class="hp-pc-pic" src="a/b5bb1f10f49c.webp" alt="ION TRAVEL HAIR DRYER"></div><div class="hp-pc-info"><p class="hp-pc-eb">ion</p><p class="hp-pc-name">ION TRAVEL HAIR DRYER</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[3]" data-edit-src="modules[3].products[3].image"><img class="hp-pc-pic" src="a/74895911179a.webp" alt="SAUCE CUCUMBER MINT FACE MASK 8OZ"></div><div class="hp-pc-info"><p class="hp-pc-eb">Sauce Beauty</p><p class="hp-pc-name">SAUCE CUCUMBER MINT FACE MASK 8OZ</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[3].products[4]" data-edit-src="modules[3].products[4].image"><img class="hp-pc-pic" src="a/a7601e608cd4.webp" alt="ALT CRYSTAL INSPIRED BY BACCARAT ROUGE 540"></div><div class="hp-pc-info"><p class="hp-pc-eb">ALT Fragrances</p><p class="hp-pc-name hp-cut">ALT CRYSTAL<br>INSPIRED BY<br>BACCARAT ROU…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><clipPath id="hpL3"><rect x="0" y="0" width="8" height="16"></rect></clipPath><clipPath id="hpR3"><rect x="8" y="0" width="8" height="16"></rect></clipPath><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpR3)"></path><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round" clip-path="url(#hpL3)"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div><div class="hp-msb hp-msb-prod"><i></i></div></div></section><section class="hp-lp hp-lp-lifestyle" data-module="lp_lifestyle"><div class="hp-lp-lrow"><div class="hp-lp-life"><div class="hp-lp-lpic" data-edit-crop="modules[4]" data-edit-src="modules[4].image"><img class="" src="a/05fd68930c34.webp" alt="Last-minute gifts, covered."></div><p class="hp-lp-lhl" data-edit="modules[4].headline">Last-minute gifts, covered.</p><p class="hp-lp-lsub" data-edit="modules[4].subcopy">Pick up in-store or get free 2-hour delivery.</p></div><div class="hp-lp-ltrack"><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[0]" data-edit-src="modules[4].products[0].image"><img class="hp-pc-pic" src="a/51d2505997e0.webp" alt="GOOD CHEMISTRY COFFEE CLOUD BODY MIST"></div><div class="hp-pc-info"><p class="hp-pc-eb">Good Chemistry</p><p class="hp-pc-name">GOOD CHEMISTRY COFFEE CLOUD BODY MIST</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[1]" data-edit-src="modules[4].products[1].image"><img class="hp-pc-pic" src="a/e78f65261c1a.webp" alt="DDIVA NB BITE TO IT"></div><div class="hp-pc-info"><p class="hp-pc-eb">Dashing Diva</p><p class="hp-pc-name">DDIVA NB BITE TO IT</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[2]" data-edit-src="modules[4].products[2].image"><img class="hp-pc-pic" src="a/79ca4530d7c0.webp" alt="KISS LASH COUTURE LUXTENSION STRIP 02"></div><div class="hp-pc-info"><p class="hp-pc-eb">KISS</p><p class="hp-pc-name hp-cut">KISS LASH<br>COUTURE<br>LUXTENSION ST…</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div><div class="hp-pc"><div class="hp-pc-well" data-edit-crop="modules[4].products[3]" data-edit-src="modules[4].products[3].image"><img class="hp-pc-pic" src="a/5112de8fa6e3.webp" alt="PL LASH OBSESSED MASCARA-BLACK"></div><div class="hp-pc-info"><p class="hp-pc-eb">PALLADIO</p><p class="hp-pc-name">PL LASH OBSESSED MASCARA-BLACK</p><p class="hp-pc-price">$21.99</p><div class="hp-rating"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#140002" stroke="#140002" stroke-width="1.4" stroke-linejoin="round"></path></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.33 9.96 5.5 14.33 6.05 11.13 9.08 11.94 13.6 8 11.42 4.06 13.6 4.87 9.08 1.67 6.05 6.04 5.5Z" fill="#b1b1b1" stroke="#b1b1b1" stroke-width="1.4" stroke-linejoin="round"></path></svg><span class="hp-rc">(<u>0</u>)</span></div></div><span class="hp-btn">Add to Bag</span></div></div></div><div class="hp-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></section><section class="hp-lp hp-lp-lcod" data-module="lp_lcod"><p class="hp-lp-lcl"><span class="" data-edit="modules[5].text">Free hair color advice for your holiday shade.</span> <span class="hp-lp-link" data-edit="modules[5].link">Get started</span></p><div class="hp-lp-lcb"><span class="hp-lp-lcs">SALLY.</span><p><span class="hp-lp-lc1" data-edit="modules[5].line1">Licensed Colorist</span><b class="hp-lp-lc2" data-edit="modules[5].line2">OnDemand</b></p></div></section><img class="hp-chrome" src="a/6886b0a94211.webp" alt=""></div></div></figure></section></div></body></html>

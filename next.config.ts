@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
          picture and film on disk and still asked the server about each one before using it. Only in
          production: on the dev server a re-encoded file has to show on the next reload */
       ...(process.env.NODE_ENV === "production"
-        ? ["/lab/density/thumbs", "/lab/density/cover", "/lab/card-object-fable/backs", "/lab/arc-sizzle/film", "/lab/arc-sizzle/vid", "/lab/arc-sizzle/img", "/lab/dsc-sizzle/img", "/lab/sally-sizzle/img", "/lab/sally-sizzle/vid"]
+        ? ["/lab/density/thumbs", "/lab/density/cover", "/lab/card-object-fable/backs", "/lab/arc-sizzle/film", "/lab/arc-sizzle/vid", "/lab/arc-sizzle/img", "/lab/dsc-sizzle/img", "/lab/sally-sizzle/img", "/lab/sally-sizzle/vid", "/lab/study-bento/p", "/lab/study-bento/ivy"]
             .map((dir) => ({ source: dir + "/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] }))
         : []),
       /* files only (a folder, then a file): the old study addresses redirect from /case-studies/<slug>

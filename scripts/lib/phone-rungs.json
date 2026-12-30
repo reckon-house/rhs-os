@@ -4677,17 +4677,17 @@
   "pw": 1200
  },
  "/case-studies/sally-design-system/sally-design-system-email-punch-volume.jpg": {
-  "bytes": 142410,
+  "bytes": 399320,
   "w": 1200,
   "full": "/lab/density/thumbs/sally-design-system/sally-design-system-email-punch-volume@1200a.avif",
   "fw": 1200,
   "fenc": "avif44",
   "fss2": 74.7,
-  "fkb": 35,
+  "fkb": 94,
   "file": "/lab/density/thumbs/sally-design-system/sally-design-system-email-punch-volume@1200.avif",
   "enc": "avif50",
   "ss2": 79.2,
-  "kb": 46,
+  "kb": 94,
   "pw": 1200
  },
  "/case-studies/sally-design-system/sally-design-system-homepage-concept-10-the-edit-desktop.jpg": {
@@ -4732,7 +4732,7 @@
   "fss2": 76.2,
   "fkb": 42
  },
- "/case-studies/sally-os/heroes/sally-os-asset-hub-detail.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-asset-hub-detail.jpg": {
   "bytes": 719339,
   "w": 3120,
   "file": "/lab/density/thumbs/sally-os/sally-os-asset-hub-detail@1320.avif",
@@ -4746,7 +4746,7 @@
   "fss2": 74.6,
   "fkb": 103
  },
- "/case-studies/sally-os/heroes/sally-os-asset-hub-hero.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-asset-hub-hero.jpg": {
   "bytes": 682807,
   "w": 3114,
   "file": "/lab/density/thumbs/sally-os/sally-os-asset-hub-hero@1320.avif",
@@ -4760,7 +4760,7 @@
   "fss2": 73.8,
   "fkb": 142
  },
- "/case-studies/sally-os/heroes/sally-os-asset-hub-platform-hero.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-asset-hub-platform-hero.jpg": {
   "bytes": 829174,
   "w": 3120,
   "file": "/lab/density/thumbs/sally-os/sally-os-asset-hub-platform-hero@1320.avif",
@@ -4774,7 +4774,7 @@
   "fss2": 76.2,
   "fkb": 35
  },
- "/case-studies/sally-os/heroes/sally-os-brand-brain-hero.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-brand-brain-hero.jpg": {
   "bytes": 824180,
   "w": 3120,
   "file": "/lab/density/thumbs/sally-os/sally-os-brand-brain-hero@1320.avif",
@@ -4788,7 +4788,7 @@
   "fss2": 74.6,
   "fkb": 148
  },
- "/case-studies/sally-os/heroes/sally-os-platform-hero.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-platform-hero.jpg": {
   "bytes": 719339,
   "w": 3120,
   "file": "/lab/density/thumbs/sally-os/sally-os-platform-hero@1320.avif",
@@ -4802,7 +4802,7 @@
   "fss2": 75.4,
   "fkb": 103
  },
- "/case-studies/sally-os/heroes/sally-os-utilities-marketplace-hero.jpg": {
+ "/case-studies/sally-os/heroes-2/sally-os-utilities-marketplace-hero.jpg": {
   "bytes": 453617,
   "w": 3120,
   "file": "/lab/density/thumbs/sally-os/sally-os-utilities-marketplace-hero@1320.avif",

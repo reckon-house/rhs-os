@@ -529,9 +529,9 @@
      went from half a day to three minutes, the home A.R.C. documents in
      about thirty, then Nordstrom's $3M as the one proof from before the
      AI work. The rest run on in the Figures run. A.R.C.'s is the whole
-     home since 1 Oct (his sixteen rooms, 1,168 items, under eight hours),
+     home since 1 Oct (his sixteen rooms, 1,168 items, about two hours since 26 Dec),
      which replaced the 73-item home's ~30 minutes */
-  const BIGFIG = ["2,000+ stores", "three minutes", "~8 hours", "$3M"];
+  const BIGFIG = ["2,000+ stores", "three minutes", "~2 hours", "$3M"];
   /* the homepage lines (entry-lines.js): one line per entry, written for
      this page, used in place of a sentence pulled from a study */
   const LINES = window.ENTRY_LINES || {};
@@ -610,7 +610,9 @@
      head as a line's is, name and sentence one two-tone run (shelf-stack.js
      RUNS), and its foot the same */
   { const q = (new URLSearchParams(location.search).get("shelfhead") || "").toLowerCase();
-    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); else if (q === "run") HTML.classList.add("sh-run"); }
+    if (q === "old") HTML.classList.add("sh-old"); else if (q === "title") HTML.classList.add("sh-title"); else if (q !== "sub") HTML.classList.add("sh-run"); } /* run is the default since 18 Dec 2026 (his "these headers for each sections are different...let's have them all styled like 'what i make'"); ?shelfhead=sub the one before */
+  /* ?clip=0: the left side runs to the window's edges again (live-skin.css, 19 Dec 2026) */
+  if (["0", "off"].includes((new URLSearchParams(location.search).get("clip") || "").toLowerCase())) HTML.classList.add("noclip");
   /* the cover's small line over the statement is his name and the contact
      (4 Oct 2026, his "Work by Jeremy Prasatik hello@reckon.house LinkedIn
      in the small section above the main statement - nothing at the top?").
@@ -2208,7 +2210,10 @@
        it up"): the uber reel from the lab, cut twelve since 25 Oct (his
        notes on cut eleven's landings and chapter breaks; cut eleven
        played from 22 Oct) (/lab/cover-fable.html?c=uber12, his take
-       uber12-1), rendered frame
+       uber12-1), and since 29 Dec 2026 the city of his cards:
+       that film's own pictures between word walls,
+       cities and an ending drawn in Blender from the backs of the
+       homepage's cards, rendered frame
        by frame without the statement, plays in the field at rest on a
        desk, by default; on a phone's tab (H's glass), its phone render
        (23 Oct, his "mobile version of this sizzle"). ?cvx= or ?cover=reel
@@ -2286,19 +2291,18 @@
        393-wide phone at 2x). A phone's tab plays phone, a desk the nearer
        of the other two, AV1 where the browser takes it
        and H.264 elsewhere. It waits on the black until it can play
-       through, picks up where a hover left it, and at its end holds the
-       black and starts over. The names at the field's head are the page's
+       through and picks up where a hover left it. Its last frame is its
+       first, so it loops with no black. The names at the field's head are the page's
        own, cued from the render: [second, words] */
     const film = FILM ? (() => {
       const CUES = [
-        [0, ""], [0.4, "Selected work"], [0.533, "Campaigns"], [1.533, "Capitan Boot Co."],
-        [2.033, "Selected work"], [4.033, "Ivy Park by Beyoncé"], [4.167, "Capitan Boot Co."], [4.533, "Ivy Park by Beyoncé"],
-        [5.3, "Black & white type"], [6.3, "Selected work"], [7.8, "Digital"], [9.033, "Nordstrom personalization"],
-        [9.533, "Nordstrom framework"], [10.3, "Nordstrom personalization"], [10.533, "Selected work"], [12.533, "Nordstrom personalization"],
-        [13.3, "Selected work"], [14.8, "Apps"], [16.033, "A.R.C. - AI Home Inventory"], [16.533, "Sally Marketing OS"],
-        [17.3, "A.R.C. - AI Home Inventory"], [18.167, "Sally Marketing OS"], [18.8, "A.R.C. - AI Home Inventory"], [18.9, "Sally Marketing OS"],
-        [19.167, "Dallas Sport Collective"], [19.533, "Selected work"], [23.033, "Interiors"], [24.3, "Hill Country home"],
-        [25.533, "Selected work"], [30.933, ""],
+        [0.0, ""], [0.3, "Campaigns"], [1.533, "Capitan Boot Co."], [2.067, "Selected work"],
+        [4.067, "Ivy Park by Beyoncé"], [4.2, "Capitan Boot Co."], [4.567, "Ivy Park by Beyoncé"], [5.333, "Black & white type"],
+        [6.333, "Selected work"], [8.133, "Digital"], [9.6, "Nordstrom personalization"], [10.067, "Nordstrom framework"],
+        [10.8, "Nordstrom personalization"], [11.033, "Selected work"], [13.033, "Nordstrom personalization"], [13.8, "Selected work"],
+        [15.6, "Apps"], [16.933, "A.R.C. - AI Home Inventory"], [17.433, "Sally Marketing OS"], [18.2, "A.R.C. - AI Home Inventory"],
+        [19.067, "Sally Marketing OS"], [19.7, "A.R.C. - AI Home Inventory"], [19.8, "Sally Marketing OS"], [20.067, "Dallas Sport Collective"],
+        [20.433, "Selected work"], [24.233, "Interiors"], [25.667, "Hill Country home"], [26.9, "Selected work"],
       ];
       /* TAB: at the index, the wires follow the film's names to their
          entries (tabReel), as they follow the reel's pictures; the names
@@ -2308,14 +2312,14 @@
       const TALL = 1488 / 1680, WIDE = 1632 / 1398;
       const sh = TAB() ? "phone" : FIELD.clientWidth / Math.max(1, FIELD.clientHeight) < Math.sqrt(TALL * WIDE) ? "tall" : "wide";
       const v = el("video", "cvr-v");
-      v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
       ["muted", "playsinline"].forEach((a) => v.setAttribute(a, "")); v.setAttribute("aria-hidden", "true");
       /* the film's files are asked for once the fonts are in, when the
          first screen draws: asked for with the page, a phone on a slow
          connection shared the first screen's bandwidth with them (23 Oct
          2026, measured) */
       const feed = () => [["av1.mp4", 'video/mp4; codecs="av01.0.12M.10"'], ["mp4", 'video/mp4; codecs="avc1.640032"']].forEach(([x, type]) => {
-        const so = document.createElement("source"); so.src = "/lab/density/cover/uber12-" + sh + "." + x; so.type = type; v.appendChild(so);
+        const so = document.createElement("source"); so.src = "/lab/density/cover/city1-" + sh + "." + x; so.type = type; v.appendChild(so);
       });
       box.insertBefore(v, frames);
       /* and only while the cover is the page: a link straight into a
@@ -2371,8 +2375,7 @@
         },
         /* under a room or a shelf the field is clipped away, and the film
            played on there unseen, to its end. It waits instead, and picks
-           up where it was, as it does after a hover; away longer than was
-           left of it, it starts over, as it did when it ran out there */
+           up where it was, as it does after a hover */
         /* the frame callback it left waiting goes too: a paused film shows
            no frame, so that callback would wait, wake() would ask for a
            second, and both would run from then on (30 a second became 60
@@ -2380,8 +2383,8 @@
         nap() { if (my === gen && !v.paused) { slept = performance.now(); v.pause(); uncue(); } },
         wake() {
           if (!slept) return true;
-          const over = v.currentTime + (performance.now() - slept) / 1000 >= v.duration; slept = 0;
-          if (my !== gen || over) { v.currentTime = 0; return false; }
+          slept = 0;
+          if (my !== gen) { v.currentTime = 0; return false; }
           v.play().then(() => { if (my === gen) tick(); else v.pause(); }, () => {});
           return true;
         },
@@ -3969,7 +3972,10 @@
     if (RM && RM.k === st.k) { RM.from = st.from; return; }
     if (st.from && KEYMAP.has(st.from)) holdShelf(KEYMAP.get(st.from));
     else if (SH && !RM) { /* a room opened from a shelf it does not belong to keeps no shelf behind it */ }
-    openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
+    const open = () => openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
+    /* a study opened before its board's files are in (crossref2.html, SB_WAIT) waits for them, unless the reader has moved on */
+    const wait = window.SB_WAIT && window.SB_WAIT();
+    if (wait) wait.then(() => { if (VIEW === st) open(); }); else open();
   };
   /* TAB: every step tells the strip, so it can slide to what changed
      (phone-tab.js); a shelf on a phone is wired to its entry once its

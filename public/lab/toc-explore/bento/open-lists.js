@@ -64,14 +64,14 @@
        grey for where they come from. ?lead=2 and ?lead=3 are the other drafts. */
     const LEADS = [
       // plainer (3 Dec 2026, his "it does sound a little AI ... can it just be plain english a little more?")
-      ['These are numbers from projects I’ve worked on,', 'like how much time or money they saved.'],
+      ['I like knowing whether a project actually worked, so I keep track of what changed after it shipped.', 'Every figure comes from a project you can open.'],
       ['Every number here comes from shipped work.', 'Time saved, money saved, people reached, and the project behind each one.'],
       ['Measured results from client and product work.', 'Hover any figure to see the project it came from.'],
     ];
     const L = LEADS[(+new URLSearchParams(location.search).get('lead') || 1) - 1] || LEADS[0];
     const leadHtml = `<p class="ol-lead rw"><b>${H.esc(L[0])}</b> <span>${H.esc(L[1])}</span></p>`;
     const top = html.indexOf('<div class="td-fl">');
-    const withLead = top < 0 ? html : html.slice(0, top) + leadHtml + html.slice(top);
+    const withLead = top < 0 || new URLSearchParams(location.search).get('lead') === '0' ? html : html.slice(0, top) + leadHtml + html.slice(top);
     const j = withLead.indexOf('<div class="td-fc">');
     return withLead.slice(0, j) + `<div class="ol-figs">${[...rows.values()].sort((a, b) => order.indexOf(a.o[1]) - order.indexOf(b.o[1])).map(row).join('')}</div></div>`;
   };
@@ -124,15 +124,33 @@
 
   /* a plain lead-in on every opened card (3 Dec 2026, his "they probably all need a little lead in now that i think
      about it!"), after the Figures one: one sentence, ink then grey, said the way he'd say it */
-  const LEADS = {
-    lines: ['The kinds of work I do,', 'from sites and apps to campaigns, brands and rooms.'],
-    work: ['Every project on the site,', 'with the six I’d show you first up top.'],
-    capabilities: ['The skills behind the work,', 'and how much of it each one shows up in.'],
-    tools: ['The tools I use,', 'grouped by what they’re for.'],
-    credits: ['Clients,', 'plus a few who spotted or featured my work.'],
-    about: ['A little about me', 'and how I like to work.'],
+  const LEADS = { // firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
+    lines: ['Product, design and build.', ''],
+    work: ['A few featured projects.', ''],
+    capabilities: ['The breadth of disciplines across the work.', ''],
+    tools: ['A toolkit that keeps evolving.', ''],
+    credits: ['Worked with, spotted by and featured in.', ''],
+    about: ['A quick look at how I work.', ''],
   };
-  Object.entries(LEADS).forEach(([g, [ink, grey]]) => {
+  /* What I Make opens on a paragraph set like a case study's opening (12 Dec 2026, his "let's try maybe writing a bit
+     MORE ... and then style like we do on the case studies so it has a consistent feel"): black then grey, a small
+     picture of the work before each sentence. ?flow=0 brings back the one-line lead-in */
+  const FLOW = [ // shorter, no pictures (12 Dec 2026, his "2-3 lines total and we drop the images")
+    [null, 'I design for screens, stores and homes,', 'and build the apps myself.'],
+  ];
+  const lines0 = B.lines;
+  if (lines0 && new URLSearchParams(location.search).get('flow') === '1') B.lines = (H) => {
+    const html = lines0(H), m = /^\s*<div class="td-b[^"]*">/.exec(html);
+    if (!m) return html;
+    const th = (st) => { const s = H.S(st); return s && s.pic ? `<span class="ol-th"><img alt="" loading="lazy" src="${H.esc(H.sm(s.pic))}"></span>` : ''; };
+    const p = FLOW.map(([st, ink, grey]) => `<span class="ol-fs">${th(st)}<b>${H.esc(ink)}</b> <span>${H.esc(grey)}</span></span>`).join(' ');
+    return m[0] + `<p class="ol-lead ol-flow rw">${p}</p>` + html.slice(m[0].length);
+  };
+
+  /* no headline on an opened card (12 Dec 2026): it only captioned what the card already shows, his "if i'm a user i
+     click on the card with a list of categories and we restate there is 6". ?lead=1 brings them back */
+  const LEAD_ON = new URLSearchParams(location.search).get('lead') !== '0';
+  if (LEAD_ON) Object.entries(LEADS).forEach(([g, [ink, grey]]) => {
     const f = B[g]; if (!f) return;
     B[g] = (H) => {
       const html = f(H), m = /^\s*<div class="td-b[^"]*">/.exec(html);

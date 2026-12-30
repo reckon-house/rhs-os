@@ -46,7 +46,6 @@ import {
   SYSTEM, SHELF, DAYBOOK_TEXT, contextFor, throttled, throttleState, KNOWN_TERMS, WITH_TEXT,
   MAX_Q, namedIn, type AskBody,
 } from "@/lib/ask-context";
-import { flag } from "@/lib/voice-tells";
 
 export const runtime = "nodejs";
 
@@ -232,54 +231,9 @@ export async function POST(req: NextRequest) {
       system: PREFIX,
       messages: [{ role: "user", content: ask }],
     });
-    let answer = textOf(res);
+    const answer = textOf(res);
     if (!answer) {
       return NextResponse.json({ error: "empty answer" }, { status: 502 });
-    }
-    /* ── THE VOICE, CHECKED ON THE WAY OUT ──────────────────────────
-       The same shapes the copy lint reads over the studies, read over
-       the answer: a tail, a not-not, "the noun is the noun", a dash.
-       A sentence that trips gets ONE more pass, with the sentence
-       quoted and its shape named, on the same cached prefix, so the
-       second call is billed at the delta. If the second answer still
-       trips, the flagged sentences come out and the rest stands; if
-       nothing would be left, the first answer stands as it was. The
-       prompt carries the rule and ten specimens of it; this is the
-       net under the prompt, and it is expected to catch little. */
-    let hits = flag(answer);
-    let voice = hits.length ? "flagged" : "clean";
-    if (hits.length) {
-      const note = hits
-        .map((h) => `"${h.sentence}" (${h.why.map((w) => w.label).join("; ")})`)
-        .join("\n");
-      try {
-        const again = await client.messages.create({
-          model: MODEL,
-          max_tokens: 500,
-          ...OUTPUT,
-          system: PREFIX,
-          messages: [
-            { role: "user", content: ask },
-            { role: "assistant", content: answer },
-            {
-              role: "user",
-              content:
-                `These sentences have a shape the site does not use:\n${note}\n` +
-                `Write the whole answer again with each of them stated as a fact or left out. ` +
-                `Same facts, same length or shorter, nothing added. Return only the answer.`,
-            },
-          ],
-        });
-        const second = textOf(again);
-        if (second) {
-          const h2 = flag(second);
-          if (h2.length < hits.length) { answer = second; hits = h2; voice = "retried"; }
-        }
-      } catch { /* the first answer stands */ }
-      if (hits.length) {
-        const cut = hits.reduce((a, h) => a.replace(h.sentence, ""), answer).replace(/\s{2,}/g, " ").trim();
-        if (cut) { answer = cut; voice = "trimmed"; }
-      }
     }
     /* Cache health, logged rather than assumed. A prefix below the
        model's minimum is not cached and nothing errors, so the only way
@@ -289,7 +243,7 @@ export async function POST(req: NextRequest) {
     const u = res.usage;
     console.log(
       `[ask] ${MODEL} in=${u.input_tokens} cache_read=${u.cache_read_input_tokens ?? 0} ` +
-      `cache_write=${u.cache_creation_input_tokens ?? 0} out=${u.output_tokens} voice=${voice}` +
+      `cache_write=${u.cache_creation_input_tokens ?? 0} out=${u.output_tokens}` +
       ` effort=${EFFORT} text=${WITH_TEXT}`
     );
     /* The studies the answer is about, read off the answer itself

@@ -52,7 +52,7 @@ const HP = "/case-studies/hp";
  * category pages, the sitemap and the share cards.
  */
 export const projects: Project[] = [
-  { id: "sallyOS", title: "Sally Marketing OS", category: "Product design, engineering", image: `${HP}/rhs-sally-os-asset-hub-laptop.jpg`, href: "/case-studies/sally", tags: ["digital"], keywords: "sally os platform hero", drift: 4 },
+  { id: "sallyOS", title: "Sally Marketing OS", category: "AI strategy, product, engineering", image: `${HP}/rhs-sally-os-asset-hub-laptop.jpg`, href: "/case-studies/sally", tags: ["digital"], keywords: "sally os platform hero", drift: 4 },
   { id: "ivyPark", title: "Ivy Park by Beyoncé", category: "Ecommerce, brand launch", image: `${HP}/rhs-ivy-park-beyonce-digital-brand-launch.jpg?v=3`, href: "/case-studies/ivy-park", tags: ["digital", "creative"], featured: true, keywords: "ivy park nordstrom laptop brand experience mockup" },
   { id: "arc", title: "A.R.C. - AI Home Inventory", category: "App & brand development", image: `${HP}/rhs-arc-app-project-select-phone.jpg`, href: "/case-studies/arc", tags: ["digital", "branding"], featured: true, keywords: "arc app kitchen project selection lifestyle" },
   { id: "hillKitchen", title: "Hill Country home", category: "Interior design, kitchen", image: `${HP}/rhs-interior-design-kitchen-modern-meets-vintage.jpg?v=3`, href: "/case-studies/hill-country-kitchen", tags: ["interiors"], featured: true, keywords: "hill country kitchen island pendants marble wide", size: 0.64 },

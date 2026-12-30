@@ -23,12 +23,13 @@ window.DENSITY_CHAPTERS = {
      was built. The half day to three minutes is the deck builder's, in the
      study's utilities section; four months and AI as the engineering
      partner are its closing's */
+  /* 11 Dec 2026: the rebuild's order (Intelligence, Campaign Studio, Asset Hub, Chat, Apps, Built); the earlier sections stay in the study, unchaptered, until he is happy with the new */
   "sally-os": [
-    { head: "Three AI models watch", t: "Competitor intel from three AI models,", g: "saving 30 hours a week", app: "Trends", pic: "sally-os-model-selection-dual-view.png" },
-    { head: "Jim answers with the context", t: "AI writes, designs and codes campaigns,", g: "saving 40 hours a week across teams", app: "Brand Brain", pic: "sally-os-model-chat-interface.png" },
-    { head: "Jim now proposes campaigns", t: "Proposes campaigns on its own,", g: "from trends and what customers say", app: "Campaigns" },
+    { head: "Intelligence keeps up", t: "Intelligence reads the market each week,", g: "and six competitors' homepages", app: "Intelligence", pic: "sally-os-platform-hero.jpg" },
+    { head: "Campaign Studio lays out", t: "Campaign Studio lays out the work,", g: "from the team's briefs", app: "Campaign Studio", pic: "sally-os-brand-brain-hero.jpg" },
     { head: "Sally's old asset library", t: "AI finds any asset", g: "by what's in it", app: "Asset Hub", pic: "sally-os-asset-hub-hero.jpg" },
-    { head: "Ten tools each handle a job", t: "Custom apps built for individual teams,", g: "one turns half a day of deck work into three minutes", app: "Utilities", pic: "sally-os-utilities-marketplace-hero.jpg" },
+    { head: "Teammates and the agent work", t: "Teammates and the agent work", g: "in the same thread", app: "Chat" },
+    { head: "Fourteen apps each handle a job", t: "Custom apps built for individual teams,", g: "one turns half a day of deck work into three minutes", app: "Apps", pic: "sally-os-utilities-marketplace-hero.jpg" },
     { head: "The team that needed the Marketing OS", t: "Built in about four months,", g: "with AI as the engineering partner", app: "" },
   ],
 };
