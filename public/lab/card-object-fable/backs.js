@@ -22,6 +22,7 @@
   const DIR = '/lab/card-object-fable/backs/real/', ACT = 1000;
   // the picture's edge colour, for the device's sides
   const BODY = { lines: [227, 225, 218], figures: [48, 47, 46], work: [226, 224, 217], capabilities: [226, 223, 216], tools: [49, 49, 47], credits: [227, 225, 218], about: [52, 52, 50] };
+  const IRIS = DIR + 'iris.webp'; let blades = null;
   const here = {}, used = {};
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
@@ -34,15 +35,18 @@
      wave of heat coming out of the lens vs a flash would fill a room all at once ... can the burn just heat up the space then
      fade out? same burn as the bar with the hot contrast"): the Work card's flash is the band across the top (density/burn.js)
      over the whole card, with the band's numbers: blur 4, saturate 8, contrast 3 and the melt (its five filters) at full heat.
-     It is at full heat in three frames, everywhere at once (over-exposed for the first tenth of a second), and cools. The camera fades while it is still hot and the opened
+     Then "can the camera lens close, then it opens and maybe we bring back one flash of white like before with the burn": the
+     blades shut and open, one white flash fills the card, and the burn is what is left as the white clears. The camera fades while it is still hot and the opened
      card comes up through the same heat (fo.js, res.burn), so one flash cools over both.
      Filter lists holding a url() can't be blended by the browser, so the heat is written out frame by frame. */
-  const FLASH = { hold: -180, out: 320 }; // no fill to wait for: the camera starts to fade 200 ms after the flash and takes 320
-  const BURN = 980, heat = (q) => (q < 0.05 ? q / 0.05 : q < 0.16 ? 1 : Math.pow(1 - (q - 0.16) / 0.84, 1.5));
-  const burn = (el, t0) => {
-    const melt = !!document.getElementById('burnMelt4'), kf = [], N = 48;
-    for (let i = 0; i <= N; i++) { const h = heat(i / N), m = Math.min(4, Math.floor(h * 5)), pop = Math.max(0, h * (1 - i / N / 0.2)); kf.push({ filter: h < 0.004 ? 'none' : (melt && h > 0.06 ? `url(#burnMelt${m}) ` : '') + `blur(${(4 * h).toFixed(2)}px) brightness(${(1 + 0.7 * pop).toFixed(2)}) saturate(${(1 + 7 * h).toFixed(2)}) contrast(${(1 + 2 * h).toFixed(2)})` }); }
-    el.animate(kf, { duration: BURN, delay: t0, easing: 'linear' });
+  const FLASH = { hold: -70, out: 320 }; // no fill to wait for: the camera starts to fade 310 ms after the flash and takes 320
+  const BURN = 1100, heat = (q) => (q < 0.24 ? 1 : Math.pow(1 - (q - 0.24) / 0.76, 1.5));
+  const burn = (el, t0, white) => {
+    const melt = !!document.getElementById('burnMelt4'), kf = [], N = 52;
+    for (let i = 0; i <= N; i++) { const h = heat(i / N), m = Math.min(4, Math.floor(h * 5)); kf.push({ filter: h < 0.004 ? 'none' : (melt && h > 0.06 ? `url(#burnMelt${m}) ` : '') + `blur(${(4 * h).toFixed(2)}px) saturate(${(1 + 7 * h).toFixed(2)}) contrast(${(1 + 2 * h).toFixed(2)})` }); }
+    el.animate(kf, { duration: BURN, delay: t0 + (white ? 30 : 0), easing: 'linear' });
+    // the flash: the whole card white within two frames, gone in a quarter of a second, with the heat already under it
+    if (white) an(mk(white, '', 'position:absolute;inset:0;background:#fff'), { opacity: [0, 1, 1, 0], offset: [0, 0.1, 0.28, 1] }, { duration: 300, delay: t0, easing: 'ease-out' });
   };
   const circle = (p, url, x, y, r, css = '') => crop(p, url, x - r, y - r, 2 * r, 2 * r, 'border-radius:50%;' + css);
 
@@ -66,10 +70,16 @@
       an(run, { translate: ['0 0', `0 ${u(332)}`] }, { duration: T - 260, delay: t0 + 240, easing: 'steps(26)' });
       return { out: 'wipe', x: 506, y: 86 };
     },
-    work: ({ p, I, t0, T }) => {
-      const ir = circle(p, I, 492, 190, 62); an(ir, [{ scale: 1, rotate: '0deg' }, { scale: 0.7, rotate: '38deg', offset: 0.35 }, { scale: 1.04, rotate: '-6deg', offset: 0.7 }, { scale: 0.62, rotate: '44deg' }], { duration: T * 0.8, delay: t0, easing: 'ease-in-out' });
-      an(mk(p, '', at(430, 128, 124, 124) + 'border-radius:50%;box-shadow:inset 0 0 3cqw 2.2cqw #08080a'), { opacity: [0, 1] }, { duration: 120, delay: t0 });
-      burn(p, t0 + T);
+    work: ({ p, t0, T, A }) => {
+      // the blades: sixteen small pictures of the glass, wide open to shut (iris.webp); the still picture is the fourth
+      const N = 16, w = mk(p, '', at(430, 127.5, 125, 125) + `border-radius:50%;background:url("${IRIS}") 0 0 / ${N * 100}% 100% no-repeat`);
+      const run = (list, delay, duration) => an(w, list.map((n) => ({ backgroundPosition: `${(n / (N - 1) * 100).toFixed(3)}% 0`, easing: 'steps(1, end)' })), { duration, delay, fill: 'forwards' });
+      const seq = (a, b) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => a + i * Math.sign(b - a));
+      if (!blades) w.remove(); // no strip: the lens stays as it is and the flash still fires
+      an(w, { opacity: [0, 1] }, { duration: 1, delay: t0 });
+      run([...seq(3, 15), 15], t0 + 90, 420);
+      run([...seq(15, 0), 0], t0 + T - 200, 210);
+      burn(p, t0 + T, A);
       return { out: 'fade', x: 492, y: 190, burn: t0 + T };
     },
     capabilities: ({ p, t0, T }) => {
@@ -100,7 +110,7 @@
 
   /* ── loading ── one at a time, decoded before it is used, a hovered or focused card first */
   const wait = Object.keys(BODY), url = (g) => DIR + g + '.webp';
-  const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); return i.decode().then(() => { here[g] = i; }, () => {}); };
+  const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); let d = i.decode(); if (g === 'work') { const b = new Image(); b.src = IRIS; d = Promise.all([d, b.decode().then(() => { blades = b; }, () => {})]); } return d.then(() => { here[g] = i; }, () => {}); };
   const next = () => { if (wait.length) fetchOne(wait[0]).then(next); };
 
   window.FOB = {
@@ -114,11 +124,11 @@
       document.addEventListener('pointerover', soon, { passive: true }); document.addEventListener('focusin', soon);
     },
     // the start of a turn: settles whether this turn wears the picture, so it cannot change half way round
-    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? FLASH : null) : null; },
+    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? { ...FLASH, act: 860 } : null) : null; },
     on: (g) => !!used[g],
     html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}"><i class="bk-foot"></i>${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
-      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT });
+      const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670, r = DEV[g]({ p, I: url(g), t0: a.t0, T: a.ACT, A: a.A });
       return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };
