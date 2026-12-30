@@ -506,9 +506,9 @@
       // the lens hunts for focus, the aperture stops down, two pre-flashes, then the flash takes the card
       camera: ({ A, back, f, t0 }) => {
         const l = back.querySelector('.fo-lens'); if (l) an(l, [{ scale: 1 }, { scale: 0.92, offset: 0.3 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: ACT0 * 0.75, delay: t0, easing: 'ease-in-out', fill: 'none' });
-        an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.3, offset: 0.35 }, { scale: 1, offset: 0.7 }, { scale: 0.45 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
+        an(mk(A, 'fo-ap', `left:${f.x}px;top:${f.y}px;width:${f.r * 0.68}px;height:${f.r * 0.68}px`), [{ scale: 1 }, { scale: 0.02, offset: 0.55 }, { scale: 0.02, offset: 0.74 }, { scale: 1.2 }], { duration: ACT0, delay: t0, easing: 'ease-in-out', fill: 'both' });
         const lit = back.querySelector('.fo-in');
-if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0); return { bg: 'card', fg: '#141210', out: 'fade', burn: t0 + ACT0 }; } // the flash burns (backs.js)
+if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: 'card', fg: '#141210', out: 'fade', burn: t0 + ACT0 }; } // the flash burns (backs.js)
         const fl = mk(A, 'fo-fl', `background:radial-gradient(circle at ${f.x}px ${f.y}px, #fff 0, rgb(255 255 255 / .55) 30%, transparent 70%)`);
         an(fl, [{ opacity: 0 }, { opacity: 0.9, offset: 0.08 }, { opacity: 0, offset: 0.4 }, { opacity: 0, offset: 0.55 }, { opacity: 0.9, offset: 0.63 }, { opacity: 0 }], { duration: 420, delay: t0 + ACT0 * 0.5, fill: 'both' });
         return { bg: '#FFFFFF', fg: '#141210', out: 'fade', fill: 150 };
