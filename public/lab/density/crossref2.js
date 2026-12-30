@@ -2304,6 +2304,32 @@
         [19.067, "Sally Marketing OS"], [19.7, "A.R.C. - AI Home Inventory"], [19.8, "Sally Marketing OS"], [20.067, "Dallas Sport Collective"],
         [20.433, "Selected work"], [24.233, "Interiors"], [25.667, "Hill Country home"], [26.9, "Selected work"],
       ];
+      /* the words over the film turn dark on its light pictures and light
+         on its dark ones, with a quarter-second fade: the seconds where
+         they change over, starting light, measured from each shape's own
+         film behind the statement and behind the name at the head. Few on
+         purpose, so it never reads as blinking. Colours are written only
+         while one is changing; with no film they are the stylesheet's */
+      const TONES = {
+        tall: { intro: [2.33, 6.8, 13.03, 21.6, 23.87, 26.17, 30.8, 33.93], head: [0.53, 4.2, 5.17, 10.17, 13.03, 18.23, 19.8, 26.17, 31.27, 33.53] },
+        wide: { intro: [2.33, 8.6, 10.8, 21.6, 23.53, 26.17], head: [0.53, 10.2, 13.03, 18.23, 19.8, 35.8] },
+        phone: { intro: [2.37, 6.8, 10.8, 26.17], head: [3.17, 4.2, 5.37, 6.53, 12.17, 18.23, 19.8, 26.17, 31.13, 33.37] },
+      }, FADE = 0.25;
+      const toneAt = (cuts, t) => {
+        let k = 0;
+        cuts.forEach((c, i) => { const x = Math.min(1, (t - c) / FADE + 0.5); if (x > 0) { const e = x * x * (3 - 2 * x); k = i % 2 ? 1 - e : e; } });
+        return Math.round(k * 50) / 50;
+      };
+      const mix = (a, b, k) => "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",") + ")";
+      let ki = 0, kh = 0;
+      const tint = (i, h) => {
+        if (i !== ki) {
+          ki = i;
+          [["--cv-c", [246, 246, 244], [25, 25, 25]], ["--cv-g", [222, 222, 219], [51, 51, 50]], ["--cv-l", [140, 140, 138], [120, 120, 118]]]
+            .forEach(([n, a, b]) => { if (i) FOCUS.style.setProperty(n, mix(a, b, i)); else FOCUS.style.removeProperty(n); });
+        }
+        if (h !== kh) { kh = h; name.style.color = h ? mix([232, 232, 230], [25, 25, 25], h) : ""; }
+      };
       /* TAB: at the index, the wires follow the film's names to their
          entries (tabReel), as they follow the reel's pictures; the names
          are matched to the studies once the index is built */
@@ -2350,7 +2376,8 @@
       const tick = (now, md) => {
         cb = 0;
         if (my !== gen || v.paused) return;
-        said(md ? md.mediaTime : v.currentTime);
+        const at = md ? md.mediaTime : v.currentTime;
+        said(at); tint(toneAt(TONES[sh].intro, at), toneAt(TONES[sh].head, at));
         cb = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : requestAnimationFrame(() => tick());
       };
       v.addEventListener("ended", () => { if (my !== gen) return; clear(); v.currentTime = 0; if (ok()) later(); else stop(); });
@@ -2388,7 +2415,7 @@
           v.play().then(() => { if (my === gen) tick(); else v.pause(); }, () => {});
           return true;
         },
-        halt() { slept = 0; v.pause(); uncue(); },
+        halt() { slept = 0; v.pause(); uncue(); tint(0, 0); },
       };
     })() : null;
     let t = null, live = false, gen = 0, li = 0, lap = 0, napT = 0;
