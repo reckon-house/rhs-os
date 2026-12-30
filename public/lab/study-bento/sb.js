@@ -379,12 +379,12 @@
   }
   /* the agent between the teams and what it works from, drawn with the site's own curved wires */
   function diagram(e, w, h) {
-    const T = ['Strategy', 'Briefs', 'Email', 'Web', 'Paid media', 'Stores'], K = ['Past results', 'Market', 'Brand', 'Products', 'Photos', 'Calendar'], s = Math.min(h * .33, 190), cx = w / 2, cy = h * .53, fs = 15 * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1), y0 = Math.max(78, h * .19), y1 = h - 20;
+    const T = ['Strategy', 'Briefs', 'Email', 'Web', 'Paid media', 'Stores'], K = ['Past results', 'Market', 'Brand', 'Products', 'Photos', 'Calendar'], s = Math.min(h * .33, 190), cx = w / 2, cy = h * .53, slim = w < 480, fs = (slim ? 12.5 : 15) * (parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1), y0 = Math.max(78, h * .19), y1 = h - 20, far = (i, n) => slim && i > 0 && i < n - 1 && (i === 1 || i === n - 2), tx = (i, n) => (slim && !i ? 'x="16" text-anchor="start"' : slim && i === n - 1 ? `x="${w - 16}" text-anchor="end"` : `x="${px(n, i)}" text-anchor="middle"`); /* on a phone the words stand in two lines, so none of them touch */
     const px = (n, i) => { const m = w * .088; return m + (w - 2 * m) * i / (n - 1); }; let p = '', t = '', d = '';
     const wire = (x, y, i, n, up, k) => { const tx = cx + (i - (n - 1) / 2) * s * .2, ty = cy + (up ? -1 : 1) * (s / 2 + 12), m = (y + ty) / 2, id = 'w' + k; p += `<path id="${id}" d="M${x.toFixed(1)} ${y.toFixed(1)}C${x.toFixed(1)} ${m.toFixed(1)} ${tx.toFixed(1)} ${m.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}"/>`;
       if (!still()) d += `<circle r="3.4"><animateMotion dur="${(3.2 + (k * 7 % 5) * .34).toFixed(2)}s" begin="${(-k * .83).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .4 1" keyPoints="${up ? '1;0' : '0;1'}"><mpath href="#${id}"/></animateMotion></circle>`; };
-    T.forEach((n, i) => { const x = px(T.length, i); t += `<text x="${x}" y="${y0}" font-size="${fs}" text-anchor="middle">${n}</text>`; wire(x, y0 + 13, i, T.length, true, i); });
-    K.forEach((n, i) => { const x = px(K.length, i); t += `<text x="${x}" y="${y1}" font-size="${fs}" text-anchor="middle">${n}</text>`; wire(x, y1 - fs - 6, i, K.length, false, T.length + i); });
+    T.forEach((n, i) => { const x = px(T.length, i); t += `<text ${tx(i, T.length)} y="${y0 - (far(i, T.length) ? 20 : 0)}" font-size="${fs}">${n}</text>`; wire(x, y0 - (far(i, T.length) ? 20 : 0) + 13, i, T.length, true, i); });
+    K.forEach((n, i) => { const x = px(K.length, i); t += `<text ${tx(i, K.length)} y="${y1 - (slim && !far(i, K.length) ? 20 : 0)}" font-size="${fs}">${n}</text>`; wire(x, y1 - (slim && !far(i, K.length) ? 20 : 0) - fs - 6, i, K.length, false, T.length + i); });
     const v = e.querySelector('.sb-dg'); v.setAttribute('viewBox', `0 0 ${w} ${h}`); v.innerHTML = p + d + t;
     const g = e.querySelector('.sb-dg-g'); g.innerHTML = ''; g.style.top = cy + 'px'; e._g = glyph(s, .7); e._g.set(e._n || 'heart'); g.appendChild(e._g);
   }
@@ -600,6 +600,6 @@
      board; every other study, and a curtain already on its way, keeps the black one. ?loader=old = the black one here too */
   let next0 = null;
   const wrap = () => { const K = window.Curtain; if (!K || !K.cover || K.sb) return; const c0 = K.cover; K.sb = true; K.cover = (...a) => { const r = next0; next0 = null; return r && r.load && !document.querySelector('.pt.ptc.pt-1:not(.pt-3)') ? r.load() : c0(...a); }; };
-  SP.render = (c, k, o) => { wrap(); next0 = null; if (!(BOARDS[k] && innerWidth >= 1240 && !H.classList.contains('tab') && !H.classList.contains('stack'))) return H.classList.contains('tab') || H.classList.contains('stack') ? orig(c, k, o) : dress(k, orig(c, k, o)); return (next0 = dress(k, board(c, k, o || {}))); };
-  window.SB = { BOARDS, HUES, ACCENT, kit: { el, glyph, loop, script, still, EZ, OUT, arr, tick, run, note, lead, nx, sayCard, liveCard, copyCard, copyPage, photoPage, H, q } };
+  SP.render = (c, k, o) => { wrap(); next0 = null; if (H.classList.contains('tab') && BOARDS[k] && window.SB.phone) return window.SB.phone(c, k, o || {}); /* a phone's own layout of the same board (sb-phone.js) */ if (!(BOARDS[k] && innerWidth >= 1240 && !H.classList.contains('tab') && !H.classList.contains('stack'))) return H.classList.contains('tab') || H.classList.contains('stack') ? orig(c, k, o) : dress(k, orig(c, k, o)); return (next0 = dress(k, board(c, k, o || {}))); };
+  window.SB = { BOARDS, HUES, ACCENT, kit: { el, glyph, loop, script, still, EZ, OUT, arr, tick, run, note, lead, nx, sayCard, liveCard, copyCard, copyPage, photoPage, H, q, APPS } };
 })();

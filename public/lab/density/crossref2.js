@@ -2024,7 +2024,7 @@
       /* email and LinkedIn only (his "let's remove 'book 30min' and
          instgram from the contact list too"), the email as its address */
       const links = (DATA.links || []).filter((l) => /^mailto:|linkedin\.com/.test(l.v));
-      const linkA = (l) => { const mail = /^mailto:/.test(l.v); return '<a href="' + D.esc(l.v) + '"' + (mail ? ' class="em"' : "") + ">" + esc(mail ? l.v.slice(7) : LBL(l.k)) + "</a>"; };
+      const linkA = (l) => { const mail = /^mailto:/.test(l.v); return '<a href="' + D.esc(l.v) + '"' + (mail ? ' class="em"' : TAB() ? ' target="_blank" rel="noopener"' : "") + ">" + esc(mail ? l.v.slice(7) : LBL(l.k)) + "</a>"; };
       /* his name, then the contact, over the statement (BY, above) */
       if (BY) wrap.appendChild(el("div", "caps prac by", "<span>" + esc(BY_LINE) + "</span>" + links.map(linkA).join("")));
       else if (DATA.practice && DATA.practice.length) wrap.appendChild(el("div", "caps prac", DATA.practice.map((p) => "<span>" + esc(LBL(p)) + "</span>").join("")));
@@ -2461,7 +2461,8 @@
     const later = () => {
       clearTimeout(t); const X = sizzle();
       if (X) { try { const R = runs(); if (R.length) (planOf(X, R).pics || []).forEach((x) => load(srcOf(x.p))); } catch (e) { /* plans again when it plays */ } }
-      t = setTimeout(run, X ? X.hold : HOLD);
+      /* a phone's film starts as soon as it can: its first frame is already near black, and 3.5s of plain black read as a page that hadn't loaded */
+      t = setTimeout(run, X ? X.hold : TAB() && film ? 500 : HOLD);
     };
     const run = async () => {
       const my = ++gen; if (!ok()) { stop(); return; }
@@ -3165,6 +3166,14 @@
   /* a foot reached from below carries on again only once the reader has
      gone back up off it, past where it would */
   const armAt = (box) => HEAD + 60 + (box._lenis ? RIDE : 0);
+  /* TAB: a swipe that comes to rest a finger's width short of the end carries itself there, so the next shelf doesn't
+     stand a little low and take the reader's next swipe to straighten up (30 Dec 2026) */
+  const settle = (box, ok) => {
+    if (!TAB()) return;
+    if (!box._st) { box._st = { t: 0, on: false }; const st = box._st, go1 = () => { clearTimeout(st.t); st.t = setTimeout(() => { const left = box.scrollHeight - box.clientHeight - box.scrollTop; if (!st.on && box.isConnected && st.ok() && left > 2 && left < 56) box.scrollTo({ top: box.scrollHeight, behavior: still() ? "auto" : "smooth" }); }, 150); };
+      st.go = go1; box.addEventListener("touchstart", () => { st.on = true; }, { passive: true }); ["touchend", "touchcancel"].forEach((k) => box.addEventListener(k, () => { st.on = false; go1(); }, { passive: true })); }
+    box._st.ok = ok; box._st.go();
+  };
   const fpOf = (box, lb, fb) => Math.max(0, Math.min(1, (lb.bottom - fb.top) / Math.max(1, fb.height - (box._lenis ? RIDE : 0))));
   /* what is left of the way to the end, as a glide: Lenis sent there,
      if it was not already headed there. False when there is none left */
@@ -3234,6 +3243,7 @@
       foot.style.setProperty("--fp", fpOf(lay, lb, fb).toFixed(3));
       /* back from below, it waits until the reader has scrolled up off the foot */
       if (!armed && fb.top > lb.top + armAt(lay)) armed = true;
+      settle(lay, () => armed && !staged() && !lay.classList.contains("out"));
       /* the last pixels first: "at the end" allows two, and the shelf
          lands where the very end puts the foot (4 Oct); where Lenis owns
          the home, the last RIDE px are glided and ridden (2 Nov, atEndOf) */
@@ -3331,6 +3341,7 @@
     const lb = S.layer.getBoundingClientRect(), fb = f.getBoundingClientRect();
     f.style.setProperty("--fp", fpOf(S.layer, lb, fb).toFixed(3));
     if (S.contd && SH === S && fb.top > lb.top + armAt(S.layer)) S.contd = false;
+    settle(S.layer, () => !S.contd && SH === S && !S.pv && VIEW.v === "shelf" && !!S.foot && S.foot.isConnected);
     if (atEndOf(S.layer) && fb.top - restOf(S.layer) <= lb.top + HEAD + 12 && !S.contd) carryOn(S);
   };
   /* the glide still running is left to finish under the next shelf, which
@@ -3350,7 +3361,7 @@
     if (S.back == null || S.gone2 || VIEW.v !== "shelf" || SH !== S || !S.visible || S.pv) return;
     const hs = history.state; if (!hs || hs.key !== S.key || hs.back !== S.back) return;
     S.gone2 = true; backUp = S.back;
-    history.back();
+    if (!backTo(S.back)) history.back();
   };
   /* a pull past either end, by wheel or by finger, counted until it is
      plainly meant: a pause or a turn starts the count again */
@@ -3486,7 +3497,7 @@
   };
   const shelfClick = (S, ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; /* a new tab is still a new tab */
-    const sa = ev.target.closest("a[data-see]");
+    const sa = ev.target.closest("a[data-see]:not(.sh-foot)"); /* the foot's data-see is only its pictures' mark (peekFoot): a click on Next went to the cover */
     if (sa && S.layer.contains(sa)) { ev.preventDefault(); go({ v: "shelf", key: sa.dataset.see }, { push: true }); return; }
     const sw = ev.target.closest(".sh-sw a");
     if (sw) { ev.preventDefault(); setShelfLayout(sw.dataset.shelf); return; }
@@ -3626,9 +3637,10 @@
       setTimeout(() => { if (old && old !== SH) destroyShelf(old); takeOffRest(null); }, 240);
       return;
     }
-    const rise = !still() && !(phone() && !was);
+    const slide = !!(how && how.slide), rise = !still() && !slide && !(phone() && !was);
     if (rise) S.layer.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 560, easing: EASE });
-    shelfEnter(S, { delay: rise ? 160 : phone() && !was ? 220 : 60 });
+    if (slide) shelfEnter(S, { keep: S.body.querySelector("header"), shown: 99 });
+    else shelfEnter(S, { delay: rise ? 160 : phone() && !was ? 220 : 60 });
     setTimeout(() => {
       if (old && old !== SH) destroyShelf(old);
       takeOffRest(null);
@@ -3697,7 +3709,9 @@
        a shelf's picture or locator, Next, the focus, back and forward.
        Only an address opened cold, a phone and reduced motion keep the
        old ways, so a picture flies only home to its tile on Close */
-    if (how.curtain !== false && window.Curtain && window.Curtain.cover && !still() && !phone()) {
+    /* nor does a phone from a shelf or from one study to the next: its curtain fell unseen behind the stage, so a tap
+       did nothing for over a second and then cut. The study's paper rises over what was there (30 Dec 2026) */
+    if (how.curtain !== false && !TAB() && window.Curtain && window.Curtain.cover && !still() && !phone()) {
       RM.curtain = true;
       lockEntry(WORK[k]);
       const s = D.study(k) || {};
@@ -3735,8 +3749,8 @@
 
     /* where the picture flies from: what was clicked, else the foot of the
        last room, else the study's tile on the shelf, else the focus */
-    let src = how.src || null;
-    if (!src && how.via === "next" && prev) {
+    let src = TAB() ? null : how.src || null;
+    if (!TAB() && !src && how.via === "next" && prev) {
       const np = prev.room.el.querySelector(".sp-next-pic");
       if (np && rectIn(np.getBoundingClientRect(), prev.c.getBoundingClientRect())) src = { box: np, f: leadOf(k), target: "cover" };
     }
@@ -3744,12 +3758,12 @@
        shelf), else its first on screen. It lands on the room's cover, so
        the study opens at its top; a tile showing another of the study's
        pictures gives way to the board's lead there as it lands */
-    if (!src && SH && SH.visible && !prev) {
+    if (!TAB() && !src && SH && SH.visible && !prev) {
       const node = SH.clicked && SH.clicked.k === k && SH.clicked.el && SH.clicked.el.isConnected ? SH.clicked.el : tileOf(SH, k);
       const p = node && visRect(node) ? picOfEl(node, k) : null;
       if (p) src = { box: p.box, f: p.f, target: "cover", shelf: true };
     }
-    if (!src && !was) src = focusFace(k);
+    if (!TAB() && !src && !was) src = focusFace(k);
     if (src && phone() && !was) src = null; /* the sheet is still rising */
     /* where it lands: the cover, or the picture itself inside the room */
     let to = room.cover;
@@ -3780,8 +3794,8 @@
       c.style.visibility = "";
       /* no flight: the cover settles as the paper rises, and the words
          come up a beat behind it */
-      room.play({ delay: phone() && !was ? 200 : 240, settle: true });
-      if (!was && phone()) { reveal(); return; }
+      room.play({ delay: how.slide ? 60 : phone() && !was ? 200 : 240, settle: !how.slide });
+      if ((!was && phone()) || how.slide) { reveal(); return; }
       if (!still()) c.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 560, easing: EASE });
       if (prev) prev.c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
       if (SH && SH.visible) shelfLeave(SH, null);
@@ -3813,12 +3827,13 @@
     const tp = node ? picOfEl(node, R.k) : null;
     let from = R.room.cover, ff = leadOf(R.k);
     if (tp && !tp.f.lead && tp.f.id) { const e = R.room.find(tp.f.id); if (e && e !== R.room.cover && visRect(e)) { from = e; ff = tp.f; } }
-    const flight = tp && from && ff && visRect(from) && visRect(tp.box) ? fly(from, ff, tp.box, { ms: 540, fitB: ff.src !== tp.f.src }) : null;
-    shelfEnter(S, { back: true, delay: 200, keep: flight ? tp.box : null });
+    const flight = !TAB() && tp && from && ff && visRect(from) && visRect(tp.box) ? fly(from, ff, tp.box, { ms: 540, fitB: ff.src !== tp.f.src }) : null;
+    if (TAB()) shelfEnter(S, { keep: S.body.querySelector("header"), shown: 99 }); /* a phone's shelf stands whole under the paper as it lowers */
+    else shelfEnter(S, { back: true, delay: 200, keep: flight ? tp.box : null });
     if (flight) { tp.box.style.visibility = "hidden"; from.style.visibility = "hidden"; land(flight, tp.box, () => { tp.box.style.visibility = ""; }); }
     /* the room's words go first, lifting away on the site's exit curve,
        then its paper lowers off the shelf */
-    R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: still() ? 0 : 300, easing: EXIT, fill: "forwards" });
+    if (!TAB()) R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: still() ? 0 : 300, easing: EXIT, fill: "forwards" });
     const lower = still() ? R.c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 0, fill: "forwards" })
       : R.c.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 480, delay: 90, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
     lower.finished.then(() => takeOff(R), () => takeOff(R));
@@ -3837,13 +3852,16 @@
     paint(null); render();
     /* closed before its curtain landed: the room never reached the glass */
     if (!was) { takeOffRest(null); return; }
+    /* back to a phone's index the strip slides it off whole, and it goes once it is out of sight */
+    const slid = TAB() && !!window.TAB_BACK && window.TAB_BACK() === "index";
     const drop = (node, then) => {
+      if (slid) { setTimeout(then, still() ? 0 : 640); return; }
       if (still() || phone()) { setTimeout(then, phone() ? 520 : 0); return; }
       node.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 460, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" }).finished.then(then);
     };
     if (R) {
       R.c.style.pointerEvents = "none";
-      if (!still() && !phone()) R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: 300, easing: EXIT, fill: "forwards" });
+      if (!still() && !phone() && !slid) R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: 300, easing: EXIT, fill: "forwards" });
       drop(R.c, () => takeOff(R));
     }
     takeOffRest(R, true);
@@ -4002,13 +4020,16 @@
     const open = () => openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
     /* a study opened before its board's files are in (crossref2.html, SB_WAIT) waits for them, unless the reader has moved on */
     const wait = window.SB_WAIT && window.SB_WAIT();
-    if (wait) wait.then(() => { if (VIEW === st) open(); }); else open();
+    if (wait) { how.slide = false; wait.then(() => { if (VIEW === st) open(); }); } else open();
   };
   /* TAB: every step tells the strip, so it can slide to what changed
      (phone-tab.js); a shelf on a phone is wired to its entry once its
      pictures are down, since no pointer will hover it */
   const apply = (st, how) => {
     const was = VIEW;
+    /* opened from the index, a phone's strip slides the glass in, and that is the move: what is on it stands there
+       already, with no curtain and nothing rising late behind it (30 Dec 2026, a study took two and a half seconds) */
+    how = how || {}; how.slide = TAB() && HTML.classList.contains("at-index");
     apply0(st, how);
     if (!TAB()) return;
     const v = VIEW;
@@ -4020,13 +4041,45 @@
     how = how || {};
     if (how.push) {
       const h = keyOf(st);
-      history.pushState({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: keyOf(VIEW), via: how.via || null }, "", h ? "#" + h : location.pathname + location.search);
+      history.pushState(Object.assign({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: keyOf(VIEW), via: how.via || null }, TAB() ? { t: [...trail(), h], cards: openCards() } : null), "", h ? "#" + h : location.pathname + location.search);
     }
     apply(st, how);
+  };
+  /* TAB (30 Dec 2026): the phone's own Back closes an opened card, where it left the site; and what X closes stays closed
+     (after Next, X was a step forward, so Back opened the study again). Every step on a phone carries the trail that led
+     to it (t, the addresses in order) and the cards open at the time, so X can go back to where the reader was */
+  const trail = () => (history.state && Array.isArray(history.state.t) ? history.state.t : [keyOf(VIEW)]);
+  const openCards = () => [...document.querySelectorAll("#bx > .tile.open")].map((t) => t.dataset.g);
+  const alike = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+  let keepCards = false, cardsBusy = false;
+  const backTo = (key) => {
+    if (!TAB()) return false;
+    const t = trail(); let i = t.length - 2; while (i >= 0 && t[i] !== key) i--;
+    if (i < 0) return false;
+    keepCards = true; history.go(i - (t.length - 1)); return true;
+  };
+  /* called as a card opens or closes (toc-explore/bento/m/m.js) */
+  window.BX_CARDS = () => {
+    if (!TAB() || cardsBusy) return;
+    const s = history.state || {}, was = s.cards || [], now = openCards(); if (alike(was, now)) return;
+    if (now.length > was.length) history.pushState(Object.assign({}, s, { cards: now, pc: was, t: [...trail(), keyOf(VIEW)] }), "", location.href);
+    else if (s.pc && alike(s.pc, now)) history.back();
+    else history.replaceState(Object.assign({}, s, { cards: now, pc: s.pc ? s.pc.filter((g) => now.includes(g)) : null }), "", location.href);
+  };
+  /* a reload, or coming back from another site: the cards that were open are open again (m.js calls it once the cards are up) */
+  window.BX_CARDS_BACK = () => {
+    const l = (history.state && history.state.cards) || []; if (!TAB() || !l.length) return;
+    cardsBusy = true; l.forEach((g) => { const t = document.querySelector(`#bx > .tile[data-g="${g}"]`); if (t && !BX.isOpen(t)) { BX.toggle(t, true); if (window.MO && MO.flush) MO.flush(); } }); cardsBusy = false;
+  };
+  const cardsAs = (list) => {
+    if (!keepCards && window.BX && BX.toggle) { cardsBusy = true; document.querySelectorAll("#bx > .tile.open").forEach((t) => { if (!list.includes(t.dataset.g)) BX.toggle(t, false); }); cardsBusy = false; }
+    keepCards = false;
+    if (history.state) history.replaceState(Object.assign({}, history.state, { cards: openCards() }), "", location.href);
   };
   /* Close goes back one depth: through history when that is where we came
      from, otherwise as a new step */
   const closeTo = (target) => {
+    if (backTo(keyOf(target))) return;
     const s = history.state;
     if (s && s.back === keyOf(target)) history.back(); else go(target, { push: true });
   };
@@ -4036,6 +4089,7 @@
     const up = backUp && st.v === "shelf" && st.key === backUp;
     const home = backUp === "" && st.v === "rest"; backUp = null;
     if (home) homeAt = "end";
+    if (TAB()) { cardsAs((s && s.cards) || []); if (keyOf(st) === keyOf(VIEW)) return; }
     apply(st, up || home ? { via: "scroll-up" } : {});
   });
 
@@ -4048,11 +4102,13 @@
     }
     if (o.g.id === "work") {
       if (VIEW.v === "study" && RM && RM.k === o.k) return;
-      const from = VIEW.v === "shelf" ? VIEW.key : VIEW.v === "study" ? VIEW.from : null;
+      /* on a phone the index is a page of its own: what it opens closes back to it, not into a shelf left open on the glass */
+      const from = TAB() && HTML.classList.contains("at-index") ? null : VIEW.v === "shelf" ? VIEW.key : VIEW.v === "study" ? VIEW.from : null;
       go({ v: "study", k: o.k, from }, Object.assign({ push: true, curtain: true }, how || {}));
       return;
     }
-    if (VIEW.v === "shelf" && VIEW.key === o.key) { closeTo({ v: "rest" }); return; }
+    /* on a phone a second tap brings it into view (phone-tab.js): a quick double tap opened and shut it */
+    if (VIEW.v === "shelf" && VIEW.key === o.key) { if (!TAB()) closeTo({ v: "rest" }); return; }
     go({ v: "shelf", key: o.key }, { push: true });
   };
 
@@ -4229,11 +4285,11 @@
     /* an address opens its depth directly */
     const st = history.state && history.state.v ? (history.state.v === "study" ? { v: "study", k: history.state.k, from: history.state.from } : history.state.v === "shelf" ? { v: "shelf", key: history.state.key } : { v: "rest" }) : parse(location.hash);
     if (keyOf(st) !== decodeURIComponent(location.hash.replace(/^#/, ""))) Object.assign(st, parse(location.hash));
-    history.replaceState({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: history.state ? history.state.back : undefined }, "", keyOf(st) ? "#" + keyOf(st) : location.pathname + location.search);
+    history.replaceState({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: history.state ? history.state.back : undefined, t: (history.state && history.state.t) || [keyOf(st)], cards: (history.state && history.state.cards) || [], pc: (history.state && history.state.pc) || null }, "", keyOf(st) ? "#" + keyOf(st) : location.pathname + location.search);
     /* an address opened cold rises as it did: the page's own arrival is
        the curtain there */
     if (st.v !== "rest") apply(st, { curtain: false });
   };
   FONTS_IN.then((f) => { start(); if (!f && document.fonts) document.fonts.ready.then(() => dispatchEvent(new Event("resize"))); });
-  window.XREF = { ENTRIES, GROUPS, FIGS, KEYMAP, show, fit, go, setIndex, setMark, setTexture, setMotion, setGrid, get ix() { return IX; }, get view() { return VIEW; }, get shelf() { return SH; }, get room() { return RM; }, shelves: SHELVES, get layout() { return SH ? SH.lid : layoutId(); }, setShelf: setShelfLayout, rewire };
+  window.XREF = { label: tabLabel, ENTRIES, GROUPS, FIGS, KEYMAP, show, fit, go, setIndex, setMark, setTexture, setMotion, setGrid, get ix() { return IX; }, get view() { return VIEW; }, get shelf() { return SH; }, get room() { return RM; }, shelves: SHELVES, get layout() { return SH ? SH.lid : layoutId(); }, setShelf: setShelfLayout, rewire };
 })();

@@ -109,27 +109,26 @@ html.tab.bento-m .td-a .sen { font-size: 13px; }
    Rejuvenation run to about three dots a letter. Range and Worked With stay across for the room their rows and
    ring need. Only About moves (to second); the rest keep the laptop's order.
 
-   The pair holds while both are closed and no more than one card is open. Open What I Make and About drops to the
-   band under it; open About and What I Make goes back to its wide face. Open a second card and open-order.js's
-   newest-on-top takes over: every card goes back to the sizes above and the laptop's order.
+   The pair holds while both are closed (m.js marks the two .m-pair as the grid is laid, so the still copy a card
+   leaves behind as it opens keeps the face it had). Open What I Make and About drops to the band under it; open About
+   and What I Make goes back to its wide face. A second card opened leaves every card in its place (30 Dec 2026: the
+   desk's newest-on-top reshuffled the whole list under a thumb, and nothing was where it had been left).
 
    Two things here carry !important, both against inline styles other scripts leave behind:
-   - order: open-order.js writes every card's order inline when a card closes (its pend runs while the closing
-     card still has .open, so it always sees one open) and never clears it. Those are the laptop's order, harmless
-     today, but they would undo this one after the first close. So this order wins whenever one card or none is
-     open, and theirs wins when two are.
+   - order: open-order.js writes every card's order inline as cards open and close, for the desk's newest-on-top. A
+     phone's order never changes.
    - --h: fit-bottom.js writes every card's --h inline from what it read the first time it ran (which can be
      before this sheet arrives, or the pair's 396 when it is after). On a phone it never stretches the rows. */
 
 /* the order: About second, the rest as on a laptop */
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="lines"] { order: 1 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="about"] { order: 2 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="figures"] { order: 3 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="work"] { order: 4 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="years"] { order: 5 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="tools"] { order: 6 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="capabilities"] { order: 7 !important; }
-html.tab.bento-m #bx:not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="credits"] { order: 8 !important; }
+html.tab.bento-m #bx > .tile[data-g="lines"] { order: 1 !important; }
+html.tab.bento-m #bx > .tile[data-g="about"] { order: 2 !important; }
+html.tab.bento-m #bx > .tile[data-g="figures"] { order: 3 !important; }
+html.tab.bento-m #bx > .tile[data-g="work"] { order: 4 !important; }
+html.tab.bento-m #bx > .tile[data-g="years"] { order: 5 !important; }
+html.tab.bento-m #bx > .tile[data-g="tools"] { order: 6 !important; }
+html.tab.bento-m #bx > .tile[data-g="capabilities"] { order: 7 !important; }
+html.tab.bento-m #bx > .tile[data-g="credits"] { order: 8 !important; }
 
 /* out of the pair, the two take m.css's sizes back (restated: fit-bottom.js may have written the pair's inline) */
 html.tab.bento-m .tile[data-g="lines"] { --h: 226px !important; }
@@ -139,22 +138,22 @@ html.tab.bento-m .tile[data-g="about"] { --h: 132px !important; }
 html.tab.bento-m .tile[data-g="credits"] { --h: 226px !important; }
 
 /* ── the pair ────────────────────────────────────────────────────────────────── */
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile:is([data-g="lines"], [data-g="about"]) { --c: 1; --h: 396px !important; }
+html.tab.bento-m #bx .tile.m-pair.m-pair:is([data-g="lines"], [data-g="about"]) { --c: 1; --h: 396px !important; }
 
 /* What I Make, narrow: the words, then the meters hanging from their bullets (as on a 1200 to 1439 laptop), the meters
    on an 8px step so they reach the card's foot. The lockup a size smaller in a narrow card, so it clears the + at 375 */
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .mk { font-size: min(19px, 12.4cqw); }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-lines { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 22px; align-items: start; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-eq { align-items: flex-start; justify-content: space-between; gap: 0; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-c .bu { order: -1; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-col { --p: 8px; background-position: 0 0; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-col b { top: 0; bottom: auto; background-position: 0 0; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .mk { font-size: min(19px, 12.4cqw); }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-lines { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: 22px; align-items: start; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-eq { align-items: flex-start; justify-content: space-between; gap: 0; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-c .bu { order: -1; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-col { --p: 8px; background-position: 0 0; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-col b { top: 0; bottom: auto; background-position: 0 0; }
 
 /* About, narrow: its five sections one to a line from the same line as What I Make's first word, at a size near
    theirs; the lit one huge at the card's foot, cropped by the card's right edge and its bottom */
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="about"] .dt-ab { padding: 48px 16px 0; font-size: 20px; letter-spacing: -0.035em; line-height: 1.1; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="about"] .dt-ab .tw { display: block; }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="about"] .dt-big { margin: auto 0 -24px 8px; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="about"] .dt-ab { padding: 48px 16px 0; font-size: 20px; letter-spacing: -0.035em; line-height: 1.1; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="about"] .dt-ab .tw { display: block; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="about"] .dt-big { margin: auto 0 -24px 8px; }
 
 /* ── the faces ───────────────────────────────────────────────────────────────── */
 /* The cards' faces at rest, fitted to a phone (4 Dec 2026). The faces are the laptop's own; what changes is what a
@@ -213,8 +212,8 @@ html.tab.bento-m .tile[data-g="about"] .dt-big { margin: 6px 0 0 5px; }
 
 /* What the pair needs of the faces above: What I Make's words stay at 24px in the narrow card (the face's width-based
    size is for the wide one), and About's section names may wrap there */
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="lines"] .td-lines .td-2t { font-size: min(24px, 14cqw); }
-html.tab.bento-m #bx:not(:has(> .tile.open[data-g="lines"], > .tile.open[data-g="about"], > .tile.open ~ .tile.open)) .tile[data-g="about"] .dt-ab .tw { white-space: normal; margin-right: 0; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="lines"] .td-lines .td-2t { font-size: min(24px, 14cqw); line-height: 1.1; }
+html.tab.bento-m #bx .tile.m-pair.m-pair[data-g="about"] .dt-ab .tw { white-space: normal; margin-right: 0; }
 
 /* ── opened cards ────────────────────────────────────────────────────────────── */
 /*    Opened cards on a phone, and how they open and close (m/mv-open.js does the motion).
@@ -232,15 +231,54 @@ html.tab.bento-m .tile.open > .hd::before { content: ''; position: absolute; z-i
 
 /* a finger leaves the × "hovered" after the tap that opened the card (a phone keeps :hover on what was last touched),
    so it sat solid black in the head the whole time the card was read; with no hover to show it keeps its own disc */
-@media (hover: none) {
-  html.tab.bento-m .tile[data-lk="td"].open .tg:hover { background: color-mix(in srgb, var(--fg) 11%, transparent); color: inherit; }
-}
+html.tab.bento-m .tile[data-lk="td"].open .tg:is(:hover, :focus:not(:focus-visible)) { background: color-mix(in srgb, var(--fg) 11%, transparent); color: inherit; }
 
 /* Tools open: Say hi takes its row across, a short band, rather than sit beside an empty half-row (its face is a
    label, an address and two buttons, which read as well across) */
-html.tab.bento-m #bx:has(> .tile.open[data-g="tools"]):not(:has(> .tile.open ~ .tile.open)) > .tile[data-g="years"] { --c: 2 !important; --h: 150px !important; }
+html.tab.bento-m #bx:has(> .tile.open[data-g="tools"]) > .tile[data-g="years"] { --c: 2 !important; --h: 150px !important; }
 
 /* A card off screen holds its loops where they are (m.js marks it .m-off 200px before it leaves the window and takes
    the mark off 200px before it comes back), so what scrolls into view is already moving. Only CSS loops stop here; a
    card's own timed steps wait in looks.js. */
 html.tab.bento-m #bx > .tile.m-off *, html.tab.bento-m #bx > .tile.m-off *::before, html.tab.bento-m #bx > .tile.m-off *::after { animation-play-state: paused !important; }
+
+/* ── the third pass (30 Dec 2026) ─────────────────────────────────────────────────
+   Two agents used the site on a phone; this is what they found on the cards. */
+
+/* the sentence under each of What I Make's six shows on a phone: the desk hides it because the page beside it says the
+   same thing, and a phone has no page beside it, only the gap it left */
+html.tab.bento-m #bx .tile.open .td-bl .td-l .sen { visibility: visible; }
+/* the projects' round pictures open their projects (m.js), so they are a size a thumb can pick one of */
+html.tab.bento-m .td-th { gap: 8px; }
+html.tab.bento-m #bx .td-th .td-av { display: block; width: 34px; height: 34px; }
+
+/* a finger leaves the + of a card it closed "hovered" (solid, and on Work white on white) */
+html.tab.bento-m #bx .tile[data-lk="td"]:not(.open) .tg:is(:hover, :focus:not(:focus-visible)) { background: color-mix(in srgb, var(--fg) 11%, transparent); color: inherit; }
+html.tab.bento-m #bx .tile[data-lk="td"][data-g="work"]:not(.open) .tg:is(:hover, :focus:not(:focus-visible)) { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+
+/* Figures: a figure too long for the card takes a second line instead of the card's edge; a sentence is never cut */
+html.tab.bento-m #bx .ol-fi { white-space: normal; text-wrap: balance; }
+html.tab.bento-m .td-fb .sen { display: block; -webkit-line-clamp: none; }
+/* a client with no picture of its own has its letter */
+html.tab.bento-m .ol-fp0 { display: grid; place-items: center; font-size: 17px; font-weight: 700; font-style: normal; letter-spacing: -0.02em; color: var(--fg); }
+
+/* Work: the projects under the six two across, so their names and lines are read whole */
+html.tab.bento-m .td-bw .td-wl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 26px 12px !important; }
+html.tab.bento-m .td-bw .td-wr .td-wx .t { font-size: 14px; }
+html.tab.bento-m .td-bw .td-wr .td-wx em { font-size: 12.5px; }
+html.tab.bento-m .td-bw :is(.td-wc, .td-wr) :is(.t, em) { white-space: normal; overflow: visible; text-overflow: clip; display: block; -webkit-line-clamp: none; text-wrap: balance; }
+html.tab.bento-m #bx .tile.open { --tone: #70706D; }
+html.tab.bento-m #bx .tile.open:is([data-g="figures"], [data-g="tools"], [data-g="about"]) { --tone: #9A9A9D; }
+html.tab.bento-m .td-bw .td-wr { align-content: start; }
+/* an opened card's rows go out under its head softly, not at an edge nobody can see */
+html.tab.bento-m .tile.open > .hd::before { bottom: -22px; -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), transparent); mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+/* Worked With: the last of thirteen in the middle of its row */
+html.tab.bento-m .td-bk .td-k:last-child:nth-child(3n + 1), html.tab.bento-m .td-bk .ol-lead ~ .td-k:last-child:nth-child(3n + 2) { grid-column: 2 !important; }
+
+/* names whole on the small phones: a discipline may take two lines, a partner's project three */
+html.bento-m .oc-t .oc-l :is(b, em, span) { white-space: normal; overflow: visible; text-overflow: clip; }
+html.bento-m .td-bk .td-k .meta { -webkit-line-clamp: 4; }
+/* a slide's words change one for the other; for a tenth of a second both were there, one over the other */
+html.bento-m :is(.td-wtx, .dt-wt) .stk-i.was { visibility: hidden; }
+/* Sally design system's page starts at its left edge, so its headline keeps its first letters */
+html.tab.bento-m #bx .td-wt[src*="sally-design-system-homepage-the-edit"] { object-position: 0 50%; }

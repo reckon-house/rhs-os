@@ -215,11 +215,19 @@
     ctx.scroller.style.setProperty("--stand-tr", (one ? -0.045 : ph ? -0.03 : -0.042) + "em");
   };
 
+  /* what a picture has across: the glass, less a phone's 16px each side (shelf-stack.css), where the head and the
+     credits stand. Edge to edge, its round corners were cut into the sides of the phone (30 Dec 2026) */
+  const PHONE = document.documentElement.classList.contains("tab");
+  const wide = (ctx) => ctx.width - (PHONE ? 32 : 0);
+  /* a picture that is itself a page, words to its edges, is not drawn wider than its box on a phone: the drift's extra
+     tenth took the first letter off "Sally" (30 Dec 2026) */
+  const PAGE = new Set(["sally-design-system"]);
+
   const layout = (S) => {
     const ctx = S.ctx;
     if (S.io) { S.io.disconnect(); S.io = null; }
     if (S.far) { S.far.disconnect(); S.far = null; }
-    Object.assign(S, { W: ctx.width, avail: ctx.height, ph: !!ctx.phone, items: [], units: [] });
+    Object.assign(S, { W: wide(ctx), avail: ctx.height, ph: !!ctx.phone, items: [], units: [] });
     /* the size a line's run is set at, on the shelf itself, so the Next
        panel at the foot sets the next line's run at the same size and the
        scroll into it lands true. It is the homepage intro's (27 Sept, his
@@ -271,7 +279,7 @@
   const parOf = (S, mo) => {
     S.items.forEach((t) => {
       const f = t.box._f, w = t.box.offsetWidth, h = t.box.offsetHeight;
-      const ok = mo && f && !f.alpha && !(window.XREF_LIVE && window.XREF_LIVE(f)) && w && h && Math.max(w / f.w, (h * 1.1) / f.h) <= 0.5;
+      const ok = mo && f && !f.alpha && !(PHONE && PAGE.has(t.k)) && !(window.XREF_LIVE && window.XREF_LIVE(f)) && w && h && Math.max(w / f.w, (h * 1.1) / f.h) <= 0.5;
       t.box.classList.toggle("par", !!ok);
       /* a tall crop drawn a tenth taller is a tenth wider too, so its
          object-position is worked out again for the drawn size, or the
@@ -305,7 +313,7 @@
     const s = S.D.study(k) || {};
     const live = !!(window.XREF_LIVE && window.XREF_LIVE(f));
     const judged = ON_LEAD.has(k) ? ctx.lead(k) : s.top;
-    const tb = !live && TALL[k] != null && f === judged && rh.since >= rh.need ? tallBox(S, f) : null;
+    const tb = !live && !(PHONE && f && f.alpha) && TALL[k] != null && f === judged && rh.since >= rh.need ? tallBox(S, f) : null;
     /* Faux Reel runs, so it takes the stage like a picture that can fill
        it, at the reel's own 16:9 */
     const { w, h } = tb || (live ? { w: S.W, h: Math.round(Math.min(S.W * 9 / 16, S.avail * 0.9)) } : boxOf(S, f));
@@ -453,7 +461,7 @@
       destroy() { if (ctx.scroller) ctx.scroller.removeEventListener("scroll", onScroll); cancelAnimationFrame(dT); if (S.io) S.io.disconnect(); if (S.far) S.far.disconnect(); S.units.forEach((u) => { if (u._an) u._an.cancel(); }); S.root.remove(); },
       tileFor(k) { const t = S.items.find((x) => x.k === k); return t ? t.box : null; },
       onResize() {
-        if (Math.abs(ctx.width - S.W) <= 30 && Math.abs(ctx.height - S.avail) <= 80 && !!ctx.phone === S.ph) return;
+        if (Math.abs(wide(ctx) - S.W) <= 30 && Math.abs(ctx.height - S.avail) <= 80 && !!ctx.phone === S.ph) return;
         const sc = ctx.scroller, f = sc.scrollTop / Math.max(1, sc.scrollHeight);
         layout(S); sc.scrollTop = f * sc.scrollHeight;
       },
@@ -486,7 +494,7 @@
     const root = el("div", "xk xk-peek"); root.setAttribute("aria-hidden", "true");
     foot.classList.add("peeks"); foot.appendChild(root);
     const lay = () => {
-      Object.assign(S, { W: ctx.width, avail: ctx.height, ph: !!ctx.phone });
+      Object.assign(S, { W: wide(ctx), avail: ctx.height, ph: !!ctx.phone });
       root.classList.toggle("ph", S.ph);
       stand(ctx, S.ph);
       const hd = headEl(S); hd.style.visibility = "hidden"; root.replaceChildren(hd); fitName(S);
@@ -520,7 +528,7 @@
         S.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { S.io.disconnect(); api.load(false); } }, { root: ctx.scroller, rootMargin: "0px 0px " + m + " 0px" });
         S.io.observe(foot);
       },
-      relayout() { if (Math.abs(ctx.width - S.W) > 2 || Math.abs(ctx.height - S.avail) > 2 || !!ctx.phone !== S.ph) lay(); },
+      relayout() { if (Math.abs(wide(ctx) - S.W) > 2 || Math.abs(ctx.height - S.avail) > 2 || !!ctx.phone !== S.ph) lay(); },
       get n() { return S.items.length; },
       destroy() { if (ctx.scroller) ctx.scroller.removeEventListener("scroll", onScroll); cancelAnimationFrame(dT); if (S.io) S.io.disconnect(); root.remove(); foot.classList.remove("peeks"); },
     };

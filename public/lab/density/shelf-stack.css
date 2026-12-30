@@ -137,3 +137,7 @@ html.st-one.sh-title:not([data-type="bold"]):not(.sh-old) .xk .xk-lbl + .xk-sent
    foot sets it, so a long name never pushes it under and the carry-on
    still lands (a line's run keeps its count under it) */
 html.st-one:not([data-type="bold"]):not(.sh-old) .xk.ph .xk-hl:has(> .xk-name) { flex-wrap: nowrap; }
+
+/* ── a phone (30 Dec 2026): the pictures stand on the head's and the credits' 16px, corners whole ── */
+html.tab .xk-it .xk-pic, html.tab .xk-it.narrow .xk-pic { margin: 0 16px; }
+html.tab .xk-d { color: rgba(0, 0, 0, 0.56); }
