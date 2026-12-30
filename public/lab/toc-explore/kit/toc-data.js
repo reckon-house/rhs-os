@@ -4,7 +4,7 @@ window.TOC = {
  "mark": "Reckon*House",
  "statement": {
   "ink": "Designer who builds. Strategist who steers.",
-  "grey": "For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer’s marketing org."
+  "grey": "For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer, giving its marketing team more time for strategy and ideas."
  },
  "byline": [
   "Work by Jeremy Prasatik",
@@ -435,7 +435,7 @@ window.TOC = {
    "tags": [
     "interiors"
    ],
-   "fact": "Floor & Decor named the studio Designer of the Quarter for three bathrooms.",
+   "fact": "Floor & Decor named me Designer of the Quarter for three bathrooms.",
    "rest": "All three rooms use the same marble, white oak and classic tile.",
    "fill": "#D4DBE5",
    "pic": "/lab/board-thumbs/hp/rhs-interior-design-master-bath-urban-farmhouse@768.webp",
@@ -695,7 +695,7 @@ window.TOC = {
     "neiman-marcus",
     "sally-design-system"
    ],
-   "sentence": "Websites and online stores, often with the platform that runs them.",
+   "sentence": "Websites and online stores that tell a brand’s story and make it easy to shop.",
    "lead": "ivy-park"
   },
   {
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products I design, then code myself.",
+   "sentence": "Apps and AI products that take the busywork off people’s hands.",
    "lead": "arc"
   },
   {
@@ -724,7 +724,7 @@ window.TOC = {
     "sizzle",
     "sally-design-system"
    ],
-   "sentence": "Design systems and internal tools that teams inside a company use every day.",
+   "sentence": "Design systems and internal tools that help a team move faster and still look like one brand.",
    "lead": "sally-os"
   },
   {
@@ -748,7 +748,7 @@ window.TOC = {
     "big-bend",
     "branding-graphics"
    ],
-   "sentence": "Campaigns and photo shoots I direct through to the final assets.",
+   "sentence": "Campaigns with an idea big enough for an inbox, a billboard or a store window.",
    "lead": "robert-rodriguez"
   },
   {
@@ -766,7 +766,7 @@ window.TOC = {
     "j-christianson",
     "branding-graphics"
    ],
-   "sentence": "Logos and type that hold up on packaging, print and apparel.",
+   "sentence": "Identities designed to be recognized before anyone reads the name.",
    "lead": "amber-shockey-co"
   },
   {
@@ -783,7 +783,7 @@ window.TOC = {
     "fairview-bedroom",
     "chalet"
    ],
-   "sentence": "Interiors for private homes, designed down to the cabinet hardware.",
+   "sentence": "Homes that feel elegant and are still meant to be lived in.",
    "lead": "hill-country-kitchen"
   }
  ],
@@ -1329,7 +1329,7 @@ window.TOC = {
     "sally-design-system",
     "about:process"
    ],
-   "lede": "I set the strategy, design the workflow and stay on the work until it ships."
+   "lede": "I like to leave a team with a way of working they can run themselves."
   },
   {
    "key": "about/ai",
@@ -1343,7 +1343,7 @@ window.TOC = {
     "sally-design-system",
     "about:ai"
    ],
-   "lede": "I lead a team of people and AI agents, working in a platform I built."
+   "lede": "AI pulled design, product and engineering into one job almost overnight, and I jumped in early."
   },
   {
    "key": "about/signal",
@@ -1621,8 +1621,8 @@ window.TOC = {
    ]
   },
   {
-   "key": "fig/8-hours",
-   "label": "~8 hours",
+   "key": "fig/2-hours",
+   "label": "~2 hours",
    "count": 1,
    "studies": [
     "arc"
@@ -1892,9 +1892,9 @@ window.TOC = {
    "text": "At Sally Beauty, the executive deck used to take half a day of a designer's time. In Sally Marketing OS it's one click and three minutes, built straight from the campaign brief."
   },
   {
-   "key": "fig/8-hours",
-   "label": "~8 hours",
-   "text": "A.R.C. documents a 1,168-item home in under eight hours. By hand it's an estimated 128 to 192 hours, so the app is 16 to 24 times faster."
+   "key": "fig/2-hours",
+   "label": "~2 hours",
+   "text": "A.R.C. documents a 1,168-item home in about two hours. By hand it's an estimated 128 to 192."
   },
   {
    "key": "fig/3m",
@@ -3244,7 +3244,7 @@ window.TOC = {
    {
     "key": "tool/claude-code",
     "label": "Claude Code",
-    "text": "Claude Code is Anthropic's coding agent, and it's where I build: A.R.C., Sally Marketing OS, Dallas Sport Collective and Faux Reel, which took a single day. It's also this site's CMS, design tool and build environment at once."
+    "text": "Claude Code is where I build. I can design an idea and turn it into a working product in the same place, which is how one person could make A.R.C., an app for a gym and this site."
    }
   ],
   "bars": [

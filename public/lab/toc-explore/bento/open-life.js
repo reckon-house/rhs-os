@@ -100,8 +100,8 @@
   const ALT = {
     'About': ['Before the brief', 'First version'],                 // "I can work across an organization, or take something new with no structure"
     'Design': ['The problem', 'Beautiful'], // "for twenty years, across digital products, stores and homes"
-    'Process & Workflow': ['Strategy', 'Until it ships'],       // "how things get made inside a big company, and I put new ways of working into practice"
-    'AI & Technology': ['People & agents', 'My platform'],            // "I build the tools as much as the output"
+    'Process & Workflow': ['A way of working', 'The whole team'],       // "how things get made inside a big company, and I put new ways of working into practice"
+    'AI & Technology': ['One job', 'How I work'],            // "I build the tools as much as the output"
     'Signal': ['AI news', 'My take'],                           // "The AI news I read, and what I make of it"
   };
   const txtNode = (w) => [...w.childNodes].find((x) => x.nodeType === 3);

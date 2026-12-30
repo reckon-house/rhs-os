@@ -20,7 +20,7 @@
     "tail": "<a href=\"/daybook\">The daybook</a> · <a href=\"/signal\">Signal</a> · <a href=\"/book\">Book 30 minutes</a> · <a href=\"mailto:hello@reckon.house\">hello@reckon.house</a>"
   },
   "statement": {
-    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer’s marketing org.</span> ",
+    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer, giving its marketing team more time for strategy and ideas.</span> ",
     "ask": "“Marble surfaces”",
     "longest": "“How do I reach you?”"
   },
@@ -37,32 +37,32 @@
     [
       "Digital",
       "digital",
-      "Websites and online stores, often with the platform that runs them."
+      "Websites and online stores that tell a brand’s story and make it easy to shop."
     ],
     [
       "Apps",
       "app",
-      "Apps and AI products I design, then code myself."
+      "Apps and AI products that take the busywork off people’s hands."
     ],
     [
       "Systems",
       "systems",
-      "Design systems and internal tools that teams inside a company use every day."
+      "Design systems and internal tools that help a team move faster and still look like one brand."
     ],
     [
       "Campaigns",
       "creative",
-      "Campaigns and photo shoots I direct through to the final assets."
+      "Campaigns with an idea big enough for an inbox, a billboard or a store window."
     ],
     [
       "Branding",
       "branding",
-      "Logos and type that hold up on packaging, print and apparel."
+      "Identities designed to be recognized before anyone reads the name."
     ],
     [
       "Interiors",
       "interiors",
-      "Interiors for private homes, designed down to the cabinet hardware."
+      "Homes that feel elegant and are still meant to be lived in."
     ],
     [
       "Staples",
@@ -261,7 +261,7 @@
       {
         "id": "process",
         "name": "Process & Workflow",
-        "lede": "I set the strategy, design the workflow and stay on the work until it ships.",
+        "lede": "I like to leave a team with a way of working they can run themselves.",
         "body": [
           "At Nordstrom the new CMS saved $3M over four years. Redesigning the UI and templates cut concept-to-web time 35% and lifted customer engagement 22%.",
           "At Sally Beauty and CosmoProf I built the in-house creative teams and a new operating model that raised execution efficiency 27%. At PetSmart, new site patterns, email templates and AI-assisted product photography lifted creative output 30%."
@@ -270,7 +270,7 @@
       {
         "id": "ai",
         "name": "AI & Technology",
-        "lede": "I lead a team of people and AI agents, working in a platform I built.",
+        "lede": "AI pulled design, product and engineering into one job almost overnight, and I jumped in early.",
         "body": [
           "Sally OS is a marketing platform I came up with and built at Sally Beauty. It went in front of the board, leadership approved it, and it's used across the company. A full campaign on Sally OS goes from request to execution in hours instead of weeks.",
           "Sally OS reads competitor research and voice-of-customer data, plans a campaign, then writes and designs the emails, web assets and signage, and delivers them into Figma through a plugin I wrote. It answers from what the brand has shipped, and a governance layer holds automated work to the same standard as anything made by hand.",

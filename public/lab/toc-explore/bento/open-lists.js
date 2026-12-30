@@ -124,13 +124,13 @@
 
   /* a plain lead-in on every opened card (3 Dec 2026, his "they probably all need a little lead in now that i think
      about it!"), after the Figures one: one sentence, ink then grey, said the way he'd say it */
-  const LEADS = { // firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
-    lines: ['Product, design and build.', ''],
-    work: ['A few featured projects.', ''],
-    capabilities: ['The breadth of disciplines across the work.', ''],
-    tools: ['A toolkit that keeps evolving.', ''],
-    credits: ['Worked with, spotted by and featured in.', ''],
-    about: ['A quick look at how I work.', ''],
+  const LEADS = { // one plain sentence with the why in it, as the case studies have (30 Dec 2026). Before: firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
+    lines: ['An app and a kitchen have more in common than you’d think: people have to want to use them every day.', ''],
+    work: ['My favorites are the projects where one good idea did most of the work.', ''],
+    capabilities: ['Working across this many disciplines keeps an idea from getting lost between the strategy and the build.', ''],
+    tools: ['I pick the tool to suit the idea: AutoCAD for a house, a camera for a campaign, Claude Code for an app.', ''],
+    credits: ['I’ve worked with some of these names, and others made the pieces that went into the homes I designed.', ''],
+    about: ['I like deciding what to make, and I still like making it.', ''],
   };
   /* What I Make opens on a paragraph set like a case study's opening (12 Dec 2026, his "let's try maybe writing a bit
      MORE ... and then style like we do on the case studies so it has a consistent feel"): black then grey, a small
