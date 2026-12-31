@@ -49,7 +49,7 @@
     /* one line of the receipt: a small stepper pulls the paper up, each step knocks on the case, and the paper slides over the bar */
     takes('print', 5, (R) => { const T = 60, b = buf(T + 26), n = N(T), e = (t) => clamp(t / 5) * clamp((T - t) / 13), st = buf(T + 26); let ph = 0, l = 0, p = 0; const rate = 590 + R() * 50; for (let i = 0; i < n; i++) { const t = i / sr * 1000, r = rate * lerp(0.78, 1, clamp(t / 14)) * lerp(1, 0.86, clamp((t - 44) / 16)), was = ph; ph += r / sr; if (Math.floor(ph) !== Math.floor(was)) st[i] = 1.6 * (0.75 + 0.5 * R()) * e(t); }
       for (const [f, d, a] of [[1240, 0.14, 0.9], [2380, 0.12, 0.65], [3650, 0.14, 0.3]]) { const g = 2 * Math.sin(Math.PI * f / sr); l = p = 0; for (let i = 0; i < b.length; i++) { const h = st[i] - l - d * p; p += g * h; l += g * p; b[i] += a * p; } }
-      l = p = 0; const g = 2 * Math.sin(Math.PI * 4300 / sr); for (let i = 0; i < n; i++) { const h = (R() * 2 - 1) * e(i / sr * 1000) - l - 1.1 * p; p += g * h; l += g * p; b[i] += 0.16 * p; } return done(b, 0.07, Math.min(6500, K.dark * 1.5)); });
+      l = p = 0; const g = 2 * Math.sin(Math.PI * 4300 / sr); for (let i = 0; i < n; i++) { const h = (R() * 2 - 1) * e(i / sr * 1000) - l - 1.1 * p; p += g * h; l += g * p; b[i] += 0.16 * p; } return done(b, 0.1, Math.min(6500, K.dark * 1.5)); });
     // a display set down in the opened card
     takes('set', 4, (R) => { const b = buf(110), f = 540 + R() * 120; hit(b, 0, 0.8, 1.5, 1700, 1, R); modes(b, 0.4, 0.9, [[f, 13, 0.8], [f * 2.7, 8, 0.4], [f * 5.1, 4, 0.16]], R); thump(b, 0, 0.35, 165, 11); return done(b, 0.085); });
 
@@ -69,9 +69,9 @@
     const bell = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2)), edge = (x) => clamp(x / 0.04) * clamp((1 - x) / 0.08);
     out.air = [air(860, (x) => bell(x, 0.5, 0.24) * edge(x), 180, 620, 0.045, dice(5))]; // the half turn: fastest edge-on
     /* the 3D move, 1.6 s: up and away, across the city, down onto the next one. The same trip both ways, so one is enough */
-    out.fly = [air(1700, (x) => (0.85 * bell(x, 0.24, 0.13) + 0.5 * bell(x, 0.47, 0.17) + 1.0 * bell(x, 0.7, 0.13)) * edge(x), 95, 430, 0.15, dice(11))];
-    { const under = buf(1700); let ph = 0; for (let i = 0; i < under.length; i++) { const x = i / under.length; ph += P2 * lerp(46, 66, bell(x, 0.68, 0.25)) / sr; under[i] = 0.05 * K.low * bell(x, 0.7, 0.17) * Math.sin(ph) * edge(x); } out.fly[0].forEach((b) => b.forEach((v, i) => { b[i] = v + under[i]; })); }
-    takes('ground', 2, (R) => { const b = buf(420); hit(b, 0, 0.8, 8, 380, 0.7, R); modes(b, 0.5, 0.5, [[158, 42, 0.8], [318, 28, 0.7], [590, 17, 0.4]], R, 1.6); thump(b, 0, 0.8, 64, 58); return done(b, 0.25, 1900); });
+    out.fly = [air(1700, (x) => (0.85 * bell(x, 0.24, 0.13) + 0.5 * bell(x, 0.47, 0.17) + 1.0 * bell(x, 0.7, 0.13)) * edge(x), 95, 430, 0.1, dice(11))];
+    { const under = buf(1700); let ph = 0; for (let i = 0; i < under.length; i++) { const x = i / under.length; ph += P2 * lerp(46, 66, bell(x, 0.68, 0.25)) / sr; under[i] = 0.016 * K.low * bell(x, 0.7, 0.17) * Math.sin(ph) * edge(x); } out.fly[0].forEach((b) => b.forEach((v, i) => { b[i] = v + under[i]; })); }
+    takes('ground', 2, (R) => { const b = buf(420); hit(b, 0, 0.8, 8, 380, 0.7, R); modes(b, 0.5, 0.5, [[158, 42, 0.8], [318, 28, 0.7], [590, 17, 0.4]], R, 1.6); thump(b, 0, 0.8, 64, 58); return done(b, 0.21, 1900); });
     takes('block', 6, (R) => { const b = buf(140), f = 330 + R() * 200; hit(b, 0, 0.65, 2.4, 1250, 0.7, R); modes(b, 0.4, 0.9, [[f, 16, 0.9], [f * 2.4, 10, 0.6], [f * 4.2, 6, 0.28]], R, 0.8); thump(b, 0, 0.25, 140, 13); return done(b, 0.085, Math.min(K.dark, 3000)); });
     /* the desk it all sits on: 40 ms of early reflections, dark. Heard as "in a room", not as an echo */
     { const R = dice(77); out.room = [[0, 1].map(() => { const b = buf(46); let y = 0; for (let i = N(3); i < b.length; i++) { const t = i / sr * 1000; y += 0.22 * ((R() < 0.045 ? (R() * 2 - 1) * 3 : (R() * 2 - 1) * 0.25) * Math.exp(-t / 11) - y); b[i] = y; } return b; })]; }
@@ -83,11 +83,13 @@
   const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
   if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const KEY = 'rh-sound', mem = { get: () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }, set: (v) => { try { sessionStorage.setItem(KEY, v); } catch (e) {} } };
-  let on = mem.get() === '1', kit = KITS[Q.get('kit')] ? Q.get('kit') : 'dry', C = null, master, dry, wet, bank = null, bankKit = '', idle = 0, vol = 1, groups = new Set();
+  let on = mem.get() === '1', kit = KITS[Q.get('kit')] ? Q.get('kit') : 'dry', C = null, master, dry, wet, bank = null, bankKit = '', idle = 0, vol = 1, // vol: the bar's
+    LEVEL = 0.6, groups = new Set();
 
-  const graph = (ctx) => { const m = ctx.createGain(), s = ctx.createDynamicsCompressor(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); Object.entries({ threshold: -9, knee: 6, ratio: 8, attack: 0.002, release: 0.09 }).forEach(([k, v]) => { s[k].value = v; }); wg.gain.value = 0.5; w.normalize = false; d.connect(s); d.connect(w); w.connect(wg); wg.connect(s); s.connect(m); m.connect(ctx.destination); return { m, d, w }; };
+  // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
+  const graph = (ctx) => { const m = ctx.createGain(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); wg.gain.value = 0.3; w.normalize = false; d.connect(m); d.connect(w); w.connect(wg); wg.connect(m); m.connect(ctx.destination); return { m, d, w }; };
   const toBank = (ctx, raw) => Object.fromEntries(Object.entries(raw).map(([k, L]) => [k, L.map((ch) => { const b = ctx.createBuffer(ch.length, ch[0].length, ctx.sampleRate); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; })]));
-  const ready = () => { if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol : 0; } if (bankKit !== kit) { bank = toBank(C, MAKE(C.sampleRate, kit)); bankKit = kit; wet.buffer = bank.room[0]; } };
+  const ready = () => { if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol * LEVEL : 0; } if (bankKit !== kit) { bank = toBank(C, MAKE(C.sampleRate, kit)); bankKit = kit; wet.buffer = bank.room[0]; } };
   // the sound card is only kept awake while there is something to hear; a press comes well before the click that starts anything
   const wake = () => { if (!on) return; ready(); if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
 
@@ -114,9 +116,9 @@
     fly({ video, up, down, left, width }) { if (!on) return null; wake(); let G = null, off = false; const at = (x) => clamp(((left + width * x) / innerWidth * 2 - 1) * 0.6, -0.6, 0.6), few = (L, n) => L.slice().sort((a, b) => b[2] - a[2]).slice(0, n);
       const go = (zero) => { if (off) return; const last = Math.max(...down.map((q) => q[0])); G = run([['fly', 0, { pan: at(0.5) * 0.4, long: 1, dead: 1 }], ...few(up, 5).map(([t, x, s]) => ['block', t, { pan: at(x), v: 0.42, rate: 1.18 - Math.min(0.35, s) }]), ...few(down, 8).map(([t, x, s]) => ['block', t, { pan: at(x), v: 0.62 + s, rate: 1.1 - Math.min(0.4, s) }]), ['ground', last, { pan: at(0.5) * 0.5 }]], zero); };
       const first = () => go(performance.now() - video.currentTime * 1000 / (video.playbackRate || 1)); if (video.requestVideoFrameCallback) video.requestVideoFrameCallback((_, m) => go((m.expectedDisplayTime || performance.now()) - m.mediaTime * 1000 / (video.playbackRate || 1))); else video.addEventListener('playing', first, { once: true }); return { stop() { off = true; if (G) G.stop(); } }; },
-    set(v) { if (v === on) return; if (v) { on = true; wake(); master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol, C.currentTime, 0.004); now('on', { dead: 1, pan: panOf(sw || document.body) }); } else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on ? '1' : '0'); show(); },
+    set(v) { if (v === on) return; if (v) { on = true; wake(); master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); now('on', { dead: 1, pan: panOf(sw || document.body) }); } else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on ? '1' : '0'); show(); },
     /* for the bar and the checks */
-    lab: { KITS, MAKE, graph, toBank, voice, play: now, get kit() { return kit; }, set kit(k) { kit = k; if (on) ready(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v; }, get ctx() { return C; }, log: null },
+    lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { kit = k; if (on) ready(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
   };
 
   /* ── the switch ── on the front of the About card, left of its button: the rocker from that card's back, the same two pictures */

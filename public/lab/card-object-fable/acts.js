@@ -77,7 +77,7 @@
   const KEYX = [66, 146, 226, 306], keyAt = (d) => [KEYX[(d - 1) % 3], 204 + (2 - Math.floor((d - 1) / 3)) * 76]; // 7 8 9 on top, as on the pad
   A.figures = { act: 1130, cut: 780,
     cues() { // what it sounds like (sound.js): the key, its line on the receipt, equals, and the four displays set down one after the other
-      const x = (d) => keyAt(d)[0] / 670; return [...ADDS.flatMap((d, i) => [['calc', AT[i], { x: x(d) }], ['print', AT[i] + 24, { x: 0.76 }]]), ['equals', EQ, { x: 306 / 670 }], ...[0, 1, 2, 3].map((j) => ['set', 1130 + j * 42 + 395, { x: 0.12 + j * 0.25, take: j }])];
+      const x = (d) => keyAt(d)[0] / 670; return [...ADDS.flatMap((d, i) => [['calc', AT[i], { x: x(d) }], ['print', AT[i] + 24, { x: 0.76 }]]), ['equals', EQ, { x: 306 / 670 }], ['lift', 1130 + 30, { x: 0.28 }], ...[0, 1, 2, 3].map((j) => ['set', 1130 + j * 42 + 395, { x: 0.12 + j * 0.25, take: j }])];
     },
     draw(c) {
     const { g, t, S, H, paper } = c, z = t - this.act, k = clamp(z / this.cut), n = AT.filter((v) => t >= v + 18).length, land = t - EQ - 45;
