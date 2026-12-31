@@ -15,8 +15,10 @@
 
 /* the first screen */
 .sbp .kx-os .kx-pic, .sbp .kx-os .kx-wall { transition: opacity .5s ease; } .sbp .kx-os:not(.in) .kx-sc:first-child :is(.kx-pic, .kx-wall) { opacity: 0; }
-.sbp-hd { padding: 15px 64px 15px 16px; background: #F6F6F4; color: #111; } .sbp-hd h3 { margin: 0; font-size: var(--sbp-3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
-.sbp .sb-os > .sb-in { clip-path: inset(0 round 0 0 18px 18px); }
+/* the name on the burn bar, over the picture (sb-phone.js, bar1): --bw is how much of the wash is left as it heats */
+.sbp-hd { position: absolute; left: 0; right: 0; top: 0; z-index: 6; padding: 15px 64px 15px 16px; border-radius: 18px 18px 0 0; color: #111; background: rgba(246, 246, 244, calc(.46 * var(--bw, 1))); pointer-events: none; } .sbp-hd.w { color: #fff; background: rgba(14, 12, 10, calc(.44 * var(--bw, 1))); }
+ .sbp-hd h3 { margin: 0; font-size: var(--sbp-3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+.sbp .sb-os > .sb-in { clip-path: inset(0 round 18px); }
 .sbp .sb-say h4 { right: 16px; overflow: hidden; text-overflow: ellipsis; }
 .sbp .sb-say { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sbp .sb-say .sb-tx { font-size: var(--sbp-3) !important; }
@@ -29,12 +31,18 @@
 .sbp .sbp-t h4 + .sb-ld.sb-run { margin-top: -8px; }
 .sbp .sbp-one.sbp-t .sb-ld.sb-run { font-size: var(--sbp-3); letter-spacing: -.028em; line-height: 1.17; margin-top: 0; }
 
+/* the story: its name at the head and the words at the foot, on a slide. In the one long column the name is right above it */
+.sbp:not(.sbp-pg) .sbp-os h4, .sbp .sbp-os.bare h4 { display: none; }
 /* a note beside a picture stands at the foot of its card */
 .sbp-row > .sb-c:not(.sbp-t) + .sbp-t > .sb-in { flex: 1; justify-content: flex-end; }
 
 /* the next case study */
 .sbp-next { all: unset; box-sizing: border-box; cursor: pointer; align-self: stretch; display: block; background: #F6F6F4; color: #111; border-radius: 18px; overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
-.sbp-next .p { display: block; aspect-ratio: 3 / 2; background: #ddd; } .sbp-next .p img { width: 100%; height: 100%; object-fit: cover; display: block; } .sbp-next .p img[src*="sally-os/next"] { object-position: 50% 100%; }
+.sbp-next .p { display: block; aspect-ratio: 3 / 2; background: #ddd; } .sbp-next .p img { width: 100%; height: 100%; object-fit: cover; display: block; } 
+/* close on one side of the laptop, then a quick move across to the other (31 Dec 2026, his "crop way in showing one side ... quickly animates to the right side") */
+.sbp-next.pan .p img { object-position: 0 50%; } .sbp-next.pan.go .p img { animation: sbp-pan 6.4s cubic-bezier(.76, 0, .18, 1) .9s infinite; }
+@keyframes sbp-pan { 0%, 8% { object-position: 0 50%; } 20%, 56% { object-position: 100% 50%; } 68%, 100% { object-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .sbp-next.pan.go .p img { animation: none; } }
 .sbp-next .t { display: block; padding: 15px 64px 18px 16px; } .sbp-next small { display: block; font-size: var(--sbp-1); font-weight: 600; letter-spacing: -.005em; color: rgba(17, 17, 17, .5); } .sbp-next b { display: block; margin-top: 5px; font-size: var(--sbp-3); line-height: 1.14; font-weight: 500; letter-spacing: -.03em; }
 .sbp-next .a { position: absolute; right: 14px; bottom: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; } .sbp-next .a svg { width: 13px; height: 13px; }
 
@@ -91,3 +99,4 @@
 .sbp .sb-c[data-c="find"] .sb-hb-r { left: 12px; right: 12px; top: 46px; bottom: 58px; } .sbp .sb-c[data-c="find"] .sb-hb-r > i { aspect-ratio: auto; flex: 1 1 0; } .sbp .sb-c[data-c="find"] .sb-hb-q { width: auto !important; right: 16px; bottom: 16px; }
 /* the tech specs in the phone's two sizes */
 .sbp .sx { --t2: var(--sbp-2); --t3: var(--sbp-2); }
+.sbp-pg .sbp-os.bare > .sb-in { justify-content: flex-end; }

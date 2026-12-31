@@ -18,26 +18,17 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, num, dom, loop, script, still }) 
   const limit = (o = {}) => dom(`<div class="axp"><div class="axp-0" style="background:${C.deep};color:#F3F1E4"><span>What was in the house when you bought the policy</span></div>${NEW.map((n, i) => `<div class="axp-n" style="background:${i % 2 ? '#D3B478' : C.gold};color:${C.ink}">${n}</div>`).join('')}<div class="axp-r" style="color:${C.ink}"><span style="color:#F3F1E4">Your policy limit</span></div><div class="axp-t" style="color:${C.ink}">A larger home, $50,000 short after five years</div></div>`, { bg: C.cream, fg: C.ink, ...o,
     size(e, w, h) { const a = h * .5, z = Math.max(30, h * .076), q = (s) => e.querySelector(s); q('.axp-0').style.cssText += `;bottom:0;height:${a}px;align-items:flex-end;padding-bottom:14px`; q('.axp-r').style.bottom = a - 1 + 'px'; e.querySelectorAll('.axp-n').forEach((x, i) => { x.style.bottom = a + i * z + 'px'; x.style.height = z + .5 + 'px'; x.style.transitionDelay = '0ms'; }); q('.axp-t').style.bottom = a + 4 * z + 12 + 'px'; q('.axp-t').style.fontSize = w < 380 ? (w - 34) / 13.6 + 'px' : ''; },
     run(e) { const X = [...e.querySelectorAll('.axp-n')], t = e.querySelector('.axp-t'); return loop(900, (i) => { const k = still() ? 4 : i % 9; X.forEach((x, j) => x.classList.toggle('on', j < k)); t.classList.toggle('on', k > 3); }); } });
-  /* the time as a clock instead of a block for every hour (29 Dec 2026). 192 hours by hand is sixteen times
-     round a twelve-hour dial, drawn in like a record's groove; about two hours in the app is one short arc on the same groove, to scale.
-     The rooms go by in the middle while the app does its two hours. It rests, and prints, with both on the dial. */
-  const clock = () => { const N = 16, R0 = 440, R1 = 206, S = 6, pt = (d) => { const r = R0 + (R1 - R0) * d / (360 * N), a = (d - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; },
-      way = (to) => { let p = ''; for (let d = 0; d <= to; d += S) p += (d ? 'L' : 'M') + pt(d).map((v) => v.toFixed(1)).join(' '); return p; },
-      ROOMS = ['kitchen/main', 'living/wide', 'bath/main', 'kitchen/pantry'].map((x) => KXU('hill-country-' + x));
-    return dom(`<h4>Once around is 12 hours</h4><div class="axc"><svg viewBox="-500 -500 1000 1000" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => i % 3 ? `<path class="tk" d="M0 -470V-484" transform="rotate(${i * 30})"/>` : `<text x="${[0, 477, 0, -477][i / 3]}" y="${[-477, 0, 477, 0][i / 3]}">${i || 12}</text>`).join('')}<path class="gr" pathLength="1" d="${way(360 * N)}"/><path class="ar" pathLength="1" d="${way(60)}"/><circle class="nd" r="11" cx="0" cy="${-R0}"/></svg><div class="axc-m">${ROOMS.map((u) => `<img src="${u}" alt="">`).join('')}<div class="n"><b>192</b>hours</div></div></div><div class="sb-ft axc-h">By hand<em>192 hours</em></div><div class="sb-ft axc-a">In A.R.C.<em>About two hours</em></div>`, { bg: C.black, fg: C.cream,
-      size(e, w, h) { const z = Math.min(w, h) - 12; e.querySelector('.axc').style.cssText = `width:${z}px;height:${z}px;left:${(w - z) / 2}px;top:${(h - z) / 2}px;--z:${z}`; },
-      run(e) { const q = (x) => e.querySelector(x), gr = q('.gr'), ar = q('.ar'), nd = q('.nd'), b = q('.axc-m b'), n = q('.axc-m .n'), I = [...e.querySelectorAll('.axc-m img')], A = [], T = 4200, K = 160,
-          ez = (t) => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t), len = (u) => (R0 * u + (R1 - R0) * u * u / 2) / ((R0 + R1) / 2), go = (x, k, o) => { const a = x.animate(k, { fill: 'both', easing: 'linear', ...o }); A.push(a); return a; },
-          along = (to, u) => { const [x, y] = pt(to * u); return { transform: `translate(${x.toFixed(1)}px,${(y + R0).toFixed(1)}px)` }; }, steps = (f, m = K) => Array.from({ length: m + 1 }, (_, i) => f(ez(i / m)));
-        return script(async (w) => { for (;;) {
-          A.splice(0).forEach((a) => a.cancel()); e.classList.add('go'); e.classList.remove('app'); I.forEach((x) => { x.style.visibility = 'hidden'; x.style.zIndex = 0; }); n.style.visibility = 'visible'; b.textContent = '0';
-          go(ar, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 }); go(gr, steps((u) => ({ strokeDashoffset: 1 - len(u) })), { duration: T }); go(nd, steps((u) => along(360 * N, u), 640), { duration: T });
-          const t0 = performance.now(); for (let t = 0; t < 1;) { await w(48); t = Math.min(1, (performance.now() - t0) / T); b.textContent = Math.round(192 * ez(t)); }
-          await w(1300); go(nd, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); go(gr, [{ opacity: 1 }, { opacity: .34 }], { duration: 700 }); await w(500);
-          e.classList.add('app'); go(nd, [along(60, 0), along(60, 0)], { duration: 1 }); go(nd, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); go(ar, [{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
-          const D = I.length * 1000; go(ar, steps((u) => ({ strokeDashoffset: 1 - u }), 40), { duration: D }); go(nd, steps((u) => along(60, u), 40), { duration: D });
-          for (let i = 0; i < I.length; i++) { const x = I[i]; x.style.visibility = 'visible'; x.style.zIndex = i + 1; x.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: 'cubic-bezier(.62,0,.12,1)' }); await w(1000); }
-          await w(3600); } }); } }); };
+  /* the time as a calendar (31 Dec 2026, his "is there maybe another way to illustrate this? ... not sure the loops make sense", of the dial that
+     stood here). The card's own sentence, drawn: twelve weeks, and 192 hours by hand at eight a day is both days of every weekend in them. They
+     go one by one while the hours add up. Then the two hours the app takes, to the same scale: a quarter of one Saturday. A wide card has the
+     weeks side by side, an upright one has them under each other */
+  const WKS = 12, weekends = () => dom(`<h4>Every weekend, eight hours a day</h4><div class="axw">${Array.from({ length: WKS * 7 }, (_, i) => `<i class="${i % 7 > 4 ? 'we' : ''}">${i < 7 ? `<s>${'MTWTFSS'[i]}</s>` : ''}<u></u></i>`).join('')}</div><div class="sb-ft axw-h">By hand<em><b>192</b> hours</em></div><div class="sb-ft axw-a">In A.R.C.<em>About two hours</em></div>`, { bg: C.black, fg: C.cream,
+    size(e, w, h) { const g = e.querySelector('.axw'), wide = w > h * 1.15, top = 52, foot = 72, side = wide ? 38 : 16, W = w - side - 16, HH = h - top - foot - (wide ? 0 : 20), gap = w > 600 ? 5 : 4; g.classList.toggle('wide', wide); g.style.cssText = `left:${side}px;top:${top + (wide ? 0 : 20)}px;width:${W}px;height:${HH}px;gap:${gap}px`; },
+    run(e) { const D = [...e.querySelectorAll('.axw .we')], b = e.querySelector('.axw-h b'), full = () => { D.forEach((x) => x.classList.add('on')); D[0].classList.add('app'); e.classList.add('two'); b.textContent = 192; };
+      return script(async (w) => { if (still()) { full(); return; } for (;;) {
+        e.classList.remove('two'); D.forEach((x) => x.classList.remove('on', 'app')); b.textContent = 0; await w(700);
+        for (let i = 0; i < D.length; i++) { D[i].classList.add('on'); b.textContent = (i + 1) * 8; await w(150 - i * 2.6); }
+        await w(1500); e.classList.add('two'); await w(650); D[0].classList.add('app'); await w(5600); } }); } });
   /* the reports screen on a phone, running off the foot of the card */
   const report = (o = {}) => set([['reports-r', { cx: .5, y: .1, w: .76, ar: 800 / 1738, ph: 1 }]], { bg: C.sage, ...o });
   return {
@@ -69,7 +60,7 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, num, dom, loop, script, still }) 
         s: say([7, 5, 2, 1], ...line('cover')), a: at([0, 7, 0, 3], set([['dash', { cx: .5, y: .1, w: .76, ar: 800 / 1738, ph: 1 }]], { bg: C.sage })), b: at([7, 5, 0, 2], limit()),
         f1: fact([0, 5, 3, 1], 'Enter the policy limit', 'and the gap comes back in dollars.'), f2: fact([5, 4, 3, 1], 'The report goes to your agent,', 'one room or the whole house.'), next: next([9, 3, 3, 1], 'time') } },
       time: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], clock()), s: say([0, 7, 2, 1], ...line('time')),
+        a: at([0, 12, 0, 2], weekends()), s: say([0, 7, 2, 1], ...line('time')),
         f1: fact([0, 5, 3, 1], 'The slow part is the spreadsheet,', 'where you describe, price and photograph every object.'), f2: fact([5, 4, 3, 1], 'The app drafts that list,', 'and you correct it.'), next: next([9, 3, 3, 1], 'made') } },
       
       made: { main: 'b', cells: {
