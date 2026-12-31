@@ -69,3 +69,20 @@
 .sbp .sbp-whole .kx-mv { width: 100% !important; height: 100% !important; transform: none !important; transition: none !important; }
 /* the gym chat's still is its last answer: for a moment it stood there before the chat began */
 @media (prefers-reduced-motion: no-preference) { .sbp .kx-de > img[src*="dsc/ath-18"] { opacity: 0; } }
+
+/* slides (sb-phone.js, G): a stage that stays in the frame, and a step of scroll under it for each slide */
+.roomc.sbp-snap { scroll-snap-type: y mandatory; } html.tab .roomc.sbp-snap::after { display: none; }
+.sbp-pg .sbp-col { display: none; }
+.sbp-sp i { display: block; scroll-snap-align: start; scroll-snap-stop: always; }
+.sbp-st { position: sticky; top: 0; overflow: hidden; z-index: 1; }
+.sbp-sl { position: absolute; left: 0; right: 0; top: 0; padding: calc(12px + var(--gap, 0px)) 12px 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; transform-origin: 50% 40%; visibility: hidden; }
+.sbp-sl:not(.on) { opacity: 0 !important; pointer-events: none; } .sbp-sl.on { will-change: transform, opacity; }
+.sbp-pg .sbp-t > .sb-in { flex: 1; }
+/* where you are: a tick for each slide */
+.sbp-rl { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 5px; pointer-events: none; } .sbp-rl i { display: block; width: 3px; height: 3px; border-radius: 2px; background: rgba(17, 17, 17, .28); transition: height .3s cubic-bezier(.2, .7, .2, 1), background .3s; } .sbp-rl i.on { height: 14px; background: #111; }
+.sbp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the next case study fills its slide */
+.sbp-pg .sbp-next { display: flex; flex-direction: column; } .sbp-pg .sbp-next .p { flex: 1; min-height: 0; aspect-ratio: auto !important; } .sbp-pg .sbp-next .t { flex: none; }
+.sbp-pg .sbp-nx .p { flex: none; } .sbp-pg .sbp-nx .t { flex: 1; } .sbp-pg .sbp-nx b { font-size: 34px; line-height: 1.04; margin-top: 8px; }
+/* the smallest phones: words a step smaller, so the first screen keeps its picture */
+.sbp-sm { --t3: 19px; --sbp-3: 19px; }
