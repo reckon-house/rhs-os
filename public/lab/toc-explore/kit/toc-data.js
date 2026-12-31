@@ -468,7 +468,7 @@ window.TOC = {
   "fairview-entry": {
    "k": "fairview-entry",
    "title": "The Fairview",
-   "kind": "Interior Design, foyer",
+   "kind": "Interior design, foyer",
    "year": 2023,
    "tags": [
     "interiors"

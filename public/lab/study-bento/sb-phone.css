@@ -1,0 +1,88 @@
+/* a case study's bento on a phone: see sb-phone.js. sb.css and kx.css draw the cards; this puts them in a column and lets words set their own height */
+.sbp { --u: 1; --ty-px: 1px; --t1: 12.5px; --t2: 15px; --t3: 21px; --sbp-1: 12.5px; --sbp-2: 15px; --sbp-3: 21px; }
+.sbp .sb-c { position: relative; flex: none; }
+.sbp-col { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 12px 14px; }
+.sbp-row { display: flex; gap: 10px; align-items: stretch; }
+.sbp .sb-pl { display: none; }
+
+/* close stays in reach the whole way down, on a plate of its own */
+.sbp-x { position: sticky; top: 0; height: 0; z-index: 30; display: flex; justify-content: flex-end; }
+.sbp-x button { all: unset; box-sizing: border-box; flex: none; width: 66px; height: 66px; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sbp-x span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(246, 246, 244, .94); color: #111; box-shadow: 0 0 0 1px rgba(17, 17, 17, .08), 0 6px 14px -8px rgba(28, 22, 16, .5); }
+.sbp-x svg { width: 13px; height: 13px; display: block; } .sbp-x button:focus-visible span { outline: 2px solid #111; outline-offset: 2px; }
+
+.sbp-x button { transition: transform .35s cubic-bezier(.4, 0, .2, 1), opacity .25s; } .sbp-dn .sbp-x button:not(:focus-visible) { transform: translateY(-64px); opacity: 0; }
+
+/* the first screen */
+.sbp .kx-os .kx-pic, .sbp .kx-os .kx-wall { transition: opacity .5s ease; } .sbp .kx-os:not(.in) .kx-sc:first-child :is(.kx-pic, .kx-wall) { opacity: 0; }
+.sbp-hd { padding: 15px 64px 15px 16px; background: #F6F6F4; color: #111; } .sbp-hd h3 { margin: 0; font-size: var(--sbp-3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+.sbp .sb-os > .sb-in { clip-path: inset(0 round 0 0 18px 18px); }
+.sbp .sb-say h4 { right: 16px; overflow: hidden; text-overflow: ellipsis; }
+.sbp .sb-say { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sbp .sb-say .sb-tx { font-size: var(--sbp-3) !important; }
+
+/* words */
+.sbp .sbp-t { display: flex; } .sbp .sbp-t > .sb-in { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 18px; height: auto !important; }
+.sbp .sbp-t h4 { position: static; white-space: normal; }
+.sbp .sbp-t :is(.sb-ld, .sb-tx, .sb-fc) { position: static; font-size: var(--sbp-3); font-weight: 500; letter-spacing: -.028em; line-height: 1.17; text-wrap: pretty; }
+.sbp .sbp-t .sb-ld.sb-run { font-size: var(--sbp-2); letter-spacing: -.018em; line-height: 1.26; }
+.sbp .sbp-t h4 + .sb-ld.sb-run { margin-top: -8px; }
+
+/* a note beside a picture stands at the foot of its card */
+.sbp-row > .sb-c:not(.sbp-t) + .sbp-t > .sb-in { flex: 1; justify-content: flex-end; }
+
+/* the next case study */
+.sbp-next { all: unset; box-sizing: border-box; cursor: pointer; align-self: stretch; display: block; background: #F6F6F4; color: #111; border-radius: 18px; overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
+.sbp-next .p { display: block; aspect-ratio: 3 / 2; background: #ddd; } .sbp-next .p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sbp-next .t { display: block; padding: 15px 64px 18px 16px; } .sbp-next small { display: block; font-size: var(--sbp-1); font-weight: 600; letter-spacing: -.005em; color: rgba(17, 17, 17, .5); } .sbp-next b { display: block; margin-top: 5px; font-size: var(--sbp-3); line-height: 1.14; font-weight: 500; letter-spacing: -.03em; }
+.sbp-next .a { position: absolute; right: 14px; bottom: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; } .sbp-next .a svg { width: 13px; height: 13px; }
+
+/* the tech specs hold two cards of their own */
+.sbp .sb-c.zs-x { height: auto !important; } .sbp .sb-c.zs-x > .sb-in { position: relative; height: auto !important; }
+
+/* parts that were drawn for a wider card */
+.sbp .axs-b > b em { display: none; }
+/* a dark label on a picture stands on a plate: a phone shows a different part of the picture behind it */
+.sbp .sb-in > .kx-mv + .sb-ft:not(.kx-w) { left: 0; right: 0; bottom: 0; padding: 11px 16px 13px; background: #F6F6F4; color: #111; } .sbp .sb-in > .kx-mv + .sb-ft:not(.kx-w) em { color: rgba(17, 17, 17, .5); }
+/* the apps, two by two */
+.sbp .sbp-t.sb-tl > .sb-in { justify-content: space-between; gap: 34px; } .sbp .sbp-t.sb-tl .sb-gl { position: relative; left: auto; top: auto; flex: none; }
+/* the chat: the thread has the whole card, and what it makes comes back as its attachments */
+.sbp .sb-cs, .sbp .sb-fl { display: none; } .sbp .sb-cl, .sbp .open > .sb-cl { width: auto; right: 16px; transform: none; }
+
+/* a caption under its picture: the emails are read top to bottom, and the words stood on them */
+.sbp .sbp-cap > .sb-in > :is(.kx-bx, .kx-mv) { bottom: var(--cap) !important; height: auto !important; }
+.sbp .sbp-cap > .sb-in > .sb-ft { left: 0; right: 0; bottom: 0; height: var(--cap); box-sizing: border-box; padding: 11px 16px 0; background: #F6F6F4; color: #111; } .sbp .sbp-cap > .sb-in > .sb-ft em { color: rgba(17, 17, 17, .6); }
+/* labels that a phone's narrower crop put on top of what they name */
+.sbp :is(.iv-orig, .iv-type) h4 { display: none; }
+.sbp .kx-sw .kx-in::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .5)); pointer-events: none; }
+.sbp .fxr-c > b { font-size: 11px; } .sbp .fxr-c.me span { font-size: 15px; }
+
+/* the type sheet's three set lines, without its last, empty band and the small print at its right edge */
+.sbp[data-k="capitan-boot-co"] [data-p="type"][data-c="b"] .kx-mv { transform: none !important; transition: none !important; animation: none !important; }
+.sbp[data-k="capitan-boot-co"] [data-p="type"][data-c="b"] img { transform: scale(1.22) !important; transform-origin: 0 0; animation: none !important; }
+/* the grey half of a line on the crimson card, light enough to read */
+.sbp[data-k="you-by-sally"] .sb-ld em { color: color-mix(in srgb, currentColor 74%, transparent); }
+/* the policy card's headline in two lines, inside the card */
+.sbp .axp > .axp-t { padding-right: 16px; }
+.sbp[data-k="chalet"] [data-p="mix"][data-c="b"] img { object-position: 50% 0; }
+/* a screen shown whole, where the desk's camera comes in on a part of it */
+.sbp .sbp-whole .kx-mv { width: 100% !important; height: 100% !important; transform: none !important; transition: none !important; }
+/* the gym chat's still is its last answer: for a moment it stood there before the chat began */
+@media (prefers-reduced-motion: no-preference) { .sbp .kx-de > img[src*="dsc/ath-18"] { opacity: 0; } }
+
+/* slides (sb-phone.js, G): a stage that stays in the frame, and a step of scroll under it for each slide */
+.roomc.sbp-snap { scroll-snap-type: y mandatory; } html.tab .roomc.sbp-snap::after { display: none; }
+.sbp-pg .sbp-col { display: none; }
+.sbp-sp i { display: block; scroll-snap-align: start; scroll-snap-stop: always; }
+.sbp-st { position: sticky; top: 0; overflow: hidden; z-index: 1; }
+.sbp-sl { position: absolute; left: 0; right: 0; top: 0; padding: calc(12px + var(--gap, 0px)) 12px 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; transform-origin: 50% 40%; visibility: hidden; }
+.sbp-sl:not(.on) { opacity: 0 !important; pointer-events: none; } .sbp-sl.on { will-change: transform, opacity; }
+.sbp-pg .sbp-t > .sb-in { flex: 1; }
+/* where you are: a tick for each slide */
+.sbp-rl { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 5px; pointer-events: none; } .sbp-rl i { display: block; width: 3px; height: 3px; border-radius: 2px; background: rgba(17, 17, 17, .28); transition: height .3s cubic-bezier(.2, .7, .2, 1), background .3s; } .sbp-rl i.on { height: 14px; background: #111; }
+.sbp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the next case study fills its slide */
+.sbp-pg .sbp-next { display: flex; flex-direction: column; } .sbp-pg .sbp-next .p { flex: 1; min-height: 0; aspect-ratio: auto !important; } .sbp-pg .sbp-next .t { flex: none; }
+.sbp-pg .sbp-nx .p { flex: none; } .sbp-pg .sbp-nx .t { flex: 1; } .sbp-pg .sbp-nx b { font-size: 34px; line-height: 1.04; margin-top: 8px; }
+/* the smallest phones: words a step smaller, so the first screen keeps its picture */
+.sbp-sm { --t3: 19px; --sbp-3: 19px; }

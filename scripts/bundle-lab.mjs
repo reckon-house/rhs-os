@@ -70,8 +70,9 @@ function bundle(list, name) {
 }
 const stem = (u) => path.basename(u).replace(/\.(js|css)$/, "");
 let html = fs.readFileSync(find(PAGE), "utf8");
-/* a bundle that is gone (a deploy landed between the page and its files): fetch the page again, once a session */
-const AGAIN = `<script>addEventListener("error",function(e){var u=e.target&&(e.target.src||e.target.href)||"";if(u.indexOf("${DIR}")>0&&!sessionStorage.rhb){sessionStorage.rhb=1;location.reload()}},true)</script>`;
+/* a bundle that is gone (a deploy landed between the page and its files): fetch the page again, at most once a minute
+   (once a session left a tab that had lived through two deploys on the old study pages, 30 Dec 2026) */
+const AGAIN = `<script>addEventListener("error",function(e){var u=e.target&&(e.target.src||e.target.href)||"";if(u.indexOf("${DIR}")>0&&!(Date.now()-sessionStorage.rhb<6e4)){sessionStorage.rhb=Date.now();location.reload()}},true)</script>`;
 const urls = (s) => [...s.matchAll(/["'](\/lab\/[^"'?#]+\.(?:js|css))["']/g)].map((m) => m[1]);
 /* the page as pieces: comments, scripts, links and the rest, so a run is only ever tags that really stand together */
 const parts = html.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<link\b[^>]*>)/);

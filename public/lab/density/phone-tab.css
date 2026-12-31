@@ -48,7 +48,7 @@ html.tab #field, html.tab #focus { left: calc(var(--stl) + var(--m)); }
 html.tab .hm-cover { padding: var(--m) calc(var(--m) * 2) calc(var(--m) + var(--peek) + 66px) calc(var(--m) * 2); }
 html.tab .layer.home .folio { left: calc(var(--m) * 2); right: calc(var(--m) * 2); }
 /* a room or a shelf at the index's edge reads as a page beside it */
-html.tab.at-index body.staged #stage { box-shadow: -1px 0 0 var(--hair); }
+
 html.tab #sliver { all: unset; display: block; position: fixed; z-index: 9; top: 0; bottom: 0; left: var(--stl); width: var(--sl);
   cursor: pointer; -webkit-tap-highlight-color: transparent; }
 html.tab:not(.at-index) #sliver { display: none; }
@@ -83,6 +83,11 @@ html.tab .hm-foot { padding-top: calc(24px + 44px - var(--peek)); }
 html.tab .sh-foot-hl:has(.stand) { flex-wrap: wrap; row-gap: 14px; }
 html.tab .sh-foot-t.stand { flex-basis: 100%; }
 
+/* a shelf's running head: its words and its close on one line in the middle of the bar, on the page's 16px. They stood
+   at the bar's foot, a desk's top line, and the round close hung half out of it over the card below (30 Dec 2026) */
+html.tab .sh-bar { align-items: center; padding: 0 16px; }
+html.tab.bskin .sh-x { width: 30px; height: 30px; }
+
 /* ── the tab: Norgram's, two words on a pill at the foot, the one in view
    set solid. The second word is what the glass holds ── */
 html.tab #tabs { position: fixed; z-index: 300; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
@@ -91,7 +96,8 @@ html.tab #tabs { position: fixed; z-index: 300; left: 50%; bottom: max(14px, env
   font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1; user-select: none; -webkit-user-select: none; }
 html.tab #tabs button { all: unset; position: relative; z-index: 1; display: flex; align-items: center; height: 32px; padding: 0 16px;
   border-radius: 16px; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 0.3s ease; }
-html.tab #tabs button span { display: block; max-width: 44vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* the line has room for its tails: at 1 the box cut the foot off every g and p */
+html.tab #tabs button span { display: block; line-height: 1.4; max-width: 44vw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 html.tab #tabs button[aria-pressed="true"] { color: var(--paper); }
 html.tab #tabs button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 html.tab #tabs .knob { position: absolute; z-index: 0; top: 4px; left: 0; height: 32px; width: var(--kw, 0px); border-radius: 16px;
@@ -102,3 +108,28 @@ html.tab.drag #tabs .knob { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   html.tab.slides #strip, html.tab.slides #tabs .knob { transition-duration: 0.01s; }
 }
+html.tab .sh-foot-k { left: 16px; right: 16px; }
+
+/* the cover's first lines: his name, then the two ways to reach him side by side (LinkedIn fell to a line of its own) */
+html.tab .hm-cover .prac.by { gap: 6px 20px; }
+html.tab .hm-cover .prac.by > span { flex: 0 0 100%; }
+/* the film shrinks up off the screen as the page scrolls, and the words went over its label and out past its top edge:
+   they fade as they reach it (--cvw, phone-tab.js) */
+html.tab .hm-cover .rest { opacity: var(--cvw, 1); }
+
+/* a trial for him, off unless the address asks (?words=paper): the film above, the words on paper under it, so they read
+   whatever the film is showing */
+html.tab.words-paper .hm-cover { padding: 0; }
+html.tab.words-paper .hm-cover .rest { opacity: 1; box-sizing: border-box; width: 100%; background: var(--paper);
+  padding: 20px calc(var(--m) * 2) calc(var(--m) + var(--peek) + 70px); }
+html.tab.words-paper .layer.dark .hm-cover .say, html.tab.words-paper .layer.dark .hm-cover .rest .prac.by a { color: var(--ink); }
+html.tab.words-paper .layer.dark .hm-cover .say .g, html.tab.words-paper .layer.dark .hm-cover .rest .prac { color: #55554f; }
+html.tab.words-paper .layer.dark .hm-cover .rest .prac.by a { border-bottom-color: rgba(0, 0, 0, 0.25); }
+
+/* Signal, the one page still on paper from its top: its X in ink from the start (white, it could not be seen) */
+html.tab .sp.sp-one:not(.sp-past) .sp-bar-in { color: var(--ink); mix-blend-mode: normal; }
+
+/* a shelf's name in its head keeps the tails of its letters */
+html.tab .sh-bar-t { line-height: 1.5; }
+/* the phone on the envelope has streaks along its file's top and bottom edges: drawn a touch larger, they stay outside */
+html.tab .xk-it[data-k="arc"] .xk-pic img { scale: 1.08; }

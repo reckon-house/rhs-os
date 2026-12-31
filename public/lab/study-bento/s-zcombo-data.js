@@ -431,9 +431,9 @@ window.ZCD = {
       cuts: { cut: ['s'], put: { a: [0, 12, 0, 3] }, f: 'Fourteen cuts let a team make very different reels from the same images' },
       photos: { s: ['The images', [['You can try Faux Reel on your own images before adding it to a site.'], ['Nothing is uploaded, so unreleased work is safe to try.', 1]]], f: ['Click any cut', 'To see how it changes the feel'] },
       code: { cut: ['s'], put: { a: [0, 8, 0, 3], b: [8, 4, 0, 3] }, f: 'Faux Reel adds almost nothing to what the images already weigh' } },
-    spec: { to: 'code', card: 'Web component, 4.8KB, no dependencies', foot: ['To install', 'One script tag'],
+    spec: { to: 'code', card: 'Web component, 4.8 KB, no dependencies', foot: ['To install', 'One script tag'],
       path: [['The images', 'Two to eight of them'], ['The palette', 'Five colors pulled from the images'], ['The cuts', 'Fourteen kinds, timed to a beat'], ['The reel', 'Live on a page, or a GIF or MP4']],
-      rows: [['Format', 'Web component or React'], ['Size', '4.8KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Images stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
+      rows: [['Format', 'Web component or React'], ['Size', '4.8 KB gzipped'], ['Dependencies', 'None'], ['Motion', 'CSS animation'], ['Privacy', 'Images stay in the browser'], ['Export', 'GIF and MP4, 131 frames'], ['License', 'MIT'], ['Built with', 'Claude Code']] } },
   'sally-design-system': {
     front: { os: 'The design system brings Sally Beauty’s expertise, inspiration and value together in its emails and homepage.', ideas: 'The strategy is to make Sally a place to learn as well as shop.', frame: 'The homepage can move from a campaign to a brand launch to a promotion as quickly as the business does.', mail: 'The emails give customers a reason to open, even when there’s no sale.', kit: 'Every homepage and email is built from the same set of blocks, so changing direction doesn’t mean a new design.', ai: 'The team makes the creative calls and AI does the repetitive work.' },
     os: [
