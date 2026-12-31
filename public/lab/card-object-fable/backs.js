@@ -93,6 +93,8 @@
       const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670;
       if (!DEV[g]) { FOACT.play({ g, tile: a.tile, S: sets[g], obj: a.obj, rig: a.rig, W: a.W, H: a.full, t0: a.t0, dur: a.dur, body: BODY[g], paper: a.paper, radius: a.radius }); return { bg: 'card', fg: '#141210', out: 'own' }; }
       const r = DEV[g]({ p, t0: a.t0, T: a.ACT, A: a.A });
+      // what the camera sounds like (sound.js): the leaves close and meet, open, the flash, and the heat going out of it
+      if (window.SND && g === 'work') SND.act({ tile: a.tile, cues: [...(blades ? [['shut', 90, { x: 0.73 }], ['open', a.ACT - 200, { x: 0.73 }]] : []), ['flash', a.ACT + 8, { x: 0.6 }], ['cool', a.ACT + 40, { long: 1, dead: 1 }]], t0: a.t0, clock: a.obj.getAnimations()[0] });
       return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };

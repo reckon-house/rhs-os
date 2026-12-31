@@ -37,7 +37,14 @@
   const A = {};
 
   /* ── What I Make: the radio ─────────────────────────────── */
-  A.lines = { act: 900, cut: 640, jolt: [[900, 2.5]], draw(c) {
+  A.lines = { act: 900, cut: 640, jolt: [[900, 2.5]],
+    cues(H) { // the knob's detents as it is turned (unio undoes its easing), the band going by, two beats, then the last one and the holes opening ring after ring
+      const unio = (y) => 0.5 - Math.sin(Math.asin(1 - 2 * y) / 3), L = [['tune', 10, { x: 0.3 }], ['pump', 330, { x: 0.7 }], ['pump', 610, { x: 0.7 }], ['pump', 900, { x: 0.7, v: 1.25 }]], F = far(474, 238, H) * 1.32;
+      for (let i = 1; i < 8; i++) L.push(['dial', 270 * unio(i / 8), { x: 0.12, v: 0.75 + 0.25 * dice(i) }]);
+      for (let r = 50, i = 0; r < Math.min(F, 1000); r += 46, i++) L.push(['hole', 900 + 620 * Math.pow(r / F, 1 / 1.35), { x: clamp((474 + (i % 2 ? 1 : -1) * r * 0.7) / 670), v: Math.max(0.3, 1 - r / 1100) }]);
+      return L;
+    },
+    draw(c) {
     const { g, t, H } = c, X = 474, Y = 238, PX = 12.4, PY = PX * Math.sqrt(3) / 2, HR = 3.7, beats = [330, 610], z = t - this.act;
     // the knob is turned; the needle is on a cord, so it follows late and overshoots
     const tune = lerp(0, 74, io(seg(t, 0, 270))), ne = 74 * io(seg(t, 25, 290)) + 9 * ring(t - 290, 60, 0.042) * (t > 290 ? Math.sin((t - 290) * 0.042) * 1.2 : 0);
@@ -120,6 +127,12 @@
   /* ── Range: the patch bay ───────────────────────────────── */
   const JX = (i) => 66 + i * 67.25, JY = (j) => 134 + j * 106;
   A.capabilities = { act: 820, cut: 760,
+    cues(H) { // a relay behind the lamps as each wave reaches them (every third, then every fourth and softer), and the dots as they fill, all on the slant they are drawn on
+      const L = [], d = (i, j) => JX(i) / 670 * 0.6 + JY(j) / H * 0.4 + (dice(i, j) - 0.5) * 0.07;
+      for (let j = 0; j < 7 && JY(j) < H; j++) for (let i = 0; i < 9; i++) { const x = JX(i) / 670, v = 0.7 + 0.5 * dice(j, i); if ((i + j * 2) % 3 === 0) L.push(['relay', 50 + d(i, j) * 560, { x, v }]); if ((i * 2 + j) % 4 === 1) L.push(['relay', 550 + d(i, j) * 560, { x, v: v * 0.45, rate: 0.86 }]); }
+      for (let n = 0; n < 16; n++) { const q = (n + 0.5) / 16; L.push(['hole', 660 + 920 * (q * 0.5 + 0.2 + dice(n) * 0.03), { x: clamp(q + (dice(n, 2) - 0.5) * 0.5), v: 0.75 - 0.35 * q, rate: 0.9 }]); }
+      return L;
+    },
     ready(S) { // the lamps on their own: every jack cut out of the lit render with a soft edge; and the colour under every dot of the last wave
       const q = S.I.width / 670, m = (S.lamps = sheet(S.lit.width, S.lit.height)), g = m.getContext('2d'), k = S.lit.width / 670; g.scale(k, k);
       for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { const f = g.createRadialGradient(JX(i), JY(j), 10, JX(i), JY(j), 33); f.addColorStop(0, '#000'); f.addColorStop(0.45, 'rgb(0 0 0 / .8)'); f.addColorStop(1, 'rgb(0 0 0 / 0)'); g.fillStyle = f; g.fillRect(JX(i) - 33, JY(j) - 33, 66, 66); }
@@ -187,7 +200,11 @@
   } };
 
   /* ── Worked With: the woofer ────────────────────────────── */
-  A.credits = { act: 720, cut: 460, beats: [30, 225], jolt: [[30, 1.6], [225, 1.6], [720, 7]], draw(c) {
+  A.credits = { act: 720, cut: 460, beats: [30, 225], jolt: [[30, 1.6], [225, 1.6], [720, 7]],
+    cues() { // two beats, the breath in, the big one, and the cards around it knocked and settling (jolt)
+      return [['pump', 30], ['pump', 225, { v: 1.1 }], ['draw', 405, { long: 1, dead: 1 }], ['boom', 720], ...[[34, 0.1], [52, 0.95], [71, 0.3], [96, 0.8], [128, 0.02]].map(([ms, x], i) => ['hole', 720 + ms, { x, v: 1 - i * 0.14, rate: 0.85 }])];
+    },
+    draw(c) {
     const { g, t, S, H, paper } = c, X = 335, Y = 316, z = t - this.act;
     // where the cone is: 1 is all the way out. A hit is instant and rings down; the pause is a slow breath in
     let e = 0; for (const b of this.beats) { const q = t - b; if (q > 0) e += 0.95 * (q < 26 ? io(q / 26) : ring(q - 26, 62, 0.047)); }
@@ -213,7 +230,11 @@
   const FX = 170, FY = 268, FR = 111;
   // how far the fan has turned (degrees) and how fast it goes: it takes a second to come up, like the real thing
   const turn = (t) => { const T = 1150, V = 1.05, q = clamp(t / T); return V * T * (q * q * q * (1 - q / 2) * 1.0) + Math.max(0, t - T) * V; }, rate = (t) => (turn(t + 8) - turn(t - 8)) / 16;
-  A.about = { act: 1180, cut: 760, draw(c) {
+  A.about = { act: 1180, cut: 760,
+    cues() { // the switch is the site's own sound switch; a relay for each post as it lights; and the fan, which sound.js turns with the same turn()
+      return [['on', 88, { x: 0.86, dead: 1, v: 0.95 }], ...[0, 1, 2, 3, 4].map((i) => ['relay', 278 + i * 85, { x: (73 + i * 124.5) / 670, v: 1.05, take: i }]), ['fan', 150, { x: 0.32, long: 1, dead: 1 }]];
+    },
+    draw(c) {
     const { g, t, S, H } = c, z = t - this.act, on = t - 90, kn = on > 0 ? Math.exp(-on / 45) : 0;
     g.save(); if (kn > 0.01) g.translate(0.5 * kn, 0.9 * kn);
     still(c);

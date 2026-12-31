@@ -1,30 +1,30 @@
 /* ── sound.js, the site's sounds (31 Dec 2026) ──
    His "thoughts on sound fx? the site feels like the obvious choice for some nice sound", then "let's try some, yes!".
-   Off until the rocker on the About card is pressed: it is the Power switch from that card's own back. The choice lasts for the
+   Off until the rocker on the first card or the About card is pressed: it is the Power switch from About's own back. The choice lasts for the
    visit (sessionStorage), so nobody comes back next week, in a meeting, to a site that makes noise.
 
    There are no audio files. Every sound is worked out here, once, the first time the switch goes on: the contacts (a few ms of
    noise each) and the case under them. Muted, like a laptop's keys or a Braun calculator's; nothing rings and nothing has a note.
    Several takes of each, and a little pitch either way, so a run of keys never sounds like one key.
 
-   What makes a sound: a card turning over and back, the Tools keys, the Figures keys and their receipt, the 3D move, and a button
-   as it is pressed. Never hover, never scrolling, never reading.
+   What makes a sound: a card turning over and back (the flip, then the steam), what each device does once it has landed, the 3D
+   move, and a button as it is pressed. Never hover, never scrolling, never reading.
 
-   Who calls it: fo.js (a turn), acts.js (what a device does; the times come from the act, so they move with the picture) and
+   Who calls it: fo.js (a turn), acts.js and backs.js (what a device does; the times come from the act, so they move with the picture) and
    study-bento/fly/fly.js (the 3D move). Each hands over the clock its picture runs on. ?snd=lab adds the bar in sound-lab.js.
    The first part, MAKE, touches nothing in the page, so node can run it (tools: /mnt/project-files/sound/). */
 (function (root) {
   const P2 = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const dice = (seed) => { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
 
-  /* the three characters he can compare. dark: where the top is rolled off · click: the hard edge of a contact · body: the case under it */
+  /* three characters; Braun is his pick ("i like braun the most i think!", 31 Dec) and what a visitor gets. dark: where the top is rolled off · click: the hard edge of a contact · body: the case under it */
   const KITS = { laptop: { dark: 4200, click: 1, body: 1 }, braun: { dark: 5800, click: 1.6, body: 0.8 }, muted: { dark: 1900, click: 0.55, body: 1.2 } };
 
   /* The first set was built on damped tones, and he heard it: "a little too much like an instrument/drum sound ... more muted clicks like a
      laptop keyboard ... dieter rams audio". So there is not one tone in here now: no sine, nothing that falls in pitch, nothing under
      about 110 Hz, nothing that rings. Every sound is noise that stops almost at once, through a band too wide to have a note. */
   function MAKE(sr, kit) {
-    const K = KITS[kit] || KITS.laptop, N = (ms) => Math.ceil(ms / 1000 * sr), out = {};
+    const K = KITS[kit] || KITS.braun, N = (ms) => Math.ceil(ms / 1000 * sr), out = {};
     const buf = (ms) => new Float32Array(N(ms));
     // each part is made on its own and set to a peak of 1 first, so how loud it is in a sound is the number beside it and nothing else
     const lay = (b, at, amp, ms, f) => { const n0 = N(at), n = Math.min(b.length - n0, N(ms)); if (n < 2) return; const p = new Float32Array(n); f(p); let m = 0; for (const v of p) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) b[n0 + i] += p[i] * amp / (m || 1); };
@@ -70,9 +70,37 @@
     takes('lift', 4, (R) => { const b = buf(36); hit(b, 0, 0.7, 1.6, 1000, 0.8, R); body(b, 0.2, 0.5, 420, 3, R); return done(b, 0.07, Math.min(K.dark, 2200)); });
 
     /* air: noise in a band that opens and lifts with the speed of what moves through it, a different one in each ear. Barely there */
-    const air = (ms, speed, lo, hi, peak, R) => { const L = [0, 1].map(() => { const b = buf(ms); let a = 0, c = 0, d = 0, e = 0, pk = 0; for (let i = 0; i < b.length; i++) { const v = speed(i / b.length); const f = lerp(lo, hi, v), g = 2 * Math.sin(Math.PI * f / sr), w = R() * 2 - 1; pk = 0.97 * pk + 0.03 * w; const x = pk * 5 + w * 0.12, h = x - a - 1.3 * c; c += g * h; a += g * c; const h2 = c - d - 1.4 * e; e += g * h2; d += g * e; b[i] = (e + 0.5 * d) * Math.pow(v, 1.5); } return b; }); let m = 0; L.forEach((b) => b.forEach((v) => { m = Math.max(m, Math.abs(v)); })); L.forEach((b) => { for (let i = 0; i < b.length; i++) b[i] *= peak / m; }); return L; };
+    const air = (ms, speed, lo, hi, peak, R) => { const L = [0, 1].map(() => { const b = buf(ms); let a = 0, c = 0, d = 0, e = 0, pk = 0; for (let i = 0; i < b.length; i++) { const v = speed(i / b.length); const f = lerp(lo, hi, v), g = 2 * Math.sin(Math.PI * f / sr), w = R() * 2 - 1; pk = 0.97 * pk + 0.03 * w; const x = pk * 1.5 + w * 0.4, h = x - a - 1.3 * c; c += g * h; a += g * c; const h2 = c - d - 1.4 * e; e += g * h2; d += g * e; b[i] = (e + 0.5 * d) * Math.pow(v, 1.5); } return b; }); let m = 0; L.forEach((b) => b.forEach((v) => { m = Math.max(m, Math.abs(v)); })); L.forEach((b) => { for (let i = 0; i < b.length; i++) b[i] *= peak / m; }); return L; };
+    /* the flip was one long breath of this, and he heard "windy in the trees": he asked for two sounds, a tighter flip, "then when the
+       sparkle steam blows out that could be a second, subtle sound as well". So: a flick, a quarter of a second, no gusts in it; */
+    out.flick = [[0, 1].map((c) => { const R = dice(41 + c), T = 230, b = buf(T); let l = 0, p = 0, l2 = 0, p2 = 0; for (let i = 0; i < b.length; i++) { const x = i / b.length, v = x < 0.44 ? Math.pow(x / 0.44, 2.2) : Math.pow(1 - (x - 0.44) / 0.56, 2.6), g = 2 * Math.sin(Math.PI * lerp(420, 1350, v) / sr), h = (R() * 2 - 1) - l - 1.1 * p; p += g * h; l += g * p; const h2 = p - l2 - 1.3 * p2; p2 += g * h2; l2 += g * p2; b[i] = (p2 + 0.3 * l2) * v; } return done(b, 0.062, 3600, 160); })];
+    /* and the steam: a short hiss let go at the sides, with the sparkle in it, a few dozen specks of a click, different in each ear */
+    out.steam = [0, 1, 2].map((n) => [0, 1].map((c) => { const R = dice(61 + n * 2 + c), T = 720, b = buf(T), s = buf(T); let l = 0, p = 0; for (let i = 0; i < b.length; i++) { const t = i / sr * 1000, v = Math.pow(clamp(t / 70), 1.5) * Math.exp(-Math.max(0, t - 70) / 150), g = 2 * Math.sin(Math.PI * lerp(2700, 4300, v) / sr), h = (R() * 2 - 1) - l - 1.5 * p; p += g * h; l += g * p; b[i] = p * v; }
+      for (let j = 0; j < 22; j++) hit(s, 60 + 560 * Math.pow(R(), 1.5), 0.25 + 0.75 * R(), 0.25, 5200 + 1800 * R(), 1.6, R); let m = 0; b.forEach((v) => { m = Math.max(m, Math.abs(v)); }); for (let i = 0; i < b.length; i++) b[i] = b[i] / m + 0.55 * s[i] * Math.exp(-i / sr / 0.35); return done(b, 0.03, 7000, 900); }));
+
+    /* ── the other five devices ── */
+    // the radio's knob: a detent under the thumb; and the band going by between two stations, more grit than hiss
+    takes('dial', 6, (R) => { const b = buf(26); hit(b, 0, 0.8, 0.6, 2500, 1, R); hit(b, 0.6, 0.6, 1.1, 1300, 0.8, R); return done(b, 0.1); });
+    takes('tune', 2, (R) => { const T = 300, b = buf(T); let l = 0, p = 0, e = 0; const g = 2 * Math.sin(Math.PI * 1900 / sr); for (let i = 0; i < b.length; i++) { const x = i / b.length; if (R() < 260 / sr) e = 0.3 + 0.7 * R(); e *= Math.exp(-1 / (sr * 0.0012)); const v = clamp(x / 0.08) * clamp((1 - x) / 0.25) * (0.35 + 0.65 * Math.pow(Math.sin(x * Math.PI * 2.5), 2)), h = (R() * 2 - 1) * (e + 0.05) * v - l - 1.2 * p; p += g * h; l += g * p; b[i] = p; } return done(b, 0.05, 3400, 300); });
+    // a cone that moves: a push of air through cloth, no pitch to it. The grille's holes, opening one ring after the other
+    const pump = (R, peak, f, T) => { const b = buf(30 + T * 8); hit(b, 0, 0.18 * K.click, 1, 1400, 0.8, R); hit(b, 0.4, 0.4, T * 0.5, f * 2.3, 0.65, R); body(b, 0.6, 1, f, T, R); return done(b, peak, Math.min(K.dark, 1800), 90); };
+    takes('pump', 4, (R) => pump(R, 0.24, 270, 6.5)); takes('boom', 2, (R) => pump(R, 0.46, 185, 12));
+    takes('hole', 8, (R) => { const b = buf(22); hit(b, 0, 0.8, 0.7, 1800 + 500 * R(), 0.9, R); hit(b, 0.3, 0.5, 1.4, 800, 0.8, R); return done(b, 0.075, Math.min(K.dark, 3200)); });
+    // the cone drawing back before the big one
+    out.draw = [[0, 1].map((c) => { const R = dice(91 + c), b = buf(290); let l = 0, p = 0; for (let i = 0; i < b.length; i++) { const x = i / b.length, v = x * x * clamp((1 - x) / 0.06), g = 2 * Math.sin(Math.PI * lerp(260, 620, x) / sr), h = (R() * 2 - 1) - l - 1.4 * p; p += g * h; l += g * p; b[i] = p * v; } return done(b, 0.03, 1600, 140); })];
+    // the patch bay: one small relay behind every lamp
+    takes('relay', 9, (R) => { const b = buf(26), d = 1.4 + 1.2 * R(); hit(b, 0, 0.5 * K.click, 0.45, 3000, 1.1, R); hit(b, d, 0.7, 0.7, 2200 + 500 * R(), 1, R); hit(b, d + 0.2, 0.35, 1.3, 1000, 0.8, R); return done(b, 0.1); });
+    // the camera: the leaves of the lens over each other, fourteen steps as it is drawn, then they meet; the flash is a dull pop; and what it leaves cools
+    const leaves = (R, T, n, peak) => { const b = buf(T + 30); for (let j = 0; j < n; j++) hit(b, j * T / n + 3 * R(), 0.35 + 0.4 * R(), 1, 3000 + 700 * R(), 1, R); clack(b, T, 0.6, 2500, R, 2); hit(b, T, 0.5, 1.4, 1150, 0.8, R); body(b, T + 0.3, 0.3, 480, 2.4, R); return done(b, peak); };
+    takes('shut', 1, (R) => leaves(R, 392, 14, 0.15)); takes('open', 1, (R) => leaves(R, 184, 9, 0.12));
+    takes('flash', 2, (R) => { const b = buf(150); clack(b, 0, 0.5, 2600, R, 2); hit(b, 0, 0.7, 2.4, 950, 0.7, R); body(b, 0.4, 0.8, 300, 6, R); hit(b, 4, 0.12, 26, 3200, 0.7, R); return done(b, 0.32); });
+    out.cool = [[0, 1].map((c) => { const R = dice(121 + c), b = buf(1050); let l = 0, p = 0; for (let i = 0; i < b.length; i++) { const x = i / b.length, v = clamp(x / 0.05) * (x < 0.24 ? 1 : Math.pow(1 - (x - 0.24) / 0.76, 2)), g = 2 * Math.sin(Math.PI * lerp(900, 2600, v) / sr), h = (R() * 2 - 1) - l - 1.5 * p; p += g * h; l += g * p; b[i] = p * v; } return done(b, 0.016, 3600, 400); })];
+    /* the fan: it is the picture's own fan. The same turn() as acts.js, seven blades, so every pass that is drawn is a pass that is heard; after
+       1030 ms (act 1180 less the 150 it starts at) it comes at you: nearer, lower, and thinning out as its blades do */
+    out.fan = [[0, 1].map((c) => { const R = dice(151 + c), ms = 1790, b = buf(ms), V = 1.05, U = 1150, tn = (t) => { const q = clamp(t / U); return V * U * (q * q * q * (1 - q / 2)) + Math.max(0, t - U) * V; }; let l = 0, p = 0, l2 = 0, p2 = 0; const at0 = tn(1030);
+      for (let i = 0; i < b.length; i++) { const t = i / sr * 1000, near = clamp((t - 1030) / 760), a = t < 1030 ? tn(t) : at0 + (tn(t) - at0) * 0.62, sp = clamp((tn(t + 4) - tn(t - 4)) / 8 / V), pass = Math.pow(0.5 + 0.5 * Math.cos(P2 * (a / 360 * 7 + c * 0.12)), 1.6), v = Math.pow(sp, 1.4) * (0.4 + 0.6 * pass) * (1 + 1.3 * Math.sin(Math.PI * Math.min(1, near * 1.6)) * (near < 0.625 ? 1 : 0)) * Math.pow(1 - near, 1.3), g = 2 * Math.sin(Math.PI * lerp(lerp(260, 820, sp), 380, Math.min(1, near * 1.5)) / sr), h = (R() * 2 - 1) - l - 1.2 * p; p += g * h; l += g * p; const h2 = p - l2 - 1.3 * p2; p2 += g * h2; l2 += g * p2; b[i] = (p2 + 0.4 * l2) * v; } return done(b, 0.085, 2400, 130); })];
+
     const bell = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2)), edge = (x) => clamp(x / 0.04) * clamp((1 - x) / 0.08);
-    out.air = [air(860, (x) => bell(x, 0.5, 0.24) * edge(x), 260, 760, 0.018, dice(5))]; // the half turn: fastest edge-on
     /* the 3D move, 1.6 s: up and away, across the city, down onto the next one. The same trip both ways, so one is enough */
     out.fly = [air(1700, (x) => (0.85 * bell(x, 0.24, 0.13) + 0.5 * bell(x, 0.47, 0.17) + 1.0 * bell(x, 0.7, 0.13)) * edge(x), 170, 560, 0.05, dice(11))];
     takes('ground', 3, (R) => put(R, 0.3, 1.35, 9, 0));
@@ -88,7 +116,7 @@
   const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
   if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const KEY = 'rh-sound', mem = { get: () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }, set: (v) => { try { sessionStorage.setItem(KEY, v); } catch (e) {} } };
-  let on = mem.get() === '1', kit = KITS[Q.get('kit')] ? Q.get('kit') : 'laptop', C = null, master, dry, wet, bank = null, bankKit = '', idle = 0, vol = 1, // vol: the bar's
+  let on = mem.get() === '1', kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, bankKit = '', idle = 0, vol = 1, // vol: the bar's
     LEVEL = 0.85, groups = new Set();
 
   // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
@@ -113,8 +141,9 @@
 
   root.SND = {
     get on() { return on; },
-    /* a card's turn (fo.js). It leaves the wall, is edge-on half way, touches down at nine tenths and settles. Closing, the opened card breaks up first */
-    turn({ tile, opening, land, dur, clock }) { const pan = panOf(tile); onClock(clock, (z) => { const t0 = opening ? 0 : dur - land; run([['lift', t0 + 30, { pan, v: opening ? 1 : 0.7 }], ['air', t0 + land * 0.5 - 430, { pan, long: 1 }], [opening ? 'land' : 'back', t0 + land * 0.9 - 6, { pan }]], z, () => !clock.effect.target.isConnected); }); },
+    /* a card's turn (fo.js). It leaves the wall, is edge-on at 0.43 of the way (0.57 going back), touches down at nine tenths and settles. The
+       steam (fx.js) shows from just after edge-on. Closing, the opened card breaks up first */
+    turn({ tile, opening, land, dur, clock, steam }) { const pan = panOf(tile); onClock(clock, (z) => { const t0 = opening ? 0 : dur - land; run([['lift', t0 + 30, { pan, v: opening ? 1 : 0.7 }], ['flick', t0 + land * (opening ? 0.43 : 0.57) - 101, { pan, dead: 1, v: opening ? 1 : 0.85 }], ...(steam ? [['steam', t0 + land * (opening ? 0.43 : 0.57) + 35, { pan: pan * 0.6, long: 1, v: opening ? 1 : 0.75 }]] : []), [opening ? 'land' : 'back', t0 + land * 0.9 - 6, { pan }]], z, () => !clock.effect.target.isConnected); }); },
     /* what a device does once it has landed (acts.js): its own list, [sound, ms since landing, { x across the card 0 to 1, v how loud }] */
     act({ tile, cues, t0, clock }) { const r = tile.getBoundingClientRect(); onClock(clock, (z) => run(cues.map(([n, at, o = {}]) => [n, t0 + at, { ...o, pan: clamp(((r.left + r.width * (o.x == null ? 0.5 : o.x)) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5) }]), z, () => !clock.effect.target.isConnected)); },
     /* the 3D move (fly.js), timed off the clip itself. up and down: [ms, 0 to 1 across the board, its share of the board] for each card */
@@ -126,12 +155,15 @@
     lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { kit = k; if (on) ready(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
   };
 
-  /* ── the switch ── on the front of the About card, left of its button: the rocker from that card's back, the same two pictures */
-  let sw = null; const show = () => { if (!sw) return; sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on); };
-  const place = () => { const t = root.BX && BX.tiles && BX.tiles.find && BX.tiles.find((e) => e.dataset.g === 'about'); if (!t) return false; if (sw && sw.parentNode === t) return true; sw = document.createElement('button'); sw.type = 'button'; sw.className = 'snd-sw'; sw.setAttribute('role', 'switch'); sw.setAttribute('aria-label', 'Sound effects'); sw.innerHTML = '<span aria-hidden="true">Sound</span><i aria-hidden="true"></i>'; t.appendChild(sw); show(); return true; };
+  /* ── the switch ── on the front of the first card and of the About card ("i say we put a sound toggle in the very first card too"), left of
+     the card's button: the rocker from About's back, the same two pictures. One setting, so both always show the same */
+  const SW = []; let sw = null; // sw: the one last pressed, which is where the click is heard
+  const show = () => SW.forEach((e) => { e.classList.toggle('on', on); e.setAttribute('aria-checked', on); });
+  const place = () => { const T = (root.BX && BX.tiles && BX.tiles.filter && BX.tiles.filter((e) => /^(lines|about)$/.test(e.dataset.g))) || []; if (T.length < 2) return false;
+    T.forEach((t) => { if (SW.some((e) => e.parentNode === t)) return; const e = document.createElement('button'); e.type = 'button'; e.className = 'snd-sw' + (t.dataset.g === 'lines' ? ' lt' : ''); e.setAttribute('role', 'switch'); e.setAttribute('aria-label', 'Sound effects'); e.innerHTML = '<span aria-hidden="true">Sound</span><i aria-hidden="true"></i>'; t.appendChild(e); SW.push(e); }); show(); return true; };
   let tries = 0; const boot = () => { if (!place() && ++tries < 200) setTimeout(boot, 100); }; boot(); addEventListener('resize', () => setTimeout(place, 500));
   // before the card's own click (live-bridge.js), or the card would open
-  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (s === sw) SND.set(!on); }, true);
+  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
   addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary'); if (b && !b.closest('.snd-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
