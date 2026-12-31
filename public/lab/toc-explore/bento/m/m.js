@@ -19,6 +19,63 @@
     if (!wait) { wait = 1; done(); }
   } else window.BX_MV_READY = true;
 
+  /* What I Make beside About while both are closed (m.css): marked on the cards themselves, not worked out from the grid
+     in the sheet, so the still copy a card leaves as it opens or closes keeps the face it had */
+  const bx = document.getElementById('bx'), of = (g) => bx.querySelector(`:scope > .tile[data-g="${g}"]`), two = [of('lines'), of('about')].filter(Boolean);
+  const pair = () => { const on = !two.some((t) => t.classList.contains('open')); two.forEach((t) => t.classList.toggle('m-pair', on)); };
+  const lay = BX.layout; BX.layout = function () { pair(); return lay.apply(this, arguments); }; BX.layout();
+  /* and those copies stood outside the index, where the sheets that dress a card (#idx, #toc, #bx) don't reach, so for
+     the first moments of an opening the card showed a desk's face. Here they stand in the same three again, which draw
+     nothing themselves. The page finds its own first: this is at the foot of the body */
+  const fx = document.getElementById('fx');
+  if (fx && !fx.closest('#bx')) {
+    let top = null, at = null;
+    ['idx', 'toc', 'bx'].forEach((id) => { const o = document.getElementById(id), d = document.createElement('div'); d.id = id; if (o) d.className = o.className; d.style.setProperty('display', 'contents', 'important'); d.setAttribute('aria-hidden', 'true'); if (at) at.appendChild(d); else top = d; at = d; });
+    fx.parentNode.insertBefore(top, fx); at.appendChild(fx);
+  }
+
+  /* the phone's Back button closes an opened card (crossref2.js keeps the steps) */
+  const tg = BX.toggle; BX.toggle = function () { const r = tg.apply(this, arguments); if (window.BX_CARDS) window.BX_CARDS(); return r; };
+
+  setTimeout(() => { if (window.BX_CARDS_BACK) window.BX_CARDS_BACK(); }, 0);
+
+  /* a copy of a card carries what its drawing holds and not only its markup: the dot boards are canvases, which a copy
+     leaves blank, and the caption a stack is letting go of is faded by an animation, which it leaves standing */
+  const cl = BX.clone;
+  BX.clone = (t) => {
+    const c = cl(t), a = t.querySelectorAll('canvas');
+    if (a.length) c.querySelectorAll('canvas').forEach((k, i) => { const o = a[i]; if (o && o.width && o.height) try { k.width = o.width; k.height = o.height; k.getContext('2d').drawImage(o, 0, 0); } catch (e) {} });
+    c.querySelectorAll('.stk-i.was').forEach((n) => { n.style.display = 'none'; });
+    return c;
+  };
+
+  /* a tap that means one project, not the card: the arrow on the closed Work card opens the project shown (live-bridge.js
+     asks before it opens the card), and each round picture in What I Make opens its own */
+  const X = window.XREF, KI = new Map(X ? X.ENTRIES.map((o, i) => [o.key, i]) : []);
+  window.BX_TAP = (ev, t) => {
+    if (t.dataset.g !== 'work' || BX.isOpen(t) || ev.target.closest('.tg')) return null;
+    const v = t.querySelector('.td-wtx .stk-i.on .td-bs .td-arw'), a = v && v.closest('.bu'), p = t.querySelector('.td-wpp .pic.on[data-key]'); if (!a || !p) return null;
+    const r = a.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return Math.abs(ev.clientX - x) < 26 && Math.abs(ev.clientY - y) < 26 ? p.dataset.key : null;
+  };
+  /* Worked With: thirteen partners stood on six pictures, four of them on the same kitchen. The ones that repeated take
+     another view of the same project; and a line under a name that only says the name again goes */
+  const T = '/lab/density/thumbs/', KIT = T + 'hill-country-kitchen/hill-country-kitchen-', VIEW = {
+    'Rejuvenation': KIT + 'pantry-wall-herringbone-pendant@384.webp', 'Vivir Homes': KIT + 'full-view-beams-runner-island@384.webp', 'Haven': KIT + 'glass-cabinet-clock-marble@384.webp',
+    'Lostine Home': T + 'hill-country-living/hill-country-living-limestone-eisenhower-record-player-gray-sofa-pendant-chandelier-vertical@384.webp', 'Visual Comfort': T + 'fairview-entry/7@384.webp' };
+  const dress = () => {
+    /* Faux Reel's still was one frame of its reel caught halfway through a cut; on a phone it is a grid of the cuts themselves */
+    bx.querySelectorAll('img[src*="board-thumbs/sizzle/sizzle"]').forEach((im) => { im.src = '/lab/board-thumbs/sizzle/cuts@384.webp'; });
+    bx.querySelectorAll('.td-bl .td-av[data-study]:not([data-key])').forEach((el) => { const k = 'study/' + el.dataset.study, i = KI.get(k); if (i == null) return; el.dataset.key = k; el.dataset.i = i; el.classList.add('e', 'bxe'); });
+    bx.querySelectorAll('.td-k').forEach((el) => {
+      const w = el.querySelector('.w'), im = el.querySelector('.td-ka'), meta = el.querySelector('.meta'), n = w ? [...w.childNodes].filter((x) => x.nodeType === 3).map((x) => x.nodeValue).join('').trim() : '';
+      if (!el.dataset.m) { el.dataset.m = 1; if (im && VIEW[n]) im.src = VIEW[n]; }
+      if (meta) meta.style.visibility = meta.textContent.trim() === n ? 'hidden' : '';
+    });
+    bx.querySelectorAll('.ol-fp0:empty').forEach((el) => { const n = el.parentNode.querySelector('.ol-fn'); if (n) el.textContent = n.textContent.trim()[0]; });
+  };
+  dress(); new MutationObserver((rs) => { if (rs.some((r) => r.addedNodes.length)) dress(); }).observe(bx, { childList: true, subtree: true });
+
   /* Off-screen cards hold still (5 Dec 2026, his "the homepage transitions are a little jumpy ... I'm on a way older
      phone (iPhone 13) so I don't want to over correct"). The cards' loops kept running below the fold: Worked With's
      114 twinkling dots alone restyled every frame, and a card opening paid for it (at 6x slowdown the open ran near

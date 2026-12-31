@@ -25,6 +25,7 @@
   const HTML = document.documentElement, B = document.body, X = window.XREF;
   const STRIP = document.getElementById("strip");
   if (!HTML.classList.contains("tab") || !X || !STRIP) return;
+  if (/[?&]words=paper/.test(location.search)) HTML.classList.add("words-paper");
 
   /* the curtain falls in the glass, so its column rides the strip */
   const C = window.Curtain;
@@ -55,6 +56,11 @@
 
   let at = HTML.classList.contains("at-index") ? "index" : "glass";
   let back = at, deskBack = null, label = "";
+  /* a reload with a study open still closes to the side it was opened from */
+  try { const n = performance.getEntriesByType("navigation")[0]; if (location.hash && n && n.type !== "navigate") back = sessionStorage.getItem("tab:back") || back; } catch (e) {}
+  const kept = (v) => { back = v; try { sessionStorage.setItem("tab:back", v); } catch (e) {} };
+  /* where a close will land, for the page to know the strip will carry it off (crossref2.js, closeStage) */
+  window.TAB_BACK = () => (at === "glass" ? back : at);
   /* the knob under the word in view; p runs 0 (Index) to 1 (the glass) under a finger */
   const knob = (p) => {
     if (p == null) p = at === "glass" ? 1 : 0;
@@ -64,7 +70,10 @@
   };
   const place = (to) => {
     const was = at; at = to;
+    try { sessionStorage.setItem("tab:at", to); } catch (e) {}
     HTML.classList.toggle("at-index", to === "index");
+    /* a study come back to shows its X, whichever way it was last scrolled */
+    if (to === "glass" && was !== "glass") document.querySelectorAll(".sbp.sbp-dn").forEach((n) => n.classList.remove("sbp-dn"));
     bI.setAttribute("aria-pressed", String(to === "index"));
     bG.setAttribute("aria-pressed", String(to === "glass"));
     knob();
@@ -72,10 +81,11 @@
     if (to === "index" && was !== "index") setTimeout(() => { if (at === "index" && X.rewire) X.rewire(); }, 600);
   };
   /* a study's name to its first part, "A.R.C." for "A.R.C. - AI Home Inventory" */
-  const short = (t) => String(t || "").split(/\s+[-–]\s+/)[0];
+  /* a name too long for the tab goes by its room: "Primary bath" for "Hill Country home, primary bath" */
+  const short = (t) => { const s = String(t || "").split(/\s+[-–]\s+/)[0], r = s.length > 26 && s.split(", ")[1]; return r ? r[0].toUpperCase() + r.slice(1) : s; };
   const relabel = () => {
     const v = X.view || { v: "rest" };
-    const t = B.classList.contains("desked") ? "Ask" : v.v === "rest" ? "Cover" : short(label) || "Cover";
+    const t = B.classList.contains("desked") ? "Ask" : v.v === "rest" ? "Cover" : short(label || (X.label ? X.label(v) : "")) || "Cover";
     if (word.textContent !== t) { word.textContent = t; sl.setAttribute("aria-label", "Show " + (t === "Cover" ? "the cover" : t)); knob(); }
   };
   bI.addEventListener("click", () => place("index"));
@@ -84,10 +94,11 @@
 
   /* every step the page takes: opening anything brings the glass; back at
      rest, the strip goes where the stage was opened from */
+  let first0 = !!location.hash;
   document.addEventListener("xref:view", (e) => {
     const d = e.detail || {};
     label = d.label || "";
-    if (d.v !== "rest") { if (d.was === "rest") back = at; relabel(); if (at !== "glass") place("glass"); return; }
+    if (d.v !== "rest") { if (d.was === "rest" && !(first0 && back !== at)) kept(at); first0 = false; relabel(); if (at !== "glass" && !(window.SBMX && window.SBMX.holding)) place("glass"); return; } /* the 3D move brings the glass itself, under its own first frame (study-bento/fly/fly.js) */
     relabel();
     if (deskBack == null && at !== back) place(back);
   });
@@ -207,6 +218,15 @@
   /* a picture or a link dragged is the strip's, not the browser's */
   addEventListener("dragstart", (e) => { if (M) e.preventDefault(); });
 
+  /* the cover's words fade as they come up to the film's name at its top */
+  document.addEventListener("scroll", (e) => {
+    const L = e.target, w = L.querySelector && L.classList && L.classList.contains("layer") && L.querySelector(".hm-cover .rest");
+    if (!w) return;
+    const k = Math.max(0, Math.min(1, (w.getBoundingClientRect().top - 44) / 90));
+    if (w._k === k) return;
+    w._k = k; w.style.setProperty("--cvw", k.toFixed(2)); w.style.pointerEvents = k < 0.3 ? "none" : "";
+  }, { capture: true, passive: true });
+
   /* where it opens: at rest the cover, the reel's first glass; ?at=index
      the index; an address, what it opens */
   place(at);
@@ -216,12 +236,7 @@
   const fr = document.fonts && document.fonts.ready;
   (fr ? Promise.race([fr, new Promise((r) => setTimeout(r, 4000))]) : Promise.resolve()).then((f) => { knob(); if (fr && !f) fr.then(() => knob()); });
   addEventListener("resize", () => knob());
-  /* a narrow window on a desk widened past a phone's width is the desk
-     again: the page is laid out for one or the other, so it reloads at
-     the same address. A phone turned on its side stays the strip */
-  const handheld = () => matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) <= 500;
-  let wide = 0;
-  addEventListener("resize", () => { clearTimeout(wide); wide = setTimeout(() => { if (innerWidth > 760 && !handheld()) location.reload(); }, 400); });
+  /* a window dragged wide again is the desk again: crossref2.html, where html.tab is set */
   /* nothing slides on arrival: the strip is where it opens before it moves */
   requestAnimationFrame(() => requestAnimationFrame(() => HTML.classList.add("slides")));
   /* for shoots: XREF_TAB.place("index" | "glass") */

@@ -45,6 +45,8 @@
   // a card at rest opens; only an opened card's entries go to the right side
   addEventListener('click', (ev) => {
     const t = ev.target.closest && ev.target.closest('#bx .tile'); if (!t || t.classList.contains('ghost')) return;
+    const one = window.BX_TAP && window.BX_TAP(ev, t); // a phone: a tap that means a project and not its card (m/m.js)
+    if (one) { ev.stopPropagation(); ev.preventDefault(); X.go({ v: 'study', k: one.slice(6), from: null }, { push: true }); return; }
     if (ev.target.closest('.tg') || !BX.isOpen(t) || t.classList.contains('mini')) { ev.stopPropagation(); ev.preventDefault(); BX.toggle(t); setTimeout(remap, 50); }
   }, true);
   // the wires follow the index's scroll and a card opening or closing

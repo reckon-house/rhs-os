@@ -24,7 +24,7 @@
   const spec = (B, S, k) => { const i = B.order.indexOf(S.to), from = B.order[i - 1], F = B.open[from], n0 = F.cells.next; B.order.splice(i, 0, 'spec'); B.NAMES.spec = 'Tech specs';
     B.open[from] = { ...F, cells: { ...F.cells, next: NEXT('spec', 'Tech specs', n0) } };
     B.open.spec = { main: 'rows', cells: {
-      rows: { c: [0, 12, 0, 3], cls: 'zs-x', html: () => '<div class="zs-h"></div>',
+      rows: { c: [0, 12, 0, 3], cls: 'zs-x', spec: S, html: () => '<div class="zs-h"></div>',
         size(e, w, h) { const px = parseFloat(getComputedStyle(e).getPropertyValue('--ty-px')) || 1; if (e._spec) e._spec.stop(); e._spec = window.SPEC.mount(e.querySelector('.zs-h'), k, S, { w, h, px }); if (e._up) e._spec.play(true); },
         run(e) { const go = (on) => { e._up = on; if (e._spec) e._spec.play(on); }; return { on() { go(true); }, off() { go(false); } }; } },
       f1: { c: [0, 9, 3, 1], html: () => small(S.foot || ['Designed and built by', 'Jeremy Prasatik']) }, next: { ...NEXT(S.to, B.NAMES[S.to], n0), c: [9, 3, 3, 1] } } }; };
