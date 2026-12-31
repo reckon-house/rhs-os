@@ -43,7 +43,7 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, num, dom, loop, script, still }) 
   return {
     name: 'A.R.C.', sub: 'Product, design and engineering', black: '#20231A', dot: C.sage, cream: C.cream, front: 'c', wipe: ['up', 'left'],
     names: { scan: 'One photo', vinyl: 'Adding a record player', value: 'What it’s worth', cover: 'The policy', time: 'The time', kitchen: 'On the counter', made: 'Ten weeks' }, short: { value: 'Value', cover: 'Coverage' }, host: { vinyl: 'scan', kitchen: 'time' },
-    open: { word: 'A.R.C.', pic: ph('/case-studies/hp/rhs-arc-app-project-select-phone.jpg', .5, .5, 1, { ar: 1600 / 2169, flat: 1 }), bg: '#8E9090', wc: '#F6F2E4', ink: 'none', ls: '-.05em' },
+    open: { word: 'A.R.C.', pic: ph('/case-studies/hp/rhs-arc-app-project-select-phone-clean.jpg', .5, .5, 1, { ar: 1600 / 2169, flat: 1 }), bg: '#8E9090', wc: '#F6F2E4', ink: 'none', ls: '-.05em' },
     story: [
       ['os', 'A.R.C.', 'I designed and built A.R.C., an iPhone app that tells you', 'whether your insurance would cover what you own.', ''],
       ['scan', 'One photo', 'Photograph a room', 'and get back a list of what’s in it.', [KXU('hill-country-living/player'), .4, .4]],
