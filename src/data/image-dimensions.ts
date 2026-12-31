@@ -451,6 +451,7 @@ export const imageDimensions: Record<string, [number, number]> = {
   "/case-studies/hill-country-oak/reel/hill-country-oakworks-wordmark-yellow-on-orange-color-block.avif": [512, 512],
   "/case-studies/hp/rhs-arc-ai-home-inventory-app-thumbnail.jpg": [1920, 1280],
   "/case-studies/hp/rhs-arc-app-project-select-phone.jpg": [1600, 2169],
+  "/case-studies/hp/rhs-arc-app-project-select-phone-clean.jpg": [1600, 2169],
   "/case-studies/hp/rhs-campaign-design-amber-shockey-blue-plate.jpg": [1920, 1154],
   "/case-studies/hp/rhs-campaign-design-amber-shockey-pattern-dishware.jpg": [1920, 1280],
   "/case-studies/hp/rhs-campaign-design-j-christianson-branding.jpg": [1920, 1280],
