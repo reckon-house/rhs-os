@@ -98,7 +98,7 @@
   document.addEventListener("xref:view", (e) => {
     const d = e.detail || {};
     label = d.label || "";
-    if (d.v !== "rest") { if (d.was === "rest" && !(first0 && back !== at)) kept(at); first0 = false; relabel(); if (at !== "glass") place("glass"); return; }
+    if (d.v !== "rest") { if (d.was === "rest" && !(first0 && back !== at)) kept(at); first0 = false; relabel(); if (at !== "glass" && !(window.SBMX && window.SBMX.holding)) place("glass"); return; } /* the 3D move brings the glass itself, under its own first frame (study-bento/fly/fly.js) */
     relabel();
     if (deskBack == null && at !== back) place(back);
   });

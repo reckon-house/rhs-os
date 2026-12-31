@@ -394,10 +394,10 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
     js = ["/lab/study-bento/sb.js", "/lab/study-bento/ivy.js", "/lab/study-bento/sizes.js", "/lab/study-bento/kx.js", "/lab/study-bento/s-brands-1.js", "/lab/study-bento/s-brands-2.js", "/lab/study-bento/s-fashion-1.js", "/lab/study-bento/s-fashion-2.js", "/lab/study-bento/s-interiors-1.js", "/lab/study-bento/s-interiors-2.js", "/lab/study-bento/s-kitchen.js", "/lab/study-bento/s-nordstrom.js", "/lab/study-bento/s-own.js", "/lab/study-bento/s-products-1.js", "/lab/study-bento/s-products-2.js", "/lab/study-bento/s-zcombo-data.js", "/lab/study-bento/s-zspec.js", "/lab/study-bento/s-zcombo.js", "/lab/study-bento/s-zvoice.js"];
   var tab = H.classList.contains("tab");
   if (!tab) js.push("/lab/study-bento/tx.js");
-  if (!tab && !/[?&]fly=0\b/.test(location.search)) js.push("/lab/study-bento/fly/fly.js"); /* the 3D move into a study and between studies; ?fly=0 keeps the flip, ?fly=1 adds the lab's bar */
   /* a phone gets the same boards laid out in one column (sb-phone.js), without the desk's moves between studies (the names are joined and changed by
      scripts/bundle-lab.mjs, so what a phone leaves out is left out here, not picked out of the list by name) */
   if (tab) { js.push("/lab/study-bento/sizes-m.js", "/lab/study-bento/sb-phone.js"); css.push("/lab/study-bento/sb-phone.css"); }
+  if (!/[?&]fly=0\b/.test(location.search)) js.push("/lab/study-bento/fly/fly.js"); /* the 3D move into a study and between studies, on desks and phones; ?fly=0 keeps the flip (a phone's plain opening), ?fly=1 adds the lab's bar */
   var wide = function () { return tab || innerWidth >= 1240 && !H.classList.contains("stack"); }, P = null, sheets = false;
   window.SBTX0 = { g: 9, h: 14 }; /* the move between studies and the way a hero loads (tx.js) */
   var have = function () { return !!(sheets && !window.SB_LOST && window.SB && window.SB.BOARDS && (tab ? window.SB.phone : window.SBTX)); };

@@ -3747,6 +3747,20 @@
       return;
     }
 
+    /* on a phone, into a study and from one to the next: the desk's 3D move, over a city drawn for a tall screen (30 Dec 2026, his "can we get
+       the 3d transitions when a study loads and also going from study to study?"). Until its clip is in, or where it can't play, the old ways below */
+    if (TAB() && window.SBMX && window.SBMX.move && room.board && !how.at) {
+      c.style.visibility = "";
+      const trip = window.SBMX.move({ room: c, board: room.board, slide: !!how.slide, dir: how.dir });
+      if (trip) {
+        setStaged(true); cur = null;
+        lockEntry(WORK[k]); paintRoom();
+        trip.then(() => { if (RM !== me) return; reveal(); room.play({ delay: 0 }); });
+        return;
+      }
+      c.style.visibility = "hidden";
+    }
+
     /* where the picture flies from: what was clicked, else the foot of the
        last room, else the study's tile on the shelf, else the focus */
     let src = TAB() ? null : how.src || null;
@@ -4001,9 +4015,11 @@
     const o = KEYMAP.get(s);
     return o.room ? { v: "study", k: o.room, from: null } : { v: "shelf", key: o.key };
   };
+  /* the phone's 3D move (study-bento/fly/fly.js) is set down before anything else happens */
+  const setDown = () => { if (window.SBMX && window.SBMX.land) window.SBMX.land(); };
   const apply0 = (st, how) => {
     how = how || {};
-    cutFlights();
+    cutFlights(); setDown();
     VIEW = st; hov = null;
     if (st.v === "rest") { closeStage(how); return; }
     if (st.v === "shelf") {
@@ -4032,6 +4048,7 @@
     /* opened from the index, a phone's strip slides the glass in, and that is the move: what is on it stands there
        already, with no curtain and nothing rising late behind it (30 Dec 2026, a study took two and a half seconds) */
     how = how || {}; how.slide = TAB() && HTML.classList.contains("at-index");
+    if (TAB()) { const n = trail().length; how.dir = n < depth ? -1 : 1; depth = n; }
     apply0(st, how);
     if (!TAB()) return;
     const v = VIEW;
@@ -4040,7 +4057,7 @@
   };
   const tabLabel = (st) => (st.v === "study" ? D.title(st.k) : st.v === "shelf" && KEYMAP.get(st.key) ? nameOf(KEYMAP.get(st.key)) : "");
   const go = (st, how) => {
-    how = how || {};
+    how = how || {}; setDown();
     if (how.push) {
       const h = keyOf(st);
       history.pushState(Object.assign({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: keyOf(VIEW), via: how.via || null }, TAB() ? { t: [...trail(), h], cards: openCards() } : null), "", h ? "#" + h : location.pathname + location.search);
@@ -4053,7 +4070,7 @@
   const trail = () => (history.state && Array.isArray(history.state.t) ? history.state.t : [keyOf(VIEW)]);
   const openCards = () => [...document.querySelectorAll("#bx > .tile.open")].map((t) => t.dataset.g);
   const alike = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
-  let keepCards = false, cardsBusy = false;
+  let keepCards = false, cardsBusy = false, depth = trail().length;
   const backTo = (key) => {
     if (!TAB()) return false;
     const t = trail(); let i = t.length - 2; while (i >= 0 && t[i] !== key) i--;
@@ -4086,6 +4103,7 @@
     if (s && s.back === keyOf(target)) history.back(); else go(target, { push: true });
   };
   addEventListener("popstate", (ev) => {
+    setDown();
     const s = ev.state;
     const st = s && s.v ? (s.v === "study" ? { v: "study", k: s.k, from: s.from } : s.v === "shelf" ? { v: "shelf", key: s.key } : { v: "rest" }) : parse(location.hash);
     const up = backUp && st.v === "shelf" && st.key === backUp;

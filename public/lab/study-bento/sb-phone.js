@@ -142,6 +142,8 @@
         go1(0, 0, 0, []); return best.acc; };
       const can = () => container.clientHeight >= 500 && !/[?&]slides=0\b/.test(location.search);
       const lay = () => { W = Math.round(container.clientWidth - 24); V = container.clientHeight; if (!W) return; const tb = document.querySelector('#tabs'), tr = tb && tb.getBoundingClientRect(), foot = tr && tr.height && tr.top > innerHeight * .6 ? innerHeight - tr.top + 10 : 66; room = Math.floor(V - 12 - foot); root.classList.toggle('sbp-sm', room < 520);
+        /* the first time, everything is measured where it can be: in the column, which is hidden, every note was no height at all, and the slides were shared out twice */
+        let first = null; if (!S.length) { first = el('sbp-sl on'); first.append(hero.el, say.el, ...rows.map((R) => R.el)); stage.appendChild(first); }
         const keepAt = i, plan = [{ rows: [], first: true }];
         const groups = []; rows.forEach((R) => { const to = fix(R.c[0]).to, g = to ? groups.find((q) => q[0].R.pg === to) : groups[groups.length - 1]; if (g && (to || g[0].R.pg === R.pg)) g.push({ R }); else groups.push([{ R }]); });
         groups.forEach((g) => { g.forEach((q) => { q.t = text(q.R); if (q.t) { q.R.c.forEach((c) => ['--sbp-2', '--sbp-3'].forEach((v) => c.el.style.removeProperty(v))); q.n = natural(q.R, W); if (W > 640) q.n2 = [0, q.n, 2, 3, 4, 5].map((n, m) => (m < 2 ? q.n : natural(q.R, Math.floor((W - GAP * (m - 1)) / m)))); } else if (q.R.c[0].kind.k === 'spec') q.spec = true; else { q.r = range(q.R); const c = q.R.c[0], fx = fix(c); q.bleed = q.R.c.every((c) => c.kind.k === 'photo' || c.kind.k === 'pic' && c.kind.A) && !fx.A && !fx.whole && !fx.cap && !fx.lt; } });
@@ -151,6 +153,7 @@
         /* the slides themselves are only made again when what is on them has changed */
         const now = plan.map((p) => (p.first ? 'first' : p.last ? 'last' : p.rows.map((q) => rows.indexOf(q.R)).join('.'))).join('|');
         if (now !== sig) { sig = now; S.forEach((q) => q.el.remove()); S.length = 0; rail.textContent = steps.textContent = ''; plan.forEach((p) => { const e = el('sbp-sl'), sp = document.createElement('i'), items = p.first ? [hero.el, say.el] : p.last ? [nextEl] : p.rows.map((q) => q.R.el); items.forEach((n) => e.appendChild(n)); stage.insertBefore(e, rail); steps.appendChild(sp); rail.appendChild(document.createElement('i')); S.push({ el: e, sp, items, rows: p.rows.map((q) => q.R), cards: p.first ? [hero, say] : p.rows.flatMap((q) => q.R.c), extra: 0, y: 0 }); }); }
+        if (first) first.remove();
         /* sizes */
         const hh = hero.hd.offsetHeight, sh = sayH(), HA = (FIX[k] || {}).hero, h0 = room - GAP - hh - sh, h1 = Math.round(HA ? Math.min(h0, W / HA) : h0); say.el.style.height = ''; box(hero, W, h1); hero.in.style.top = hh + 'px'; hero.el.style.height = hh + h1 + 'px'; box(say, W, sh + h0 - h1);
         plan.forEach((p, n) => { const s = S[n]; s.spec = p.spec; s.el.style.setProperty('--gap', Math.round((p.gap || 0) / 2) + 'px'); if (!p.rows.length) return; const m = p.rows.filter((q) => q.t).length, tw = p.side ? Math.floor((W - GAP * (m - 1)) / m) : W; let used = 0;
@@ -206,7 +209,9 @@
     root.addEventListener('click', (e) => { const c = e.target.closest('.zs-t'); if (!c) return; const s = cards.find((x) => x.kind.k === 'spec'); if (s && G.on) G.go(G.S.findIndex((q) => q.rows.some((R) => R.c.includes(s)))); else if (s) container.scrollTo({ top: s.el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 12, behavior: still() ? 'auto' : 'smooth' }); });
     const play = (p) => { if (up) return; setTimeout(() => { if (dead) return; up = true; if (G.on) G.sync(); else cards.forEach((c) => view.observe(c.el)); }, (p && p.delay) || 0); };
     if (!o.hold) play();
-    return { el: root, cover: hero.in, find: () => null, mark() {}, scrollTo: () => true, shown: () => true, play, load: null, replay() {}, lenis: null, open() {}, home() {}, step() {}, tell: (n) => T.to(n), next: () => o.next && o.onNext && o.onNext(o.next.k), prev() {}, again() {}, redo() {}, at: null,
+    /* the first slide as the 3D move needs it (fly/fly.js): its cards, and where each stands in the frame */
+    const board = () => (G.on && container.scrollTop < 2 && G.S[0] ? { root, W: container.clientWidth, V: container.clientHeight, cards: G.S[0].cards.map((c) => ({ el: c.el, in: c.in, x: c.el.offsetLeft, y: c.el.offsetTop, w: c.el.offsetWidth, h: c.el.offsetHeight })) } : null);
+    return { el: root, board, cover: hero.in, find: () => null, mark() {}, scrollTo: () => true, shown: () => true, play, load: null, replay() {}, lenis: null, open() {}, home() {}, step() {}, tell: (n) => T.to(n), next: () => o.next && o.onNext && o.onNext(o.next.k), prev() {}, again() {}, redo() {}, at: null,
       destroy() { dead = true; G.off(); T.off(); near.disconnect(); view.disconnect(); ro.disconnect(); cards.forEach((c) => { if (c.t) own(c, false); if (c.sx) c.sx.stop(); if (c.loop && c.on) c.loop.off(); }); root.remove(); } };
   };
   SB.phone = phone;
