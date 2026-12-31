@@ -100,3 +100,17 @@
 /* the tech specs in the phone's two sizes */
 .sbp .sx { --t2: var(--sbp-2); --t3: var(--sbp-2); }
 .sbp-pg .sbp-os.bare > .sb-in { justify-content: flex-end; }
+
+/* the next study's picture: a grid of its rooms, a photograph laid on another, the whole of a wide one over a close crop, or one with more of itself in view */
+.sbp-next .p.gr { display: grid; grid-template: 1.02fr .72fr .72fr / 1fr 1fr; gap: 6px; background: #F6F6F4; } .sbp-next .p.gr img { min-width: 0; min-height: 0; height: 100%; } .sbp-next .p.gr img:nth-child(1) { grid-column: 1 / 3; } .sbp-next .p.gr img:nth-child(2) { grid-row: 2 / 4; }
+.sbp-next .p.ly { position: relative; } .sbp-next .p.ly img:first-child { position: absolute; inset: 0; } .sbp-next .p.ly .fg { position: absolute; left: 50%; top: 50%; height: auto; transform: translate(-50%, -50%); border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 18px 44px rgba(0, 0, 0, .26); }
+.sbp-next .p.tw { display: flex; flex-direction: column; gap: 6px; background: #F6F6F4; } .sbp-next .p.tw img:first-child { flex: none; height: auto; } .sbp-next .p.tw img:last-child { flex: 1 1 0; min-height: 0; }
+.sbp-pg .sbp-next .p.na { flex: 0 1 auto; aspect-ratio: var(--na) !important; } .sbp-pg .sbp-next .p.na + .t { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.sbp-next .p.fit { padding: 34px 26px; box-sizing: border-box; } .sbp-next .p.fit img { object-fit: contain; }
+/* a picture that slides sideways, and the two arrows that say so */
+.sbp-dr.can { touch-action: pan-y; cursor: grab; } .sbp-dr.can:active { cursor: grabbing; } .sbp-next .p { position: relative; }
+.sbp-tip { position: absolute; left: 50%; bottom: 12px; width: 52px; height: 28px; margin-left: -26px; border-radius: 14px; background: rgba(255, 255, 255, .92); color: #111; display: none; place-items: center; pointer-events: none; z-index: 3; transition: opacity .4s; } .sbp-tip svg { width: 30px; height: 11px; } .sbp-dr.can > .sbp-tip { display: grid; } .sbp-dr.used > .sbp-tip { opacity: 0; }
+/* cards on a picture that fills the screen */
+.sbp-bk { position: absolute; left: 0; top: 0; width: 100%; height: 100dvh; z-index: -1; } .sbp-bk img { width: 100%; height: 100%; object-fit: cover; display: block; } .sbp-sl.lay { isolation: isolate; } .sbp-sl.lay > .sbp-row > .sb-c { box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 14px 40px rgba(0, 0, 0, .22); }
+/* the brief's pieces lie across the top of the card, with the words under them */
+.sbp .sb-c[data-p="studio"][data-c="say"] .sb-pcs { left: 12px; right: 12px; top: 46px; bottom: 138px; width: auto; display: grid; grid-template: 1.15fr 1fr / 1fr 1fr; gap: 8px; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-pc { border-radius: 10px; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-pc:first-child { grid-column: 1 / 3; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-st-t { width: auto; right: 16px; }

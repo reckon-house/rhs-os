@@ -30,7 +30,7 @@
        changes size while it is up, since the zoom made it fuzzy: more than one shot slides along the picture at the widest of their zooms, and
        shots that come to the same place hold still. The zoom is in the picture's own width, so it stays sharp */
     const cam = (n, shots, o = {}) => { const A = o.ar || ar(n), Q = shots && shots.length ? (Array.isArray(shots[0]) ? shots : [shots]) : [[.5, .5, 1]], z = Math.min(...Q.map((q) => q[2] || 1)), mv = (e) => kid(e, '.kx-mv')[0], px = (v) => Math.round(v * 2) / 2;
-      return part(o, { html: () => `<div class="kx-mv">${img(n)}${o.over || ''}</div>${lab(o)}`,
+      return part(o, { z, html: () => `<div class="kx-mv">${img(n)}${o.over || ''}</div>${lab(o)}`,
         size(e, w, h) { const m = mv(e), W = Math.max(w, h * A) * z, HH = W / A, cl = (v, lo) => Math.min(0, Math.max(lo, v)); m._at = ([x, y]) => `translate(${px(cl(w / 2 - x * W, w - W))}px, ${px(cl(h / 2 - y * HH, h - HH))}px)`; m.style.width = W + 'px'; m.style.height = HH + 'px'; m.style.transform = m._at(Q[0]); if (m._go) m._go(); },
         run(e) { const m = mv(e); let a = null, up = false; const go = m._go = () => { if (a) a.cancel(); a = null; if (!up || still() || Q.every((q) => m._at(q) === m._at(Q[0]))) return;
             const M = o.move || 780, T = Q.reduce((n, x) => n + (x[3] || o.hold || 1700) + M, 0), f = []; let t = 0; Q.forEach((x) => { const s = { transform: m._at(x) }; f.push({ ...s, offset: t / T, easing: 'linear' }, { ...s, offset: (t += x[3] || o.hold || 1700) / T, easing: EZ }); t += M; }); f.push({ transform: m._at(Q[0]), offset: 1 }); a = m.animate(f, { duration: T, iterations: Infinity }); };
@@ -153,7 +153,7 @@
     const REST = { os: hero, say: Object.assign(sayCard(T), { c: F.say }), live: Object.assign(liveCard(T, FACE, CO), { c: F.live }) }; TL.forEach((id, i) => { REST[id] = tile(id, i); }); if (tr !== 'os') { REST[tr].cls += ' kx-top'; REST.os.cls += ' kx-low'; }
     /* the cards of an opened page. co = [card, words] or one of the engine's own (sb-k black, sb-r the study's colour) */
     const paint = (co, base) => { const c = typeof co === 'string' ? { cls: co } : {}; return Object.assign(c, base, typeof co === 'string' || !co ? {} : { size(e, w, h) { const s = e.parentNode.style; s.setProperty('--bg', co[0]); s.setProperty('--fg', co[1]); s.setProperty('--g', `color-mix(in srgb, ${co[1]} 66%, transparent)`); base.size && base.size(e, w, h); } }); };
-    const at = (c, p0) => { const p = P.pc(p0); return Object.assign(paint(p.bg && [p.bg, p.fg || '#111'], { html: p.html, size: p.size, run: p.run }), { c, cls: 'kx-c ' + (p.cls || '') }); };
+    const at = (c, p0) => { const p = P.pc(p0); return Object.assign(paint(p.bg && [p.bg, p.fg || '#111'], { html: p.html, size: p.size, run: p.run, z: p.z }), { c, cls: 'kx-c ' + (p.cls || '') }); };
     const say = (c, l, a, b, co) => Object.assign(paint(co, { html: () => lead(l, a, b) }), { c }), fact = (c, a, b, co) => Object.assign(paint(co, { html: () => run(a, b) }), { c });
     const next = (c, id) => Object.assign({ c }, nx(id, NAMES)), end = (c) => ({ c, cls: `kx-end sb-nx sb-go${c[1] > 3 ? ' sb-wp' : ''}`, study: true });
     const line = (id) => { const x = D.story.find((s) => s[0] === id); return [x[1], x[2], x[3]]; };
@@ -165,7 +165,7 @@
     const CP = D.copy ? D.copy.map(([g, a, b]) => { const s = D.story.find((x) => x[0] === g); return [g || 'os', '', a, b, s ? s[4] : '']; }) : D.story;
     const S = { os: copyPage(D.name, CP, (id) => (id === 'os' ? '' : pages[id] ? id : HOST[id] || ''), chip, D.notes, nx(order[1], NAMES)), ...pages };
     const of = D.of || [];
-    SB.BOARDS[k] = { STORY: T, FACE, NAMES, HOST, ALSO: D.also || {}, cap: O.cap || '', rest: REST, open: S, story: T.map((_, i) => i), order, keys: Object.assign({ os: [...LN, String(YR || '')] }, D.keys), cardOf(f) { const s = ((f.value || '') + ' ' + (f.text || '')).toLowerCase(); const m = of.find(([r]) => r.test(s)); return m ? m[1] : 'os'; } };
+    SB.BOARDS[k] = { STORY: T, FACE, NAMES, HOST, ALSO: D.also || {}, cap: O.cap || '', rest: REST, open: S, phone: D.phone, story: T.map((_, i) => i), order, keys: Object.assign({ os: [...LN, String(YR || '')] }, D.keys), cardOf(f) { const s = ((f.value || '') + ' ' + (f.text || '')).toLowerCase(); const m = of.find(([r]) => r.test(s)); return m ? m[1] : 'os'; } };
     SB.HUES[k] = D.hues || {};
   };
   window.KX = { study, bind, IN, wipe };

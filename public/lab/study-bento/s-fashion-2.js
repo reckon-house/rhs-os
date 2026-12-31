@@ -1,5 +1,5 @@
 /* Loved by Nordstrom. The point: a heart everybody already knew did the work of a campaign. So the hearts fill in, in the black they are drawn in. */
-KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) => {
+KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop, still }) => {
   const HRT = 'M12 21.2S3.1 15.600 1.300 10.300C.1 6.600 2.300 3.200 5.900 3c2.500-.1 4.700 1.300 6.100 3.600C13.400 4.300 15.600 2.900 18.100 3c3.600.2 5.800 3.600 4.600 7.300C20.900 15.600 12 21.200 12 21.200z';
   const INK = '#111111';
   /* where the heart sits on each tile, in shares of the tile */
@@ -23,8 +23,14 @@ KX.study('loved-by-nordstrom', ({ ph, flip, svg, set, wall, dom, src, loop }) =>
       [...b.children].forEach((d, i) => { d.style.cssText = `width:${W}px;height:${H}px;left:${(i % c) * W}px;top:${Math.floor(i / c) * H}px`; });
       e._s = (s) => b.querySelectorAll('.kxh-n').forEach((v) => { const x = +v.dataset.x, y = +v.dataset.y; v.style.transitionDelay = (x + y) * 45 + 'ms'; v.classList.toggle('on', [(x + y) % 3 === 0, (x + y) % 3 !== 2, true, (x + y) % 2 === 0][s % 4]); }); e._s(e._n || 0); },
     run: (e) => loop(o.ms || 1900, (i) => { e._n = i; e._s(i); }) });
+  /* on a phone: one large heart. It turns over, black, a label's picture, black, the next (31 Dec 2026, his "a single larger heart and we flip the images inside of it") */
+  const heart1 = () => { const O = ['red', 'fur', 'moto', 'great', 'chloe', 'port', 'helmut', 'saddle']; return dom(() => { const U = 'k1' + Math.random().toString(36).slice(2, 7); return `<div class="kxh-1"><svg viewBox="0 0 24 24"><defs><clipPath id="${U}"><path d="${HRT}"/></clipPath></defs><path d="${HRT}" fill="${INK}"/><g clip-path="url(#${U})" style="visibility:hidden">${O.map((n) => { const [a, b, q] = CROP(n), A = SHAPE[n] || 500 / 654, z = 23 / q; return `<image href="${src(n)}" x="${(.5 - a * z).toFixed(2)}" y="${(1.6 - b * z / A).toFixed(2)}" width="${z.toFixed(2)}" height="${(z / A).toFixed(2)}" style="visibility:hidden"/>`; }).join('')}</g></svg></div>`; }, { bg: '#fff', fg: '#111',
+    size(e, w, h) { const b = e.querySelector('.kxh-1'), z = Math.min(w, h) * .82; b.style.cssText = `position:absolute;left:${(w - z) / 2}px;top:${(h - z) / 2}px;width:${z}px;height:${z}px`; },
+    run(e) { const v = e.querySelector('svg'), I = [...v.querySelectorAll('image')]; let at = 0; const face = (k) => I.forEach((m, j) => { m.style.visibility = k % 2 && j === (k >> 1) % I.length ? 'visible' : 'hidden'; });
+      return loop(1250, (i) => { if (still()) { face(1); return; } if (!i) { face(at); return; } at++; const p = 'perspective(900px) ', T = [{ transform: p + 'rotateY(0deg)', easing: 'cubic-bezier(.6, 0, 1, .6)' }, { transform: p + 'rotateY(90deg)' }]; v.animate(T, { duration: 260 }).finished.then(() => { face(at); v.animate([{ transform: p + 'rotateY(-90deg)', easing: 'cubic-bezier(0, .5, .2, 1)' }, { transform: p + 'rotateY(0deg)' }], { duration: 420 }); }, () => {}); }); } }); };
   const T = ['great', 'chloe', 'helmut', 'moto', 'red', 'saddle', 'frame', 'tibi'];
   return {
+    phone: { 'heart/b': heart1() },
     name: 'Loved by Nordstrom', sub: 'Creative direction, campaign system', black: '#2A272B', dot: '#FFFFFF', front: 'c', wipe: ['iris', 'up', 'left'],
     names: { heart: 'The heart', tile: 'One tile', tier: 'The lead spot', feed: 'In the feed', place: 'Everywhere it ran' }, short: { heart: 'The heart', tile: 'The tile', tier: 'Lead spot', place: 'Everywhere' }, host: { feed: 'place' },
     open: { word: 'Loved', pic: ph('tablet', .5, .5, 1, { flat: 1 }), bg: '#6B5636', wc: '#FFFFFF', ink: 'w' },
@@ -110,8 +116,11 @@ KX.study('jeffrey-spring', ({ ph, on, flip, set, wall, tall }) => {
   const nm = (t, x, y, z) => `<svg class="kxj-t" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><text x="${x}" y="${y}" text-anchor="middle" style="font:500 ${z || 5.4}px 'Avenir Next',sans-serif;letter-spacing:.24em;fill:#111">${t}</text></svg>`;
   const DR = [ph('d-sim', .5, .5, 1, { over: nm('SIMONE ROCHA', 51, 48), flat: 1, bg: '#fff' }), ph('d-val', .5, .5, 1, { over: nm('VALENTINO', 51, 48), flat: 1, bg: '#fff' }), ph('d-jw', .5, .5, 1, { over: nm('JW ANDERSON', 51, 48), flat: 1, bg: '#fff' })];
   /* the dress in its frame of leaves. the tile keeps its own shape in any card, so the name, the dress and Shop Now are never cut */
+  const worn = (g, look) => set([[ph(g[0], g[1], g[2], g[3], { flat: 1 }), { x: 0, y: 0, w: 1, h: 1 }], [ph(look, .5, .5, 1, { flat: 1, bg: '#fff' }), (w, h) => { const W = Math.min(w * .78, h * .82 * .86); return { w: W / w, ar: .86, cx: .5, cy: .5 }; }]], { bg: '#1F3A20', in: false });
   const frame = (o = {}) => set([[flip([ph('leaf', 1, .5, 1, { flat: 1 }), ph('l-val', .5, .3, 1, { flat: 1 }), ph('palm', 0, .5, 1, { flat: 1 })], { ms: o.ms || 1900, dir: ['left', 'right'] }), { x: 0, y: 0, w: 1, h: 1 }], [flip(DR, { ms: o.ms || 1900, dir: ['up', 'left'], bg: '#fff' }), Object.assign((w, h) => { const W = Math.min(w * (1 - 2 * (o.ix || .08)), h * (1 - 2 * (o.iy || .08)) * 1.05); return { w: W / w, ar: 1.05, cx: .5, cy: .5 }; }, { z: 3 })]], { bg: '#1F3A20', in: false, ...o });
   return {
+    /* on a phone the leaves fill the card and a look lies on them in its white block, as in the campaign's own pieces (31 Dec 2026, his "fill the space with greenery and drop a look on it") */
+    phone: { lead: worn(['l-val', .3, .2, 1.1], 'd-jw'), 'leaf/c': worn(['l-val', .7, .95, 1.5], 'd-sim') },
     name: 'Jeffrey Spring Campaign', sub: 'Creative direction, campaign', black: '#16231A', dot: '#A9D08C', front: 'a', wipe: ['left', 'right'],
     names: { leaf: 'The leaves', lap: 'The homepage', swap: 'One template', size: 'Phone and desktop' }, short: { lap: 'Homepage', swap: 'The dress', size: 'Every size' }, host: { lap: 'size' },
     open: { word: 'Spring', pic: ph('grid', .5, .5, 1, { flat: 1 }), bg: '#E6EBE2', wc: '#F28FBB', ink: 'none' },

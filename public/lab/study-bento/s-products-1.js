@@ -76,7 +76,7 @@ KX.study('arc', ({ cam, ph, on, flip, set, sw, num, dom, loop, script, still }) 
 
 /* Dallas Sport Collective. The point: an athlete books by asking the AI they already use, and the owner says yes with one tap. The board is
    his black and white, and the request goes across it. */
-KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still, wall }) => {
+KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still, wall, src }) => {
   const K = '#0B0B0B', G = '#8E8E8E', L = '#E6E6E4';
   /* the request, the tap and the session, in the words of his own screens */
   const S0 = '<small>Athlete, in Claude, ChatGPT or Gemini</small><div class="dxc-m" style="right:0;background:#0B0B0B;color:#fff">Let’s request to book 8am on Monday!</div><div class="dxc-m" style="left:0;background:#EFEFED">Done, your request is in. Status: <b>pending Scott’s approval</b>.</div>';
@@ -91,47 +91,59 @@ KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still,
       const F = (i) => { const k = i % 7, row = o.row, st = k < 3 ? 0 : k < 5 ? 1 : 2; if (still()) { end(); [a, b, c].forEach((x, j) => show(x, row || j === 1, 0)); return; }
         M[0].classList.toggle('on', k >= 0); M[1].classList.toggle('on', k >= 1); b.classList.toggle('tap', k === 4); if (row) [a, b, c].forEach((x, j) => show(x, j <= st, .16)); else [a, b, c].forEach((x, j) => { const on = j === st; if (on && x.style.opacity !== '1' && i) x.animate([{ transform: 'translateY(60px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1)' }); show(x, on, 0); }); };
       [a, b, c].forEach((x) => { x.style.transition = o.row ? 'opacity .35s' : 'opacity .18s'; }); const Lp = loop(1050, F); return { on() { Lp.on(); }, off() { Lp.off(); [a, b, c].forEach((x) => { x.style.visibility = 'hidden'; }); } }; } });
-  /* a month from one sentence: thirteen Mondays, Wednesdays and Fridays, three already taken, ten booked on "commit" */
-  const DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], WK = [[15, 16, 17, 18, 19], [22, 23, 24, 25, 26], [29, 30, 1, 2, 3], [6, 7, 8, 9, 10], [13, 14, 15, 16, 17]], CE = WK.flatMap((r, y) => r.map((d, x) => ({ d, x, y, s: x % 2 === 0 && !(y === 4 && x > 0), t: y === 0 }))), WHAT = ['Schedule Marcus with Scott every Monday, Wednesday and Friday at 3pm', '13 sessions proposed', '3 conflicts skipped, 10 ready', '“commit”', '10 sessions on the calendar'];
-  const month = (o = {}) => dom(`<div class="dxd">${CE.map((c) => `<i>${c.d}${c.s ? `<u>${c.t ? 'taken' : '3:00pm'}</u>` : ''}</i>`).join('')}</div>`, { bg: L, fg: '#111', t: [WHAT[0], ''], ...o,
-    size(e, w, h) { const P = 14, g = 5, F = o.foot || 74, T = o.top || P, W = (w - 2 * P - 4 * g) / 5, H = (h - T - F - 4 * g) / 5; [...e.querySelector('.dxd').children].forEach((x, i) => { const c = CE[i]; x.style.left = P + c.x * (W + g) + 'px'; x.style.top = T + c.y * (H + g) + 'px'; x.style.width = W + 'px'; x.style.height = H + 'px'; const lb = x.querySelector('u'); if (lb) lb.style.display = W < 66 || H < 44 ? 'none' : ''; x.style.transitionDelay = c.s ? (c.y * 3 + c.x / 2) * 45 + 'ms' : '0ms'; }); },
-    run(e) { const X = [...e.querySelector('.dxd').children], t = e.querySelector('.sb-ft'), paint = (q) => { X.forEach((x, j) => { const c = CE[j]; x.className = !c.s || !q ? '' : q > 1 && c.t ? 'x' : q > 2 ? 'k' : 'p'; }); if (t) t.textContent = WHAT[q]; };
+  /* a month from one sentence, in the app's own week view (31 Dec 2026, his "can we just make this look like the real calendar?"): two days to a row, the
+     count of sessions and a black pill for each. Thirteen Mondays, Wednesdays and Fridays, three already taken, ten booked on "commit" */
+  const WEEKS = [['Jun 14 \u2014 Jun 20', [14, 15, 16, 17, 18, 19, 20], [1, 3, 5]], ['Jun 21 \u2014 Jun 27', [21, 22, 23, 24, 25, 26, 27], [1, 3, 5]], ['Jun 28 \u2014 Jul 4', [28, 29, 30, 1, 2, 3, 4], [1, 3, 5]], ['Jul 5 \u2014 Jul 11', [5, 6, 7, 8, 9, 10, 11], [1, 3, 5]], ['Jul 12 \u2014 Jul 18', [12, 13, 14, 15, 16, 17, 18], [1]]], WHAT = ['Schedule Marcus with Scott every Monday, Wednesday and Friday at 3pm', '13 sessions proposed', '3 conflicts skipped, 10 ready', '\u201ccommit\u201d', '10 sessions on the calendar'];
+  const arrow = (d) => `<b class="dxw-a"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d ? 'M3 8h10M9 4l4 4-4 4' : 'M13 8H3M7 4L3 8l4 4'}"/></svg></b>`;
+  const month = (o = {}) => dom(`<div class="dxw"><div class="dxw-h"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>Calendar</div><div class="dxw-n">${arrow(0)}<span><small>Week of</small><strong></strong></span>${arrow(1)}<em>Today</em></div><div class="dxw-g">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<i><small>${d}</small><strong></strong><q><b></b><small></small></q><u><small>3:00pm</small><b>Marcus Chen</b><small>Scott</small></u></i>`).join('')}</div></div>`, { bg: '#fff', fg: '#111', t: [WHAT[0], ''], ...o,
+    size(e, w, h) { const F = o.foot || 74, T = o.top ? 40 : 0, b = e.querySelector('.dxw'), H = h - T - F, z = Math.min(w / 372, H / 440); b.style.cssText = `top:${T}px;width:${w / z}px;height:${H / z}px;transform:scale(${z})`; if (!b._p) paint(e, 0, 0); },
+    run(e) { const t = e.querySelector('.sb-ft'), T = []; const step = (q) => { while (T.length) clearTimeout(T.pop()); if (t) t.textContent = WHAT[q]; paint(e, q < 3 ? 0 : 1, q); if (q === 4) (still() ? [4] : [2, 3, 4]).forEach((k, i) => T.push(setTimeout(() => paint(e, k, q), still() ? 0 : i * 900))); };
       /* beside the chat, the calendar waits for the chat to say where it is */
-      if (o.sync && !still()) { const f = (ev) => { if (ev.origin === location.origin && ev.data && ev.data.dscMonth != null) paint(ev.data.dscMonth); }; return { on() { paint(0); addEventListener('message', f); }, off() { removeEventListener('message', f); } }; }
-      return loop(1500, (i) => { const k = still() ? 4 : i % 6; paint(Math.min(k, 4)); }); } });
-  const phone = (n, cx, y, w) => [n, { cx, y, w, ar: 900 / 1394, ph: 1 }];
+      if (o.sync && !still()) { const f = (ev) => { if (ev.origin === location.origin && ev.data && ev.data.dscMonth != null && ev.data.dscMonth !== e._q) step(e._q = ev.data.dscMonth); }; return { on() { step(e._q = 0); addEventListener('message', f); }, off() { removeEventListener('message', f); while (T.length) clearTimeout(T.pop()); } }; }
+      return loop(1700, (i) => { const k = still() ? 4 : i % 7; if (k < 5) step(k); }); } });
+  /* one week of it: k = which week, q = how far the request has come */
+  const paint = (e, k, q) => { const b = e.querySelector('.dxw'), [n, D, S] = WEEKS[k], turn = b._k !== k; b._k = k; b._p = 1; b.querySelector('.dxw-n strong').textContent = n;
+    [...b.querySelectorAll('.dxw-g > i')].forEach((x, d) => { const on = S.includes(d); x.className = `${k === 0 && d === 1 ? 'now ' : ''}${on ? 'has ' : ''}${on && k === 0 && q === 2 ? 'skip' : ''}`; x.querySelector('strong').textContent = D[d]; x.querySelector('q b').textContent = on ? 1 : '\u2014'; x.querySelector('q small').textContent = on ? 'session' : 'sessions'; const u = x.querySelector('u'); if (turn && on && k && !still()) u.animate([{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 120 + d * 70, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' }); }); };
+  /* on a phone each step of the request has the whole card, set large, one after another (31 Dec 2026, his "each step fills the space and animates") */
+  const stepP = (cls, html, bg, fg) => dom(`<div class="dxs ${cls}">${html}</div>`, { bg, fg, size(e, w, h) { const b = e.querySelector('.dxs'), z = Math.min(w / 366, h / 380); b.style.cssText = `--z:${z}`; }, run(e) { const b = e.querySelector('.dxs'); let t = 0; return { on() { clearTimeout(t); b.classList.toggle('go', still()); t = setTimeout(() => b.classList.add('go'), 60); }, off() { clearTimeout(t); t = setTimeout(() => b.classList.remove('go'), 900); } }; } });
+  const steps = () => flip([
+    stepP('a', '<small>Athlete, in Claude, ChatGPT or Gemini</small><p class="m1">Let\u2019s request to book 8am on Monday!</p><p class="m2">Done, your request is in. Status: <b>pending Scott\u2019s approval</b>.</p>', '#FFFFFF', '#111'),
+    stepP('b', '<small>Booking requests \u00b7 1</small><p class="q">Marcus Chen <em>wants</em> Scott</p><p class="w">Mon, Jun 15 \u00b7 8:00 AM \u00b7 60 min</p><p class="k"><span>Approve</span><i>Decline</i></p>', '#E6E6E4', '#111'),
+    stepP('c', '<small>Up next</small><p class="d">Monday</p><p class="w">8:00 AM \u00b7 60 min \u00b7 with Scott</p>', '#0B0B0B', '#fff')], { ms: 2900, mv: 720, dir: ['left'] });
+  const phone = (n, cx, y, w) => [n, { cx, y, w, ar: 390 / 844, ph: 1 }];
   /* his two screens side by side: the request in the chat, and the owner's list with Approve on it */
-  const both = (o = {}) => set([['req', { cx: .275, y: .13, w: .43, ar: 900 / 1150, r: 14, sh: 1 }], ['home', { cx: .745, y: .13, w: .43, ar: 798 / 1234, r: 14, sh: 1 }]], { bg: '#BDBDBA', ...o });
+  const both = (o = {}) => set([['s-req', { cx: .275, y: .13, w: .43, ar: 390 / 498, r: 14, sh: 1 }], ['s-home', { cx: .745, y: .13, w: .43, ar: 390 / 603, r: 14, sh: 1 }]], { bg: '#BDBDBA', ...o });
   return {
+    phone: { 'week/a': month({ foot: 62, sync: 1 }), 'ok/a': steps(), 'app/a': flip(['s-login', 's-dash', 's-bio'].map((n) => set([[n, { cx: .5, cy: .5, h: .9, ar: 390 / 844, ph: 1 }]], { bg: G, in: false })), { ms: 2600, mv: 900, dir: ['left'], bg: G }) },
     name: 'Dallas Sport Collective', sub: 'Brand, website and AI scheduling app', red: '#141414', black: K, dot: '#FFFFFF', cream: L, front: 'f', wipe: ['left', 'up'],
     names: { ask: 'Ask your AI', chat: 'Mid-chat', ok: 'One tap', week: 'A month at once', app: 'The athlete app', phone: 'The site, on a phone', site: 'The site' }, short: { ask: 'Ask', week: 'The schedule', app: 'The app' }, host: { chat: 'ask', phone: 'site' },
     open: { word: 'DSC', pic: ph('lap', .5, .5, 1, { flat: 1 }), bg: K, wc: '#FFFFFF', ink: 'w', wt: 900 },
     story: [
       ['os', 'Dallas Sport Collective', 'I designed and built the app that runs Dallas Sport Collective, a gym in North Texas, and the website in front of it.', 'One app replaced the notes, the texts and a stack of monthly subscriptions.', ''],
       ['ask', 'Ask your AI', 'An athlete can ask Claude, ChatGPT or Gemini for a session', 'and get an answer from the gym’s live schedule.', ['chat', .5, .5]],
-      ['ok', 'One tap', 'The AI can request a session.', 'Approval is one tap, by a person at the gym.', ['home', .3, .15]],
+      ['ok', 'One tap', 'The AI can request a session.', 'Approval is one tap, by a person at the gym.', ['s-home', .3, .15]],
       ['week', 'A month at once', 'One sentence from the owner', 'puts a month of sessions on the calendar.', ['week', .5, .45]],
-      ['app', 'The athlete app', 'Athletes have an app of their own,', 'and it opens on their next session.', ['bio', .7, .2]],
+      ['app', 'The athlete app', 'Athletes have an app of their own,', 'and it opens on their next session.', ['s-bio', .7, .2]],
       ['site', 'The site', 'The website is heavy black type', 'around photographs of the gym’s own members.', ['fac', .3, .7]],
     ],
     copy: [['', 'The gym ran more than a hundred athletes on notes, texts and emails,', 'plus several apps with monthly fees.'], ['week', 'One app now covers sign-ups, waivers, scheduling and invoicing,', 'and the owner tells it what to do in a sentence.'], ['ask', 'Athletes can request sessions through their own AI,', 'and the gym approves each one.'], ['site', 'I set which decisions the AI could make', 'and which ones stay with a person.']],
     notes: [['I designed the brand, the product and the app,', 'and built it with Claude Code.'], ['Invoicing and check-ins run in the app too,', 'and the old subscriptions are gone.']],
-    scenes: { ask: ph('chat', .52, .5, 1, { ink: 'none' }), ok: book({ row: 1, pad: 40, bg: '#BDBDBA', ink: 'none' }), week: set([['week', { cx: .5, y: .1, w: .46, ar: 725 / 1200, ph: 1 }]], { bg: '#DEDEDA', ink: 'none' }), app: set([phone('login-r', .29, .09, .48), phone('dash', .74, .2, .48)], { bg: '#BDBDBA', ink: 'none' }), site: wall(['g-racks', 'g-run', 'g-field'], { cols: 3, rows: 1, gap: 0, ink: 'none' }) },
-    face: { os: book({ bg: L, pad: 14 }), ask: tall('avail', [.03, .72], { hold: 1900 }), ok: ph('req', .5, .62, 1.15), week: month(), app: ph('bio', .5, .3, 1), site: ph('phone', .43, .5, 1) },
-    tiles: { ask: ['chat', .52, .45, 1.3], ok: ['home', .3, .13, 1.2], week: ['week', .5, .45, 1], app: ['bio', .6, .2, 1], site: ['g-run', .5, .45, 1] }, quiet: false,
+    scenes: { ask: ph('chat', .52, .5, 1, { ink: 'none' }), ok: book({ row: 1, pad: 40, bg: '#BDBDBA', ink: 'none' }), week: set([['week', { cx: .5, y: .1, w: .46, ar: 725 / 1200, ph: 1 }]], { bg: '#DEDEDA', ink: 'none' }), app: set([phone('s-login', .29, .09, .48), phone('s-dash', .74, .2, .48)], { bg: '#BDBDBA', ink: 'none' }), site: wall(['g-racks', 'g-run', 'g-field'], { cols: 3, rows: 1, gap: 0, ink: 'none' }) },
+    face: { os: book({ bg: L, pad: 14 }), ask: dom(() => `<div style="position:absolute;inset:0;background:#fff"><img src="${src('s-avail')}" alt="" style="display:block;width:100%"></div>`, { bg: '#fff' }), ok: ph('s-req', .5, .62, 1.15), week: month(), app: ph('s-bio', .5, .3, 1), site: ph('phone', .43, .5, 1) },
+    tiles: { ask: ['chat', .52, .45, 1.3], ok: ['s-home', .3, .13, 1.2], week: ['week', .5, .45, 1], app: ['s-bio', .6, .2, 1], site: ['g-run', .5, .45, 1] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       ask: { main: 'a', cells: {
-        a: at([0, 7, 0, 3], demo('/lab/study-bento/dsc-ask.html?framed=1', 420, { poster: 'ath-18', title: 'An athlete asking an AI assistant for a session' })), b: at([7, 5, 2, 1], ph('conn', .5, .12, 1)), s: say([7, 5, 0, 2], ...line('ask'), 'sb-k'),
+        a: at([0, 7, 0, 3], demo('/lab/study-bento/dsc-ask.html?framed=1', 420, { poster: 'ath-18', title: 'An athlete asking an AI assistant for a session' })), b: at([7, 5, 2, 1], ph('s-conn', .5, .12, 1)), s: say([7, 5, 0, 2], ...line('ask'), 'sb-k'),
         f1: fact([0, 5, 3, 1], 'Setup is one link,', 'pasted into the AI they already use.'), f2: fact([5, 4, 3, 1], 'They can find a time, request it or cancel', 'without leaving the chat.'), next: next([9, 3, 3, 1], 'chat') } },
       chat: full('chat', 'The scheduling chat on a phone lying where concrete meets asphalt', [[.52, .5, 2700]], 'ok'),
       ok: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], book({ row: 1, pad: 40, bg: '#BDBDBA' })), s: say([0, 7, 2, 1], 'One tap', 'I drew the line at booking.', 'Nothing goes on the calendar until a person at the gym says yes.'), b: at([7, 5, 2, 1], ph('req', .5, .52, 1.1)),
+        a: at([0, 12, 0, 2], book({ row: 1, pad: 40, bg: '#BDBDBA' })), s: say([0, 7, 2, 1], 'One tap', 'I drew the line at booking.', 'Nothing goes on the calendar until a person at the gym says yes.'), b: at([7, 5, 2, 1], ph('s-req', .5, .52, 1)),
         f1: fact([0, 5, 3, 1], 'Schedule questions get answered on the spot,', 'from the calendar the gym runs on.'), f2: fact([5, 4, 3, 1], 'Once it’s approved,', 'the athlete hears back and the session is booked.'), next: next([9, 3, 3, 1], 'week') } },
       week: { main: 'b', cells: {
         a: at([7, 5, 0, 2], month({ top: 58, foot: 62, sync: 1 })), b: at([0, 7, 0, 3], demo('/lab/study-bento/dsc-month.html?framed=1', 400, { poster: 'own-13', title: 'The owner scheduling a month in one message' })), s: say([7, 5, 2, 1], ...line('week')),
         f1: fact([0, 5, 3, 1], 'The owner can type the request', 'or say it out loud.'), f2: fact([5, 4, 3, 1], 'Conflicts get flagged', 'and wait for the owner’s call.'), next: next([9, 3, 3, 1], 'app') } },
       app: { main: 'a', cells: {
-        a: at([0, 12, 0, 2], set([phone('login-r', .19, .1, .285), phone('dash', .5, .1, .285), phone('bio', .81, .1, .285)], { bg: G })), s: say([0, 12, 2, 1], ...line('app')),
+        a: at([0, 12, 0, 2], set([phone('s-login', .19, .1, .285), phone('s-dash', .5, .1, .285), phone('s-bio', .81, .1, .285)], { bg: G })), s: say([0, 12, 2, 1], ...line('app')),
         f1: fact([0, 5, 3, 1], 'New athletes sign up, sign the waiver and get a trainer', 'before their first session.'), f2: fact([5, 4, 3, 1], 'Every request is listed', 'with its answer beside it.'), next: next([9, 3, 3, 1], 'phone') } },
       phone: full('phone', 'The Dallas Sport Collective site on a black phone on bare concrete', [[.45, .5, 2700]], 'site'),
       site: { main: 'b', cells: {
