@@ -4002,7 +4002,10 @@
     const open = () => openRoom(st.k, st.from && KEYMAP.has(st.from) ? st.from : null, how);
     /* a study opened before its board's files are in (crossref2.html, SB_WAIT) waits for them, unless the reader has moved on */
     const wait = window.SB_WAIT && window.SB_WAIT();
-    if (wait) wait.then(() => { if (VIEW === st) open(); }); else open();
+    if (wait) wait.then(() => { if (VIEW !== st) return; open();
+      /* the old page opened after all: the board takes its place when it comes, if the reader has not started down it */
+      if (window.SB_LATE) window.SB_LATE(() => { if (VIEW === st && RM && RM.k === st.k && RM.c.scrollTop < 60) open(); }); });
+    else open();
   };
   /* TAB: every step tells the strip, so it can slide to what changed
      (phone-tab.js); a shelf on a phone is wired to its entry once its
