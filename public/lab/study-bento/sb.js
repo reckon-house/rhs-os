@@ -110,9 +110,9 @@
         <div class="sb-id">Sally Marketing OS<span>AI strategy, product and engineering</span></div><div class="sb-cap">Home</div>
         <span class="sb-on sp-line">Digital</span><span class="sb-on sp-line">Apps</span><span class="sb-on sp-line">Systems</span><span class="sp-meta"><span class="sp-kk"><span class="sb-on y">2025</span></span></span>`,
       size(e, w, h) {
-        const lap = Math.min(h * .955, w * .64), pw = Math.max(lap / .4363, w), ph = pw * 2933 / 4700, x = w / 2 - pw * .5088, y = h - h * .068 - ph * .8568;
+        /* a phone held short: the word sits higher and the laptop is smaller, so the word still reads */ const low = h < 270, lap = Math.min(h * .955, w * (low ? .5 : .64)), pw = Math.max(lap / .4363, w, h * 1.76), ph = pw * 2933 / 4700, x = w / 2 - pw * .5088, y = h - h * .068 - ph * .8568;
         e.querySelectorAll('.sb-plate').forEach((p) => { p.style.cssText = `left:${x}px;top:${y}px;width:${pw}px;height:${ph}px`; });
-        const wd = e.querySelector('.sb-word'), sp = wd.firstElementChild; wd.style.fontSize = '100px'; const f = 100 * (w - 30) / sp.offsetWidth; wd.style.fontSize = f + 'px'; wd.style.left = 15 - f * .03 + 'px'; wd.style.top = Math.max(74, h * .163) + 'px';
+        const wd = e.querySelector('.sb-word'), sp = wd.firstElementChild; wd.style.fontSize = '100px'; const f = 100 * (w - 30) / sp.offsetWidth; wd.style.fontSize = f + 'px'; wd.style.left = 15 - f * .03 + 'px'; wd.style.top = Math.max(low ? 14 : 74, h * .163) + 'px';
       },
       run(e, B) { const im = [...e.querySelectorAll('.sb-scr img')], cap = e.querySelector('.sb-cap'); let at = 0;
         B.show = (id) => { const n = SCREENS.findIndex((x) => x[0] === id); if (n < 0 || n === at) return; const a = im[at], b = im[n]; at = n;
@@ -374,7 +374,7 @@
 
   /* place a tall plate so its device (box, in fractions) is dw of the card wide, its middle at cy of the card's height */
   function crop(im, w, h, W, Hh, b, dw, cy) {
-    let pw = w * dw / b[2]; pw = Math.max(pw, w); if (b[3] * pw * Hh / W > h * .9) pw = Math.max(w, h * .9 / (b[3] * Hh / W)); const ph = pw * Hh / W, x = Math.min(0, Math.max(w - pw, w / 2 - pw * (b[0] + b[2] / 2))), y = Math.min(0, Math.max(h - ph, h * cy - ph * (b[1] + b[3] / 2)));
+    let pw = w * dw / b[2]; pw = Math.max(pw, w); if (b[3] * pw * Hh / W > h * .9) pw = Math.max(w, h * .9 / (b[3] * Hh / W)); pw = Math.max(pw, h * W / Hh); const ph = pw * Hh / W, x = Math.min(0, Math.max(w - pw, w / 2 - pw * (b[0] + b[2] / 2))), y = Math.min(0, Math.max(h - ph, h * cy - ph * (b[1] + b[3] / 2)));
     im.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${pw}px;height:${ph}px;max-width:none`;
   }
   /* the agent between the teams and what it works from, drawn with the site's own curved wires */

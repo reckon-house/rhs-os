@@ -1,5 +1,5 @@
 /* a case study's bento on a phone: see sb-phone.js. sb.css and kx.css draw the cards; this puts them in a column and lets words set their own height */
-.sbp { --u: 1; --ty-px: 1px; --t1: 12.5px; --t2: 15px; --t3: 21px; --sbp-1: 12.5px; --sbp-2: 15px; --sbp-3: 21px; }
+.sbp { --u: 1; --ty-px: 1px; --t1: 14px; --t2: 14px; --t3: 21px; --sbp-1: 14px; --sbp-2: 14px; --sbp-3: 21px; }
 .sbp .sb-c { position: relative; flex: none; }
 .sbp-col { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 12px 14px; }
 .sbp-row { display: flex; gap: 10px; align-items: stretch; }
@@ -27,6 +27,7 @@
 .sbp .sbp-t :is(.sb-ld, .sb-tx, .sb-fc) { position: static; font-size: var(--sbp-3); font-weight: 500; letter-spacing: -.028em; line-height: 1.17; text-wrap: pretty; }
 .sbp .sbp-t .sb-ld.sb-run { font-size: var(--sbp-2); letter-spacing: -.018em; line-height: 1.26; }
 .sbp .sbp-t h4 + .sb-ld.sb-run { margin-top: -8px; }
+.sbp .sbp-one.sbp-t .sb-ld.sb-run { font-size: var(--sbp-3); letter-spacing: -.028em; line-height: 1.17; margin-top: 0; }
 
 /* a note beside a picture stands at the foot of its card */
 .sbp-row > .sb-c:not(.sbp-t) + .sbp-t > .sb-in { flex: 1; justify-content: flex-end; }
@@ -77,12 +78,16 @@
 .sbp-st { position: sticky; top: 0; overflow: hidden; z-index: 1; }
 .sbp-sl { position: absolute; left: 0; right: 0; top: 0; padding: calc(12px + var(--gap, 0px)) 12px 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; transform-origin: 50% 40%; visibility: hidden; }
 .sbp-sl:not(.on) { opacity: 0 !important; pointer-events: none; } .sbp-sl.on { will-change: transform, opacity; }
-.sbp-pg .sbp-t > .sb-in { flex: 1; }
+/* a card taller than its words: the label at its head, the words at its foot, as on the first screen */
+.sbp-pg .sbp-t > .sb-in { flex: 1; justify-content: space-between; } .sbp-pg .sbp-t > .sb-in > :only-child { margin-top: auto; }
 /* where you are: a tick for each slide */
 .sbp-rl { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 5px; pointer-events: none; } .sbp-rl i { display: block; width: 3px; height: 3px; border-radius: 2px; background: rgba(17, 17, 17, .28); transition: height .3s cubic-bezier(.2, .7, .2, 1), background .3s; } .sbp-rl i.on { height: 14px; background: #111; }
 .sbp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* the next case study fills its slide */
 .sbp-pg .sbp-next { display: flex; flex-direction: column; } .sbp-pg .sbp-next .p { flex: 1; min-height: 0; aspect-ratio: auto !important; } .sbp-pg .sbp-next .t { flex: none; }
-.sbp-pg .sbp-nx .p { flex: none; } .sbp-pg .sbp-nx .t { flex: 1; } .sbp-pg .sbp-nx b { font-size: 34px; line-height: 1.04; margin-top: 8px; }
 /* the smallest phones: words a step smaller, so the first screen keeps its picture */
 .sbp-sm { --t3: 19px; --sbp-3: 19px; }
+/* the photo search on a phone: the question under two pictures that show whole faces, not beside two strips */
+.sbp .sb-c[data-c="find"] .sb-hb-r { left: 12px; right: 12px; top: 46px; bottom: 58px; } .sbp .sb-c[data-c="find"] .sb-hb-r > i { aspect-ratio: auto; flex: 1 1 0; } .sbp .sb-c[data-c="find"] .sb-hb-q { width: auto !important; right: 16px; bottom: 16px; }
+/* the tech specs in the phone's two sizes */
+.sbp .sx { --t2: var(--sbp-2); --t3: var(--sbp-2); }
