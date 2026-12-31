@@ -75,7 +75,11 @@
   // nine keys are pressed, each adds what it says, and they come a little quicker as they go; then equals. 8 + 4 + 9 + 6 + 7 + 5 + 9 + 6 + 8 is 62
   const ADDS = [8, 4, 9, 6, 7, 5, 9, 6, 8], AT = [50, 158, 260, 356, 446, 530, 610, 686, 758], EQ = 910, SUMS = ADDS.reduce((l, v) => [...l, l[l.length - 1] + v], [0]);
   const KEYX = [66, 146, 226, 306], keyAt = (d) => [KEYX[(d - 1) % 3], 204 + (2 - Math.floor((d - 1) / 3)) * 76]; // 7 8 9 on top, as on the pad
-  A.figures = { act: 1130, cut: 780, draw(c) {
+  A.figures = { act: 1130, cut: 780,
+    cues() { // what it sounds like (sound.js): the key, its line on the receipt, equals, and the four displays set down one after the other
+      const x = (d) => keyAt(d)[0] / 670; return [...ADDS.flatMap((d, i) => [['calc', AT[i], { x: x(d) }], ['print', AT[i] + 24, { x: 0.76 }]]), ['equals', EQ, { x: 306 / 670 }], ...[0, 1, 2, 3].map((j) => ['set', 1130 + j * 42 + 395, { x: 0.12 + j * 0.25, take: j }])];
+    },
+    draw(c) {
     const { g, t, S, H, paper } = c, z = t - this.act, k = clamp(z / this.cut), n = AT.filter((v) => t >= v + 18).length, land = t - EQ - 45;
     still(c);
     // a key goes down fast, bottoms out, and its spring brings it back
@@ -147,7 +151,13 @@
   /* ── Tools: the key pad ─────────────────────────────────── */
   const K = 100.8, KX = 29.8, KY = 229; // the first key's cell
   const TYPED = [[11, 'Figma', 30], [7, 'Claude Code', 200], [31, 'React', 330], [20, 'Next.js', 490], [39, 'Vercel', 700]], BARS = [3, 6, 5, 8, 9, 6, 4, 7, 5];
-  A.tools = { act: 860, cut: 720, draw(c) {
+  A.tools = { act: 860, cut: 720,
+    cues(H) { // the keys down and up again (they come up as their light starts to go); then every key that shows drops, out from Vercel, as it is drawn below
+      const VX = KX + 5 * K, VY = KY + 6.5 * K, R = far(VX, VY, H), L = TYPED.flatMap(([n, , at]) => (n === 39 ? [['bigkey', at, { x: VX / 670 }]] : [['key', at, { x: (KX + (n % 6 + 0.5) * K) / 670 }], ['keyup', at + 104, { x: (KX + (n % 6 + 0.5) * K) / 670 }]]));
+      for (let n = 0; n < 40; n++) { const w = n > 37 ? 2 : 1, i = n > 37 ? 2 + (n - 38) * 2 : n % 6, j = Math.floor(Math.min(n, 38) / 6), x = KX + (i + w / 2) * K, y = KY + (j + 0.5) * K, d = Math.hypot(x - VX, y - VY) / R; L.push(['drop', 860 + 720 * (d * 0.52 + dice(i, j) * 0.05 + 0.1), { x: x / 670, v: 1 - 0.6 * d }]); }
+      return L;
+    },
+    draw(c) {
     const { g, t, S, H } = c, cell = (n) => (n > 37 ? [2 + (n - 38) * 2, 6, 2] : [n % 6, Math.floor(n / 6), 1]), VX = KX + 5 * K, VY = KY + 6.5 * K, ve = t - 700, z = t - this.act;
     const k = S.lit.width / 670, lit = (x, y, w, h, a) => { if (a <= 0.01) return; g.globalAlpha = Math.min(1, a); g.drawImage(S.lit, x * k, y * k, w * k, h * k, x, y, w, h); g.globalAlpha = 1; };
     still(c);
@@ -247,7 +257,7 @@
       const ck = cv.animate({ opacity: [1, 1] }, { duration: dur, fill: 'both' }), end = a.act + a.cut; let last = null;
       rig.animate({ visibility: ['hidden', 'hidden'] }, { duration: Math.max(1, dur - t0), delay: t0, fill: 'forwards' }); // from the landing on, the canvas is the back
       const step = () => { if (!cv.isConnected) return; const now = +ck.currentTime || 0; if (now !== last) { last = now; const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); if (t >= 0 && t < end) { g.setTransform(q * k, 0, 0, q * k, 0, 0); a.draw({ g, t, S, H: H / k, body, paper, find, px: q * k }); } } requestAnimationFrame(step); };
-      step(); jolt(a, tile, t0);
+      step(); jolt(a, tile, t0); if (window.SND && a.cues) SND.act({ tile, cues: a.cues(H / k), t0, clock: ck }); // sound.js
     },
   };
 })();

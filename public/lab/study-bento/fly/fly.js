@@ -80,7 +80,9 @@
           gr.addColorStop(0, ink(lit * 1.04)); gr.addColorStop(1, ink(lit * .74)); quad(A, C, E, F, gr); if (hc < 8) continue;
           /* the turned edge at the top, and the parting line, as on every block in the city */
           const p = b.rim[j], r = b.rim[j1], band = (v0, v1, st) => quad(at(p[0], p[1], b.t - v0 / k), at(r[0], r[1], b.t - v0 / k), at(r[0], r[1], b.t - v1 / k), at(p[0], p[1], b.t - v1 / k), st); band(0, 4, ink(lit * 1.2)); if (hc > CUT + LINE + 6) band(CUT, CUT + LINE, ink(lit * .6)); } }); };
-    return { init, pose, clear: () => undo.reverse().forEach((q) => q()) };
+    /* when each card leaves the wall and when it is flat again, as shares of the trip, for its sound: [when, where across, its share of the board] */
+    const taps = (d) => { const up = [], down = []; B.forEach((b) => { const at = (u) => { const q = d > 0 ? u : 1 - u; return L === LA ? rise(q, b.da * .7, 3, b.r) : rise(q, 2, b.da * .7, b.r); }, x = (b.c.x + b.c.w / 2) / W, s = b.c.w * b.c.h / W / V; let was = false; for (let i = 0; i <= 120; i++) { const on = at(i / 120) > .05; if (on && !was) up.push([i / 120, x, s]); if (was && !on || i === 120 && on) down.push([i / 120, x, s]); was = on; } }); return { up, down }; };
+    return { init, pose, taps, clear: () => undo.reverse().forEach((q) => q()) };
   };
 
   /* ── the way in from anything that isn't a board. The right side as it stands is copied, cut along the lines of the board it opens, and each piece
@@ -115,6 +117,8 @@
 
   let last = null, flying = false;
   /* a card still opening or closing in the study we leave has no place in the lot yet: that once, the flip */
+  /* the cards of the study we leave come up, those of the one we land on go down */
+  const sounds = (a, b, d, ms) => { const at = (L) => L.map(([u, x, s]) => [u * ms, x, s]); return { up: at(a.taps(d).up), down: at(b.taps(d).down) }; };
   const moving = (e) => e.getAnimations().filter((a) => a.playState === 'running' && !(a instanceof CSSTransition));
   const settled = (O) => { const n = O.root.querySelectorAll(':scope > .sb-ch'); return !n.length || (n.length === 1 && O.cards.every((c) => n[0].contains(c.el) && !moving(c.el).some((a) => a.effect.getComputedTiming().progress < .97))); };
   /* the arrows wait for the landing, or the study still in the air is sent off again */
@@ -125,13 +129,13 @@
       const box = document.createElement('div'); box.className = 'fly'; box.style.cssText = `width:${W}px;height:${V}px${M ? ';border-radius:0' : ''}`; cv.style.cssText = `width:${CW}px;height:${H}px;top:${(V - H) / 2}px${M ? `;left:${(W - CW) / 2}px` : ''}`; box.appendChild(cv); host.appendChild(box);
       O.cards.forEach((c) => moving(c.el).forEach((m) => { try { m.finish(); } catch (e) {} })); const a = stand(O.cards, d > 0 ? LA : LB, d > 0, O.paper), b = stand(N.cards, d > 0 ? LB : LA, d < 0); a.init(W, V, O.room, O.root); if (O.in) O.in(); b.init(W, V, N.room, N.rest.parentNode);
       const pose = (u) => { const P = path(u); a.pose(u, P); b.pose(u, P); box.style.opacity = Math.min(1, P.wd * 14).toFixed(3); };
-      flying = true; let over = false, ok; X.fly.done = new Promise((r) => { ok = r; }); const end = () => { if (over) return; over = true; flying = false; O.room.style.visibility = 'hidden'; b.clear(); a.clear(); O.room.style.visibility = 'hidden'; if (O.end) O.end(); box.remove(); last = null; X.fly.land = null; ok(); }; X.fly.land = end; /* another move before this one is over: tx.js sets it down first */
+      flying = true; let over = false, ok, snd = null; X.fly.done = new Promise((r) => { ok = r; }); const end = () => { if (over) return; over = true; flying = false; if (snd && !v.ended) snd.stop(); O.room.style.visibility = 'hidden'; b.clear(); a.clear(); O.room.style.visibility = 'hidden'; if (O.end) O.end(); box.remove(); last = null; X.fly.land = null; ok(); }; X.fly.land = end; /* another move before this one is over: tx.js sets it down first */
       pose(d > 0 ? 0 : 1); const ms = NF / FPS * 1000; /* at full speed: tx.js and sb.js divide by the deck's speed themselves */
       if (FRAMES) { if (O.ready) O.ready.then(O.go); last = { end, show: async (i) => { const im = new Image(); im.src = `${FRAMES}/x_${String(i).padStart(3, '0')}.jpg`; await im.decode().catch(() => {}); g.drawImage(im, 0, 0, cv.width, cv.height); pose(i / (NF - 1)); } }; X.fly.last = last; return ms; }
       const v = d > 0 ? there : back; v.playbackRate = X.spd; v.currentTime = 0;
       let seen = performance.now(), idle = 0; const show = (t) => { seen = performance.now(); idle = 0; const i = Math.min(NF - 1, Math.round(t * FPS)), u = i / (NF - 1); g.drawImage(v, 0, 0, cv.width, cv.height); pose(d > 0 ? u : 1 - u); };
       if (v.requestVideoFrameCallback) { const step = (_, m) => { if (over) return; show(m.mediaTime); v.requestVideoFrameCallback(step); }; v.requestVideoFrameCallback(step); } else { const step = () => { if (over) return; show(v.currentTime); requestAnimationFrame(step); }; requestAnimationFrame(step); }
-      v.onended = () => { pose(d > 0 ? 1 : 0); requestAnimationFrame(end); }; /* a heavy board takes a breath to build: the clip starts once it has, so no part of the trip is lost to it */ let n = 0; const go = () => { if (over) return; if (++n < 4) { requestAnimationFrame(go); return; } v.play().catch(end); };
+      v.onended = () => { pose(d > 0 ? 1 : 0); requestAnimationFrame(end); }; /* a heavy board takes a breath to build: the clip starts once it has, so no part of the trip is lost to it */ let n = 0; const go = () => { if (over) return; if (++n < 4) { requestAnimationFrame(go); return; } if (window.SND && X.spd === 1) snd = SND.fly({ video: v, ...sounds(a, b, d, ms), left: host.getBoundingClientRect().left, width: W }); /* sound.js */ v.play().catch(end); };
       /* a clip that stops arriving never holds the page: the next study is simply there */ const guard = () => { if (over) return; if (!N.room.isConnected) { end(); return; } /* closed on the way */ if (++idle > 12 && performance.now() - seen > 900) { end(); return; } requestAnimationFrame(guard); };
       const off = () => { if (over) return; seen = performance.now(); requestAnimationFrame(go); requestAnimationFrame(guard); }; if (O.ready) O.ready.then(() => { if (!over) O.go(); off(); }); else off(); setTimeout(end, ms / X.spd * 2 + 2000);
       return ms; } };

@@ -357,6 +357,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (!M && q.get("raised") !== "0") { H.classList.add("raised"); css.push("/lab/toc-explore/bento/raised.css"); }
   /* the five type styles from /lab/type.css, handed to the cards and shelves (25 Dec 2026), a desk only; ?type=old for the sizes before */
   if (!M && q.get("type") !== "old") css.push("/lab/type-home.css");
+  /* the sounds' switch (31 Dec 2026), a desk only; ?snd=0 for none. The sounds are /lab/sound/sound.js, silent until it is pressed */
+  if (!M && q.get("snd") !== "0") css.push("/lab/sound/sound.css");
   css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
   if (!q.has("deck")) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
 })();</script>
@@ -445,6 +447,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
      index and the glass -->
 <script src="/lab/density/phone-tab.js"></script>
 <script src="/lab/density/burn.js"></script>
+<!-- the site's sounds and their switch on the About card, off until it is pressed (31 Dec 2026): before the bento, whose cards take every click -->
+<script>if (window.BENTO_HOME && !window.BENTO_M && !/[?&]snd=0\b/.test(location.search)) document.write('<script src="/lab/sound/sound.js"><\/script>');</script>
 <!-- the bento, after the homepage's own scripts (see THE BENTO in the head); written only when it is on -->
 <script>if (window.BENTO_HOME) {
 /* the bento's host, in the homepage's index */

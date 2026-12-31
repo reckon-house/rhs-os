@@ -1,0 +1,13 @@
+/* the bar for judging the sounds, ?snd=lab only: three characters of the same set, how loud, and each sound on its own */
+(() => {
+  const L = SND.lab, bar = document.createElement('div'); bar.className = 'snd-lab';
+  const css = document.createElement('style'); css.textContent = `.snd-lab{position:fixed;z-index:9999;right:20px;bottom:20px;display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:14px;background:#151514;color:#eee;font:500 12px/1 "Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;box-shadow:0 6px 24px rgb(0 0 0/.35);white-space:nowrap}
+.snd-lab button{border:0;border-radius:9px;padding:9px 11px;background:none;color:#aaa;font:inherit;cursor:pointer}.snd-lab button:hover{color:#fff}.snd-lab button.on{background:#c65a22;color:#fff}.snd-lab i{width:1px;height:18px;background:#444;margin:0 6px}.snd-lab span{color:#777;padding:0 4px 0 6px}.snd-lab input{width:84px;accent-color:#c65a22}`; document.head.appendChild(css);
+  bar.innerHTML = `<span>Character</span><button data-kit="felt">1 Felt</button><button data-kit="dry">2 Dry</button><button data-kit="metal">3 Metal</button><i></i><span>Volume</span><input type="range" min="0.2" max="2" step="0.05" value="1" aria-label="Volume"><i></i><span>Hear one</span><button data-p="land">Card</button><button data-p="key">Key</button><button data-p="calc">Figure</button><button data-p="print">Receipt</button><button data-p="fly">3D move</button><button data-p="press">Button</button>`; document.body.appendChild(bar);
+  const show = () => bar.querySelectorAll('[data-kit]').forEach((b) => b.classList.toggle('on', b.dataset.kit === L.kit));
+  const pick = (k) => { L.kit = k; show(); if (!SND.on) SND.set(true); else L.play('key'); setTimeout(() => L.play('bigkey'), 220); };
+  bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.kit) { pick(b.dataset.kit); return; } if (!SND.on) SND.set(true); const p = b.dataset.p; if (p === 'fly') { L.play('fly', { dead: 1 }); setTimeout(() => { for (let i = 0; i < 6; i++) setTimeout(() => L.play('block', { v: 0.8, pan: i / 6 - 0.4 }), i * 14); setTimeout(() => L.play('ground'), 70); }, 1490); } else if (p === 'print') [0, 88, 176, 264].forEach((t) => setTimeout(() => L.play('print'), t)); else L.play(p); if (p === 'key') setTimeout(() => L.play('keyup'), 104); });
+  bar.querySelector('input').addEventListener('input', (e) => { L.vol = +e.target.value; });
+  addEventListener('keydown', (e) => { const k = { 1: 'felt', 2: 'dry', 3: 'metal' }[e.key]; if (k && !e.metaKey && !e.ctrlKey && !/^(input|textarea)$/i.test(e.target.localName)) pick(k); });
+  show();
+})();

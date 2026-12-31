@@ -1,0 +1,10 @@
+/* the switch for the site's sounds (sound.js): the rocker off the back of the About card, on its front */
+#bx > .tile > .snd-sw { position: absolute; z-index: 5; top: 9px; right: 50px; height: 32px; margin: 0; padding: 0; border: 0; background: none; display: flex; align-items: center; gap: 9px; cursor: pointer; font: 500 11px/1 "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif; color: rgb(255 255 255 / .42); transition: color .18s; -webkit-tap-highlight-color: transparent; }
+#bx > .tile > .snd-sw::before { content: ""; position: absolute; inset: -6px -5px -6px -8px; } /* a finger's worth round it */
+#bx > .tile > .snd-sw > i { position: relative; width: 24.6px; height: 32px; border-radius: 5px; background: url(/lab/sound/rocker-off.webp) center / 100% 100%; box-shadow: 0 1px 0 rgb(255 255 255 / .09), 0 -1px 0 rgb(0 0 0 / .5), 0 2px 5px rgb(0 0 0 / .45); overflow: hidden; }
+#bx > .tile > .snd-sw > i::after { content: ""; position: absolute; inset: 0; background: url(/lab/sound/rocker-on.webp) center / 100% 100%; opacity: 0; }
+#bx > .tile > .snd-sw.on > i::after { opacity: 1; }
+#bx > .tile > .snd-sw.on > i { box-shadow: 0 1px 0 rgb(255 255 255 / .09), 0 -1px 0 rgb(0 0 0 / .5), 0 2px 5px rgb(0 0 0 / .45), 0 0 14px rgb(255 130 45 / .28); }
+#bx > .tile > .snd-sw:hover, #bx > .tile > .snd-sw.on { color: rgb(255 255 255 / .8); }
+#bx > .tile > .snd-sw:focus-visible { outline: none; }
+#bx > .tile > .snd-sw:focus-visible > i { outline: 2px solid rgb(255 255 255 / .75); outline-offset: 2px; }
