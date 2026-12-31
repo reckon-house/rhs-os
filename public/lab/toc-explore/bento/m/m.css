@@ -107,7 +107,7 @@ html.tab.bento-m .td-a .sen { font-size: 13px; }
 
    Figures stays across: its board's dots are a fixed size, so at half width Nordstrom, Crate & Barrel and
    Rejuvenation run to about three dots a letter. Range and Worked With stay across for the room their rows and
-   ring need. Only About moves (to second); the rest keep the laptop's order.
+   ring need. About moves to second, Work to third and Figures to last; the rest keep the laptop's order.
 
    The pair holds while both are closed (m.js marks the two .m-pair as the grid is laid, so the still copy a card
    leaves behind as it opens keeps the face it had). Open What I Make and About drops to the band under it; open About
@@ -120,15 +120,16 @@ html.tab.bento-m .td-a .sen { font-size: 13px; }
    - --h: fit-bottom.js writes every card's --h inline from what it read the first time it ran (which can be
      before this sheet arrives, or the pair's 396 when it is after). On a phone it never stretches the rows. */
 
-/* the order: About second, the rest as on a laptop */
+/* the order: About second; Work next and Figures last since 30 Dec 2026 (his "i would move work up and figures honestly to the
+   bottom"). To move a card, change its number here; a desk has its own order */
 html.tab.bento-m #bx > .tile[data-g="lines"] { order: 1 !important; }
 html.tab.bento-m #bx > .tile[data-g="about"] { order: 2 !important; }
-html.tab.bento-m #bx > .tile[data-g="figures"] { order: 3 !important; }
-html.tab.bento-m #bx > .tile[data-g="work"] { order: 4 !important; }
-html.tab.bento-m #bx > .tile[data-g="years"] { order: 5 !important; }
-html.tab.bento-m #bx > .tile[data-g="tools"] { order: 6 !important; }
-html.tab.bento-m #bx > .tile[data-g="capabilities"] { order: 7 !important; }
-html.tab.bento-m #bx > .tile[data-g="credits"] { order: 8 !important; }
+html.tab.bento-m #bx > .tile[data-g="work"] { order: 3 !important; }
+html.tab.bento-m #bx > .tile[data-g="years"] { order: 4 !important; }
+html.tab.bento-m #bx > .tile[data-g="tools"] { order: 5 !important; }
+html.tab.bento-m #bx > .tile[data-g="capabilities"] { order: 6 !important; }
+html.tab.bento-m #bx > .tile[data-g="credits"] { order: 7 !important; }
+html.tab.bento-m #bx > .tile[data-g="figures"] { order: 8 !important; }
 
 /* out of the pair, the two take m.css's sizes back (restated: fit-bottom.js may have written the pair's inline) */
 html.tab.bento-m .tile[data-g="lines"] { --h: 226px !important; }
