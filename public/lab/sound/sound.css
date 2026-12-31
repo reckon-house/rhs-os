@@ -8,3 +8,4 @@
 #bx > .tile > .snd-sw:hover, #bx > .tile > .snd-sw.on { color: rgb(255 255 255 / .8); }
 #bx > .tile > .snd-sw:focus-visible { outline: none; }
 #bx > .tile > .snd-sw:focus-visible > i { outline: 2px solid rgb(255 255 255 / .75); outline-offset: 2px; }
+@media (max-width: 1239px) { #bx > .tile > .snd-sw > span { display: none; } } /* a narrow card: its links come up to the switch */
