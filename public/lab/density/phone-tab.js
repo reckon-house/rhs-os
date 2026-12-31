@@ -236,12 +236,7 @@
   const fr = document.fonts && document.fonts.ready;
   (fr ? Promise.race([fr, new Promise((r) => setTimeout(r, 4000))]) : Promise.resolve()).then((f) => { knob(); if (fr && !f) fr.then(() => knob()); });
   addEventListener("resize", () => knob());
-  /* a narrow window on a desk widened past a phone's width is the desk
-     again: the page is laid out for one or the other, so it reloads at
-     the same address. A phone turned on its side stays the strip */
-  const handheld = () => matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) <= 500;
-  let wide = 0;
-  addEventListener("resize", () => { clearTimeout(wide); wide = setTimeout(() => { if (innerWidth > 760 && !handheld()) location.reload(); }, 400); });
+  /* a window dragged wide again is the desk again: crossref2.html, where html.tab is set */
   /* nothing slides on arrival: the strip is where it opens before it moves */
   requestAnimationFrame(() => requestAnimationFrame(() => HTML.classList.add("slides")));
   /* for shoots: XREF_TAB.place("index" | "glass") */
