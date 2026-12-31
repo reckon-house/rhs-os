@@ -33,6 +33,9 @@
     const stack = /^<div class="kx-f /.test(html) ? [...html.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]) : [];
     return { k: 'part', stack: stack.length > 1 ? stack : null }; };
 
+  /* how long since the last push of the wheel, wherever on the page it landed */
+  const WH = { t: -1e9, gap: 1e9 }; addEventListener('wheel', (e) => { WH.gap = e.timeStamp - WH.t; WH.t = e.timeStamp; }, { capture: true, passive: true });
+
   const phone = (container, k, o) => {
     const D = SB.BOARDS[k], ST = D.STORY, root = el('sb sbp'), col = el('sbp-col'), bar = el('sbp-x'); let W = 0, V = 0, dead = false, up = false;
     root.dataset.k = k; container.classList.add('sb-room'); root.append(bar, col); container.appendChild(root);
@@ -96,7 +99,7 @@
       L.forEach(row); });
 
     /* ── the next case study ── */
-    let nextEl = null; if (o.next) { const nk = o.next.k, s = (window.DENSITY && DENSITY.study ? DENSITY : window.D || {}).study, f = s && s(nk) && s(nk).lead, pic = nk === 'sizzle' ? '/lab/board-thumbs/sizzle/cuts@768.webp' : f && (f.t768 || f.t384 || f.src), e = document.createElement('button'); e.type = 'button'; e.className = 'sb-c sbp-next';
+    let nextEl = null; if (o.next) { const nk = o.next.k, s = (window.DENSITY && DENSITY.study ? DENSITY : window.D || {}).study, f = s && s(nk) && s(nk).lead, pic = nk === 'sizzle' ? '/lab/board-thumbs/sizzle/cuts@768.webp' : f && (f.t768 || f.t384 || f.src), e = document.createElement('button'); e.type = 'button'; e.className = 'sb-c sbp-next'; e._big = nk !== 'sizzle' && f && f.src;
       e.innerHTML = `${pic ? `<span class="p"><img src="${pic}" alt="" loading="lazy" decoding="async" onload="const a=this.naturalWidth/this.naturalHeight;this.parentNode.style.aspectRatio=Math.max(1.05,Math.min(1.8,a))"></span>` : ''}<span class="t"><small>Next case study</small><b>${((SB.BOARDS[nk] || {}).NAMES || {}).os || o.next.t}</b></span><span class="a">${arr(0)}</span>`; e.addEventListener('click', () => o.onNext && o.onNext(nk)); col.appendChild(e); nextEl = e; }
 
     /* ── sizes ── */
@@ -175,14 +178,28 @@
       let finger = 0; const rest = () => { sync(); const s = S[i]; if (finger || dead || !G.on || !s) return; const y = container.scrollTop; if (y < s.y - 2) go(i); else if (y > s.y + s.extra + 2) container.scrollTo({ top: s.y + s.extra, behavior: still() ? 'auto' : 'smooth' }); };
       const touch = (e) => { finger = e.touches.length; if (!finger) { clearTimeout(busy); busy = setTimeout(rest, 260); } };
       /* the slides near this one are made, and only what is on it runs */
-      const sync = () => { if (dead || !G.on) return; S.forEach((s, n) => { const near1 = n >= i - 1 && n <= i + 2; if (near1) s.cards.forEach((c) => { if (!c.up) make(c); }); s.cards.forEach((c) => run(c, up && n === i)); }); };
+      /* filling a slide, the next study's picture is shown far larger than in the column: the full file comes when the end is near */
+      const big = () => { const e = nextEl, m = e && e.querySelector('.p img'), u = e && e._big; if (!u || !m || i < S.length - 3) return; e._big = null; const g = new Image(); g.src = u; g.decode().then(() => { if (!dead && g.naturalWidth > (m.naturalWidth || 0)) { m.loading = 'eager'; m.src = u; } }, () => {}); };
+      const sync = () => { if (dead || !G.on) return; big(); S.forEach((s, n) => { const near1 = n >= i - 1 && n <= i + 2; if (near1) s.cards.forEach((c) => { if (!c.up) make(c); }); s.cards.forEach((c) => run(c, up && n === i)); }); };
       const go = (n) => { n = Math.max(0, Math.min(S.length - 1, n)); if (!S[n]) return; container.scrollTo({ top: S[n].y, behavior: still() ? 'auto' : 'smooth' }); };
+      /* on from the last slide is the next study, as on the desk: another push of the wheel, or another swipe up. A swipe counts only if it began
+         with the last slide at rest, so the one that brings that slide in cannot run on past it. The arrow swells as you pull */
+      let gone = 0; const leave = () => { const n = performance.now(); if (dead || !nextEl || !up || n < gone) return; gone = n + 3000; o.onNext && o.onNext(o.next.k); };
+      const foot = () => { const s = S[S.length - 1]; return !!s && nextEl && i === S.length - 1 && container.scrollTop >= s.y + s.extra - 2; };
+      const step = (d) => { if (d > 0 && foot()) leave(); else go(i + d); };
+      let pl = null; const swell = (v) => { const a = nextEl && nextEl.querySelector('.a'); if (a) a.style.scale = v ? (1 + v * .35).toFixed(3) : ''; };
+      const pull = (e) => { const t = e.touches[0]; if (e.type === 'touchstart') { pl = e.touches.length === 1 && foot() ? { x: t.clientX, y: t.clientY, t: e.timeStamp, d: 0 } : null; return; } if (!pl) return;
+        if (e.type === 'touchmove') { if (e.touches.length > 1) { pl = null; swell(0); return; } pl.d = pl.y - t.clientY; pl.s = Math.abs(t.clientX - pl.x); swell(Math.max(0, Math.min(1, pl.d / 70))); return; }
+        const q = pl; pl = null; swell(0); if (e.type === 'touchend' && q.d > q.s * 1.3 && (q.d > 70 || (q.d > 28 && q.d / (e.timeStamp - q.t) > .35))) leave(); };
+      const PULL = ['touchstart', 'touchmove', 'touchend', 'touchcancel'];
       /* a wheel or a trackpad, in a narrow window on a desk: one push, one slide, however long the push goes on (as sb.js has it) */
-      let acc = 0, lock = 0, last = 0, pa = 0, t0 = -1e9; const wheel = (e) => { if (e.ctrlKey) return; const s = S[i], y = container.scrollTop - s.y, gap = e.timeStamp - t0; t0 = e.timeStamp; if (s.extra && performance.now() > lock && (e.deltaY > 0 ? y < s.extra - 2 : y > 2)) return; e.preventDefault(); const now = performance.now(), a = Math.abs(e.deltaY), quiet = gap > 140, fresh = a > last * 1.6 && a > 12, tail = lock && now < lock + 1500 && a < 60 && (a < pa || (a === pa && a < 20)); pa = a; last = last * .6 + a * .4; if (quiet) acc = 0; if (now < lock || (lock && !quiet && !fresh) || tail) return; lock = 0; acc += e.deltaY; if (Math.abs(acc) > 40) { const d = acc > 0 ? 1 : -1; acc = 0; lock = now + 800; go(i + d); } };
-      const key = (e) => { if (e.metaKey || e.ctrlKey || e.altKey || H.classList.contains('at-index') || !container.offsetWidth || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return; const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!d) return; e.preventDefault(); go(i + d); };
-      const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'sbp-sr'; nx.textContent = 'Next page'; nx.addEventListener('click', () => go(i + 1));
-      const on = () => { if (G.on) return; G.on = true; near.disconnect(); view.disconnect(); root.classList.add('sbp-pg'); container.classList.add('sbp-snap'); root.append(stage, steps, nx); stage.appendChild(rail); container.addEventListener('wheel', wheel, { passive: false }); ['touchstart', 'touchend', 'touchcancel'].forEach((t) => container.addEventListener(t, touch, { passive: true })); addEventListener('keydown', key); };
-      const off = () => { if (!G.on) return; G.on = false; sig = ''; root.classList.remove('sbp-pg', 'sbp-lt', 'sbp-sm'); container.classList.remove('sbp-snap'); container.removeEventListener('wheel', wheel); ['touchstart', 'touchend', 'touchcancel'].forEach((t) => container.removeEventListener(t, touch)); finger = 0; removeEventListener('keydown', key); clearTimeout(busy); [stage, steps, nx].forEach((e) => e.remove()); };
+      let acc = 0, lock = 0, last = 0, pa = 0, held = true; const wheel = (e) => { if (e.ctrlKey) return; const s = S[i], y = container.scrollTop - s.y, gap = WH.gap;
+        /* what is left of the push that opened this study is not a push on it */
+        if (held) { if (!up || gap < 180) { e.preventDefault(); return; } held = false; } if (s.extra && performance.now() > lock && (e.deltaY > 0 ? y < s.extra - 2 : y > 2)) return; e.preventDefault(); const now = performance.now(), a = Math.abs(e.deltaY), quiet = gap > 140, fresh = a > last * 1.6 && a > 12, tail = lock && now < lock + 1500 && a < 60 && (a < pa || (a === pa && a < 20)); pa = a; last = last * .6 + a * .4; if (quiet) acc = 0; if (now < lock || (lock && !quiet && !fresh) || tail) return; lock = 0; acc += e.deltaY; if (Math.abs(acc) > 40) { const d = acc > 0 ? 1 : -1; acc = 0; lock = now + 800; step(d); } };
+      const key = (e) => { if (e.metaKey || e.ctrlKey || e.altKey || H.classList.contains('at-index') || !container.offsetWidth || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return; const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (!d) return; e.preventDefault(); if (!e.repeat || i + d < S.length) step(d); };
+      const nx = document.createElement('button'); nx.type = 'button'; nx.className = 'sbp-sr'; nx.textContent = 'Next page'; nx.addEventListener('click', () => step(1));
+      const on = () => { if (G.on) return; G.on = true; near.disconnect(); view.disconnect(); root.classList.add('sbp-pg'); container.classList.add('sbp-snap'); root.append(stage, steps, nx); stage.appendChild(rail); container.addEventListener('wheel', wheel, { passive: false }); ['touchstart', 'touchend', 'touchcancel'].forEach((t) => container.addEventListener(t, touch, { passive: true })); PULL.forEach((t) => container.addEventListener(t, pull, { passive: true })); addEventListener('keydown', key); };
+      const off = () => { if (!G.on) return; G.on = false; sig = ''; root.classList.remove('sbp-pg', 'sbp-lt', 'sbp-sm'); container.classList.remove('sbp-snap'); container.removeEventListener('wheel', wheel); ['touchstart', 'touchend', 'touchcancel'].forEach((t) => container.removeEventListener(t, touch)); PULL.forEach((t) => container.removeEventListener(t, pull)); pl = null; finger = 0; removeEventListener('keydown', key); clearTimeout(busy); [stage, steps, nx].forEach((e) => e.remove()); };
       return { on: false, S, lay, at, go, sync, fit: () => { fit(); at(); }, can, start: on, off, get i() { return i; } }; })();
     const relay = () => { if (G.can()) { G.start(); G.lay(); return; } if (G.on) { G.S.forEach((s) => { s.el.style.cssText = ''; s.items.forEach((e) => { e.style.translate = ''; }); }); G.off(); } [hero.el, say.el, ...rows.map((R) => R.el), nextEl].forEach((e) => { if (e) { if (e === nextEl) e.style.cssText = ''; col.appendChild(e); } }); layC(); cards.forEach((c) => { if (!c.up) near.observe(c.el); if (up) view.observe(c.el); }); };
 
