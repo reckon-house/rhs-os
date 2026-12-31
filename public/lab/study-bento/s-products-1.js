@@ -108,7 +108,7 @@ KX.study('dsc', ({ cam, ph, tall, on, flip, set, demo, dom, loop, script, still,
   const stepP = (cls, html, bg, fg) => dom(`<div class="dxs ${cls}">${html}</div>`, { bg, fg, size(e, w, h) { const b = e.querySelector('.dxs'), z = Math.min(w / 366, h / 380); b.style.cssText = `--z:${z}`; }, run(e) { const b = e.querySelector('.dxs'); let t = 0; return { on() { clearTimeout(t); b.classList.toggle('go', still()); t = setTimeout(() => b.classList.add('go'), 60); }, off() { clearTimeout(t); t = setTimeout(() => b.classList.remove('go'), 900); } }; } });
   const steps = () => flip([
     stepP('a', '<small>Athlete, in Claude, ChatGPT or Gemini</small><p class="m1">Let\u2019s request to book 8am on Monday!</p><p class="m2">Done, your request is in. Status: <b>pending Scott\u2019s approval</b>.</p>', '#FFFFFF', '#111'),
-    stepP('b', '<small>Booking requests \u00b7 1</small><p class="q">Marcus Chen <em>wants</em> Scott</p><p class="w">Mon, Jun 15 \u00b7 8:00 AM \u00b7 60 min</p><p class="k"><span>Approve</span><i>Decline</i></p>', '#E6E6E4', '#111'),
+    stepP('b', '<small>Booking requests \u00b7 1</small><p class="q">Marcus Chen <em>wants</em> Scott</p><p class="w">Mon, Jun 15 \u00b7 8:00 AM \u00b7 60 min</p><p class="k"><span>Approve</span><i>Decline</i></p>', '#C9C9C5', '#111'),
     stepP('c', '<small>Up next</small><p class="d">Monday</p><p class="w">8:00 AM \u00b7 60 min \u00b7 with Scott</p>', '#0B0B0B', '#fff')], { ms: 2900, mv: 720, dir: ['left'] });
   const phone = (n, cx, y, w) => [n, { cx, y, w, ar: 390 / 844, ph: 1 }];
   /* his two screens side by side: the request in the chat, and the owner's list with Approve on it */
