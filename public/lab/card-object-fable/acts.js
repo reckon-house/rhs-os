@@ -27,7 +27,7 @@
   const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
   /* what an act is given: g the drawing, in picture pixels · t ms since it landed · S its pictures · H the card's height · paper the opened card's colour */
-  const still = (c) => { const { g, S, H, body } = c; g.fillStyle = rgb(body); g.fillRect(0, 0, 670, H); g.drawImage(S.I, 0, 0, 670, 1000); if (H > 960) { const f = g.createLinearGradient(0, 960, 0, 1000); f.addColorStop(0, rgb(body, 0)); f.addColorStop(1, rgb(body)); g.fillStyle = f; g.fillRect(0, 960, 670, 41); } };
+  const still = (c) => { const { g, S, H, body } = c; g.fillStyle = rgb(body); g.fillRect(0, 0, 670, H); g.drawImage(S.I, 0, 0, 670, 1000); if (H > 960 && S.foot) g.drawImage(S.foot, 0, 960, 670, 600); else if (H > 960) { const f = g.createLinearGradient(0, 960, 0, 1000); f.addColorStop(0, rgb(body, 0)); f.addColorStop(1, rgb(body)); g.fillStyle = f; g.fillRect(0, 960, 670, 41); } };
   // the same place in the picture, drawn moved, turned or scaled about (x, y); inside a circle when r is given
   const part = (g, I, x, y, w, h, o = {}) => { const q = I.width / 670, cx = o.cx != null ? o.cx : x + w / 2, cy = o.cy != null ? o.cy : y + h / 2; g.save(); g.translate(cx + (o.dx || 0), cy + (o.dy || 0)); if (o.rot) g.rotate(o.rot); if (o.s) g.scale(o.s, o.s); if (o.a != null) g.globalAlpha = o.a; if (o.r) { g.beginPath(); g.arc(0, 0, o.r, 0, P2); g.clip(); } g.drawImage(I, x * q, y * q, w * q, h * q, x - cx, y - cy, w, h); g.restore(); };
   const about = (g, x, y, s, dx = 0, dy = 0) => { g.translate(x + dx, y + dy); g.scale(s, s); g.translate(-x, -y); };

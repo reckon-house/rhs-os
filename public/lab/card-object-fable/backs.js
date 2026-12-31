@@ -11,8 +11,8 @@
 
    fo.js asks this file for a card's back at the start of each turn. If the picture is not here yet (or the visitor
    asks for less data) it gets null and draws the css back as before; ?fpic=0 does the same for comparing.
-   Nothing is fetched until the page has loaded and gone quiet, and only where fo.js runs: not on phones, not with
-   reduced motion.
+   Nothing is fetched until the page has loaded and gone quiet, and only where fo.js runs: not with reduced motion;
+   phones since 31 Dec 2026, once the cards have been shown.
 
    THE COUNTS ARE IN THE PICTURES: 62 figures, 31 studies, 63 capabilities, 40 tools, 13 names. When one changes,
    render that card again. The Blender kit and how to run it: /mnt/project-files/card-backs/ (bl/flat2.py for the parts, bl/real.py for the
@@ -23,6 +23,9 @@
   // the picture's edge colour, for the device's sides
   const BODY = { lines: [227, 225, 218], figures: [48, 47, 46], work: [226, 224, 217], capabilities: [226, 223, 216], tools: [49, 49, 47], credits: [227, 225, 218], about: [52, 52, 50] };
   const IRIS = DIR + 'iris.webp'; let blades = null;
+  // a phone's opened card is half as tall again as the picture, so there each device goes on: vents, fins, ports, faders (foot-*.webp, 670 x 600
+  // from y 960, its first and last 40 fading out; the kit: bl/foot.py, 31 Dec 2026)
+  const FOOT = document.documentElement.classList.contains('bento-m');
   const here = {}, used = {}, sets = {}; // sets: a card's picture and its moving parts, for acts.js
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
@@ -41,8 +44,9 @@
      Filter lists holding a url() can't be blended by the browser, so the heat is written out frame by frame. */
   const FLASH = { hold: -70, out: 320 }; // no fill to wait for: the camera starts to fade 310 ms after the flash and takes 320
   const BURN = 1100, heat = (q) => (q < 0.24 ? 1 : Math.pow(1 - (q - 0.24) / 0.76, 1.5));
+  // an iPhone's Safari works out the melt on the processor, too slow at its 3x: there the heat is the blur, the colour and the contrast
   const burn = (el, t0, white) => {
-    const melt = !!document.getElementById('burnMelt4'), kf = [], N = 52;
+    const melt = !!document.getElementById('burnMelt4') && !(FOOT && CSS.supports('-webkit-touch-callout', 'none')), kf = [], N = 52;
     for (let i = 0; i <= N; i++) { const h = heat(i / N), m = Math.min(4, Math.floor(h * 5)); kf.push({ filter: h < 0.004 ? 'none' : (melt && h > 0.06 ? `url(#burnMelt${m}) ` : '') + `blur(${(4 * h).toFixed(2)}px) saturate(${(1 + 7 * h).toFixed(2)}) contrast(${(1 + 2 * h).toFixed(2)})` }); }
     el.animate(kf, { duration: BURN, delay: t0 + (white ? 30 : 0), easing: 'linear' });
     // the flash: the whole card white within two frames, gone in a quarter of a second, with the heat already under it
@@ -69,6 +73,7 @@
   /* ── loading ── one at a time, decoded before it is used, a hovered or focused card first */
   const wait = Object.keys(BODY), url = (g) => DIR + g + '.webp';
   const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); let d = i.decode(); const P = (window.FOACT && FOACT.parts[g]) || {}, S = { I: i }, more = Object.keys(P).map((k) => { const e = new Image(); e.src = url(P[k]); S[k] = e; return e.decode(); });
+    if (FOOT) { const e = new Image(); e.src = url('foot-' + g); more.push(e.decode().then(() => { S.foot = e; }, () => {})); }
     if (more.length) d = Promise.all([d, ...more]); sets[g] = S; if (g === 'work') { const b = new Image(); b.src = IRIS; d = Promise.all([d, b.decode().then(() => { blades = b; }, () => {})]); } return d.then(() => { here[g] = i; }, () => {}); };
   const next = () => { if (wait.length) fetchOne(wait[0]).then(next); };
 
@@ -80,15 +85,18 @@
     // what fo.js calls once, when the cards have become objects
     load() {
       if (navigator.connection && navigator.connection.saveData) return;
+      const M = document.documentElement, seen = () => M.classList.contains('at-index') || M.classList.contains('drag');
       const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 600)))(next, { timeout: 4000 });
-      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+      // a phone opens on the cover: the pictures wait until the cards are first shown
+      const first = () => { if (!M.classList.contains('bento-m') || seen()) return go(); const mo = new MutationObserver(() => { if (seen()) { mo.disconnect(); go(); } }); mo.observe(M, { attributes: true, attributeFilter: ['class'] }); };
+      if (document.readyState === 'complete') first(); else addEventListener('load', first, { once: true });
       const soon = (e) => { const t = e.target.closest && e.target.closest('#bx > .tile[data-g]'); if (t) fetchOne(t.dataset.g); };
       document.addEventListener('pointerover', soon, { passive: true }); document.addEventListener('focusin', soon);
     },
     // the start of a turn: settles whether this turn wears the picture, so it cannot change half way round
     use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? { ...FLASH, act: 860 } : tm(g)) : null; },
     on: (g) => !!used[g], ready: (g) => !!here[g],
-    html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}"><i class="bk-foot"></i>${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
+    html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}">${sets[g] && sets[g].foot ? `<img alt="" class="bk-ext" src="${url('foot-' + g)}">` : ''}${sets[g] && sets[g].foot ? '' : '<i class="bk-foot"></i>'}${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
       const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670;
       if (!DEV[g]) { FOACT.play({ g, tile: a.tile, S: sets[g], obj: a.obj, rig: a.rig, W: a.W, H: a.full, t0: a.t0, dur: a.dur, body: BODY[g], paper: a.paper, radius: a.radius }); return { bg: 'card', fg: '#141210', out: 'own' }; }

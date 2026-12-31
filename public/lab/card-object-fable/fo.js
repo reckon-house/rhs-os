@@ -29,15 +29,15 @@
    copying fo2.js/fo2.css over fo.js/fo.css (the LAB test already knows both lab pages).
 
    LIVE on the homepage since 10 Dec 2026 (his "i love the moulded look - let's push this live!"): crossref2.html loads
-   this file and fo.css for the desk's bento only. A visitor gets Toss, Moulded and Works and nothing to set; phones
-   (html.tab / .bento-m) and anyone who asks for less motion keep the bento's own open; ?fo=1 forces the objects on,
+   this file and fo.css with the bento (phones too since 31 Dec 2026). A visitor gets Toss, Moulded and Works and nothing to
+   set; anyone who asks for less motion keep the bento's own open; ?fo=1 forces the objects on,
    ?fo=0 turns them off. The bench, the notes and their keys show only on the lab page (crossref2-fo.html) or with
    ?fbench=1, and only there does a setting come back from localStorage. */
 (function () {
   const q = new URLSearchParams(location.search);
   if (q.get('fo') === '0') return;
   const H0 = document.documentElement;
-  if (q.get('fo') !== '1' && (H0.classList.contains('bento-m') || H0.classList.contains('tab') || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  if (q.get('fo') !== '1' && ((H0.classList.contains('tab') && !H0.classList.contains('bento-m')) || matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   const LAB = q.get('fbench') === '1' || /crossref2-fo[23]?\.html$/.test(location.pathname);
   let tries = 0;
   const boot = () => {
@@ -309,6 +309,11 @@
     /* A copy outside the bento loses every style that is written against the bento (#strip #idx #toc #bx ...): text sizes,
        hidden counts, quiet words. So a copy sits inside boxless stand-ins for those ancestors (display: contents), and
        the same rules reach it. ctx.cjs counts the parts that differ from the real card: 0. */
+    /* a phone's opened card is a few screens tall (31 Dec 2026, his "the 3d models don't come up in a card tap"): only what is on
+       screen turns, with a little over the edges, so the object is a card's size and not a wall. dy: where the card starts in it */
+    const PH = H.classList.contains('bento-m'), OVER = 24;
+    const win = (b) => { if (!PH) return b; const top = Math.max(b.top, -OVER), bot = Math.min(b.top + b.height, innerHeight + OVER); return { left: b.left, top, width: b.width, height: Math.max(80, bot - top), dy: b.top - top, H: b.height }; };
+    const shift = (n, dy) => { if (!dy) return n; const d = document.createElement('div'); d.style.cssText = `position:absolute;left:0;top:${dy.toFixed(1)}px;width:100%`; d.appendChild(n); return d; };
     const inCtx = (c) => { const chain = []; for (let e = bx; e && e !== document.body && e !== document.documentElement; e = e.parentElement) chain.unshift(e);
       let top = null, par = null;
       chain.forEach((e) => { const w = document.createElement('div'); if (e.id) w.id = e.id; w.className = e.className; w.style.cssText = e.style.cssText; w.style.setProperty('display', 'contents', 'important'); w.setAttribute('aria-hidden', 'true'); if (par) par.appendChild(w); else top = w; par = w; });
@@ -319,7 +324,9 @@
       c.classList.remove('fo-on', 'dp-lift');
       c.querySelectorAll('.fo-lit').forEach((n) => n.remove());
       ['rotate', 'translate', 'transform-origin', 'visibility', 'opacity'].forEach((p) => c.style.removeProperty(p));
-      c.style.width = box.width + 'px'; c.style.height = box.height + 'px';
+      c.style.width = box.width + 'px'; c.style.height = (box.H || box.height) + 'px';
+      // the head that stays at the top of the window while the body goes by under it: a copy has no scroll, so it is held there
+      if (PH) { const h = t.querySelector(':scope > .hd'), g = c.querySelector(':scope > .hd'); if (h && g) { const o = R(h).top - R(t).top - (parseFloat(getComputedStyle(t).paddingTop) || 0); if (o > 2) { g.style.position = 'relative'; g.style.top = o + 'px'; } } }
       /* out of the bento the copy loses what the bento's own state gives the card (a resting card's words are quiet and
          its counts hidden; hovered they are not), so the look of every part is taken from the real one as it is now */
       if (match) { const A = t.querySelectorAll('*'), B = c.querySelectorAll('*');
@@ -630,10 +637,13 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
     const tog = BX.toggle;
     BX.toggle = (t, how) => {
       const isOpen = BX.isOpen(t), opening = how == null ? !isOpen : how;
+      if (PH && running && how == null && performance.now() - T0 < 700) return; // a double tap, or a second finger, while the card is only just turning
       if (st.move === 'off' || !MOVES[st.move] || running || backsOn || !t || t.classList.contains('hi-tile') || t.classList.contains('mini') || H.classList.contains('dove') || opening === isOpen) return tog(t, how);
       return run(t, how);
     };
+    let T0 = -1e4;
     const run = (t, how) => {
+      T0 = performance.now();
       const M = window.FOPIT && FOPIT.on ? FOPIT.linger(MOVES[st.move]) : MOVES[st.move], c = cfgOf(t); // the turn lingers while the engine is on (pit.js)
       const opening = !BX.isOpen(t);
       const h = live.get(t) || { ax: 0, ay: 0, z: 0 }; live.delete(t); rest(t); over = null;
@@ -664,7 +674,7 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
       MO.end = function () {
         undo();
         try {
-          const F = meas[0], L = meas[meas.length - 1];
+          const F = meas[0] && win(meas[0]), L = meas.length && win(meas[meas.length - 1]);
           if (F && L && first) {
             running = t;
             const big = opening ? L : F, ir = c.iris || [50, 50];
@@ -763,7 +773,7 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
               // the content closes back into the device (a still of it on the back), then the flight back to the face
               o = makeObject(t, c, v, M.axis, [{ still: still(t, L), box: L }]);
               if (window.FOPIT) o.pit = FOPIT.make(o, { c, card: L, axis: M.axis, bx, tiles: BX.tiles, cfgOf });
-              const ov = el('div', 'fo-ov'); ov.appendChild(first); o.rig.querySelector('.fo-back').appendChild(ov);
+              const ov = el('div', 'fo-ov'); ov.appendChild(shift(first, F.dy)); o.rig.querySelector('.fo-back').appendChild(ov);
               const k = board ? [`inset(0px 0px ${Math.max(0, big.height - vh).toFixed(1)}px 0px)`, `inset(${mr.y0.toFixed(1)}px ${(big.width - mr.x1).toFixed(1)}px ${(big.height - mr.y1).toFixed(1)}px ${mr.x0.toFixed(1)}px)`, `inset(${mr.cy.toFixed(1)}px ${(big.width - mr.cx).toFixed(1)}px ${(big.height - mr.cy).toFixed(1)}px ${mr.cx.toFixed(1)}px)`]
                 : null;
               if (board) ov.animate([{ clipPath: k[0] }, { clipPath: k[1], offset: 0.9 }, { clipPath: k[2] }], { duration: D * (1 - FL), easing: ez, fill: 'both' });
