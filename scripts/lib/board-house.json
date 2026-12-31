@@ -5,8 +5,8 @@
   "email": "hello@reckon.house",
   "shell": "/lab/board-shell.css",
   "head": {
-    "title": "Reckon House · Design & Build",
-    "description": "The portfolio of Jeremy Prasatik, an independent designer and developer in Texas. Apps, ecommerce, campaigns, brand systems, interiors, and AI tools, with case studies for each.",
+    "title": "Jeremy Prasatik · Creative direction, design and AI",
+    "description": "The portfolio of Jeremy Prasatik, a designer who builds. Creative direction, AI products, apps, ecommerce, campaigns, brands and interiors, with a case study for each project.",
     "canonical": "https://reckon.house/",
     "ogImage": "https://reckon.house/og-home-clean.jpg",
     "ogImageW": 2400,
@@ -20,7 +20,7 @@
     "tail": "<a href=\"/daybook\">The daybook</a> · <a href=\"/signal\">Signal</a> · <a href=\"/book\">Book 30 minutes</a> · <a href=\"mailto:hello@reckon.house\">hello@reckon.house</a>"
   },
   "statement": {
-    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands and retailers, including Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead AI and creative innovation for a national retailer, giving its marketing team more time for strategy and ideas.</span> ",
+    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead a team of people and AI agents at a national retailer, on a platform I built.</span> ",
     "ask": "“Marble surfaces”",
     "longest": "“How do I reach you?”"
   },

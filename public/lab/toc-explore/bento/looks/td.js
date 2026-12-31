@@ -239,11 +239,12 @@
       },
       /* Capabilities, one layer and about overlap (15 Nov 2026, his "the capabilities card also has a lot of overlap
          within it ... the idea is more breadth and overlap"): the five leads, each on its bullet, against a board of the
-         studies they reach, a column a study. A column lights where leads meet in one study and reads out its name. */
+         studies they reach, a column a study. A column lights where leads meet in one study and reads out its name.
+         Only the lit column shows (31 Dec 2026): every project marked made AI, his current work, look like the side job. */
       capabilities: {
         html: (H) => { const L = H.T.capabilityLeads.list.map((key) => H.X(key));
           const C = H.T.work.map((w) => w.k).filter((k) => L.some((e) => e.studies.includes(k)));
-          return `<div class="td-caps" style="--nc:${C.length}">${L.map((e, i) => `<div class="td-cr" style="--b:${BUL[i]}"><i class="bu" aria-hidden="true">${e.count}</i>${H.en(e, 'tw')}
+          return `<div class="td-caps" style="--nc:${C.length}">${L.map((e, i) => `<div class="td-cr" style="--b:${BUL[i]}"><i class="bu" aria-hidden="true"></i>${H.en(e, 'tw')}
             <span class="td-cmx" aria-hidden="true">${C.map((k, c) => `<i class="${e.studies.includes(k) ? 'y' : ''}" data-c="${c}"></i>`).join('')}</span></div>`).join('')}
           <div class="td-crd" aria-hidden="true" data-cols="${H.esc(C.map((k) => H.S(k).title).join('|'))}"></div></div>`; },
         live(k) {

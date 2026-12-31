@@ -20,6 +20,7 @@
     LOOKS.defs.td.faces.years = Object.assign({}, f, {
       html: () => `<div class="hi-face">
         <a class="hi-mail hi-a" href="mailto:${EMAIL}"><span class="hi-u">hello@</span><span class="hi-d">reckon.house</span><i class="hi-caret" aria-hidden="true"></i></a>
+        <p class="hi-say">I like problems that take both design and AI to solve.</p>
         <div class="hi-foot"><a class="hi-knob hi-a" href="mailto:${EMAIL}" aria-label="Write an email">${ARR}</a>
         <a class="hi-li hi-a" href="${LI}" target="_blank" rel="noopener">LinkedIn</a></div></div>`,
       live() {},

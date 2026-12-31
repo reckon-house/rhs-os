@@ -116,6 +116,7 @@ html.tab .hm-cover .prac.by > span { flex: 0 0 100%; }
 /* the film shrinks up off the screen as the page scrolls, and the words went over its label and out past its top edge:
    they fade as they reach it (--cvw, phone-tab.js) */
 html.tab .hm-cover .rest { opacity: var(--cvw, 1); }
+html.tab.at-index .cvr-h, html.tab.words-paper .cvr-h { opacity: 0; }
 
 /* a trial for him, off unless the address asks (?words=paper): the film above, the words on paper under it, so they read
    whatever the film is showing */

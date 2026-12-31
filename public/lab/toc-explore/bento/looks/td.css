@@ -345,7 +345,6 @@ html[data-look="td"] .td-wtx .td-bs .bu:not(.yr) { width: 24px; }
 .td-cmx { display: flex; justify-content: space-between; align-items: center; min-width: 0; height: 100%; padding: 0 2px; }
 .td-cmx i { flex: none; }
 .td-cmx i { width: 4px; height: 4px; border-radius: 50%; background: var(--faint); transition: transform .35s cubic-bezier(.3,1.5,.5,1), background-color .3s; }
-.td-cmx i.y { background: color-mix(in srgb, var(--fg) 50%, transparent); }
 .td-cmx i.c { background: color-mix(in srgb, var(--fg) 24%, transparent); }
 .td-cmx i.y.c { background: var(--b); transform: scale(2.2); }
 .td-crd { grid-column: 1 / -1; align-self: end; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
