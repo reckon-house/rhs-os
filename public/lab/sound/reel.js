@@ -76,10 +76,10 @@
      there's also a slight track to their reel that i think ours could have - i dont want sci-fi ... light hearted, fun, confident". Its demo, measured: one
      moment is about seven small hits in a third of a second, half of them have a note, most are gone in 40 ms; the track keeps under 650 Hz and the clicks
      above it, at about the same loudness, so neither covers the other. Nothing of it is used here: the sounds are our own, made in sound.js */
-  const P = (n, base) => Math.pow(2, (n - base) / 12), D = { dead: 1 };
+  const P = (n) => Math.pow(2, n / 12), UP2 = P(2), HIGH = P(10), D = { dead: 1 }; // his two: the riffle up 2, and a back beat that is now normal, now 10 higher
   /* Round one of it was mallets, wood and a tune. His "the added layers help! maybe it's less instrument/childlike sounding and more structural dieter rams
      meets teenage eng with some rythymn?" So: no tune and no chords. A click is paired with what it is built into, a housing, a shell, a latch; and the track
-     is a sequencer: sixteen steps of switches, a low pulse on one note, a kick, a back beat. */
+     is a sequencer: sixteen steps of switches, a motor's short turns, a soft push, a back beat. */
   // the beat is the film's: the seconds where its cuts sit on one are pinned here, and between two pins it goes at whatever that makes it, 117 to 123 a minute
   const PIN = [[0.07, 0], [6.07, 12], [10.03, 20], [13.53, 27], [17.43, 35], [21.93, 44], [25.9, 52], [29.4, 59], [34.01, 68], [36.27, 72.5]];
   const sec = (s16) => { const bt = s16 / 4; let k = 0; while (k < PIN.length - 2 && PIN[k + 1][1] <= bt) k++; const [t0, b0] = PIN[k], [t1, b1] = PIN[k + 1]; return t0 + (bt - b0) * (t1 - t0) / (b1 - b0) + (s16 % 2 ? 0.01 : 0); }; // the odd steps a hair late
@@ -91,40 +91,40 @@
     const answer = (t, x, steps) => { const z = Math.ceil(step(t) + 0.6); steps.forEach(([d, n, v, r = 1], i) => add(sec(z + d), n, i % 2 ? x : 1 - x, v, r, D)); };
     L.forEach((q) => { const [t, name, x, v = 1, , o = {}] = q; out.push([t, name, x, v * (o.long ? 1.2 : 2), q[4] || 1, o]); if (EDGE[name]) add(t + 0.001, 'crisp', x, EDGE[name] * v, 1); else if (name === 'block' && v > 0.55) add(t + 0.001, 'crisp', x, 0.7 * v, 0.8);
       if (name === 'key') { k++; add(t + 0.002, 'shell', x, k % 3 ? 0.5 : 0.75, k % 2 ? 0.94 : 1); } // typed, not played: two heights of key, an accent on every third
-      else if (name === 'bigkey') { add(t + 0.004, 'case', x, 0.7); add(t + 0.008, 'latch', x, 0.6); add(t + 0.003, 'thump', x, 0.3); }
-      else if (name === 'seat') { add(t - 0.055, 'tick', x, 0.5, 1.2); add(t + 0.005, 'case', x, 1, 0.95); add(t + 0.004, 'thump', x, 0.45); add(t + 0.006, 'latch', x, 0.7, 0.92); answer(t, 0.2, [[1, 'shell', 0.5], [2, 'shell', 0.35, 1.12]]); }
+      else if (name === 'bigkey') { add(t + 0.004, 'case', x, 0.7); add(t + 0.008, 'latch', x, 0.6); add(t + 0.003, 'thump', x, 0.6); }
+      else if (name === 'seat') { add(t - 0.055, 'tick', x, 0.5, 1.2); add(t + 0.005, 'case', x, 1, 0.95); add(t + 0.004, 'thump', x, 0.9); add(t + 0.006, 'latch', x, 0.7, 0.92); answer(t, 0.2, [[1, 'shell', 0.5], [2, 'shell', 0.35, 1.12]]); }
       else if (name === 'press') { add(t + 0.002, 'latch', x, 1.2); add(t + 0.003, 'case', x, 0.8, 1.12); answer(t, 0.25, [[1, 'shell', 0.45, 1.12]]); }
-      else if (name === 'flick') { add(t + 0.01, 'riffle', x, 1.6); add(t, 'lift', x, 0.8); }
-      else if (name === 'sheet') add(t + 0.01, 'riffle', 0.6, 0.55);
+      else if (name === 'flick') { add(t + 0.01, 'riffle', x, 1.6, UP2); add(t, 'lift', x, 0.8); }
+      else if (name === 'sheet') add(t + 0.01, 'riffle', 0.6, 0.55, UP2);
       else if (name === 'relay' && v === 1) { add(t + 0.002, 'latch', x, 0.8, 1.06); add(t + 0.06, 'shell', 1 - x, 0.5, 1.1); }
-      else if (name === 'set') { add(t + 0.002, 'case', x, 1); add(t + 0.003, 'latch', x, 1, 0.9); add(t + 0.004, 'thump', x, 0.4); answer(t, 0.75, [[1, 'shell', 0.5, 0.9], [3, 'shell', 0.4]]); }
+      else if (name === 'set') { add(t + 0.002, 'case', x, 1); add(t + 0.003, 'latch', x, 1, 0.9); add(t + 0.004, 'thump', x, 0.8); answer(t, 0.75, [[1, 'shell', 0.5, 0.9], [3, 'shell', 0.4]]); }
       else if (name === 'back') { add(t + 0.003, 'case', x, 0.8, 1.1); add(t + 0.03, 'latch', x, 0.5, 1.1); }
-      else if (name === 'lamp') add(t + 0.002, 'blip', x, 0.9, 1, D);
+      else if (name === 'lamp') add(t + 0.002, 'wheel', x, 1);
       else if (name === 'dial') add(t + 0.002, 'shell', x, 0.22, 1.3);
       else if (name === 'tick' && o.n) add(t + 0.002, 'shell', x, 0.5, 1.15);
-      else if (name === 'ground') { add(t + 0.002, 'boomy', 0.5, 0.5, 1, D); add(t + 0.008, 'case', x, 0.8, 0.85); add(t + 0.03, 'latch', x, 0.8, 0.8); }
+      else if (name === 'ground') { add(t + 0.002, 'boomy', 0.5, 0.8, 1, D); add(t + 0.008, 'case', x, 0.8, 0.85); add(t + 0.03, 'latch', x, 0.8, 0.8); }
       else if (name === 'land') { add(t + 0.002, 'boomy', 0.5, 0.7, 1, D); add(t + 0.004, 'latch', x, 1, 0.85); }
       else if (name === 'block') { nb++; if (v >= 0.5) add(t + 0.002, 'case', x, 0.3 + 0.5 * v * v, [1, 1.08, 0.94][nb % 3]); } });
     return out; };
 
-  /* the track: eighteen bars. Four times three of the pattern and one where the drums stop, the motor turns and the switches close up, for the city. The
-     pulse stays on F, and steps off it once in each four, to E flat, B flat or C, which is neither glad nor sad. It starts with the switches alone; the
-     blip comes in with the second four. At the end the six pictures turn over on their own, and the wall is switched off */
-  const ROOT = [41, 41, 39, 41, 41, 41, 46, 41, 41, 41, 39, 41, 41, 39, 36, 41, 41, 41];
-  const track = () => { const Q = [], U = 0.8, UP = { relay: 1.5, shell: 1.5, hat: 1.6, gate: 1.25, latch: 1.2, blip: 1.3 }, hit = (s, n, x, v, r = 1, o = D) => Q.push([sec(s), n, x, v * (UP[n] || 0.9) * U, r, o]), low = (s, n, v) => hit(s, 'pulse', 0.5, v, P(n, 41));
+  /* the track: eighteen bars. Four times three of the pattern and one where the drums stop, the motor turns and the switches close up, for the city. Nothing
+     in it has a note or climbs: it moves by where, how hard and how close together. It starts with the switches alone; the counter comes in with the second
+     four. At the end the six pictures turn over on their own, and the wall is switched off */
+  const track = () => { const Q = [], U = 0.8, UP = { relay: 1.5, shell: 1.7, hat: 1.6, gate: 1.25, catch: 1.5, wheel: 1.4, pulse: 1.15, pulse2: 1.1, kick: 1.3 }, hit = (s, n, x, v, r = 1, o = D) => Q.push([sec(s), n, x, v * (UP[n] || 0.9) * U, r, o]), low = (s, v) => hit(s, 'pulse', 0.5, v);
     // the switches' own figure, 3 3 4 3 3: what makes it walk. Left, right, and a third one in the middle
     const LOOP = [[0, 'relay', 0.2, 0.9, 1], [3, 'shell', 0.8, 0.55, 1], [6, 'relay', 0.8, 0.75, 1.12], [10, 'shell', 0.2, 0.6, 0.9], [13, 'relay', 0.35, 0.7, 1.05]];
-    ROOT.forEach((root, B) => { const z = B * 16, city = B % 4 === 3 && B < 16, soft = B >= 12 && B < 15, odd = B % 2;
-      if (city) { Q.push([sec(z), 'motor', 0.5, 0.42 * U, 1, { dead: 1, long: 1 }]); low(z, root, 0.9); low(z + 8, root, 0.5); [0, 3, 6, 8, 10, 11, 12, 13, 14, 15].forEach((s, i) => { hit(z + s, i % 2 ? 'shell' : 'relay', i % 2 ? 0.75 : 0.25, 0.4 + 0.06 * i, 0.9 + 0.035 * i); if (s > 9) hit(z + s, 'hat', 0.5, 0.35 + 0.1 * (s - 9)); }); return; }
-      if (B === 16) { low(z, root, 1); [0, 2, 4, 6, 8, 10, 12, 14].forEach((s) => hit(z + s, 'hat', 0.6, s % 4 ? 0.9 : 0.5)); hit(z, 'kick', 0.5, 0.9); hit(z + 8, 'kick', 0.5, 0.8); return; }
-      if (B === 17) { hit(z, 'kick', 0.5, 1); Q.push([sec(z), 'pulse2', 0.5, 0.9 * U, P(41, 41), D]); LOOP.slice(1, 4).forEach(([s, n, x, v, r]) => hit(z + s, n, x, v * 0.8, r)); return; }
+    for (let B = 0; B < 18; B++) { const z = B * 16, city = B % 4 === 3 && B < 16, soft = B >= 12 && B < 15, odd = B % 2;
+      if (city) { Q.push([sec(z), 'motor', 0.5, 0.42 * U, 1, { dead: 1, long: 1 }]); low(z, 0.9); low(z + 8, 0.5); [0, 3, 6, 8, 10, 11, 12, 13, 14, 15].forEach((s, i) => { hit(z + s, i % 2 ? 'shell' : 'relay', i % 2 ? 0.75 : 0.25, 0.4 + 0.06 * i, [1, 1.08, 0.94][i % 3]); if (s > 9) hit(z + s, 'hat', 0.5, 0.35 + 0.1 * (s - 9)); }); continue; }
+      if (B === 16) { low(z, 1); [0, 2, 4, 6, 8, 10, 12, 14].forEach((s) => hit(z + s, 'hat', 0.6, s % 4 ? 0.9 : 0.5)); hit(z, 'kick', 0.5, 0.9); hit(z + 8, 'kick', 0.5, 0.8); continue; }
+      if (B === 17) { hit(z, 'kick', 0.5, 1); hit(z, 'pulse2', 0.5, 0.9); LOOP.slice(1, 4).forEach(([s, n, x, v, r]) => hit(z + s, n, x, v * 0.8, r)); continue; }
       LOOP.forEach(([s, n, x, v, r]) => hit(z + s, n, x, v * (soft ? 0.9 : 1), r));
-      (soft ? [[0, 0, 1], [3, 0, 0.45], [10, 0, 0.75]] : odd ? [[0, 0, 1], [3, 0, 0.6], [6, 12, 0.5], [10, 0, 0.8], [11, 0, 0.5], [14, -2, 0.6]] : [[0, 0, 1], [3, 0, 0.6], [7, 0, 0.45], [10, 0, 0.8], [13, 12, 0.45]]).forEach(([s, d, v]) => { if (B || s > 8) low(z + s, root + d, v); });
+      (soft ? [[0, 1], [3, 0.45], [10, 0.75]] : odd ? [[0, 1], [3, 0.6], [6, 0.5], [10, 0.8], [11, 0.5], [14, 0.6]] : [[0, 1], [3, 0.6], [7, 0.45], [10, 0.8], [13, 0.45]]).forEach(([s, v]) => { if (B || s > 8) low(z + s, v); });
       if (B) (soft ? [[0, 0.9], [10, 0.7]] : odd ? [[0, 1], [6, 0.55], [10, 0.85]] : [[0, 1], [7, 0.5], [10, 0.85]]).forEach(([s, v]) => hit(z + s, 'kick', 0.5, v));
-      if (B) [4, 12].forEach((s) => hit(z + s, soft ? 'latch' : 'gate', 0.55, soft ? 0.75 : 0.8));
+      // the back beat: normal then high, the other way round every third bar, and now and then a high one answered by a small normal one
+      if (B) [4, 12].forEach((s, i) => { const high = (i === 1) !== (B % 3 === 2); hit(z + s, soft ? 'catch' : 'gate', high ? 0.62 : 0.48, soft ? 0.7 : high ? 0.72 : 0.8, soft ? 1 : high ? HIGH : 1); if (!soft && high && odd) hit(z + s + 2, 'gate', 0.4, 0.3); });
       for (let s = 0; s < 16; s++) { const v = s % 4 === 2 ? 1.1 : s % 2 === 0 ? 0.5 : [3, 7, 11, 15].includes(s) && !soft ? 0.38 : 0; if (v && (B || s > 7)) hit(z + s, 'hat', s % 2 ? 0.36 : 0.64, v); }
-      if (B > 3 && !soft) (odd ? [[5, 0.6], [7, 0.4]] : [[15, 0.5]]).forEach(([s, v]) => hit(z + s, 'blip', 0.7, v, P(root, 41)));
-      if (B % 4 === 2 && B < 15) [13, 14, 15].forEach((s, i) => hit(z + s, 'latch', 0.3 + 0.2 * i, 0.4 + 0.15 * i, 1 + 0.06 * i)); }); // closing the door on the way out to the city
+      if (B > 3 && !soft) (odd ? [[5, 0.6], [7, 0.4]] : [[15, 0.5]]).forEach(([s, v]) => hit(z + s, 'wheel', 0.7, v));
+      if (B % 4 === 2 && B < 15) [13, 14, 15].forEach((s, i) => hit(z + s, 'catch', 0.3 + 0.2 * i, 0.5 + 0.2 * i)); } // closing the door on the way out to the city
     return Q; };
   /* Not every cut falls on a step: some are up to 60 ms off one, and then the film's hit and the machine's come as a stumble. There the cut has the step to
      itself: what the machine had on it is left out, and its pulse, which is what you would miss, comes with the cut */
