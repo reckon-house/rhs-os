@@ -184,7 +184,7 @@ window.ACC_LAMP = { c: '#FFE7BE', g: '255, 196, 110' };
   const NAMES = [
     { k: 'fig/eight-years', w: 'Nordstrom', l1: 'Eight years leading digital design', l2: 'Design system, direction and the team' }, // "eight years at Nordstrom and led the redesign of its digital experience ... a team of 27"
     { k: 'fig/1-5m', w: '$1.5M', l1: 'Saved every year, and five times the work', l2: 'Sally Marketing OS' }, // his 24 and 25 Dec answers
-    { k: 'line/app', w: 'AI Strategy', l1: 'AI that frees people for the strategy', n: 1 }, // What I Make, Apps
+    { k: 'line/app', w: 'AI Strategy', l1: 'AI that gives people time for strategy', n: 1 }, // What I Make, Apps
     { k: 'credit/crate-barrel', w: 'Crate & Barrel', l1: 'Hill Country kitchen', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
     { k: 'fig/95', w: 'Beyoncé', l1: 'Ivy Park’s digital launch', l2: '95% sold within days' }, // "I led the digital launch, six weeks from concept to live" / "95% of the product sold out within days"
     { k: 'line/systems', w: 'Build', l1: 'Systems a whole team can run', n: 1 }, // What I Make, Systems

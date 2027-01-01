@@ -127,10 +127,10 @@
   const LEADS = { // one plain sentence with the why in it, as the case studies have (30 Dec 2026). Before: firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
     lines: ['An app and a kitchen share the same principles: they should be simple to use, and people should want to use them.', ''],
     work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
-    capabilities: ['Working across this many disciplines keeps an idea from getting lost between the strategy and the build.', ''],
+    capabilities: ['The skills I use, from AI strategy to interior design.', ''],
     tools: ['A toolkit that keeps evolving, from drafting and photography to design, code and AI.', ''],
     credits: ['Worked with, spotted by and featured in.', ''],
-    about: ['I like deciding what to make, and I still like making it.', ''],
+    about: ['A quick look at how I work.', ''],
   };
   /* What I Make opens on a paragraph set like a case study's opening (12 Dec 2026, his "let's try maybe writing a bit
      MORE ... and then style like we do on the case studies so it has a consistent feel"): black then grey, a small

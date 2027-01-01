@@ -12,7 +12,7 @@
   const BOARDS = [
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty saves more than this every year. AI takes on the production, and the team puts out five times the work.' },
     { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'Almost all of the collection sold within days. We had six weeks to design a launch on Beyoncé’s scale.' },
-    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much once customers across the country could shop a store they couldn’t visit.' },
+    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much after we launched its first online store.' },
     { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, the design, the brand and the AI that wrote the code.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
@@ -22,7 +22,7 @@
     [/^nordstrom|^loved-by-nordstrom/, 'Nordstrom', 'loved-by-nordstrom', 'Every customer could get different stories, and the site still felt like Nordstrom.', [['$1.7M', 'in added demand'], ['4%', 'more conversion'], ['12%', 'more adds to bag in four weeks']]],
     [/^ivy-park/, 'Ivy Park by Beyoncé', 'ivy-park', 'Nordstrom kept building pages from the launch design for two more years.'],
     [/^neiman-marcus/, 'Neiman Marcus', 'neiman-marcus', 'InSite ran hundreds of stories, and no two were alike.'],
-    [/^robert-rodriguez/, 'Robert Rodriguez x Neiman’s', 'robert-rodriguez', 'A wink at the ’80s mall portrait gave one afternoon of shooting enough character for a full campaign.'],
+    [/^robert-rodriguez/, 'Robert Rodriguez x Neiman’s', 'robert-rodriguez', 'We shot the whole campaign in one afternoon, inspired by ’80s mall portraits.'],
     [/^arc$/, 'A.R.C.', 'arc', 'The app shows you the gap in your insurance before you need to make a claim.'],
     [/^dsc$/, 'Dallas Sport Collective', 'dsc', 'One app replaced the texts, emails and phone messages the gym was running on.', [['One sentence', 'schedules a month']]],
     [/^sizzle$/, 'Faux Reel', 'sizzle', 'A team can turn the images it already has into a sizzle reel, with no shoot.'],
@@ -32,7 +32,7 @@
     [/^\0$/, 'This site', null, 'I design and build reckon.house myself, and it’s where I try new ideas first.', [['Awwwards Honors', 'July 2026']]],
     // two that aren't projects, mixed in among them (his "mix in the vercel and awwwards into the list") (his 19 Dec: the Vercel year in review, "top 3 percent of vercel deployers ... this should go
     // somewhere", and "i totally forgot but i [got] an awwwards honors"); their chips are written here, not entries
-    [/^\0$/, 'Shipping', null, 'I ship small changes all the time, and this year Vercel noticed.', [['1,336', 'deployments in 2026'], ['Top 3%', 'of Vercel deployers'], ['20', 'projects created']]],
+    [/^\0$/, 'Shipping', null, 'Vercel counts deployments, and this year it put me in the top 3%.', [['1,336', 'deployments in 2026'], ['Top 3%', 'of Vercel deployers'], ['20', 'projects created']]],
     // something about him, last (his 19 Dec "5 years in a row i was a top 100 jack white listener ... might be a fun way
     // to mix in some interesting things about me")
     [/^\0$/, 'Spotify Wrapped', null, 'I’ve been one of Jack White’s top 100 listeners five years running. I’ve made the list for The White Stripes, The Dead Weather and The Raconteurs too.', [['5 years', 'in a row'], ['Top 100', 'Jack White listener'], ['3', 'more of his bands']]],

@@ -695,7 +695,7 @@ window.TOC = {
     "neiman-marcus",
     "sally-design-system"
    ],
-   "sentence": "Websites that give people a reason to spend time with a brand, whether or not they came to buy.",
+   "sentence": "Websites and online stores that people want to spend time with.",
    "lead": "ivy-park"
   },
   {
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products that move people from doing the busywork to setting the strategy.",
+   "sentence": "Apps and AI products that handle the busywork and give people time for the strategy.",
    "lead": "arc"
   },
   {
