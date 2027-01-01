@@ -221,8 +221,9 @@
   // a button gives under the finger. A card that is about to turn has its own sound
   const press = (e) => { const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); };
   // a finger on a button may be about to pull the page along, so there it is the tap that is heard, when it turns out to be one
-  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); if (e.pointerType !== 'touch') press(e); }, { capture: true, passive: true });
-  addEventListener('click', (e) => { if (on && e.isTrusted && PH && e.pointerType !== 'mouse' && !e.target.closest?.('#bx > .tile:not(.open)')) press(e); }, { capture: true, passive: true });
+  let finger = false; // asked of the press and not of the click: an iPhone's click does not always say
+  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); finger = e.pointerType === 'touch'; if (!finger) press(e); }, { capture: true, passive: true });
+  addEventListener('click', (e) => { if (on && e.isTrusted && finger && !e.target.closest?.('#bx > .tile:not(.open)')) press(e); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && C) { groups.forEach((g) => g.stop()); C.suspend().catch(() => {}); } });
   addEventListener('click', () => { if (on && (!C || C.state !== 'running')) wake(); }, { capture: true, passive: true }); // Safari may not count the press as a touch, only the click
