@@ -7,7 +7,6 @@ html[data-yrs="hi"] #bx .tile.hi-tile .hd .num, html[data-yrs="hi"] #bx .tile.hi
 .hi-d { display: inline; color: var(--fg); }
 .hi-caret { display: inline-block; width: 2px; height: .85em; margin-left: 2px; vertical-align: -0.08em; background: var(--fg); animation: hi-blink 1.1s steps(1) infinite; }
 @keyframes hi-blink { 50% { opacity: 0; } }
-.hi-say { margin: 10px 0 auto 2px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; text-wrap: pretty; color: var(--tone); }
 .hi-foot { display: flex; align-items: center; gap: 6px; }
 .hi-knob { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--fg); color: var(--bg); transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
 .hi-knob svg { width: 13px; height: 13px; }
