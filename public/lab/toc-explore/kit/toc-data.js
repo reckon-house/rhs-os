@@ -695,7 +695,7 @@ window.TOC = {
     "neiman-marcus",
     "sally-design-system"
    ],
-   "sentence": "Websites and online stores that tell a brand’s story and make it easy to shop.",
+   "sentence": "Websites that give people a reason to spend time with a brand, whether or not they came to buy.",
    "lead": "ivy-park"
   },
   {
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products that take the busywork off people’s hands.",
+   "sentence": "Apps and AI products that move people from doing the busywork to setting the strategy.",
    "lead": "arc"
   },
   {
@@ -748,7 +748,7 @@ window.TOC = {
     "big-bend",
     "branding-graphics"
    ],
-   "sentence": "Campaigns with an idea big enough for an inbox, a billboard or a store window.",
+   "sentence": "Campaigns built on one strategic idea that works everywhere, from an inbox to a billboard to a store window.",
    "lead": "robert-rodriguez"
   },
   {
