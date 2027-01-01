@@ -766,7 +766,7 @@ window.TOC = {
     "j-christianson",
     "branding-graphics"
    ],
-   "sentence": "Identities designed to be recognized before anyone reads the name.",
+   "sentence": "Brand identities, design and artwork that tell a story and set the mood.",
    "lead": "amber-shockey-co"
   },
   {
