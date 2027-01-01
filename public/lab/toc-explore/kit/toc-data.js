@@ -4,7 +4,7 @@ window.TOC = {
  "mark": "Reckon*House",
  "statement": {
   "ink": "Designer who builds. Strategist who steers.",
-  "grey": "For 25 years I’ve led design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
+  "grey": "I’ve spent 25 years leading design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Then AI came along and I went back to making things myself. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
  },
  "byline": [
   "Work by Jeremy Prasatik",
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products I design, then code myself.",
+   "sentence": "Apps and AI products I design, with Claude writing the code.",
    "lead": "arc"
   },
   {
@@ -1290,7 +1290,7 @@ window.TOC = {
     "nordstrom-beauty",
     "about:about"
    ],
-   "lede": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built."
+   "lede": "I usually have a first version built before there’s a brief."
   },
   {
    "key": "about/design",
@@ -1310,7 +1310,7 @@ window.TOC = {
     "sally-design-system",
     "about:design"
    ],
-   "lede": "The test I hold my work to is whether it solved the problem in a beautiful way."
+   "lede": "I ask the same question about a website, a campaign and a house: did it solve the problem in a beautiful way?"
   },
   {
    "key": "about/process",
@@ -1329,7 +1329,7 @@ window.TOC = {
     "sally-design-system",
     "about:process"
    ],
-   "lede": "I like to leave a team with a way of working they can run themselves."
+   "lede": "I like to leave a team with something they can run without me."
   },
   {
    "key": "about/ai",
@@ -1343,7 +1343,7 @@ window.TOC = {
     "sally-design-system",
     "about:ai"
    ],
-   "lede": "AI pulled design, product and engineering into one job almost overnight, and I jumped in early."
+   "lede": "Design, product and engineering used to be three jobs, and for most of my career I had one of them."
   },
   {
    "key": "about/signal",

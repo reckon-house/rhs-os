@@ -7,13 +7,13 @@
   const Q = new URLSearchParams(location.search);
   if (Q.get('figs') === 'old' || !window.LOOKS || !LOOKS.defs || !LOOKS.defs.td) return;
   const B = LOOKS.defs.td.bodies;
-  const LEAD = 'What changed once the work was out in the world, plus a few odd facts about me.';
+  const LEAD = 'Numbers from the work, and a few odd ones about me.';
   /* results first (25 Dec 2026, his "let's elevate these"): what the work saved, sold and took */
   const BOARDS = [
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty’s marketing org saves more than this every year on the platform I built. It puts out five times the work.' },
-    { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'I led the exclusive US launch. The page took six weeks, and nearly all of the collection was gone within days.' },
-    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much after we launched its first online store.' },
-    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, the design, the brand and the AI that wrote the code.' },
+    { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'We had six weeks to get the US launch live. Nearly all of the collection was gone within days.' },
+    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Jeffrey had never had an online store. Demand rose by this much once it did.' },
+    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From a problem in my own house to an app anyone can download. Claude wrote the code and I steered.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
   // with the dense stats"), minus the ones that only make sense inside the study

@@ -116,7 +116,7 @@ window.ENTRY_LINES = {
      claude code project." */
   /* what it answered: A.R.C.: "Claude wrote the code from the start, and A.R.C. launched once I moved everything into Claude Code"; Faux Reel: "Faux Reel took a day to build with Claude Code"; About: "Claude Code is this site's CMS, design tool and build environment at once"; DSC, his word: "DSC is also a claude code project" */
   /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
-  "tool/claude-code": "Most of what I do in a day starts and finishes here. I think an idea through, design it, build it and keep track of the work in one place.",
+  "tool/claude-code": "Most of my day starts and ends here. I talk an idea through, design it, build it and keep track of it without switching apps.",
   /* Faux Reel: "The whole reel runs in one box on the page, with CSS
      animation and no video file anywhere"; "The finished web component
      weighs 4.8KB gzipped" */
@@ -372,7 +372,7 @@ window.ENTRY_LINES = {
   /* what it answered: DSC: "the schedule underneath it all was a pile of texts, handwritten notes, emails, and a Google Sheet nobody fully trusted"; About: "a scheduling system where athletes and trainers book by talking to an AI, and the scheduling underneath stays deterministic" */
   "cap/ai-integration": "Athletes and trainers at Dallas Sport Collective book by talking to an AI. The scheduling underneath runs on fixed rules, and the AI can't bend them.",
   /* what it answered: Sally OS: "The Marketing OS uses five AI providers, each routed to what it is best at: Claude for reasoning, strategy, and copy; Gemini for embeddings and grounded research; Perplexity for live web search"; "strategy work and copywriting run on different Claude models on purpose". The shared-context problem is fig/four-months' */
-  "cap/ai-strategy": "I set AI strategy by looking at how a team works and where its time should go. From there I decide what belongs with AI, what stays with people and which tools fit. Sally Marketing OS was built on those decisions.",
+  "cap/ai-strategy": "One asset used to take the team at Sally Beauty 20 to 40 hours. I looked at where those hours went, then decided what AI should draft and what people should decide. Picking the tools came after that.",
   /* what it answered: Branding, Print & Apparel: "The four album covers are each for a different act"; "nothing carries over from one sleeve to the next"; "The folk record's cover uses woodgrain collage and halftone geometry"; "the DJ's cover is a saturated portrait where the color carries the whole thing". The genre run is fig/four-album-covers' */
   "cap/album-art": "Four acts got four covers with nothing in common. The folk record is woodgrain collage, and the DJ's is a saturated portrait.",
   /* what it answered: Capitan Boot Co.: "Stamps blur and embossing flattens out, so every mark had to survive both and still read"; "Each mark has to read whether it's pressed into leather or stitched into denim"; "The buffalo was drawn as a stamp first and an illustration second" */
@@ -409,7 +409,7 @@ window.ENTRY_LINES = {
   /* what it answered: Ivy Park: "The photography was supplied"; "Typography, layout, copy, animation and interaction were all open"; "The copy got written line by line as the pages took shape, in short present-tense sentences that talked straight to the reader" */
   "cap/copywriting": "Ivy Park's photography came supplied, and the copy didn't. It was written line by line as the pages took shape, in short present-tense sentences.",
   /* what it answered: Robert Rodriguez: "Neiman Marcus wanted the Robert Rodriguez campaign to feel current and still keep the brand's romantic side"; "The campaign's budget covered one day in the studio"; "The campaign mixes '80s mall glam with high fashion" */
-  "cap/creative-direction": "Ivy Park was backed by one of the biggest names in music, and it came to us as photography with six weeks to launch. We shaped the look, wrote the copy and carried it from the launch experience to the signs in stores.",
+  "cap/creative-direction": "Ivy Park came to us as photography, with six weeks to launch and one of the biggest names in music behind it. We found a hexagon in the garments and made it part of the brand. Then we wrote the copy and took it all the way to the signs in stores.",
   /* what it answered: Nordstrom personalization: "Nordstrom needed personalized content for millions of customers, and it couldn't look like a machine had made it"; "square, hero, and vertical tiles, three shapes that could each resize and restack across phone and desktop"; "The tile rules were strict enough to run for millions of customers, and they're what made the pages come out different from each other" */
   "cap/design-systems": "Nordstrom needed pages for millions of customers, and they couldn't look machine-made. Three tile shapes and strict rules for combining them got us there.",
   /* what it answered: Cosmo Prof: "Cosmo Prof sells salon supplies to working stylists. The site was functional but dated"; "The job was to set a new visual direction and make products easier to find" */
@@ -431,7 +431,7 @@ window.ENTRY_LINES = {
   /* what it answered: DSC: "Every booking, whether spoken out loud, requested by an athlete's connected AI, or made with a tap on the calendar, flows through one deterministic engine that checks trainer availability, double-bookings, floor capacity, allowed durations, and cancellation rules"; "The owner can say a whole week out loud". The request-only AI is tool/model-context-protocol's */
   "cap/engineering": "Bookings reach Dallas Sport Collective three ways: the owner says them out loud, an athlete's AI requests them, or someone taps the calendar. One engine checks every one for double-bookings, floor space and cancellation rules.",
   /* what it answered: A.R.C.: "I built A.R.C. end to end"; "Claude wrote the code from the start"; "A.R.C. went from concept to live product in ten weeks"; Faux Reel: "Faux Reel took a day to build with Claude Code, most of it spent finessing the timing" */
-  "cap/engineering-ai-assisted": "I directed A.R.C. and Claude wrote the code, concept to live product in ten weeks. Faux Reel took a day, and most of that went to the timing.",
+  "cap/engineering-ai-assisted": "I tell Claude what I want in plain language, read the code that comes back, test it and go again. Faux Reel took a day that way, and most of the day went to the timing.",
   /* what it answered: Ivy Park: "The polygon, a hexagon, came from the garments" */
   "cap/experience-design": "The hexagon in Ivy Park's launch came from the garments. It runs from the hero banner through the product carousels and into the email headers.",
   /* what it answered: Mountain View: "an exterior that disappeared on cloudy days"; "The siding was repainted a gray-brown with a warm undertone and the railings white, and new fixtures light the patio and stairs at night" */
@@ -457,7 +457,7 @@ window.ENTRY_LINES = {
   "cap/homepage-design": "Sally Beauty's homepages all come from one kit. A sale and a beauty editorial can go up in the same month and look nothing alike.",
   /* About and Floor & Decor: Designer of the Quarter, 2023 */
   /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named me Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
-  "cap/interior-design": "My interiors run from a 1968 chalet taken down to the studs to a Hill Country kitchen that mixes periods. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
+  "cap/interior-design": "I’ve taken a 1968 chalet down to the studs, and I’ve used a 1930s shoe salesman’s stool as a side table. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
   /* what it answered: J. Christianson: "Its shape stays the same and its colors change with the setting, so the one mark can still be recognized"; Various design: "Five logos went to five clients" */
   "cap/logo-design": "J. Christianson's logo is four circles whose colors change with the setting. It's one of five logos in Branding, Print & Apparel.",
   /* what it answered: Capitan Boot Co.: "on a hangtag or across a banner"; "Capitan's identity is a primary logo, secondary badges, typographic lockups, and a set of illustrations" */
@@ -487,7 +487,7 @@ window.ENTRY_LINES = {
   /* what it answered: Amber Shockey & Co.: "made to layer from a single dish up to a full setting"; J. Christianson: "The tree graphic was designed with apparel, candles, hangtags, and print in mind" */
   "cap/product-applications": "Amber Shockey & Co.'s patterns were designed for a single accent dish and for a whole table. J. Christianson's tree was drawn with apparel, candles and hangtags in mind.",
   /* what it answered: A.R.C.: "People skip home inventory because every app makes them type each item in by hand. A.R.C. works from the camera instead."; "Point it at a room, take a photo or a video, and the app identifies what is there, estimates replacement value, and categorizes everything in the same pass" */
-  "cap/product-design": "People skip home inventory because every app makes them type. A.R.C. names what's in the room, prices it and files it, all from the camera.",
+  "cap/product-design": "Home inventory is a chore, and A.R.C. had to make it something you might want to do. Your things are laid out like entries in a collection, and each room looks like a gallery.",
   /* what it answered: A.R.C., Development Timeline: "Weeks 1-2 went to checking the idea. Could computer vision reliably pick out household items from ordinary phone photos? ... It could, with a few caveats that ended up shaping the UX." The five steps are fig/10-weeks' */
   "cap/product-management": "Nothing got designed on A.R.C. until computer vision had proved it could read an ordinary room. The caveats from those first two weeks shaped the interface.",
   /* what it answered: Nordstrom personalization: "deliberate contrast, precise angles, and no styling props, so each image worked on its own as a story hero or stacked into a product grid" */
@@ -539,10 +539,10 @@ window.ENTRY_LINES = {
 window.ENTRY_LONG = {
   /* About, Process and AI, lifted (25 Dec 2026, his "let's elevate these"). His own threads: "i identify first ... then get into the
      building/using AI", "strategy, workflow, execution on every project", people and agents on one team; examples from the studies */
-  "about/about": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built. My degree is in management information systems and my career has been in design, and I still think about how something works and how it looks at the same time. I’m as much a tinkerer as I am a strategist.",
-  "about/design": "The test I hold my work to is whether it solved the problem in a beautiful way. I start with what a brand, its customers or a family needs, and that decides how it looks. It’s why a website, a campaign and a house from me can look nothing alike.",
-  "about/process": "I like to leave a team with a way of working they can run themselves. I look at how the work gets done today and where it slows down. From there I set the strategy, design the new process and build the tools it needs. I stay with it until the team is running it without me.",
-  "about/ai": "AI pulled design, product and engineering into one job almost overnight. I jumped in early, and now it’s simply how I work. It means I can take an idea from the strategy to a working product myself. In everything I build, AI does the drafting and a person makes the decision.",
+  "about/about": "My degree is in management information systems, and my first job was at a startup with six people. I ran the marketing, digital and print, and wrote the front end for a custom CMS. I still work that way. I notice a problem, and I usually have a first version built before there’s a brief.",
+  "about/design": "I ask the same question about a website, a campaign and a house: did it solve the problem in a beautiful way? The answers never look alike. A brand needs one thing and a family needs another, and that decides the style.",
+  "about/process": "I like to leave a team with something they can run without me. First I look at how the work gets done today and where it slows down. Then I set the strategy, change the process, build the tools and stick around until it works.",
+  "about/ai": "Design, product and engineering used to be three jobs, and for most of my career I had one of them. AI put them together almost overnight, and I jumped in early. Now I can take an idea from strategy to a working product myself. I still don’t let AI make the decisions. It drafts, and a person decides.",
   /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
-  "tool/claude-code": "It has become my daily tool, and most of what I do starts and finishes here. I use it to talk through the strategy, do the research, design, write and build, and to keep track of it all. That might have been five to seven separate applications before.",
+  "tool/claude-code": "This used to take five to seven applications. Now most of my day starts and ends in one. I talk through the strategy here and do the research, then I design, write and build in the same place.",
 };
