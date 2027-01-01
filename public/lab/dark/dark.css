@@ -1,6 +1,6 @@
 /* dark.css: the whole site at night (31 Dec 2026, his "the sound toggle made me think what would a dark theme look like for the
-   entire site?"). A trial: loaded only with ?dark in the address, last in the bento's list; dark.js puts the class on <html> and
-   D turns it off and on. Nothing here changes the site without it.
+   entire site?"). Fetched only when the switch on the first card is used (dark.js, switch.css), which puts the class on <html>.
+   Nothing here changes the site without it.
 
    The idea is Braun's own: the same devices in black. The room goes near black, the pale cards become warm graphite, the black
    cards stay black, so the bento keeps its two tones; ink becomes bone, and the brick, the orange and each picture's own
@@ -22,7 +22,7 @@ html.dark.dark #bx .tile:is([data-g="figures"], [data-g="tools"], [data-g="about
 html.dark.dark #bx .tile { box-shadow: inset 0 1px 0 rgb(255 255 255 / .055), 0 12px 22px -20px #000; }
 html.dark.dark #bx .tile.dp-lift:not(.open):not(.ghost):not(.mini) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), 0 26px 38px -24px #000, 0 8px 14px -10px rgb(0 0 0 / .6); }
 /* the giant word takes the picture's colour; at night a dark one is brought up until it reads */
-html.dark.dark #bx .tile:is([data-g="work"], [data-g="capabilities"], [data-g="lines"], [data-g="credits"]) :is(.dt-huge, .ow:not(.ow-dk)) { color: oklch(from var(--brick) max(l, .6) c h); }
+html.dark.dark #bx .tile:is([data-g="work"], [data-g="capabilities"], [data-g="lines"], [data-g="credits"]) .dt-huge { color: oklch(from var(--brick) max(l, .6) c h); }
 /* and so do the coloured dots, or a near-black one is a hole in the card */
 html.dark.dark #bx .tile .bu:not(.yr) { background: oklch(from var(--b) max(l, .46) c h); }
 /* What I Make's equalizer: bone where it was black */
