@@ -24,7 +24,7 @@
   const WORDS = {
     figures: ['Results', 'Every number here comes from shipped work, with the project behind each one.'],
     lines: ['Make', 'Websites, apps, campaigns, brands and a kitchen or two.'],
-    work: ['Favorites', 'A few favorite projects, from apps and platforms to campaigns and homes.'],
+    work: ['Work', 'My design work runs from strategic thinking and AI development to interiors and art.'],
     capabilities: ['Range', 'Strategy, design and code stay in the same hands the whole way through.'],
     tools: ['Build', 'Most of my building happens with AI now, with the decisions still made by hand.'],
     credits: ['Credits', 'The retailers I’ve worked with, and the people who kindly shared the homes I’ve designed.'],

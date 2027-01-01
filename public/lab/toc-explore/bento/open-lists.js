@@ -126,7 +126,7 @@
      about it!"), after the Figures one: one sentence, ink then grey, said the way he'd say it */
   const LEADS = { // one plain sentence with the why in it, as the case studies have (30 Dec 2026). Before: firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
     lines: ['An app and a kitchen share the same principles: they should be simple to use, and people should want to use them.', ''],
-    work: ['My favorites are the projects where one good idea did most of the work.', ''],
+    work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
     capabilities: ['Working across this many disciplines keeps an idea from getting lost between the strategy and the build.', ''],
     tools: ['I pick the tool to suit the idea: AutoCAD for a house, a camera for a campaign, Claude Code for an app.', ''],
     credits: ['I’ve worked with some of these names, and others made the pieces that went into the homes I designed.', ''],
