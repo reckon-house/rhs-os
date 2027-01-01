@@ -695,7 +695,7 @@ window.TOC = {
     "neiman-marcus",
     "sally-design-system"
    ],
-   "sentence": "Websites and online stores that people want to spend time with.",
+   "sentence": "Websites and online stores, often with the platform that runs them.",
    "lead": "ivy-park"
   },
   {
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products that handle the busywork and give people time for the strategy.",
+   "sentence": "Apps and AI products I design, then code myself.",
    "lead": "arc"
   },
   {
@@ -724,7 +724,7 @@ window.TOC = {
     "sizzle",
     "sally-design-system"
    ],
-   "sentence": "Design systems and internal tools that help a team move faster and still look like one brand.",
+   "sentence": "Design systems and internal tools that teams inside a company use every day.",
    "lead": "sally-os"
   },
   {
@@ -748,7 +748,7 @@ window.TOC = {
     "big-bend",
     "branding-graphics"
    ],
-   "sentence": "Campaigns built on one strategic idea that works everywhere, from an inbox to a billboard to a store window.",
+   "sentence": "Campaigns and photo shoots I direct through to the final assets.",
    "lead": "robert-rodriguez"
   },
   {
@@ -783,7 +783,7 @@ window.TOC = {
     "fairview-bedroom",
     "chalet"
    ],
-   "sentence": "Homes where every room makes you feel something as soon as you walk in.",
+   "sentence": "Interiors for private homes, designed down to the cabinet hardware.",
    "lead": "hill-country-kitchen"
   }
  ],

@@ -124,10 +124,10 @@
 
   /* a plain lead-in on every opened card (3 Dec 2026, his "they probably all need a little lead in now that i think
      about it!"), after the Figures one: one sentence, ink then grey, said the way he'd say it */
-  const LEADS = { // one plain sentence with the why in it, as the case studies have (30 Dec 2026). Before: firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
-    lines: ['An app and a kitchen share the same principles: they should be simple to use, and people should want to use them.', ''],
+  const LEADS = { // firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
+    lines: ['Product, design and build.', ''],
     work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
-    capabilities: ['The skills I use, from AI strategy to interior design.', ''],
+    capabilities: ['The breadth of disciplines across the work.', ''],
     tools: ['A toolkit that keeps evolving, from drafting and photography to design, code and AI.', ''],
     credits: ['Worked with, spotted by and featured in.', ''],
     about: ['A quick look at how I work.', ''],

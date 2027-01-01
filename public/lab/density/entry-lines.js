@@ -370,7 +370,7 @@ window.ENTRY_LINES = {
      entry-reach.js widens where each reaches, so the lines keep to
      examples and scope that hold, not counts. ── */
   /* what it answered: DSC: "the schedule underneath it all was a pile of texts, handwritten notes, emails, and a Google Sheet nobody fully trusted"; About: "a scheduling system where athletes and trainers book by talking to an AI, and the scheduling underneath stays deterministic" */
-  "cap/ai-integration": "Athletes at Dallas Sport Collective can ask for a session through the AI they already use. The owner approves each request and stays in control of the schedule.",
+  "cap/ai-integration": "Athletes and trainers at Dallas Sport Collective book by talking to an AI. The scheduling underneath runs on fixed rules, and the AI can't bend them.",
   /* what it answered: Sally OS: "The Marketing OS uses five AI providers, each routed to what it is best at: Claude for reasoning, strategy, and copy; Gemini for embeddings and grounded research; Perplexity for live web search"; "strategy work and copywriting run on different Claude models on purpose". The shared-context problem is fig/four-months' */
   "cap/ai-strategy": "I set AI strategy by looking at how a team works and where its time should go. From there I decide what belongs with AI, what stays with people and which tools fit. Sally Marketing OS was built on those decisions.",
   /* what it answered: Branding, Print & Apparel: "The four album covers are each for a different act"; "nothing carries over from one sleeve to the next"; "The folk record's cover uses woodgrain collage and halftone geometry"; "the DJ's cover is a saturated portrait where the color carries the whole thing". The genre run is fig/four-album-covers' */
@@ -378,7 +378,7 @@ window.ENTRY_LINES = {
   /* what it answered: Capitan Boot Co.: "Stamps blur and embossing flattens out, so every mark had to survive both and still read"; "Each mark has to read whether it's pressed into leather or stitched into denim"; "The buffalo was drawn as a stamp first and an illustration second" */
   "cap/apparel-graphics": "Capitan Boot Co.'s marks had to survive leather and denim. The buffalo was drawn as a stamp first and an illustration second.",
   /* what it answered: Neiman Marcus: "InSite was Neiman Marcus's digital editorial hub"; "There was no location budget, so graphic color blocks stood in for the places a bigger production would have flown to". Robert Rodriguez: "Glamour Shots and the other mall portrait studios were the campaign's starting point"; "Smooth mesh color fields replaced the mall studios' airbrushed backdrops and kept their warmth". The studio day is fig/four-setups'. "Twelve years" is the two studies' published dates, 2012 and 2024; the checker keeps the figure */
-  "cap/art-direction": "We had one afternoon to shoot the Robert Rodriguez campaign. The idea was ’80s mall glam treated like high fashion, and it came down to four portraits.",
+  "cap/art-direction": "Neiman Marcus's InSite had no location budget, and blocks of color stood in for the places a bigger production would have flown to. Twelve years later, the Robert Rodriguez campaign borrowed its backdrops from mall portrait studios.",
   /* what it answered: Hill Country living: "an original painting by Dwight D. Eisenhower hangs with landscape pieces in gilded frames" */
   "cap/art-selection": "The limestone wall in the Hill Country living room carries an original by Dwight D. Eisenhower. In the Fairview entry, a slatted wood piece and a dark abstract flank the bench.",
   /* what it answered: Nordstrom framework: "three named sections, each with its own icon and a typographic mark in one shared typeface"; "All the marks shared one typeface, and each section's icon was unique and recognizable." The too-much-content problem is fig/22's */
@@ -417,7 +417,7 @@ window.ENTRY_LINES = {
   /* what it answered: Jeffrey New York: "The store itself was closer to a gallery than a shop"; "put the stories ahead of the selling: designer launches as the big moments, new content every week" */
   "cap/digital-strategy": "Jeffrey New York's first site led with its stories. Designer launches were the main event, with something new every week.",
   /* what it answered: Jeffrey New York: "the job was to get that feeling onto a screen"; "Product pages opened on the photography, and navigation was organized around the edit instead of by category" */
-  "cap/ecommerce-design": "Jeffrey New York felt like a gallery with a playful side, and its first online store had to feel that way too. It reached customers who couldn’t visit in person, and demand rose by $5 million.",
+  "cap/ecommerce-design": "The brief for Jeffrey New York's first store online was to keep the feeling of an edited gallery. Product pages open on the photography, and the navigation follows the buyers' edit.",
   /* what it answered: Neiman Marcus: "InSite was the editorial hub on the Neiman Marcus website"; "The mandate was to make the website feel like a magazine and sell product like a store, at the same time"; "Sometimes the type broke the grid, and the shopper was trusted to find the price anyway" */
   "cap/editorial-design": "InSite ran designer names as large as the photographs. It was Neiman Marcus's editorial hub, and it still had to sell like a store.",
   /* Nordstrom beauty: "The beauty hub ran on three modular story
@@ -431,7 +431,7 @@ window.ENTRY_LINES = {
   /* what it answered: DSC: "Every booking, whether spoken out loud, requested by an athlete's connected AI, or made with a tap on the calendar, flows through one deterministic engine that checks trainer availability, double-bookings, floor capacity, allowed durations, and cancellation rules"; "The owner can say a whole week out loud". The request-only AI is tool/model-context-protocol's */
   "cap/engineering": "Bookings reach Dallas Sport Collective three ways: the owner says them out loud, an athlete's AI requests them, or someone taps the calendar. One engine checks every one for double-bookings, floor space and cancellation rules.",
   /* what it answered: A.R.C.: "I built A.R.C. end to end"; "Claude wrote the code from the start"; "A.R.C. went from concept to live product in ten weeks"; Faux Reel: "Faux Reel took a day to build with Claude Code, most of it spent finessing the timing" */
-  "cap/engineering-ai-assisted": "AI writes the code and I direct the product. A.R.C. went from an idea to the App Store in ten weeks that way, and Faux Reel took a day.",
+  "cap/engineering-ai-assisted": "I directed A.R.C. and Claude wrote the code, concept to live product in ten weeks. Faux Reel took a day, and most of that went to the timing.",
   /* what it answered: Ivy Park: "The polygon, a hexagon, came from the garments" */
   "cap/experience-design": "The hexagon in Ivy Park's launch came from the garments. It runs from the hero banner through the product carousels and into the email headers.",
   /* what it answered: Mountain View: "an exterior that disappeared on cloudy days"; "The siding was repainted a gray-brown with a warm undertone and the railings white, and new fixtures light the patio and stairs at night" */
@@ -457,7 +457,7 @@ window.ENTRY_LINES = {
   "cap/homepage-design": "Sally Beauty's homepages all come from one kit. A sale and a beauty editorial can go up in the same month and look nothing alike.",
   /* About and Floor & Decor: Designer of the Quarter, 2023 */
   /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named me Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
-  "cap/interior-design": "The Hill Country kitchen was made to cook in and gather around, from the island to the brass on the pulls. Floor & Decor named me Designer of the Quarter in 2023.",
+  "cap/interior-design": "My interiors run from a 1968 chalet taken down to the studs to a Hill Country kitchen that mixes periods. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
   /* what it answered: J. Christianson: "Its shape stays the same and its colors change with the setting, so the one mark can still be recognized"; Various design: "Five logos went to five clients" */
   "cap/logo-design": "J. Christianson's logo is four circles whose colors change with the setting. It's one of five logos in Branding, Print & Apparel.",
   /* what it answered: Capitan Boot Co.: "on a hangtag or across a banner"; "Capitan's identity is a primary logo, secondary badges, typographic lockups, and a set of illustrations" */
@@ -487,7 +487,7 @@ window.ENTRY_LINES = {
   /* what it answered: Amber Shockey & Co.: "made to layer from a single dish up to a full setting"; J. Christianson: "The tree graphic was designed with apparel, candles, hangtags, and print in mind" */
   "cap/product-applications": "Amber Shockey & Co.'s patterns were designed for a single accent dish and for a whole table. J. Christianson's tree was drawn with apparel, candles and hangtags in mind.",
   /* what it answered: A.R.C.: "People skip home inventory because every app makes them type each item in by hand. A.R.C. works from the camera instead."; "Point it at a room, take a photo or a video, and the app identifies what is there, estimates replacement value, and categorizes everything in the same pass" */
-  "cap/product-design": "Every home inventory app I tried wanted me to type it all in. A.R.C. starts with the camera, and a whole house takes about two hours.",
+  "cap/product-design": "People skip home inventory because every app makes them type. A.R.C. names what's in the room, prices it and files it, all from the camera.",
   /* what it answered: A.R.C., Development Timeline: "Weeks 1-2 went to checking the idea. Could computer vision reliably pick out household items from ordinary phone photos? ... It could, with a few caveats that ended up shaping the UX." The five steps are fig/10-weeks' */
   "cap/product-management": "Nothing got designed on A.R.C. until computer vision had proved it could read an ordinary room. The caveats from those first two weeks shaped the interface.",
   /* what it answered: Nordstrom personalization: "deliberate contrast, precise angles, and no styling props, so each image worked on its own as a story hero or stacked into a product grid" */

@@ -10,26 +10,26 @@
   const LEAD = 'What changed once the work was out in the world, plus a few odd facts about me.';
   /* results first (25 Dec 2026, his "let's elevate these"): what the work saved, sold and took */
   const BOARDS = [
-    { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty saves more than this every year. AI takes on the production, and the team puts out five times the work.' },
-    { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'Almost all of the collection sold within days. We had six weeks to design a launch on Beyoncé’s scale.' },
+    { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty’s marketing org saves more than this every year on the platform I built. It puts out five times the work.' },
+    { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'I led the exclusive US launch. The page took six weeks, and nearly all of the collection was gone within days.' },
     { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much after we launched its first online store.' },
     { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, the design, the brand and the AI that wrote the code.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
   // with the dense stats"), minus the ones that only make sense inside the study
   const OWNER = [
-    [/^sally|^you-by-sally|^cosmo-prof/, 'Sally Beauty', 'sally-os', 'The email in your inbox, the homepage and the sign in the store now start from one brief.', [['79.5M views', 'in a week for You By Sally'], ['5x', 'the work'], ['Hundreds of hours', 'back every month'], ['15 minutes', 'to draft the December campaign']]],
-    [/^nordstrom|^loved-by-nordstrom/, 'Nordstrom', 'loved-by-nordstrom', 'Every customer could get different stories, and the site still felt like Nordstrom.', [['$1.7M', 'in added demand'], ['4%', 'more conversion'], ['12%', 'more adds to bag in four weeks']]],
-    [/^ivy-park/, 'Ivy Park by Beyoncé', 'ivy-park', 'Nordstrom kept building pages from the launch design for two more years.'],
+    [/^sally|^you-by-sally|^cosmo-prof/, 'Sally Beauty', 'sally-os', 'One brief becomes the whole campaign, down to the sign in the store window.', [['79.5M views', 'in a week for You By Sally'], ['5x', 'the work'], ['Hundreds of hours', 'back every month'], ['15 minutes', 'to draft the December campaign']]],
+    [/^nordstrom|^loved-by-nordstrom/, 'Nordstrom', 'loved-by-nordstrom', 'Smaller designer labels got the hero spot without paying for a shoot.', [['$1.7M', 'in added demand'], ['4%', 'more conversion'], ['12%', 'more adds to bag in four weeks']]],
+    [/^ivy-park/, 'Ivy Park by Beyoncé', 'ivy-park', 'Nordstrom kept the launch page’s components in use for two years.'],
     [/^neiman-marcus/, 'Neiman Marcus', 'neiman-marcus', 'InSite ran hundreds of stories, and no two were alike.'],
-    [/^robert-rodriguez/, 'Robert Rodriguez x Neiman’s', 'robert-rodriguez', 'We shot the whole campaign in one afternoon, inspired by ’80s mall portraits.'],
-    [/^arc$/, 'A.R.C.', 'arc', 'The app shows you the gap in your insurance before you need to make a claim.'],
-    [/^dsc$/, 'Dallas Sport Collective', 'dsc', 'One app replaced the texts, emails and phone messages the gym was running on.', [['One sentence', 'schedules a month']]],
-    [/^sizzle$/, 'Faux Reel', 'sizzle', 'A team can turn the images it already has into a sizzle reel, with no shoot.'],
-    [/^hill-country|^fairview|^chalet|^floor-and-decor/, 'Homes', 'hill-country-kitchen', 'I see a house through from the first layout to the last piece installed.'],
-    [/^black-white-type|^branding-graphics/, 'Print and branding', 'black-white-type', 'Every cover, poster and logo was made for one brand or one story.'],
-    [/^about:/, 'PetSmart', null, 'New page patterns, email templates and AI-assisted photography sped up the everyday work.'],
-    [/^\0$/, 'This site', null, 'I design and build reckon.house myself, and it’s where I try new ideas first.', [['Awwwards Honors', 'July 2026']]],
+    [/^robert-rodriguez/, 'Robert Rodriguez x Neiman’s', 'robert-rodriguez', 'The reference was Glamour Shots, taken seriously.'],
+    [/^arc$/, 'A.R.C.', 'arc', 'Most homeowners have never added up what they own. This does it from the camera.'],
+    [/^dsc$/, 'Dallas Sport Collective', 'dsc', 'The owner was paying for several apps a month. Now there’s one, and he talks to it.', [['One sentence', 'schedules a month']]],
+    [/^sizzle$/, 'Faux Reel', 'sizzle', 'The player weighs less than any one photograph in the reel.'],
+    [/^hill-country|^fairview|^chalet|^floor-and-decor/, 'Homes', 'hill-country-kitchen', 'I’m on these until the install is finished, door bolts included.'],
+    [/^black-white-type|^branding-graphics/, 'Print and branding', 'black-white-type', 'Album covers, posters and logos, with one photograph taken up to the size of a storefront window.'],
+    [/^about:/, 'PetSmart', null, 'New page patterns, new email templates and AI-assisted product photography.'],
+    [/^\0$/, 'This site', null, 'Awwwards gave reckon.house an Honors in July 2026.', [['Awwwards', 'Honors, 2026']]],
     // two that aren't projects, mixed in among them (his "mix in the vercel and awwwards into the list") (his 19 Dec: the Vercel year in review, "top 3 percent of vercel deployers ... this should go
     // somewhere", and "i totally forgot but i [got] an awwwards honors"); their chips are written here, not entries
     [/^\0$/, 'Shipping', null, 'Vercel counts deployments, and this year it put me in the top 3%.', [['1,336', 'deployments in 2026'], ['Top 3%', 'of Vercel deployers'], ['20', 'projects created']]],
