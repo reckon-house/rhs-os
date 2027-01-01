@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products. The idea, the strategy and the design are mine, and Claude writes the code.",
+   "sentence": "Apps and AI products I take from idea and strategy through design, build and launch.",
    "lead": "arc"
   },
   {
@@ -1290,7 +1290,7 @@ window.TOC = {
     "nordstrom-beauty",
     "about:about"
    ],
-   "lede": "I usually have a first version built before there’s a brief."
+   "lede": "I think about how something works and how it looks at the same time."
   },
   {
    "key": "about/design",
@@ -1310,7 +1310,7 @@ window.TOC = {
     "sally-design-system",
     "about:design"
    ],
-   "lede": "I ask the same question about a website, a campaign and a house: did it solve the problem in a beautiful way?"
+   "lede": "I hold my work to one test, which is whether it solved the problem in a beautiful way."
   },
   {
    "key": "about/process",
@@ -1329,7 +1329,7 @@ window.TOC = {
     "sally-design-system",
     "about:process"
    ],
-   "lede": "I like to leave a team with something they can run without me."
+   "lede": "I like to leave a team with a way of working they can run themselves."
   },
   {
    "key": "about/ai",
@@ -1343,7 +1343,7 @@ window.TOC = {
     "sally-design-system",
     "about:ai"
    ],
-   "lede": "Design, product and engineering used to be three jobs, and for most of my career I had one of them."
+   "lede": "AI has brought design, product and engineering together into one job, and I started early."
   },
   {
    "key": "about/signal",
