@@ -90,7 +90,7 @@ window.ENTRY_LINES = {
   /* what it answered: Nordstrom personalization: "Nordstrom's personalized homepages were all built on three tile shapes"; "The tiles all drew their pictures from one library"; "The tiles resized for every screen, so one picture could be used many ways". The millions-of-customers problem is cap/design-systems' */
   "tool/asset-library": "Every tile on Nordstrom's personalized homepages pulled from one asset library. The same picture could lead a story or sit in a grid, at any screen size.",
   /* what it answered: his note, 27 Sept: "autocad is indutry standard" */
-  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard. It's in every interiors project, from the Hill Country house to the Mountain View chalet.",
+  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard, from the Hill Country house to the Mountain View chalet.",
   /* Branding, Print & Apparel: "with a film camera for the photography".
      The 4x6 storefront is fig/4x6's. */
   "tool/camera": "The photography in Branding, Print & Apparel was shot on a film camera.",
