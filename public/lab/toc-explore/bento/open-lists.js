@@ -126,7 +126,7 @@
      about it!"), after the Figures one: one sentence, ink then grey, said the way he'd say it */
   const LEADS = { // firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
     lines: ['Product, design and build.', ''],
-    work: ['Some of this is software, and some of it is somebody’s kitchen.', ''],
+    work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
     capabilities: ['Everything I do, and where I did it.', ''],
     tools: ['What I use right now. It changes often.', ''],
     credits: ['Worked with, spotted by and featured in.', ''],
