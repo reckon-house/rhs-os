@@ -95,8 +95,15 @@
     life.timers.push(setTimeout(beat, 900));
   };
 
-  /* About's words type in once as the card opens and then hold still, so each section can be found (31 Dec 2026;
-     they used to retype into other words and back) */
+  /* the words he'd swap in, each from its row's own line (3 Dec 2026, his "maybe they quickly do a transition in then
+     retype themselves ... retype of supporting words to tell a story vs the same thing?"), and always back home */
+  const ALT = {
+    'About': ['Before the brief', 'First version'],                 // "I can work across an organization, or take something new with no structure"
+    'Design': ['The problem', 'Beautiful'], // "for twenty years, across digital products, stores and homes"
+    'Process & Workflow': ['Strategy', 'Until it ships'],       // "how things get made inside a big company, and I put new ways of working into practice"
+    'AI & Technology': ['People & agents', 'My platform'],            // "I build the tools as much as the output"
+    'Signal': ['AI news', 'My take'],                           // "The AI news I read, and what I make of it"
+  };
   const txtNode = (w) => [...w.childNodes].find((x) => x.nodeType === 3);
   // emptied the moment the card opens, so the old words never flash first
   const aboutPrep = (t, life) => {
@@ -117,6 +124,16 @@
     // each row slides up into place, and its word types in as it lands
     rows.forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 420 + i * 110, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
     await Promise.all(A.words.map((w, i) => wait(420 + i * 110 + 160).then(() => setType(w, A.texts[i], life, 38))));
+    // then, a row at a time, the word gives way to the words behind it, and comes home
+    let r = 0;
+    const story = async () => {
+      if (!life.on) return;
+      const i = r++ % A.words.length, alts = ALT[A.texts[i].trim()] || [];
+      for (const word of alts) { if (!life.on) return; await setType(A.words[i], word, life, 45); await wait(1500); }
+      if (life.on && alts.length) await setType(A.words[i], A.texts[i], life, 45);
+      if (life.on) life.timers.push(setTimeout(story, 1800));
+    };
+    life.timers.push(setTimeout(story, 1800));
   };
 
   /* ── Tools: decode the names ───────────────────────────── */
