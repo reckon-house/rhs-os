@@ -434,7 +434,9 @@
     add("years", { label: String(y), y, rel, make: () => yearReel(y, rel) }, String(y));
   });
   TOOLS.filter((t) => t.service).forEach(({ v, vs, rel, alias }) => add("capabilities", { label: v, v, vs, rel, alias, make: () => capReel(v, rel) }, slug(v)));
-  TOOLS.filter((t) => !t.service).forEach(({ v, vs, rel, alias }) => add("tools", { label: v, v, vs, rel, alias, make: () => toolReel(v, rel) }, slug(v)));
+  /* the name an entry shows, where it is wider than the name the studies list (31 Dec 2026): the key and the studies stay as they are */
+  const TOOL_NAME = { "Claude Code": "Claude Desktop App" };
+  TOOLS.filter((t) => !t.service).forEach(({ v, vs, rel, alias }) => add("tools", { label: TOOL_NAME[v] || v, v, vs, rel, alias, make: () => toolReel(v, rel) }, slug(v)));
   /* figures that are a spec rather than a claim leave the index (27 Sept,
      his "drop them"): A.R.C.'s eight category averages, a frame rate, a
      shelf talker's width, and a search's debounce and page size. They
@@ -2784,7 +2786,7 @@
   /* a credit is named by its brand (11 Oct 2026): it has no value of its
      own, so its shelf, its foot and its running head had opened nameless */
   const nameOf = (o) => (o.g.id === "work" ? D.title(o.k) : o.g.id === "lines" ? o.line.name : o.g.id === "about" ? o.about.name
-    : o.g.id === "years" ? String(o.y) : o.g.id === "figures" ? o.fig.s : o.g.id === "credits" ? o.credit.name : o.v);
+    : o.g.id === "years" ? String(o.y) : o.g.id === "figures" ? o.fig.s : o.g.id === "credits" ? o.credit.name : o.g.id === "tools" ? o.label : o.v);
 
   /* ── the flight: a picture showing its whole frame at A becomes the same
      picture cropped to B. The image is sized to cover B, clipped to B,

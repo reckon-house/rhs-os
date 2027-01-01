@@ -115,7 +115,8 @@ window.ENTRY_LINES = {
      Dallas Sport Collective, in his words (2 Oct 2026): "DSC is also a
      claude code project." */
   /* what it answered: A.R.C.: "Claude wrote the code from the start, and A.R.C. launched once I moved everything into Claude Code"; Faux Reel: "Faux Reel took a day to build with Claude Code"; About: "Claude Code is this site's CMS, design tool and build environment at once"; DSC, his word: "DSC is also a claude code project" */
-  "tool/claude-code": "Claude Code is where I build. I can design an idea and turn it into a working product in the same place.",
+  /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
+  "tool/claude-code": "Most of what I do in a day starts and finishes here. I think an idea through, design it, build it and keep track of the work in one place.",
   /* Faux Reel: "The whole reel runs in one box on the page, with CSS
      animation and no video file anywhere"; "The finished web component
      weighs 4.8KB gzipped" */
@@ -542,5 +543,6 @@ window.ENTRY_LONG = {
   "about/design": "The test I hold my work to is whether it solved the problem in a beautiful way. I start with what a brand, its customers or a family needs, and that decides how it looks. It’s why a website, a campaign and a house from me can look nothing alike. What they have in common is one clear idea, with every detail there to support it.",
   "about/process": "I like to leave a team with a way of working they can run themselves. I look at how the work gets done today and where it slows down. From there I set the strategy, design the new process and build the tools it needs. I stay with it until the team is running it without me.",
   "about/ai": "AI pulled design, product and engineering into one job almost overnight. I jumped in early, and now it’s simply how I work. It means I can take an idea from the strategy to a working product myself. In everything I build, AI does the drafting and a person makes the decision.",
-  "tool/claude-code": "Claude Code is where I build. A.R.C., Sally Marketing OS and Dallas Sport Collective were all made in it, and Faux Reel took a single day. It's also my design tool, my thinking partner, this site's CMS and its build environment. It has taken what might have been five to seven other applications and put them in one tool: Figma, animation, research and coding tools, Webflow or Framer, even Jira and project management. It builds and keeps track of all of it.",
+  /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
+  "tool/claude-code": "It has become my daily tool, and most of what I do starts and finishes here. I use it to talk through the strategy, do the research, design, write and build, and to keep track of it all. That might have been five to seven separate applications before. Now an idea stays in one place from the first conversation to the finished thing.",
 };

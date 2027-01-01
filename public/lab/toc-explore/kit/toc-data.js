@@ -2914,7 +2914,7 @@ window.TOC = {
   },
   {
    "key": "tool/claude-code",
-   "label": "Claude Code",
+   "label": "Claude Desktop App",
    "count": 4,
    "studies": [
     "arc",
@@ -3243,8 +3243,8 @@ window.TOC = {
   "cards": [
    {
     "key": "tool/claude-code",
-    "label": "Claude Code",
-    "text": "Claude Code is where I build. I can design an idea and turn it into a working product in the same place, which is how one person could make A.R.C., an app for a gym and this site."
+    "label": "Claude Desktop App",
+    "text": "Most of what I do in a day starts and finishes here. I think an idea through, design it, build it and keep track of the work in one place."
    }
   ],
   "bars": [

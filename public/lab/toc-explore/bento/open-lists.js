@@ -128,7 +128,7 @@
     lines: ['An app and a kitchen share the same principles: they should be simple to use, and people should want to use them.', ''],
     work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
     capabilities: ['Working across this many disciplines keeps an idea from getting lost between the strategy and the build.', ''],
-    tools: ['I pick the tool to suit the idea: AutoCAD for a house, a camera for a campaign, Claude Code for an app.', ''],
+    tools: ['I pick the tool to suit the idea: AutoCAD for a house, a camera for a campaign, Claude for an app.', ''],
     credits: ['Worked with, spotted by and featured in.', ''],
     about: ['I like deciding what to make, and I still like making it.', ''],
   };
