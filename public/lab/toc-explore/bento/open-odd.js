@@ -13,7 +13,7 @@
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty saves more than this every year. AI takes on the production, and the team puts out five times the work.' },
     { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'Almost all of the collection sold within days. We had six weeks to design a launch on Beyoncé’s scale.' },
     { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much once customers across the country could shop a store they couldn’t visit.' },
-    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. AI wrote the code, and I ran product, design and brand.' },
+    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, design and brand, and AI wrote the code.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
   // with the dense stats"), minus the ones that only make sense inside the study
