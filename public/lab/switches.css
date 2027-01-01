@@ -1,0 +1,44 @@
+/* ── the cards' two small switches: light or dark (/lab/dark/dark.js), on the first card, and Sound (/lab/sound/sound.js), on the
+   first card and About's ── They were rockers for an evening. His "should we make the circles like the + and x circle button? sound
+   could be a little speaker or wave or something with a little motion to it and the dark/light could sort of be the industry standard
+   icon" (31 Dec 2026): the card's own round button (.tg, its look in bento/raised.css), same size, same line, 8px apart. Each icon
+   says how things are now: sun or moon, waves or a line through. Loaded on a desk whether or not there is sound */
+#bx > .tile > :is(.snd-sw, .dk-sw) { --sw-bg: var(--rzplastic, #e4e4e2); --sw-fg: #161514; --rzside: color-mix(in srgb, var(--sw-bg), #000 26%);
+  all: unset; position: absolute; z-index: 5; top: 12px; right: 45px; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: var(--sw-bg); color: var(--sw-fg); box-shadow: inset .75px .75px 0 #fff, inset -.5px -.5px 0 rgb(0 0 0 / .08), .35px .7px 0 var(--rzside), .7px 1.4px 0 var(--rzside), var(--rzcast); transition: translate .1s, box-shadow .12s, background-color .15s, color .15s; }
+#bx > .tile > .dk-sw { right: 79px; }
+#bx > .tile:not(:has(> .snd-sw)) > .dk-sw { right: 45px; } /* no sounds here (?snd=0, reduced motion): it takes their place */
+#bx > .tile > :is(.snd-sw, .dk-sw)::before { content: ""; position: absolute; inset: -7px -4px; } /* a finger's worth round it */
+#bx > .tile[data-g="about"] > .snd-sw, html.dark #bx > .tile > :is(.snd-sw, .dk-sw) { --rzside: #11100f; --sw-fg: #f2f2f0; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .2), .35px .7px 0 var(--rzside), .7px 1.4px 0 var(--rzside), 0 0 0 .5px #000, var(--rzcast); }
+@media (hover: hover) { #bx > .tile > :is(.snd-sw, .dk-sw):is(:hover, :focus-visible):not(:active) { --sw-bg: var(--fg); --sw-fg: var(--bg); --rzside: color-mix(in srgb, var(--fg), #808080 45%); } }
+#bx > .tile > :is(.snd-sw, .dk-sw):focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+#bx > .tile > :is(.snd-sw, .dk-sw):active { translate: .7px 1.4px; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .3), 0 .5px 1px rgb(var(--rzsh, 0 0 0) / .4); }
+:is(.snd-sw, .dk-sw) > svg { display: block; width: 15px; height: 15px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+:is(.snd-sw, .dk-sw) > svg * { transform-origin: 8px 8px; }
+
+/* the speaker. On: a wave leaves it now and then, and each sound that plays sends one too (sound.js, kick). Off: they fold back and a line goes through */
+.snd-sw .sw-s { fill: currentColor; transform: translate(2.4px, 0) scale(1.06); transition: transform .3s cubic-bezier(.3, 0, .2, 1); }
+.snd-sw.on .sw-s { transform: none; }
+.snd-sw .sw-w { transform-origin: 7px 8px; transform: scale(.35); opacity: 0; transition: transform .3s cubic-bezier(.3, 0, .2, 1), opacity .18s; }
+.snd-sw.on .sw-w { transform: none; opacity: 1; transition: transform .42s cubic-bezier(.2, 1.5, .4, 1), opacity .15s; }
+.snd-sw.on .sw-w2 { transition-delay: .07s; }
+.snd-sw .sw-no { stroke-dasharray: 15.2; stroke-dashoffset: 0; transition: stroke-dashoffset .28s cubic-bezier(.3, 0, .2, 1); }
+.snd-sw .sw-no.sw-u { stroke: var(--sw-bg); stroke-width: 3.9; }
+.snd-sw.on .sw-no { stroke-dashoffset: 15.3; visibility: hidden; transition: stroke-dashoffset .22s cubic-bezier(.3, 0, .2, 1), visibility 0s .22s; }
+@keyframes snd-w { 0%, 62%, 100% { opacity: 1; } 74% { opacity: .22; } 86% { opacity: 1; } }
+.snd-sw.on .sw-w { animation: snd-w 3.6s linear .6s infinite; }
+.snd-sw.on .sw-w2 { animation-delay: .86s; }
+
+/* the sun and the moon are one disc: it grows, its rays go in, and a bite slides across it */
+.dk-sw .sw-disc { fill: currentColor; stroke: none; transform: scale(.56); transition: transform .5s cubic-bezier(.3, 1.3, .5, 1); }
+.dk-sw.on .sw-disc { transform: none; }
+.dk-sw .sw-ray { transition: transform .5s cubic-bezier(.3, 1.3, .5, 1), opacity .2s .1s; }
+.dk-sw.on .sw-ray { transform: rotate(-50deg) scale(.45); opacity: 0; transition: transform .35s cubic-bezier(.5, 0, .7, .4), opacity .18s; }
+.dk-sw .sw-bite { transform: translate(7px, -7px); transition: transform .5s cubic-bezier(.3, .9, .4, 1); }
+.dk-sw.on .sw-bite { transform: none; }
+@media (prefers-reduced-motion: reduce) { :is(.snd-sw, .dk-sw), :is(.snd-sw, .dk-sw) * { transition: none !important; animation: none !important; } }
+
+/* the lights go over the whole page in one short fade (dark.js) */
+html.dk-fade::view-transition-group(root), html.dk-fade::view-transition-old(root), html.dk-fade::view-transition-new(root) { animation-duration: .32s; animation-timing-function: ease-out; }
+html.dk-fade::view-transition { pointer-events: none; }
+html.dk-cut, html.dk-cut :not(.dk-sw *), html.dk-cut *::before, html.dk-cut *::after { transition: none !important; }

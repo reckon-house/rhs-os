@@ -1,5 +1,5 @@
 /* dark.css: the whole site at night (31 Dec 2026, his "the sound toggle made me think what would a dark theme look like for the
-   entire site?"). Fetched only when the switch on the first card is used (dark.js, switch.css), which puts the class on <html>.
+   entire site?"). Fetched only when the switch on the first card is used (dark.js, /lab/switches.css), which puts the class on <html>.
    Nothing here changes the site without it.
 
    The idea is Braun's own: the same devices in black. The room goes near black, the pale cards become warm graphite, the black
@@ -107,8 +107,3 @@ html.dark.dark .sb-nx .sb-ar { background: oklch(from var(--red) max(l, .42) c h
 html.dark.dark.tab .xk-d { color: rgb(241 237 228 / .62); }
 /* the black the film stands on, seen before it loads and with motion turned down: it is written as the page's ink */
 html.dark.dark #field[style*="var(--ink)"] { background: #000; }
-/* the sound switch on the first card (/lab/sound/, its own trial) is dressed for a pale card: here it takes the black cards' dress */
-html.dark.dark #bx > .tile > .snd-sw.lt { color: rgb(255 255 255 / .42); }
-html.dark.dark #bx > .tile > .snd-sw.lt:is(:hover, .on) { color: rgb(255 255 255 / .8); }
-html.dark.dark #bx > .tile > .snd-sw.lt > i { box-shadow: 0 1px 0 rgb(255 255 255 / .09), 0 -1px 0 rgb(0 0 0 / .5), 0 2px 5px rgb(0 0 0 / .45); }
-html.dark.dark #bx > .tile > .snd-sw.lt.on > i { box-shadow: 0 1px 0 rgb(255 255 255 / .09), 0 -1px 0 rgb(0 0 0 / .5), 0 2px 5px rgb(0 0 0 / .45), 0 0 14px rgb(255 130 45 / .28); }
