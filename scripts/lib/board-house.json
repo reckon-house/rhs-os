@@ -20,7 +20,7 @@
     "tail": "<a href=\"/daybook\">The daybook</a> · <a href=\"/signal\">Signal</a> · <a href=\"/book\">Book 30 minutes</a> · <a href=\"mailto:hello@reckon.house\">hello@reckon.house</a>"
   },
   "statement": {
-    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">For 25 years I’ve led design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead a team of people and AI agents at a national retailer, on a platform I built.</span> ",
+    "lead": "Designer who builds. Strategist who steers. <span class=\"q\">I’ve spent 25 years leading design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. AI has changed how I do all of it. Now I lead a team of people and AI agents at a national retailer, on a platform I built.</span> ",
     "ask": "“Marble surfaces”",
     "longest": "“How do I reach you?”"
   },
@@ -42,7 +42,7 @@
     [
       "Apps",
       "app",
-      "Apps and AI products I design, then code myself."
+      "Apps and AI products I take from idea and strategy through design, build and launch."
     ],
     [
       "Systems",
@@ -241,7 +241,7 @@
       {
         "id": "about",
         "name": "About",
-        "lede": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built.",
+        "lede": "I think about how something works and how it looks at the same time.",
         "body": [
           "I spent eight years at Nordstrom, where I worked with engineering to roll out a new CMS and led the redesign of the digital experience, from marketing down to the product page.",
           "I've taken a new app from idea through brand and code, and built the AI platform that a 2,000-store retailer's marketing teams now run on daily, which puts out five times the work, saves more than $1.5M a year and took each asset from 20-40 hours to under an hour.",
@@ -251,7 +251,7 @@
       {
         "id": "design",
         "name": "Design",
-        "lede": "The test I hold my work to is whether it solved the problem in a beautiful way.",
+        "lede": "I hold my work to one test, which is whether it solved the problem in a beautiful way.",
         "body": [
           "I've worked for Neiman Marcus, JCPenney, Nordstrom, At Home, PetSmart and Sally Beauty. At Nordstrom I directed a team of 27 across site, email and apps, and led the US digital launch of Ivy Park by Beyoncé, six weeks from concept to live.",
           "At Sally Beauty I lead design teams and outside agencies across digital and 2,000+ stores, including a full redesign of the digital experience and a new boutique store concept.",
@@ -270,7 +270,7 @@
       {
         "id": "ai",
         "name": "AI & Technology",
-        "lede": "AI pulled design, product and engineering into one job almost overnight, and I jumped in early.",
+        "lede": "AI has brought design, product and engineering together into one job, and I started early.",
         "body": [
           "Sally OS is a marketing platform I came up with and built at Sally Beauty. It went in front of the board, leadership approved it, and it's used across the company. A full campaign on Sally OS goes from request to execution in hours instead of weeks.",
           "Sally OS reads competitor research and voice-of-customer data, plans a campaign, then writes and designs the emails, web assets and signage, and delivers them into Figma through a plugin I wrote. It answers from what the brand has shipped, and a governance layer holds automated work to the same standard as anything made by hand.",

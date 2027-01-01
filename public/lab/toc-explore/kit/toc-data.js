@@ -4,7 +4,7 @@ window.TOC = {
  "mark": "Reckon*House",
  "statement": {
   "ink": "Designer who builds. Strategist who steers.",
-  "grey": "For 25 years I’ve led design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
+  "grey": "I’ve spent 25 years leading design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. AI has changed how I do all of it. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
  },
  "byline": [
   "Work by Jeremy Prasatik",
@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products I design, then code myself.",
+   "sentence": "Apps and AI products I take from idea and strategy through design, build and launch.",
    "lead": "arc"
   },
   {
@@ -1290,7 +1290,7 @@ window.TOC = {
     "nordstrom-beauty",
     "about:about"
    ],
-   "lede": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built."
+   "lede": "I think about how something works and how it looks at the same time."
   },
   {
    "key": "about/design",
@@ -1310,7 +1310,7 @@ window.TOC = {
     "sally-design-system",
     "about:design"
    ],
-   "lede": "The test I hold my work to is whether it solved the problem in a beautiful way."
+   "lede": "I hold my work to one test, which is whether it solved the problem in a beautiful way."
   },
   {
    "key": "about/process",
@@ -1343,7 +1343,7 @@ window.TOC = {
     "sally-design-system",
     "about:ai"
    ],
-   "lede": "AI pulled design, product and engineering into one job almost overnight, and I jumped in early."
+   "lede": "AI has brought design, product and engineering together into one job, and I started early."
   },
   {
    "key": "about/signal",

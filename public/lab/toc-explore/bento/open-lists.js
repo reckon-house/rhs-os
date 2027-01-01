@@ -127,8 +127,8 @@
   const LEADS = { // firm voice, 13 Dec 2026 (his "confident, but humble and doesnt take it TOO seriously. my bento design is fun")
     lines: ['Product, design and build.', ''],
     work: ['My design work runs from strategic thinking and AI development to interiors and art.', ''],
-    capabilities: ['The breadth of disciplines across the work.', ''],
-    tools: ['A toolkit that keeps evolving, from drafting and photography to design, code and AI.', ''],
+    capabilities: ['The kinds of work I do, and the projects behind each one.', ''],
+    tools: ['The tools I use now, from drafting and photography to design, code and AI.', ''],
     credits: ['Worked with, spotted by and featured in.', ''],
     about: ['A quick look at how I work.', ''],
   };
