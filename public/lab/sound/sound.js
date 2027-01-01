@@ -1,9 +1,10 @@
 /* ── sound.js, the site's sounds (31 Dec 2026) ──
    His "thoughts on sound fx? the site feels like the obvious choice for some nice sound", then "let's try some, yes!".
-   Off until the rocker on the first card or the About card is pressed: it is the Power switch from About's own back. The choice lasts for the
-   visit (sessionStorage), so nobody comes back next week, in a meeting, to a site that makes noise.
+   On when the site opens ("since there isnt like 'music' i wonder if we open with the sound on", 31 Dec). A browser lets no page make a sound
+   before it is touched, so what a visitor hears first is the answer to their own click. The rocker on the first card and the About card, the
+   Power switch from About's own back, turns it off, and off is kept for every later visit (localStorage).
 
-   There are no audio files. Every sound is worked out here, once, the first time the switch goes on: the contacts (a few ms of
+   There are no audio files. Every sound is worked out here, once, in a worker while the page is idle: the contacts (a few ms of
    noise each) and the case under them. Muted, like a laptop's keys or a Braun calculator's; nothing rings and nothing has a note.
    Several takes of each, and a little pitch either way, so a run of keys never sounds like one key.
 
@@ -127,30 +128,35 @@
     return out;
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { MAKE, KITS }; return; }
+  // the same file as a worker: 200 ms of sums that would otherwise stop the page's first film
+  if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
 
   /* ── the page ───────────────────────────────────────────── */
   const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
   if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const KEY = 'rh-sound', mem = { get: () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } }, set: (v) => { try { sessionStorage.setItem(KEY, v); } catch (e) {} } };
-  let on = mem.get() === '1', kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, bankKit = '', idle = 0, vol = 1, // vol: the bar's
+  const ME = document.currentScript && document.currentScript.src, KEY = 'rh-sound', mem = { off: () => { try { return localStorage.getItem(KEY) === '0'; } catch (e) { return false; } }, set: (v) => { try { if (v) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '0'); } catch (e) {} } };
+  let on = !mem.off(), kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, making = null, idle = 0, vol = 1, // vol: the bar's
     LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0; // the slide being heard, and which one it is
 
   // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
   const graph = (ctx) => { const m = ctx.createGain(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); wg.gain.value = 0.12; w.normalize = false; d.connect(m); d.connect(w); w.connect(wg); wg.connect(m); m.connect(ctx.destination); return { m, d, w }; };
-  const toBank = (ctx, raw) => Object.fromEntries(Object.entries(raw).map(([k, L]) => [k, L.map((ch) => { const b = ctx.createBuffer(ch.length, ch[0].length, ctx.sampleRate); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; })]));
-  const ready = () => { if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol * LEVEL : 0; } if (bankKit !== kit) { bank = toBank(C, MAKE(C.sampleRate, kit)); bankKit = kit; wet.buffer = bank.room[0]; } };
+  const SR = 48000, toBank = (ctx, raw) => Object.fromEntries(Object.entries(raw).map(([k, L]) => [k, L.map((ch) => { const b = new AudioBuffer({ numberOfChannels: ch.length, length: ch[0].length, sampleRate: ctx ? ctx.sampleRate : SR }); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; })]));
+  /* the set is made once and kept; the sound card itself is opened at the first touch of the page, because the browser holds it shut until then */
+  const touched = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+  const make = () => making || (making = new Promise((ok) => { const here = () => ok(MAKE(SR, kit)); try { const w = new Worker(ME); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage({ sr: SR, kit }); } catch (e) { here(); } }).then((raw) => { bank = toBank(null, raw); if (C) desk(); }));
+  // the desk has to be at the card's own rate. It is 30 ms of noise, so its samples do as they are
+  const desk = () => { const r = bank.room[0], b = new AudioBuffer({ numberOfChannels: 2, length: r.length, sampleRate: C.sampleRate }); for (let i = 0; i < 2; i++) b.copyToChannel(r.getChannelData(i), i); wet.buffer = b; };
+  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
   // the sound card is only kept awake while there is something to hear; a press comes well before the click that starts anything
-  const wake = () => { if (!on) return; ready(); if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
+  const wake = () => { if (!on) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
 
   const last = {};
   const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.start(when, o.from || 0); return s; };
-  /* before the first touch of a page the browser holds the sound card shut, and whatever was sent to it would all come out at that touch */
-  const shut = () => C.state !== 'running' && navigator.userActivation && !navigator.userActivation.hasBeenActive;
-  const now = (name, o) => { if (!on) return; wake(); if (shut()) return; voice(C, dry, bank, name, C.currentTime, o); };
+  const now = (name, o) => { if (!on) return; wake(); if (!C || !bank) return; voice(C, dry, bank, name, C.currentTime, o); };
 
   /* a run of sounds on somebody else's clock. zero: when, on the page's own time (performance.now), its 0 was. What is heard is late by
      what the speakers take, so it is sent that much sooner. gone(): the picture went away before it was over, so the rest is dropped */
-  const run = (list, zero, gone) => { if (!on || !list.length) return; ready(); if (shut()) return; const over = zero + Math.max(...list.map((q) => q[1])), lag = Math.min(0.25, C.outputLatency || C.baseLatency || 0), t = C.currentTime, p = performance.now(), v = [];
+  const run = (list, zero, gone) => { if (!on || !list.length || !ready()) return; const over = zero + Math.max(...list.map((q) => q[1])), lag = Math.min(0.25, C.outputLatency || C.baseLatency || 0), t = C.currentTime, p = performance.now(), v = [];
     list.forEach(([name, at, o]) => { const w = t + (zero + at - p) / 1000 - lag; if (w < t - (o && o.must ? 0.25 : 0.12) && !(o && o.long)) return; /* must: what opens a run is worth having late, behind a board that took a breath to build */ const late = Math.max(0, t - w); const s = voice(C, dry, bank, name, Math.max(t, w), o && o.long ? { ...o, from: late } : o); if (s) { s.at = Math.max(t, w); v.push(s); } });
     const G = { /* what has not been heard yet is dropped, what has begun is let finish */ drop() { v.forEach((s) => { if (s.at > C.currentTime) try { s.stop(); } catch (e) {} }); G.end(); }, stop() { v.forEach((s) => { try { s.stop(); } catch (e) {} }); G.end(); }, end() { clearInterval(iv); groups.delete(G); } }, iv = setInterval(() => { if (gone && performance.now() < over && gone()) G.stop(); else if (performance.now() > over) G.end(); }, 60); groups.add(G); return G; };
   // an animation's clock; it starts on the frame it is first drawn, not when it is asked for
@@ -185,9 +191,9 @@
     hero(el) { let n = 0; const pan = (x) => { const r = el.getBoundingClientRect(); return clamp(((r.left + r.width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5); }; return {
       to(p) { const k = Math.floor(p * 15); if (k <= n) return; n = k; if (on && p < 1) now('lamp', { pan: pan(k / 15), v: 0.7 + 0.3 * p }); },
       over(ms) { if (on) { wake(); run([['ripple', 0, { pan: pan(0.5), dead: 1, rate: 600 / ms, must: 1 }], ['sparkle', ms * 0.88, { pan: pan(0.85), dead: 1, v: 0.85 }]], performance.now(), () => !el.isConnected); } } }; },
-    set(v) { if (v === on) return; if (v) { on = true; wake(); master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); now('on', { dead: 1, pan: panOf(sw || document.body) }); } else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on ? '1' : '0'); show(); },
+    set(v) { if (v === on) return; if (v) { on = true; wake(); if (!C) { mem.set(on); show(); return; } master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); make().then(() => now('on', { dead: 1, pan: panOf(sw || document.body) })); } else if (!C) on = false; else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on); show(); },
     /* for the bar and the checks */
-    lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { kit = k; if (on) ready(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
+    lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { if (k === kit && bank) return; kit = k; bank = toBank(null, MAKE(SR, k)); making = Promise.resolve(); if (C) desk(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
   };
 
   /* ── the switch ── on the front of the first card and of the About card ("i say we put a sound toggle in the very first card too"), left of
@@ -200,9 +206,10 @@
   // before the card's own click (live-bridge.js), or the card would open
   addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
-  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
+  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && C) { groups.forEach((g) => g.stop()); C.suspend().catch(() => {}); } });
-  if (on) (root.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => { if (on) ready(); }, { timeout: 5000 });
+  addEventListener('click', () => { if (on && (!C || C.state !== 'running')) wake(); }, { capture: true, passive: true }); // Safari may not count the press as a touch, only the click
+  { const go = () => (root.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => { if (on) make(); }, { timeout: 4000 }); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }
   if (LAB) { const s = document.createElement('script'); s.src = '/lab/sound/sound-lab.js'; document.head.appendChild(s); }
 })(typeof window !== 'undefined' ? window : globalThis);
