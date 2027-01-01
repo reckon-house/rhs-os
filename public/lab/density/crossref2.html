@@ -357,6 +357,12 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (!M && q.get("raised") !== "0") { H.classList.add("raised"); css.push("/lab/toc-explore/bento/raised.css"); }
   /* the five type styles from /lab/type.css, handed to the cards and shelves (25 Dec 2026), a desk only; ?type=old for the sizes before */
   if (!M && q.get("type") !== "old") css.push("/lab/type-home.css");
+  /* the cards' two round switches, light or dark and Sound (31 Dec 2026), a desk only */
+  if (!M) css.push("/lab/switches.css");
+  /* light or dark (31 Dec 2026), off until the switch beside Sound is pressed and then kept for the next visit: /lab/dark/dark.js.
+     The dark sheet, the last of all, only comes with the page when it is on. ?dark opens it dark (a phone too), ?dark=0 light */
+  var dk = q.get("dark"), was = null; try { was = localStorage.getItem("rh-dark"); } catch (e) {}
+  if (dk !== null ? dk !== "0" : !M && was === "1") { H.classList.add("dark"); css.push("/lab/dark/dark.css"); }
   css.forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
   if (!q.has("deck")) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
 })();</script>
@@ -445,6 +451,10 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
      index and the glass -->
 <script src="/lab/density/phone-tab.js"></script>
 <script src="/lab/density/burn.js"></script>
+<!-- the site's sounds and their switch on the About card, off until it is pressed (31 Dec 2026): before the bento, whose cards take every click -->
+<script>if (window.BENTO_HOME && !window.BENTO_M && !/[?&]snd=0\b/.test(location.search)) document.write('<script src="/lab/sound/sound.js"><\/script>');</script>
+<!-- light or dark, and its switch beside the sounds' (31 Dec 2026): before the bento too, for the same reason -->
+<script>if (window.BENTO_HOME && (!window.BENTO_M || document.documentElement.classList.contains("dark"))) document.write('<script src="/lab/dark/dark.js"><\/script>');</script>
 <!-- the bento, after the homepage's own scripts (see THE BENTO in the head); written only when it is on -->
 <script>if (window.BENTO_HOME) {
 /* the bento's host, in the homepage's index */
