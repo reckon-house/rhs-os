@@ -24,7 +24,7 @@
   /* The first set was built on damped tones, and he heard it: "a little too much like an instrument/drum sound ... more muted clicks like a
      laptop keyboard ... dieter rams audio". So there is not one tone in here now: no sine, nothing that falls in pitch, nothing under
      about 110 Hz, nothing that rings. Every sound is noise that stops almost at once, through a band too wide to have a note. */
-  function MAKE(sr, kit) {
+  function MAKE(sr, kit, reel) {
     const K = KITS[kit] || KITS.braun, N = (ms) => Math.ceil(ms / 1000 * sr), out = {};
     const buf = (ms) => new Float32Array(N(ms));
     // each part is made on its own and set to a peak of 1 first, so how loud it is in a sound is the number beside it and nothing else
@@ -72,6 +72,10 @@
 
     /* air: noise in a band that opens and lifts with the speed of what moves through it, a different one in each ear. Barely there */
     const air = (ms, speed, lo, hi, peak, R) => { const L = [0, 1].map(() => { const b = buf(ms); let a = 0, c = 0, d = 0, e = 0, pk = 0; for (let i = 0; i < b.length; i++) { const v = speed(i / b.length); const f = lerp(lo, hi, v), g = 2 * Math.sin(Math.PI * f / sr), w = R() * 2 - 1; pk = 0.97 * pk + 0.03 * w; const x = pk * 1.5 + w * 0.4, h = x - a - 1.3 * c; c += g * h; a += g * c; const h2 = c - d - 1.4 * e; e += g * h2; d += g * e; b[i] = (e + 0.5 * d) * Math.pow(v, 1.5); } return b; }); let m = 0; L.forEach((b) => b.forEach((v) => { m = Math.max(m, Math.abs(v)); })); L.forEach((b) => { for (let i = 0; i < b.length; i++) b[i] *= peak / m; }); return L; };
+    /* the homepage reel's two (reel.js), made only if it is asked for: a picture leaves for the city, the lens goes over the roofs and comes down
+       on the next one, 1.8 s; and the long way, up over the whole of it, 2.73 s. The 3D move's own air, its swells where the lens is fastest */
+    if (reel) { const bell = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2)), edge = (x) => clamp(x / 0.04) * clamp((1 - x) / 0.06);
+      return { rush: [air(1800, (x) => (0.9 * bell(x, 0.23, 0.1) + 0.5 * bell(x, 0.49, 0.18) + bell(x, 0.75, 0.1)) * edge(x), 170, 560, 0.06, dice(211))], rush2: [air(2730, (x) => (0.9 * bell(x, 0.165, 0.08) + 0.5 * bell(x, 0.38, 0.17) + 0.85 * bell(x, 0.62, 0.13)) * edge(x), 160, 520, 0.06, dice(212))] }; }
     /* the flip was one long breath of this, and he heard "windy in the trees": he asked for two sounds, a tighter flip, "then when the
        sparkle steam blows out that could be a second, subtle sound as well". So: a flick, a quarter of a second, no gusts in it, and it hardly rises, or it is a whip; */
     out.flick = [[0, 1].map((c) => { const R = dice(41 + c), T = 230, b = buf(T); let l = 0, p = 0, l2 = 0, p2 = 0; for (let i = 0; i < b.length; i++) { const x = i / b.length, v = x < 0.44 ? Math.pow(x / 0.44, 2.2) : Math.pow(1 - (x - 0.44) / 0.56, 2.6), g = 2 * Math.sin(Math.PI * lerp(420, 980, v) / sr), h = (R() * 2 - 1) - l - 1.1 * p; p += g * h; l += g * p; const h2 = p - l2 - 1.3 * p2; p2 += g * h2; l2 += g * p2; b[i] = (p2 + 0.3 * l2) * v; } return done(b, 0.062, 3600, 160); })];
@@ -129,31 +133,33 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { MAKE, KITS }; return; }
   // the same file as a worker: 200 ms of sums that would otherwise stop the page's first film
-  if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
+  if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit, e.data.reel); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
 
   /* ── the page ───────────────────────────────────────────── */
   const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
   if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ME = document.currentScript && document.currentScript.src, KEY = 'rh-sound', mem = { off: () => { try { return localStorage.getItem(KEY) === '0'; } catch (e) { return false; } }, set: (v) => { try { if (v) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '0'); } catch (e) {} } };
   let on = !mem.off(), kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, making = null, idle = 0, vol = 1, // vol: the bar's
-    LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0; // the slide being heard, and which one it is
+    LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0, solo = false; // the slide being heard, and which one it is; solo: the reel was asked for, and is heard whatever the switch says
 
   // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
   const graph = (ctx) => { const m = ctx.createGain(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); wg.gain.value = 0.12; w.normalize = false; d.connect(m); d.connect(w); w.connect(wg); wg.connect(m); m.connect(ctx.destination); return { m, d, w }; };
   const SR = 48000, toBank = (ctx, raw) => Object.fromEntries(Object.entries(raw).map(([k, L]) => [k, L.map((ch) => { const b = new AudioBuffer({ numberOfChannels: ch.length, length: ch[0].length, sampleRate: ctx ? ctx.sampleRate : SR }); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; })]));
   /* the set is made once and kept; the sound card itself is opened at the first touch of the page, because the browser holds it shut until then */
   const touched = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
-  const make = () => making || (making = new Promise((ok) => { const here = () => ok(MAKE(SR, kit)); try { const w = new Worker(ME); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage({ sr: SR, kit }); } catch (e) { here(); } }).then((raw) => { bank = toBank(null, raw); if (C) desk(); }));
+  const work = (reel) => new Promise((ok) => { const here = () => ok(MAKE(SR, kit, reel)); try { const w = new Worker(ME); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage({ sr: SR, kit, reel }); } catch (e) { here(); } });
+  const make = () => making || (making = work().then((raw) => { bank = toBank(null, raw); if (C) desk(); }));
+  let more = null; const makeReel = () => more || (more = work(1).then((raw) => toBank(null, raw)));
   // the desk has to be at the card's own rate. It is 30 ms of noise, so its samples do as they are
   const desk = () => { const r = bank.room[0], b = new AudioBuffer({ numberOfChannels: 2, length: r.length, sampleRate: C.sampleRate }); for (let i = 0; i < 2; i++) b.copyToChannel(r.getChannelData(i), i); wet.buffer = b; };
-  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
+  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on || solo ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
   // the sound card is only kept awake while there is something to hear; a press comes well before the click that starts anything
-  const wake = () => { if (!on) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
+  const wake = () => { if (!on && !solo) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
 
   const last = {};
   // the switch's own waves go out with each sound (never closer than 90 ms): what is dropped before it is heard is not shown either
-  let beat = 0; const kick = (s, ms, v) => { const k = setTimeout(() => { const t = performance.now(); if (!on || t - beat < 90) return; beat = t; SW.forEach((e) => e.querySelectorAll('.sw-w').forEach((w, i) => w.animate({ transform: ['scale(.72)', `scale(${1.1 + 0.16 * Math.min(1, v)})`, 'none'], opacity: [0.3, 1, 1], offset: [0, 0.35, 1] }, { duration: 320, delay: i * 45, easing: 'ease-out' }))); }, Math.max(0, ms)); s.addEventListener('ended', () => clearTimeout(k)); };
-  const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.start(when, o.from || 0); if (ctx === C) kick(s, (when - ctx.currentTime) * 1000, o.v == null ? 1 : o.v); return s; };
+  let beat = 0; const kick = (s, ms, v) => { const k = setTimeout(() => { const t = performance.now(); if (!(on || solo) || t - beat < 90) return; beat = t; (solo ? [...SW, solo] : SW).forEach((e) => e.classList.contains('on') && e.querySelectorAll('.sw-w').forEach((w, i) => w.animate({ transform: ['scale(.72)', `scale(${1.1 + 0.16 * Math.min(1, v)})`, 'none'], opacity: [0.3, 1, 1], offset: [0, 0.35, 1] }, { duration: 320, delay: i * 45, easing: 'ease-out' }))); }, Math.max(0, ms)); s.addEventListener('ended', () => clearTimeout(k)); };
+  const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.g = g; s.start(when, o.from || 0); if (ctx === C) kick(s, (when - ctx.currentTime) * 1000, o.v == null ? 1 : o.v); return s; };
   const now = (name, o) => { if (!on) return; wake(); if (!C || !bank) return; voice(C, dry, bank, name, C.currentTime, o); };
 
   /* a run of sounds on somebody else's clock. zero: when, on the page's own time (performance.now), its 0 was. What is heard is late by
@@ -194,8 +200,19 @@
       to(p) { const k = Math.floor(p * 15); if (k <= n) return; n = k; if (on && p < 1) now('lamp', { pan: pan(k / 15), v: 0.7 + 0.3 * p }); },
       over(ms) { if (on) { wake(); run([['ripple', 0, { pan: pan(0.5), dead: 1, rate: 600 / ms, must: 1 }], ['sparkle', ms * 0.88, { pan: pan(0.85), dead: 1, v: 0.85 }]], performance.now(), () => !el.isConnected); } } }; },
     set(v) { if (v === on) return; if (v) { on = true; wake(); if (!C) { mem.set(on); show(); return; } master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); make().then(() => now('on', { dead: 1, pan: panOf(sw || document.body) })); } else if (!C) on = false; else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on); show(); },
+    /* the homepage's reel (reel.js), the one thing that is heard because it was asked for: on its own button, also with the site's sounds off.
+       at(): one sound at a time on the page's clock, so the caller can follow a film that stalls. over(): something else ended it */
+    solo({ button, over }) { const v = []; let G = null, B = null, live = true; solo = button; clearTimeout(idle); wake(); if (C && !on) { master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); }
+      Promise.all([make(), makeReel()]).then(([, b]) => { B = { ...bank, ...b }; });
+      const pan = () => { const r = button.parentNode.getBoundingClientRect(); return (x) => clamp(((r.left + r.width * x) / innerWidth * 2 - 1) * 0.6, -0.6, 0.6); }; const at = pan();
+      const hush = () => { const t = C ? C.currentTime : 0; v.splice(0).forEach((q) => { try { if (q.at > t) q.stop(); else if (q.long) { q.g.gain.setTargetAtTime(0, t, 0.05); q.stop(t + 0.3); } } catch (e) {} }); };
+      G = { stop() { if (live) { G.end(); over(); } }, end() { if (!live) return; live = false; hush(); groups.delete(G); if (solo === button) solo = false; if (!on && C) { master.gain.setTargetAtTime(0, C.currentTime + 0.35, 0.03); clearTimeout(idle); idle = setTimeout(() => { if (!on && !solo) C.suspend().catch(() => {}); }, 900); } },
+        get ready() { return !!(B && C && C.state === 'running'); }, get lag() { return C ? Math.min(0.25, C.outputLatency || C.baseLatency || 0) * 1000 : 0; }, hush,
+        at(name, ms, { x = 0.5, to, v: vol1 = 1, rate = 1, long } = {}) { if (!live || !B || !C) return; const w = C.currentTime + (ms - performance.now() - G.lag) / 1000, late = C.currentTime - w; if (late > 0.06 && !long) return; const s = voice(C, dry, B, name, Math.max(C.currentTime, w), { pan: long ? at(x) * 0.4 : at(x), to: to == null ? null : at(to), v: vol1, rate, dead: long ? 1 : 0, from: long ? Math.max(0, late) : 0 }); if (s) { s.at = Math.max(C.currentTime, w); s.long = !!long; v.push(s); if (v.length > 60) v.splice(0, 30); } } };
+      groups.add(G); return G; },
+    makeReel: () => make().then(makeReel),
     /* for the bar and the checks */
-    lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { if (k === kit && bank) return; kit = k; bank = toBank(null, MAKE(SR, k)); making = Promise.resolve(); if (C) desk(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
+    get icon() { return ICON; }, lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { if (k === kit && bank) return; kit = k; bank = toBank(null, MAKE(SR, k)); making = Promise.resolve(); if (C) desk(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
   };
 
   /* ── the switch ── on the front of the first card and of the About card ("i say we put a sound toggle in the very first card too"), left of
@@ -207,7 +224,7 @@
     T.forEach((t) => { if (SW.some((e) => e.parentNode === t)) return; const e = document.createElement('button'); e.type = 'button'; e.className = 'snd-sw'; e.title = 'Sound'; e.setAttribute('role', 'switch'); e.setAttribute('aria-label', 'Sound effects'); e.innerHTML = ICON; t.appendChild(e); SW.push(e); }); show(); return true; };
   let tries = 0; const boot = () => { if (!place() && ++tries < 200) setTimeout(boot, 100); }; boot(); addEventListener('resize', () => setTimeout(place, 500));
   // before the card's own click (live-bridge.js), or the card would open
-  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
+  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s || s.classList.contains('cvr-sw')) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
   addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
