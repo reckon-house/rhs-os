@@ -708,7 +708,7 @@ window.TOC = {
     "dsc",
     "sizzle"
    ],
-   "sentence": "Apps and AI products I design, with Claude writing the code.",
+   "sentence": "Apps and AI products. The idea, the strategy and the design are mine, and Claude writes the code.",
    "lead": "arc"
   },
   {
