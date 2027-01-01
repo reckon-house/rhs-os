@@ -4,7 +4,7 @@
    again it is silent. It was asked for, so it is heard with the site's sounds off too, and it does not turn them on.
 
    There is no soundtrack file: the film's own moves, played on the site's Braun set (sound.js, MAKE), each paired with a sound or two more, over a light
-   track written to the film's cuts (?track=0 leaves it out). A chapter's word lands letter by letter and is typed,
+   groove written to the film's cuts (?track=0 leaves it out). A chapter's word lands letter by letter and is typed,
    its cards go down like tiles, its knobs turn; the lens goes over the city on the 3D move's air; a picture that is pushed in is flicked and seats; a cut is a
    click. Held pictures are left quiet. Where each one falls comes from the numbers the film was rendered with, or was read off its frames
    (/mnt/project-files/sound/reel/score.py, written here by build.py). A new cut of the film needs a new score: this one is city1's, 36.27 s.
@@ -75,54 +75,62 @@
      He sent Vector, a motion graphics library: "almost exactly what we're doing just richer ... a sound or two paired with it to really bring it to life ...
      there's also a slight track to their reel that i think ours could have - i dont want sci-fi ... light hearted, fun, confident". Its demo, measured: one
      moment is about seven small hits in a third of a second, half of them have a note, most are gone in 40 ms; the track keeps under 650 Hz and the clicks
-     above it, at about the same loudness, so neither covers the other. Nothing of it is used here: the sounds and the tune are our own, made in sound.js */
-  const P = (n, base) => Math.pow(2, (n - base) / 12), SIZE = (n) => (n < 59 ? ['mal3', 53] : n < 71 ? ['mal4', 65] : ['mal5', 77]);
-  const mal = (t, n, x, v) => { const [k, b0] = SIZE(n); return [t, k, x, v, P(n, b0), { dead: 1 }]; };
-  // what each click is paired with. Notes are F G A C D, which sit on every chord the track has
-  // v here is over the quiet of a page; over a track a click has to stand further out, so the clicks themselves are doubled
+     above it, at about the same loudness, so neither covers the other. Nothing of it is used here: the sounds are our own, made in sound.js */
+  const P = (n, base) => Math.pow(2, (n - base) / 12), D = { dead: 1 };
+  /* Round one of it was mallets, wood and a tune. His "the added layers help! maybe it's less instrument/childlike sounding and more structural dieter rams
+     meets teenage eng with some rythymn?" So: no tune and no chords. A click is paired with what it is built into, a housing, a shell, a latch; and the track
+     is a sequencer: sixteen steps of switches, a low pulse on one note, a kick, a back beat. */
+  // the beat is the film's: the seconds where its cuts sit on one are pinned here, and between two pins it goes at whatever that makes it, 117 to 123 a minute
+  const PIN = [[0.07, 0], [6.07, 12], [10.03, 20], [13.53, 27], [17.43, 35], [21.93, 44], [25.9, 52], [29.4, 59], [34.01, 68], [36.27, 72.5]];
+  const sec = (s16) => { const bt = s16 / 4; let k = 0; while (k < PIN.length - 2 && PIN[k + 1][1] <= bt) k++; const [t0, b0] = PIN[k], [t1, b1] = PIN[k + 1]; return t0 + (bt - b0) * (t1 - t0) / (b1 - b0) + (s16 % 2 ? 0.01 : 0); }; // the odd steps a hair late
+  const step = (t) => { let k = 0; while (k < PIN.length - 2 && PIN[k + 1][0] <= t) k++; const [t0, b0] = PIN[k], [t1, b1] = PIN[k + 1]; return 4 * (b0 + (t - t0) * (b1 - b0) / (t1 - t0)); };
+  // v in the score is over the quiet of a page; over a track a click has to stand further out, so the clicks themselves are doubled, and given a top edge
   const EDGE = { key: 1.3, bigkey: 1.3, seat: 1.9, press: 1.8, set: 1.7, dial: 0.7, relay: 1.1, tick: 0.8, back: 1, lamp: 0.8, ground: 1.3 };
-  const dress = (L) => { const out = [], CLIMB = [72, 74, 77, 79, 81, 84, 86, 89, 91], add = (...q) => out.push(q); let k = 0, lastKey = -9, nb = 0;
-    L.forEach((q) => { const [t, name, x, v = 1, , o = {}] = q; out.push([t, name, x, v * (o.long ? 1.2 : 2), q[4] || 1, o]); if (EDGE[name]) add(t + 0.001, 'crisp', x, EDGE[name] * v, 1); else if (name === 'block' && v > 0.55) add(t + 0.001, 'crisp', x, 0.7 * v, 0.8); if (o.n) out.push(mal(t + 0.004, o.n, x, 0.5));
-      if (name === 'key') { k = t - lastKey > 0.5 ? 0 : k + 1; lastKey = t; add(t + 0.004, 'wood', x, 0.45, P(CLIMB[k % 9], 77), { dead: 1 }); if (k % 2 === 0) out.push(mal(t + 0.006, CLIMB[k % 9], x, 0.4)); } // a word is typed up the scale
-      else if (name === 'bigkey') { k = t - lastKey > 0.5 ? 0 : k + 1; lastKey = t; const n = [65, 69, 72, 77][k % 4]; add(t + 0.003, 'thump', x, 0.4); add(t + 0.005, 'wood', x, 0.4, P(n + 7, 77), { dead: 1 }); out.push(mal(t + 0.006, n, x, 0.5), mal(t + 0.01, n + 12, x, 0.3)); }
-      else if (name === 'seat') { add(t - 0.055, 'tick', x, 0.45, 1.2); add(t + 0.004, 'thump', x, 0.7); add(t + 0.008, 'wood', x, 1.3, 0.75, { dead: 1 }); add(t + 0.1, 'dial', 1 - x + 0.2, 0.55, 1.15); }
-      else if (name === 'press') { add(t + 0.002, 'pop', x, 1.4); add(t + 0.07, 'tick', x + 0.2, 0.4, 1.25); }
-      else if (name === 'flick') { add(t + 0.01, 'riffle', x, 1.7); add(t, 'lift', x, 0.8); }
+  const dress = (L) => { const out = [], add = (...q) => out.push(q); let k = 0, nb = 0;
+    // a big cut sets something going: two or three small parts answer it, on the steps after it, across to the other side
+    const answer = (t, x, steps) => { const z = Math.ceil(step(t) + 0.6); steps.forEach(([d, n, v, r = 1], i) => add(sec(z + d), n, i % 2 ? x : 1 - x, v, r, D)); };
+    L.forEach((q) => { const [t, name, x, v = 1, , o = {}] = q; out.push([t, name, x, v * (o.long ? 1.2 : 2), q[4] || 1, o]); if (EDGE[name]) add(t + 0.001, 'crisp', x, EDGE[name] * v, 1); else if (name === 'block' && v > 0.55) add(t + 0.001, 'crisp', x, 0.7 * v, 0.8);
+      if (name === 'key') { k++; add(t + 0.002, 'shell', x, k % 3 ? 0.5 : 0.75, k % 2 ? 0.94 : 1); } // typed, not played: two heights of key, an accent on every third
+      else if (name === 'bigkey') { add(t + 0.004, 'case', x, 0.7); add(t + 0.008, 'latch', x, 0.6); add(t + 0.003, 'thump', x, 0.3); }
+      else if (name === 'seat') { add(t - 0.055, 'tick', x, 0.5, 1.2); add(t + 0.005, 'case', x, 1, 0.95); add(t + 0.004, 'thump', x, 0.45); add(t + 0.006, 'latch', x, 0.7, 0.92); answer(t, 0.2, [[1, 'shell', 0.5], [2, 'shell', 0.35, 1.12]]); }
+      else if (name === 'press') { add(t + 0.002, 'latch', x, 1.2); add(t + 0.003, 'case', x, 0.8, 1.12); answer(t, 0.25, [[1, 'shell', 0.45, 1.12]]); }
+      else if (name === 'flick') { add(t + 0.01, 'riffle', x, 1.6); add(t, 'lift', x, 0.8); }
       else if (name === 'sheet') add(t + 0.01, 'riffle', 0.6, 0.55);
-      else if (name === 'relay' && v === 1) { add(t + 0.002, 'wood', x, 0.55, 1.5, { dead: 1 }); add(t + 0.06, 'wood', 1 - x, 0.25, 2, { dead: 1 }); }
-      else if (name === 'set') { add(t - 0.03, 'pop', x, 1.4); add(t + 0.004, 'thump', x, 0.4); add(t + 0.085, 'dial', x + 0.2, 0.5, 1.2); }
-      else if (name === 'back') add(t + 0.003, 'thump', x, 0.55);
-      else if (name === 'dial') add(t + 0.002, 'wood', x, 0.13, 1.9, { dead: 1 });
-      else if (name === 'ground') { add(t + 0.002, 'boomy', 0.5, 0.75); add(t + 0.03, 'wood', x, 0.8, 0.67, { dead: 1 }); }
-      else if (name === 'land') add(t + 0.002, 'boomy', 0.5, 0.6);
-      else if (name === 'block') { nb++; if (v >= 0.5) add(t + 0.003, 'thump', x, 0.16 + 0.3 * v * v); if (nb % 3 === 0) add(t + 0.005, 'wood', x, 0.2, [0.5, 0.67, 0.75, 0.6][nb / 3 % 4], { dead: 1 }); } });
+      else if (name === 'relay' && v === 1) { add(t + 0.002, 'latch', x, 0.8, 1.06); add(t + 0.06, 'shell', 1 - x, 0.5, 1.1); }
+      else if (name === 'set') { add(t + 0.002, 'case', x, 1); add(t + 0.003, 'latch', x, 1, 0.9); add(t + 0.004, 'thump', x, 0.4); answer(t, 0.75, [[1, 'shell', 0.5, 0.9], [3, 'shell', 0.4]]); }
+      else if (name === 'back') { add(t + 0.003, 'case', x, 0.8, 1.1); add(t + 0.03, 'latch', x, 0.5, 1.1); }
+      else if (name === 'lamp') add(t + 0.002, 'blip', x, 0.9, 1, D);
+      else if (name === 'dial') add(t + 0.002, 'shell', x, 0.22, 1.3);
+      else if (name === 'tick' && o.n) add(t + 0.002, 'shell', x, 0.5, 1.15);
+      else if (name === 'ground') { add(t + 0.002, 'boomy', 0.5, 0.5, 1, D); add(t + 0.008, 'case', x, 0.8, 0.85); add(t + 0.03, 'latch', x, 0.8, 0.8); }
+      else if (name === 'land') { add(t + 0.002, 'boomy', 0.5, 0.7, 1, D); add(t + 0.004, 'latch', x, 1, 0.85); }
+      else if (name === 'block') { nb++; if (v >= 0.5) add(t + 0.002, 'case', x, 0.3 + 0.5 * v * v, [1, 1.08, 0.94][nb % 3]); } });
     return out; };
 
-  /* the track. Eighteen bars of mallets, a round bass, a soft kick and finger snaps, a shaker and our own relay. Its beat is the film's: the seconds where
-     the film's cuts sit on one are pinned here, and between two pins it goes at whatever that makes it, 117 to 123 a minute. Four times three bars of it and
-     one without drums, for the city; then the six pictures turn over to the tune, and it is home when the wall goes dark */
-  const PIN = [[0.07, 0], [6.07, 12], [10.03, 20], [13.53, 27], [17.43, 35], [21.93, 44], [25.9, 52], [29.4, 59], [34.01, 68], [36.27, 72.5]];
-  const sec = (s16) => { const bt = s16 / 4; let k = 0; while (k < PIN.length - 2 && PIN[k + 1][1] <= bt) k++; const [t0, b0] = PIN[k], [t1, b1] = PIN[k + 1]; return t0 + (bt - b0) * (t1 - t0) / (b1 - b0) + (s16 % 2 ? 0.014 : 0); }; // the odd sixteenths a little late: that is the bounce
-  const FM = { bass: 41, v: [57, 60, 64, 67] }, DM = { bass: 38, v: [57, 60, 65, 69] }, BB = { bass: 34, v: [58, 62, 65, 69] }, CS = { bass: 36, v: [58, 60, 65, 67] }, AM = { bass: 33, v: [55, 60, 64, 69] }, GM = { bass: 43, v: [58, 62, 65, 67] };
-  const BARS = [FM, DM, BB, CS, FM, AM, BB, CS, FM, DM, GM, CS, BB, AM, GM, CS, FM, FM];
-  const RIFF = [[[0, 0, 0.9], [3, 2, 0.7], [6, 1, 0.6], [8, 3, 0.95], [11, 2, 0.65], [14, 1, 0.6]], [[0, 1, 0.85], [3, 3, 0.75], [6, 2, 0.6], [7, 3, 0.4], [10, 2, 0.8], [12, 1, 0.6], [14, 2, 0.55], [15, 3, 0.45]]];
-  const track = () => { const Q = [], UNDER = 0.44, hit = (s, n, x, v, r = 1) => Q.push([sec(s), n, x, v * (n === 'bass' || n === 'kick' ? 0.8 : n === 'relay' || n === 'tick' ? 1.6 : 1.25) * UNDER, r, { dead: 1 }]), m = (s, n, x, v) => Q.push(mal(sec(s), n, x, v * 1.1 * UNDER)), low = (s, n, v) => hit(s, 'bass', 0.5, v, P(n, 41));
-    BARS.forEach(({ bass, v }, B) => { const z = B * 16, city = B % 4 === 3 && B < 16, soft = B >= 12 && B < 15;
-      if (B) v.slice(1).forEach((n, i) => Q.push([sec(z), 'pad', 0.25 + 0.25 * i, (soft || city ? 1 : 0.7) * UNDER, P(n, 65), { dead: 1, long: 1 }]));
-      if (city) { // no drums: one long note, and the mallets climb over the roofs, quicker as the lens comes down
-        low(z, bass, 0.9); low(z + 10, bass + 12, 0.45); [0, 2, 4, 6, 8, 10, 11, 12, 13, 14, 15].forEach((s, i) => m(z + s, [60, 65, 67, 70, 72, 74, 77, 79, 77, 79, 82][i], 0.2 + 0.055 * i, 0.3 + 0.022 * i)); [4, 12].forEach((s) => hit(z + s, 'tick', 0.7, 0.3, 1.3)); return; }
-      if (B === 16) { low(z, bass, 0.8); low(z + 14, 36, 0.5); return; } // the pictures have the tune
-      if (B === 17) { low(z, bass, 1); hit(z, 'kick', 0.5, 0.8); [57, 64, 69, 72].forEach((n, i) => m(z + i * 0.16, n, 0.3 + 0.13 * i, 0.6)); [[4, 69, 0.4], [6, 67, 0.4], [7, 69, 0.35], [8, 72, 0.5]].forEach(([s, n, q]) => m(z + s, n, 0.55, q)); hit(z + 4, 'snap', 0.6, 0.45); hit(z + 8, 'snap', 0.6, 0.35); low(z + 6, 36, 0.5); return; }
-      RIFF[B % 2].forEach(([s, i, q]) => { if (B === 0 && s < 3) return; m(z + s, v[i], 0.35 + 0.1 * i, q * (soft ? 0.5 : 0.56)); if (B >= 8 && B < 11 && s % 8 === 0) m(z + s, v[i] + 12, 0.7, 0.24); });
-      (soft ? [[0, 0, 0.9], [7, 12, 0.35], [10, 0, 0.55]] : B % 2 ? [[0, 0, 1], [6, 12, 0.45], [8, 0, 0.6], [11, 0, 0.6], [14, 7, 0.5]] : [[0, 0, 1], [3, 12, 0.4], [6, 0, 0.6], [10, 0, 0.7], [14, 7, 0.45]]).forEach(([s, d, q]) => { if (B || s > 8) low(z + s, bass + d, q * 0.9); });
-      if (B) (soft ? [[0, 0.6], [10, 0.4]] : [[0, 0.85], [7, 0.35], [8, 0.7], ...(B % 2 ? [[14, 0.4]] : [])]).forEach(([s, q]) => hit(z + s, 'kick', 0.5, q));
-      if (B) [4, 12].forEach((s) => hit(z + s, soft ? 'wood' : 'snap', 0.6, soft ? 0.16 : 0.5, soft ? 0.84 : 1));
-      for (let s = 2; s < 16; s += 2) if (B || s > 4) { hit(z + s, 'shake', 0.66, s % 4 === 2 ? 1.2 : 0.7); if (s % 4 === 2) hit(z + s, 'relay', 0.72, 0.3, 1.35); } if (B && !soft) [3, 9, 13].forEach((s) => hit(z + s, 'shake', 0.34, 0.5, 1.1)); });
+  /* the track: eighteen bars. Four times three of the pattern and one where the drums stop, the motor turns and the switches close up, for the city. The
+     pulse stays on F, and steps off it once in each four, to E flat, B flat or C, which is neither glad nor sad. It starts with the switches alone; the
+     blip comes in with the second four. At the end the six pictures turn over on their own, and the wall is switched off */
+  const ROOT = [41, 41, 39, 41, 41, 41, 46, 41, 41, 41, 39, 41, 41, 39, 36, 41, 41, 41];
+  const track = () => { const Q = [], U = 0.8, UP = { relay: 1.5, shell: 1.5, hat: 1.6, gate: 1.25, latch: 1.2, blip: 1.3 }, hit = (s, n, x, v, r = 1, o = D) => Q.push([sec(s), n, x, v * (UP[n] || 0.9) * U, r, o]), low = (s, n, v) => hit(s, 'pulse', 0.5, v, P(n, 41));
+    // the switches' own figure, 3 3 4 3 3: what makes it walk. Left, right, and a third one in the middle
+    const LOOP = [[0, 'relay', 0.2, 0.9, 1], [3, 'shell', 0.8, 0.55, 1], [6, 'relay', 0.8, 0.75, 1.12], [10, 'shell', 0.2, 0.6, 0.9], [13, 'relay', 0.35, 0.7, 1.05]];
+    ROOT.forEach((root, B) => { const z = B * 16, city = B % 4 === 3 && B < 16, soft = B >= 12 && B < 15, odd = B % 2;
+      if (city) { Q.push([sec(z), 'motor', 0.5, 0.42 * U, 1, { dead: 1, long: 1 }]); low(z, root, 0.9); low(z + 8, root, 0.5); [0, 3, 6, 8, 10, 11, 12, 13, 14, 15].forEach((s, i) => { hit(z + s, i % 2 ? 'shell' : 'relay', i % 2 ? 0.75 : 0.25, 0.4 + 0.06 * i, 0.9 + 0.035 * i); if (s > 9) hit(z + s, 'hat', 0.5, 0.35 + 0.1 * (s - 9)); }); return; }
+      if (B === 16) { low(z, root, 1); [0, 2, 4, 6, 8, 10, 12, 14].forEach((s) => hit(z + s, 'hat', 0.6, s % 4 ? 0.9 : 0.5)); hit(z, 'kick', 0.5, 0.9); hit(z + 8, 'kick', 0.5, 0.8); return; }
+      if (B === 17) { hit(z, 'kick', 0.5, 1); Q.push([sec(z), 'pulse2', 0.5, 0.9 * U, P(41, 41), D]); LOOP.slice(1, 4).forEach(([s, n, x, v, r]) => hit(z + s, n, x, v * 0.8, r)); return; }
+      LOOP.forEach(([s, n, x, v, r]) => hit(z + s, n, x, v * (soft ? 0.9 : 1), r));
+      (soft ? [[0, 0, 1], [3, 0, 0.45], [10, 0, 0.75]] : odd ? [[0, 0, 1], [3, 0, 0.6], [6, 12, 0.5], [10, 0, 0.8], [11, 0, 0.5], [14, -2, 0.6]] : [[0, 0, 1], [3, 0, 0.6], [7, 0, 0.45], [10, 0, 0.8], [13, 12, 0.45]]).forEach(([s, d, v]) => { if (B || s > 8) low(z + s, root + d, v); });
+      if (B) (soft ? [[0, 0.9], [10, 0.7]] : odd ? [[0, 1], [6, 0.55], [10, 0.85]] : [[0, 1], [7, 0.5], [10, 0.85]]).forEach(([s, v]) => hit(z + s, 'kick', 0.5, v));
+      if (B) [4, 12].forEach((s) => hit(z + s, soft ? 'latch' : 'gate', 0.55, soft ? 0.75 : 0.8));
+      for (let s = 0; s < 16; s++) { const v = s % 4 === 2 ? 1.1 : s % 2 === 0 ? 0.5 : [3, 7, 11, 15].includes(s) && !soft ? 0.38 : 0; if (v && (B || s > 7)) hit(z + s, 'hat', s % 2 ? 0.36 : 0.64, v); }
+      if (B > 3 && !soft) (odd ? [[5, 0.6], [7, 0.4]] : [[15, 0.5]]).forEach(([s, v]) => hit(z + s, 'blip', 0.7, v, P(root, 41)));
+      if (B % 4 === 2 && B < 15) [13, 14, 15].forEach((s, i) => hit(z + s, 'latch', 0.3 + 0.2 * i, 0.4 + 0.15 * i, 1 + 0.06 * i)); }); // closing the door on the way out to the city
     return Q; };
-  // the pictures that turn over at the end are the tune's last line, one note each, up to the top; and as the wall goes dark it comes down again
-  const LINE = [72, 74, 77, 79, 81, 84], ENDS = [[35.58, 81], [35.7, 77], [35.82, 74], [35.94, 72], [36.084, 65], [36.09, 53], [36.096, 69]];
-  const compose = (shape, music = true) => { const W = WALL[shape], flips = W.filter((q) => q[1] === 'back').sort((p, q) => p[0] - q[0]), up = flips.length > LINE.length ? [69, ...LINE] : LINE;
-    return [...dress(SCORE.concat(W)), ...flips.flatMap(([t, , x], i) => [mal(t + 0.006, up[i], x, 0.62), mal(t + 0.012, up[i] - 12, x, 0.34)]), ...ENDS.map(([t, n], i) => mal(t, n, 0.85 - 0.1 * i, 0.5)), ...(music ? track() : [])].sort((p, q) => p[0] - q[0]); };
+  /* Not every cut falls on a step: some are up to 60 ms off one, and then the film's hit and the machine's come as a stumble. There the cut has the step to
+     itself: what the machine had on it is left out, and its pulse, which is what you would miss, comes with the cut */
+  const BIG = { seat: 1, press: 1, set: 1, ground: 1, back: 1, land: 1, bigkey: 1, relay: 1 };
+  const make = (big, Q) => Q.flatMap((q) => { const c = q[1] === 'motor' || q[1] === 'pulse2' ? null : big.find((t) => Math.abs(t - q[0]) < 0.068); if (c == null || Math.abs(c - q[0]) < 0.012) return [q]; return q[1] === 'pulse' ? [[c + 0.002, ...q.slice(1)]] : []; });
+  const compose = (shape, music = true) => { const L = SCORE.concat(WALL[shape]), big = L.filter((q) => BIG[q[1]] && !(q[1] === 'relay' && (q[3] || 1) < 1)).map((q) => q[0]); return [...dress(L), ...(music ? make(big, track()) : [])].sort((p, q) => p[0] - q[0]); };
   S.reelCues = compose; // for the checks
 
   const V = F.video, AHEAD = 0.3, b = document.createElement('button');
