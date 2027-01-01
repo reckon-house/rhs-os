@@ -109,8 +109,8 @@
     /* a cut in the hero's own pixels, whatever size the plate is */
     S.cut = (p, t, r, b, l, rd) => `inset(${t - p.offsetTop}px ${p.offsetLeft + p.offsetWidth - (c.w - r)}px ${p.offsetTop + p.offsetHeight - (c.h - b)}px ${l - p.offsetLeft}px${rd ? ` round ${rd}px` : ''})`;
     S.wipe = (a, b, ms, o) => plates.map((p) => an(p, [{ clipPath: S.cut(p, ...a) }, { clipPath: S.cut(p, ...b) }], ms, { fill: 'backwards', ...o }));
-    const P = L.f(S), t0 = performance.now();
-    return { min: L.min, paint: (p) => P.paint && P.paint(p), arrive: () => { const ms = L.ms; c.rest.classList.add('hx-in'); setTimeout(() => { c.hero.style.setProperty('--gone', '0s'); }, ms / X.spd);
+    const P = L.f(S), t0 = performance.now(), snd = L.n === 'Lamps' && window.SND && SND.hero ? SND.hero(c.hero) : null; /* sound.js */
+    return { min: L.min, paint: (p) => { if (P.paint) P.paint(p); if (snd) snd.to(p); }, arrive: () => { const ms = L.ms; if (snd) snd.over(ms / X.spd); c.rest.classList.add('hx-in'); setTimeout(() => { c.hero.style.setProperty('--gone', '0s'); }, ms / X.spd);
       P.arrive(ms); setTimeout(() => { c.hero.querySelectorAll('.tx-fx').forEach((n) => n.remove()); c.rest.classList.remove('hx-in'); }, (ms + (L.bare ? 30 : 260)) / X.spd); words(c, ms); X.total = Math.round(performance.now() - t0 + ms); } };
   };
   /* the words card comes in on the reel's word slide, with the photo and not after it */

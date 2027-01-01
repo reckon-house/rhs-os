@@ -8,10 +8,10 @@
    Several takes of each, and a little pitch either way, so a run of keys never sounds like one key.
 
    What makes a sound: a card turning over and back (the flip, then the sparkle), what each device does once it has landed, the 3D
-   move, a case study's slides, and a button as it is pressed. Never hover, never scrolling, never reading.
+   move, a case study's slides, the right side when it changes, the dots its hero loads in, and a button as it is pressed. Never hover, never scrolling, never reading.
 
    Who calls it: fo.js (a turn), acts.js and backs.js (what a device does; the times come from the act, so they move with the picture) and
-   study-bento/fly/fly.js (the 3D move) and sb.js (a slide). Each hands over the clock its picture runs on. ?snd=lab adds the bar in sound-lab.js.
+   study-bento/fly/fly.js (the 3D move), sb.js (a slide), tx.js (the hero's dots) and density/crossref2.js (a shelf). Each hands over the clock its picture runs on. ?snd=lab adds the bar in sound-lab.js.
    The first part, MAKE, touches nothing in the page, so node can run it (tools: /mnt/project-files/sound/). */
 (function (root) {
   const P2 = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
@@ -110,9 +110,18 @@
     /* a case study, slide by slide ("it might be fun as a user goes slide per slide"). A slide projector's tray, the quiet Braun kind: one
        slide is drawn off the one under it, the small cards tick down, and the big one seats. It is heard ten times in a minute, so it
        is the quietest set here. slip is a rub, not air: it stays in one place in the band */
-    takes('slip', 5, (R) => { const T = 120, b = buf(T + 10), n = N(T); let l = 0, p = 0, e = 0, next = 0; const g = 2 * Math.sin(Math.PI * (1500 + 300 * R()) / sr); for (let i = 0; i < b.length; i++) { const t = i / sr * 1000; if (i < n && t >= next) { e = 0.4 + 0.6 * R(); next = t + 1.6 + 3.4 * R(); } e *= Math.exp(-1 / (sr * 0.0014)); const v = i < n ? clamp(t / 9) * Math.pow(1 - t / T, 1.4) : 0, h = (R() * 2 - 1) * (e + 0.12) * v - l - 1.3 * p; p += g * h; l += g * p; b[i] = p; } return done(b, 0.055, Math.min(3200, K.dark), 260); });
+    const rub = (R, T, f, peak, soft) => { const b = buf(T + 10), n = N(T); let l = 0, p = 0, e = 0, next = 0; const g = 2 * Math.sin(Math.PI * f / sr); for (let i = 0; i < b.length; i++) { const t = i / sr * 1000; if (i < n && t >= next) { e = 0.4 + 0.6 * R(); next = t + 1.6 + 3.4 * R(); } e *= Math.exp(-1 / (sr * 0.0014)); const v = i < n ? clamp(t / soft) * Math.pow(1 - t / T, 1.4) : 0, h = (R() * 2 - 1) * (e + 0.12) * v - l - 1.3 * p; p += g * h; l += g * p; b[i] = p; } return done(b, peak, Math.min(3200, K.dark), 260); };
+    takes('slip', 5, (R) => rub(R, 120, 1500 + 300 * R(), 0.055, 9));
+    /* the right side of the homepage when a name on the left is clicked ("it comes in on the right and should probably have a sound to the
+       transtion in there", 31 Dec): one big sheet drawn up over the last. The same rub, longer and duller, for a larger thing */
+    takes('sheet', 4, (R) => rub(R, 210, 1050 + 200 * R(), 0.06, 16));
     takes('tick', 8, (R) => { const b = buf(34); hit(b, 0, 0.5, 0.8, 2000 + 500 * R(), 0.9, R); hit(b, 0.5, 0.6, 1.4, 1000, 0.8, R); body(b, 0.7, 0.35, 520, 2.2, R); return done(b, 0.07, Math.min(K.dark, 3600)); });
     takes('seat', 6, (R) => { const b = buf(64), d = 9 + 4 * R(); hit(b, 0, 0.3, 1, 1700, 0.8, R); clack(b, d, 0.32, 1900, R, 2); hit(b, d, 0.6, 1.8, 900, 0.75, R); body(b, d + 0.3, 0.7, 380, 3.8, R); return done(b, 0.15, Math.min(K.dark, 3200)); });
+    /* a study's hero loads as a board of lamps that swell into the photo ("the lights/dots running across the hero and more of the sparkle/smoke -
+       i think it should also pickup a little sound as well", 31 Dec). A flip-dot board heard from across a room: lamp is a few discs as one
+       column lights, ripple is all of them going over, left to right, in the same 600 ms as the picture. The sparkle ends it */
+    takes('lamp', 8, (R) => { const b = buf(44); for (let j = 0; j < 4; j++) hit(b, 1 + 30 * (j + R()) / 4, 0.35 + 0.65 * R(), 0.5, 2100 + 1100 * R(), 1, R); return done(b, 0.04, Math.min(K.dark, 4600), 500); });
+    out.ripple = [0, 1, 2].map((n) => { const R = dice(181 + n), L = [buf(620), buf(620)], m = 84; for (let j = 0; j < m; j++) { const x = (j + R()) / m, a = (0.3 + 0.7 * R()) * Math.pow(Math.sin(Math.PI * clamp(0.06 + 0.9 * x)), 0.7), f = 1500 + 1300 * R() + 500 * x, r = clamp(x + 0.3 * (R() - 0.5)), q = n * 977 + j; /* the same disc in both ears, louder in the one it is nearer */ [1 - 0.75 * r, 0.25 + 0.75 * r].forEach((g, c) => hit(L[c], 4 + 560 * x, a * g, 0.6, f, 0.9, dice(q))); } const h = Math.max(...L.map((b) => b.reduce((u, v) => Math.max(u, Math.abs(v)), 0))); return L.map((b) => { const k = b.reduce((u, v) => Math.max(u, Math.abs(v)), 0) / h; return done(b, 0.05 * k, Math.min(K.dark, 4200), 400); }); });
     /* the desk it all sits on: 30 ms of early reflections, dark. Heard as "on a desk", not as a room */
     { const R = dice(77); out.room = [[0, 1].map(() => { const b = buf(30); let y = 0; for (let i = N(3); i < b.length; i++) { const t = i / sr * 1000; y += 0.22 * ((R() < 0.045 ? (R() * 2 - 1) * 3 : (R() * 2 - 1) * 0.25) * Math.exp(-t / 7) - y); b[i] = y; } return b; })]; }
     return out;
@@ -135,12 +144,14 @@
 
   const last = {};
   const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.start(when, o.from || 0); return s; };
-  const now = (name, o) => { if (!on) return; wake(); voice(C, dry, bank, name, C.currentTime, o); };
+  /* before the first touch of a page the browser holds the sound card shut, and whatever was sent to it would all come out at that touch */
+  const shut = () => C.state !== 'running' && navigator.userActivation && !navigator.userActivation.hasBeenActive;
+  const now = (name, o) => { if (!on) return; wake(); if (shut()) return; voice(C, dry, bank, name, C.currentTime, o); };
 
   /* a run of sounds on somebody else's clock. zero: when, on the page's own time (performance.now), its 0 was. What is heard is late by
      what the speakers take, so it is sent that much sooner. gone(): the picture went away before it was over, so the rest is dropped */
-  const run = (list, zero, gone) => { if (!on || !list.length) return; ready(); const over = zero + Math.max(...list.map((q) => q[1])), lag = Math.min(0.25, C.outputLatency || C.baseLatency || 0), t = C.currentTime, p = performance.now(), v = [];
-    list.forEach(([name, at, o]) => { const w = t + (zero + at - p) / 1000 - lag; if (w < t - 0.12 && !(o && o.long)) return; const late = Math.max(0, t - w); const s = voice(C, dry, bank, name, Math.max(t, w), o && o.long ? { ...o, from: late } : o); if (s) { s.at = Math.max(t, w); v.push(s); } });
+  const run = (list, zero, gone) => { if (!on || !list.length) return; ready(); if (shut()) return; const over = zero + Math.max(...list.map((q) => q[1])), lag = Math.min(0.25, C.outputLatency || C.baseLatency || 0), t = C.currentTime, p = performance.now(), v = [];
+    list.forEach(([name, at, o]) => { const w = t + (zero + at - p) / 1000 - lag; if (w < t - (o && o.must ? 0.25 : 0.12) && !(o && o.long)) return; /* must: what opens a run is worth having late, behind a board that took a breath to build */ const late = Math.max(0, t - w); const s = voice(C, dry, bank, name, Math.max(t, w), o && o.long ? { ...o, from: late } : o); if (s) { s.at = Math.max(t, w); v.push(s); } });
     const G = { /* what has not been heard yet is dropped, what has begun is let finish */ drop() { v.forEach((s) => { if (s.at > C.currentTime) try { s.stop(); } catch (e) {} }); G.end(); }, stop() { v.forEach((s) => { try { s.stop(); } catch (e) {} }); G.end(); }, end() { clearInterval(iv); groups.delete(G); } }, iv = setInterval(() => { if (gone && performance.now() < over && gone()) G.stop(); else if (performance.now() > over) G.end(); }, 60); groups.add(G); return G; };
   // an animation's clock; it starts on the frame it is first drawn, not when it is asked for
   const onClock = (a, f) => { if (!on) return; wake(); a.ready.then(() => { if (a.startTime == null) return; f(performance.now() - (document.timeline.currentTime - a.startTime)); }).catch(() => {}); };
@@ -162,7 +173,18 @@
        moves. On to the next before this one is down: what is left of it is dropped */
     slide({ cards, slip = 0, dir = 1, left, width, clock, v = 1 }) { if (!cards.length) return; const n = ++sn; if (SL) { SL.drop(); SL = null; } const at = (x) => clamp(((left + width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5), L = cards.slice().sort((a, b) => b[2] - a[2]), big = L[0], T = []; 
       L.slice(1).sort((a, b) => a[0] - b[0]).forEach((q) => { if (T.length < 3 && T.concat([big]).every((r) => Math.abs(r[0] - q[0]) > 34)) T.push(q); });
-      onClock(clock, (z) => { if (n !== sn) return; SL = run([['slip', slip, { pan: at(0.5 + 0.35 * dir), to: at(0.5 - 0.35 * dir), v }], ...T.map(([ms, x, s]) => ['tick', ms, { pan: at(x), v: v * (0.7 + Math.min(0.3, s * 2)), rate: 1.08 - Math.min(0.16, s) }]), ['seat', big[0], { pan: at(big[1]), v, rate: dir > 0 ? 1 : 0.94 }]], z, () => !clock.effect.target.isConnected); }); },
+      onClock(clock, (z) => { if (n !== sn) return; SL = run([['slip', slip, { pan: at(0.5 + 0.35 * dir), to: at(0.5 - 0.35 * dir), v, must: 1 }], ...T.map(([ms, x, s]) => ['tick', ms, { pan: at(x), v: v * (0.7 + Math.min(0.3, s * 2)), rate: 1.08 - Math.min(0.16, s) }]), ['seat', big[0], { pan: at(big[1]), v, rate: dir > 0 ? 1 : 0.94 }]], z, () => !clock.effect.target.isConnected); }); },
+    /* the right side of the homepage (crossref2.js). up: a shelf's paper rises, seats, and its pictures tick in (pics, as cards above); else it
+       lowers again. lit: a hover had already put it there, so the click only seats it */
+    sheet({ up, lit, pics = [], left, width, clock }) { if (!on) return; const n = ++sn, mid = clamp(((left + width / 2) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5), at = (x) => clamp(((left + width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5); if (SL) { SL.drop(); SL = null; } const T = [];
+      pics.sort((a, b) => a[0] - b[0]).forEach((q) => { if (T.length < 3 && T.every((r) => q[0] - r[0] > 34)) T.push(q); });
+      const L = lit ? [['seat', 50, { pan: mid, v: 0.7 }]] : up ? [['sheet', 0, { pan: mid, must: 1 }], ['seat', 235, { pan: mid, rate: 0.94 }], ...T.map(([ms, x, s]) => ['tick', Math.max(280, ms), { pan: at(x), rate: 1.08 - Math.min(0.16, s) }])] : [['sheet', 50, { pan: mid, v: 0.7, rate: 0.95 }], ['seat', 350, { pan: mid, v: 0.6, rate: 0.88 }]];
+      if (clock) onClock(clock, (z) => { if (n === sn) SL = run(L, z); }); else { wake(); SL = run(L, performance.now()); } },
+    /* a study's hero as it loads (tx.js, the lamps). to(p): how far it has loaded, 0 to 1, which is how far across the lamps are lit; over(ms): they
+       swell into the photo in that time, and the last ones go out in a little poof */
+    hero(el) { let n = 0; const pan = (x) => { const r = el.getBoundingClientRect(); return clamp(((r.left + r.width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5); }; return {
+      to(p) { const k = Math.floor(p * 15); if (k <= n) return; n = k; if (on && p < 1) now('lamp', { pan: pan(k / 15), v: 0.7 + 0.3 * p }); },
+      over(ms) { if (on) { wake(); run([['ripple', 0, { pan: pan(0.5), dead: 1, rate: 600 / ms, must: 1 }], ['sparkle', ms * 0.88, { pan: pan(0.85), dead: 1, v: 0.85 }]], performance.now(), () => !el.isConnected); } } }; },
     set(v) { if (v === on) return; if (v) { on = true; wake(); master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); now('on', { dead: 1, pan: panOf(sw || document.body) }); } else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on ? '1' : '0'); show(); },
     /* for the bar and the checks */
     lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { kit = k; if (on) ready(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
@@ -178,7 +200,7 @@
   // before the card's own click (live-bridge.js), or the card would open
   addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
-  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary'); if (b && !b.closest('.snd-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
+  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && C) { groups.forEach((g) => g.stop()); C.suspend().catch(() => {}); } });
   if (on) (root.requestIdleCallback || ((f) => setTimeout(f, 800)))(() => { if (on) ready(); }, { timeout: 5000 });
