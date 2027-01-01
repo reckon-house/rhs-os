@@ -783,7 +783,7 @@ window.TOC = {
     "fairview-bedroom",
     "chalet"
    ],
-   "sentence": "Homes that feel elegant and are still meant to be lived in.",
+   "sentence": "Homes where every room makes you feel something as soon as you walk in.",
    "lead": "hill-country-kitchen"
   }
  ],
