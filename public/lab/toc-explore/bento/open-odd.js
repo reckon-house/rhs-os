@@ -12,7 +12,7 @@
   const BOARDS = [
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty’s marketing org saves more than this every year on the platform I built. It puts out five times the work.' },
     { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'I led the exclusive US launch. The page took six weeks, and nearly all of the collection was gone within days.' },
-    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much after we launched its first online store.' },
+    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose this much after we launched its first online store.' },
     { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, the design, the brand and the AI that wrote the code.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
