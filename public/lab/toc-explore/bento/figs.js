@@ -184,14 +184,14 @@ window.ACC_LAMP = { c: '#FFE7BE', g: '255, 196, 110' };
   const NAMES = [
     { k: 'fig/eight-years', w: 'Nordstrom', l1: 'Eight years leading digital design', l2: 'Design system, direction and the team' }, // "eight years at Nordstrom and led the redesign of its digital experience ... a team of 27"
     { k: 'fig/1-5m', w: '$1.5M', l1: 'Saved every year, and five times the work', l2: 'Sally Marketing OS' }, // his 24 and 25 Dec answers
-    { k: 'line/app', w: 'AI Strategy', l1: 'AI that gives people their time back', n: 1 }, // What I Make, Apps
+    { k: 'line/app', w: 'AI Strategy', l1: 'AI that frees people for the strategy', n: 1 }, // What I Make, Apps
     { k: 'credit/crate-barrel', w: 'Crate & Barrel', l1: 'Hill Country kitchen', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
     { k: 'fig/95', w: 'Beyoncé', l1: 'Ivy Park’s digital launch', l2: '95% sold within days' }, // "I led the digital launch, six weeks from concept to live" / "95% of the product sold out within days"
     { k: 'line/systems', w: 'Build', l1: 'Systems a whole team can run', n: 1 }, // What I Make, Systems
     { k: 'credit/cb2', w: 'CB2', l1: 'Fairview entry', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
-    { k: 'line/creative', w: 'Campaigns', l1: 'Ideas as big as a billboard', n: 1 }, // What I Make, Campaigns
+    { k: 'line/creative', w: 'Campaigns', l1: 'Strategic ideas that work everywhere', n: 1 }, // What I Make, Campaigns
     { k: 'credit/design-within-reach', w: 'DWR', l1: 'Design Within Reach, Hill Country living room', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
-    { k: 'line/interiors', w: 'Interiors', l1: 'Elegant rooms for everyday life', n: 1 }, // What I Make, Interiors
+    { k: 'line/interiors', w: 'Interiors', l1: 'Rooms that make you feel something', n: 1 }, // What I Make, Interiors
     { k: 'credit/rejuvenation', w: 'Rejuvenation', l1: 'Hill Country kitchen and bath', l2: 'Interior design' }, // his list, 29 Nov 2026 ("let's just use these 4")
   ];
   // one for each of What I Make's six, in its order (its knobs: --b1..6)
