@@ -20,8 +20,8 @@
   const look = () => { watch.disconnect(); all(); if (isOn()) watch.observe(document.getElementById('stage') || document.body, { childList: true, subtree: true }); };
 
   /* ── the theme ── */
-  let sheet = null;
-  const fetchCss = () => sheet || (sheet = document.querySelector(`link[href="${CSS}"]`) ? Promise.resolve() : new Promise((ok, no) => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS }); l.onload = ok; l.onerror = () => { l.remove(); sheet = null; no(); }; document.head.appendChild(l); }));
+  let sheet = isOn() ? Promise.resolve() : null; // on from the start: the head wrote it with the page
+  const fetchCss = () => sheet || (sheet = new Promise((ok, no) => { const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: CSS }); l.onload = ok; l.onerror = () => { l.remove(); sheet = null; no(); }; document.head.appendChild(l); }));
   // dk-cut (switch.css): nothing fades by itself while the colours change hands, or a card would be read halfway between the two
   const paint = (on) => { H.classList.add('dk-cut'); H.classList.toggle('dark', on); meta.content = on ? GROUND : day; look(); show(); document.body.offsetWidth; getComputedStyle(document.body).color; H.classList.remove('dk-cut'); };
   let want = isOn();
