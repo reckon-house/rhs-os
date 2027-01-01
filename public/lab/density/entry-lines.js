@@ -90,7 +90,7 @@ window.ENTRY_LINES = {
   /* what it answered: Nordstrom personalization: "Nordstrom's personalized homepages were all built on three tile shapes"; "The tiles all drew their pictures from one library"; "The tiles resized for every screen, so one picture could be used many ways". The millions-of-customers problem is cap/design-systems' */
   "tool/asset-library": "Every tile on Nordstrom's personalized homepages pulled from one asset library. The same picture could lead a story or sit in a grid, at any screen size.",
   /* what it answered: his note, 27 Sept: "autocad is indutry standard" */
-  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard. It's in all eight interiors projects, from the Hill Country house to the Mountain View chalet.",
+  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard. It's in every interiors project, from the Hill Country house to the Mountain View chalet.",
   /* Branding, Print & Apparel: "with a film camera for the photography".
      The 4x6 storefront is fig/4x6's. */
   "tool/camera": "The photography in Branding, Print & Apparel was shot on a film camera.",
@@ -201,7 +201,7 @@ window.ENTRY_LINES = {
   "tool/sketch": "Jeffrey New York's first online store and the Cosmo Prof refresh both went through Sketch.",
   /* Floor & Decor: "three bathrooms"; "All three rooms use the same
      marble, white oak and classic tile." */
-  "tool/sketchup": "All eight interiors projects were modeled in SketchUp, from the Fairview suite to Floor & Decor's three bathrooms.",
+  "tool/sketchup": "Every interiors project was modeled in SketchUp, from the Fairview suite to Floor & Decor's three bathrooms.",
   /* Jeffrey Spring: "shot entirely in the studio"; "foliage doing the work
      of a location". You By Sally: "ten influencers" */
   /* what it answered: Jeffrey spring: "Jeffrey needed a spring campaign that looked like it had been shot on location, on a studio budget" */
@@ -457,7 +457,7 @@ window.ENTRY_LINES = {
   "cap/homepage-design": "Sally Beauty's homepages all come from one kit. A sale and a beauty editorial can go up in the same month and look nothing alike.",
   /* About and Floor & Decor: Designer of the Quarter, 2023 */
   /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named me Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
-  "cap/interior-design": "The Hill Country kitchen was made to cook in and gather around, from the island to the brass on the pulls. There are eight interiors here, and Floor & Decor named me Designer of the Quarter in 2023.",
+  "cap/interior-design": "The Hill Country kitchen was made to cook in and gather around, from the island to the brass on the pulls. Floor & Decor named me Designer of the Quarter in 2023.",
   /* what it answered: J. Christianson: "Its shape stays the same and its colors change with the setting, so the one mark can still be recognized"; Various design: "Five logos went to five clients" */
   "cap/logo-design": "J. Christianson's logo is four circles whose colors change with the setting. It's one of five logos in Branding, Print & Apparel.",
   /* what it answered: Capitan Boot Co.: "on a hangtag or across a banner"; "Capitan's identity is a primary logo, secondary badges, typographic lockups, and a set of illustrations" */
