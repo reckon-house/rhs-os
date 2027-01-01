@@ -3584,7 +3584,7 @@
   };
 
   /* the sound of the right side changing (/lab/sound/sound.js), off the same moves that are drawn: the paper's own clock, and when each
-     picture on the glass is half wiped in. Nothing on a phone, where there is no SND */
+     picture on the glass is half wiped in. On a phone the same, as the strip brings the glass over */
   const sheetSound = (box, up, lit) => {
     if (!window.SND || !window.SND.sheet || !window.SND.on || still()) return;
     const r = box.getBoundingClientRect(), pics = [];
