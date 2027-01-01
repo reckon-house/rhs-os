@@ -7,7 +7,7 @@
   const Q = new URLSearchParams(location.search);
   if (Q.get('figs') === 'old' || !window.LOOKS || !LOOKS.defs || !LOOKS.defs.td) return;
   const B = LOOKS.defs.td.bodies;
-  const LEAD = 'What changed once the work was out in the world, plus a few odd facts about me.';
+  const LEAD = 'How the work performed, plus a few facts about me.';
   /* results first (25 Dec 2026, his "let's elevate these"): what the work saved, sold and took */
   const BOARDS = [
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty’s marketing org saves more than this every year on the platform I built. It puts out five times the work.' },
