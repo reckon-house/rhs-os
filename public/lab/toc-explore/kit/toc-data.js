@@ -4,7 +4,7 @@ window.TOC = {
  "mark": "Reckon*House",
  "statement": {
   "ink": "Designer who builds. Strategist who steers.",
-  "grey": "I’ve spent 25 years leading design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. Then AI came along and I went back to making things myself. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
+  "grey": "I’ve spent 25 years leading design and creative for brands like Nordstrom, Neiman Marcus and Beyoncé’s Ivy Park. AI has changed how I do all of it. Now I lead a team of people and AI agents at a national retailer, on a platform I built."
  },
  "byline": [
   "Work by Jeremy Prasatik",
