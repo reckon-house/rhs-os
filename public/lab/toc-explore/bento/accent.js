@@ -11,7 +11,7 @@
    the glass together. */
 (() => {
   const H = document.documentElement, IDX = document.getElementById('idx'), X = window.XREF;
-  if (!IDX || !X || window.BENTO_M || !window.BENTO_HOME || new URLSearchParams(location.search).get('accent') === '0') return;
+  if (!IDX || !X || window.BENTO_M_V1 || !window.BENTO_HOME || new URLSearchParams(location.search).get('accent') === '0') return;
   const CREAM = '#F3EDE4', INK = '#0A0A0A', FADE = 1100, REST = 160, HOLD = 1000, HOVER = 900;
 
   /* a study: [the Say hi card, the words on it, the giant word, the six dots (Digital, Apps, Systems, Campaigns, Branding,

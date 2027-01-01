@@ -118,6 +118,10 @@ KX.study('branding-graphics', ({ ph, flip, on, reel, wall, set }) => {
     notes: [['Hey SD got a bird on a monogram.', 'Okina got a planet and its orbit.'], ['Some had a client and a deadline.', 'Others I made for myself.']],
     scenes: { sleeve: flip(VN.map(([n, bg]) => one(n, bg, .07)), { ms: 1700, dir: ['left', 'up'], ink: 'none' }), poster: ph('balloon', .5, .5, 1, { ink: 'k' }), window: ph('shop', .5, .5, 1, { ink: 'w' }), logo: ph('okina', .5, .5, 1, { ink: 'k' }) },
     face: { os: flip([['ribbon', .5, .5, 1.05], ['candy', .5, .5, 1.15], ['vines', .5, .5, 1.05], ['verse', .5, .5, 1.1]], { ms: 1400, dir: ['up', 'left', 'down', 'right'] }), sleeve: set(VN.map(([n], i) => [ph(n, .32, .5, 1.6, { flat: 1 }), { x: .035 + i * .24, cy: .5, w: .21, ar: 1, r: 4, sh: 1 }]), { bg: '#1C2322', fg: '#fff', t: 'The same sleeves as thumbnails' }), poster: reel(['lake', 'candy', 'sky', 'ribbon', 'green', 'vines'], { ms: 1300, gap: 6, bg: '#E4E1DB' }), window: ph('bokeh', .4, .6, 1.1, { t: ['Shot on film', 'A 4x6 print'], w: 1 }), logo: flip(['lspear', 'lsd', 'lmia', 'ljc', 'lok'].map((n) => lg(n, '#fff')), { ms: 1300, dir: ['left'] }) },
+    /* on a phone each design has a card of its own, two or three to a slide, rather than one card they take turns in (31 Dec 2026, his "are we
+       missing a lot of the other designs here?") */
+    phone: { ...Object.fromEntries([...VN.map(([n], i) => ['sleeve/a' + (i ? i + 1 : ''), n]), ...['abc', 'candy-t', 'ribbon', 'vines', 'sky-t', 'verse-t', 'green', 'blush'].map((n, i) => ['poster/a' + (i ? i + 1 : ''), n]), ['logo/a5', 'okina']].map(([c, n]) => [c, ph(n, .5, .5, 1, { flat: 1 })])),
+      ...Object.fromEntries([['lspear', .2], ['lsd', .24], ['ljc', .28], ['lmia', .2]].map(([n, pad], i) => ['logo/a' + (i ? i + 1 : ''), lg(n, '#fff', { pad })])) },
     tiles: { sleeve: ['mia', .5, .5, 1.1], poster: ['candy', .5, .5, 1.3], window: ['bokeh', .4, .6], logo: ['okina', .5, .5, 1.5] }, quiet: false,
     pages: ({ at, say, fact, next, end, line, full }) => ({
       sleeve: { main: 'a', cells: {

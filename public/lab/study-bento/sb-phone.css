@@ -1,5 +1,5 @@
 /* a case study's bento on a phone: see sb-phone.js. sb.css and kx.css draw the cards; this puts them in a column and lets words set their own height */
-.sbp { --u: 1; --ty-px: 1px; --t1: 12.5px; --t2: 15px; --t3: 21px; --sbp-1: 12.5px; --sbp-2: 15px; --sbp-3: 21px; }
+.sbp { --u: 1; --ty-px: 1px; --t1: 14px; --t2: 14px; --t3: 21px; --sbp-1: 14px; --sbp-2: 14px; --sbp-3: 21px; }
 .sbp .sb-c { position: relative; flex: none; }
 .sbp-col { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 12px 14px; }
 .sbp-row { display: flex; gap: 10px; align-items: stretch; }
@@ -15,8 +15,10 @@
 
 /* the first screen */
 .sbp .kx-os .kx-pic, .sbp .kx-os .kx-wall { transition: opacity .5s ease; } .sbp .kx-os:not(.in) .kx-sc:first-child :is(.kx-pic, .kx-wall) { opacity: 0; }
-.sbp-hd { padding: 15px 64px 15px 16px; background: #F6F6F4; color: #111; } .sbp-hd h3 { margin: 0; font-size: var(--sbp-3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
-.sbp .sb-os > .sb-in { clip-path: inset(0 round 0 0 18px 18px); }
+/* the name on the burn bar, over the picture (sb-phone.js, bar1): --bw is how much of the wash is left as it heats */
+.sbp-hd { position: absolute; left: 0; right: 0; top: 0; z-index: 6; padding: 15px 64px 15px 16px; border-radius: 18px 18px 0 0; color: #111; background: rgba(246, 246, 244, calc(.46 * var(--bw, 1))); pointer-events: none; } .sbp-hd.w { color: #fff; background: rgba(14, 12, 10, calc(.44 * var(--bw, 1))); }
+ .sbp-hd h3 { margin: 0; font-size: var(--sbp-3); line-height: 1.12; font-weight: 500; letter-spacing: -.03em; text-wrap: balance; }
+.sbp .sb-os > .sb-in { clip-path: inset(0 round 18px); }
 .sbp .sb-say h4 { right: 16px; overflow: hidden; text-overflow: ellipsis; }
 .sbp .sb-say { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .sbp .sb-say .sb-tx { font-size: var(--sbp-3) !important; }
@@ -27,13 +29,20 @@
 .sbp .sbp-t :is(.sb-ld, .sb-tx, .sb-fc) { position: static; font-size: var(--sbp-3); font-weight: 500; letter-spacing: -.028em; line-height: 1.17; text-wrap: pretty; }
 .sbp .sbp-t .sb-ld.sb-run { font-size: var(--sbp-2); letter-spacing: -.018em; line-height: 1.26; }
 .sbp .sbp-t h4 + .sb-ld.sb-run { margin-top: -8px; }
+.sbp .sbp-one.sbp-t .sb-ld.sb-run { font-size: var(--sbp-3); letter-spacing: -.028em; line-height: 1.17; margin-top: 0; }
 
+/* the story: its name at the head and the words at the foot, on a slide. In the one long column the name is right above it */
+.sbp:not(.sbp-pg) .sbp-os h4, .sbp .sbp-os.bare h4 { display: none; }
 /* a note beside a picture stands at the foot of its card */
 .sbp-row > .sb-c:not(.sbp-t) + .sbp-t > .sb-in { flex: 1; justify-content: flex-end; }
 
 /* the next case study */
 .sbp-next { all: unset; box-sizing: border-box; cursor: pointer; align-self: stretch; display: block; background: #F6F6F4; color: #111; border-radius: 18px; overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
-.sbp-next .p { display: block; aspect-ratio: 3 / 2; background: #ddd; } .sbp-next .p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sbp-next .p { display: block; aspect-ratio: 3 / 2; background: #ddd; } .sbp-next .p img { width: 100%; height: 100%; object-fit: cover; display: block; } 
+/* close on one side of the laptop, then a quick move across to the other (31 Dec 2026, his "crop way in showing one side ... quickly animates to the right side") */
+.sbp-next.pan .p img { object-position: 0 50%; } .sbp-next.pan.go .p img { animation: sbp-pan 6.4s cubic-bezier(.76, 0, .18, 1) .9s infinite; }
+@keyframes sbp-pan { 0%, 8% { object-position: 0 50%; } 20%, 56% { object-position: 100% 50%; } 68%, 100% { object-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .sbp-next.pan.go .p img { animation: none; } }
 .sbp-next .t { display: block; padding: 15px 64px 18px 16px; } .sbp-next small { display: block; font-size: var(--sbp-1); font-weight: 600; letter-spacing: -.005em; color: rgba(17, 17, 17, .5); } .sbp-next b { display: block; margin-top: 5px; font-size: var(--sbp-3); line-height: 1.14; font-weight: 500; letter-spacing: -.03em; }
 .sbp-next .a { position: absolute; right: 14px; bottom: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; } .sbp-next .a svg { width: 13px; height: 13px; }
 
@@ -77,12 +86,31 @@
 .sbp-st { position: sticky; top: 0; overflow: hidden; z-index: 1; }
 .sbp-sl { position: absolute; left: 0; right: 0; top: 0; padding: calc(12px + var(--gap, 0px)) 12px 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; transform-origin: 50% 40%; visibility: hidden; }
 .sbp-sl:not(.on) { opacity: 0 !important; pointer-events: none; } .sbp-sl.on { will-change: transform, opacity; }
-.sbp-pg .sbp-t > .sb-in { flex: 1; }
+/* a card taller than its words: the label at its head, the words at its foot, as on the first screen */
+.sbp-pg .sbp-t > .sb-in { flex: 1; justify-content: space-between; } .sbp-pg .sbp-t > .sb-in > :only-child { margin-top: auto; }
 /* where you are: a tick for each slide */
 .sbp-rl { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 5px; pointer-events: none; } .sbp-rl i { display: block; width: 3px; height: 3px; border-radius: 2px; background: rgba(17, 17, 17, .28); transition: height .3s cubic-bezier(.2, .7, .2, 1), background .3s; } .sbp-rl i.on { height: 14px; background: #111; }
 .sbp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 /* the next case study fills its slide */
 .sbp-pg .sbp-next { display: flex; flex-direction: column; } .sbp-pg .sbp-next .p { flex: 1; min-height: 0; aspect-ratio: auto !important; } .sbp-pg .sbp-next .t { flex: none; }
-.sbp-pg .sbp-nx .p { flex: none; } .sbp-pg .sbp-nx .t { flex: 1; } .sbp-pg .sbp-nx b { font-size: 34px; line-height: 1.04; margin-top: 8px; }
 /* the smallest phones: words a step smaller, so the first screen keeps its picture */
 .sbp-sm { --t3: 19px; --sbp-3: 19px; }
+/* the photo search on a phone: the question under two pictures that show whole faces, not beside two strips */
+.sbp .sb-c[data-c="find"] .sb-hb-r { left: 12px; right: 12px; top: 46px; bottom: 58px; } .sbp .sb-c[data-c="find"] .sb-hb-r > i { aspect-ratio: auto; flex: 1 1 0; } .sbp .sb-c[data-c="find"] .sb-hb-q { width: auto !important; right: 16px; bottom: 16px; }
+/* the tech specs in the phone's two sizes */
+.sbp .sx { --t2: var(--sbp-2); --t3: var(--sbp-2); }
+.sbp-pg .sbp-os.bare > .sb-in { justify-content: flex-end; }
+
+/* the next study's picture: a grid of its rooms, a photograph laid on another, the whole of a wide one over a close crop, or one with more of itself in view */
+.sbp-next .p.gr { display: grid; grid-template: 1.02fr .72fr .72fr / 1fr 1fr; gap: 6px; background: #F6F6F4; } .sbp-next .p.gr img { min-width: 0; min-height: 0; height: 100%; } .sbp-next .p.gr img:nth-child(1) { grid-column: 1 / 3; } .sbp-next .p.gr img:nth-child(2) { grid-row: 2 / 4; }
+.sbp-next .p.ly { position: relative; } .sbp-next .p.ly img:first-child { position: absolute; inset: 0; } .sbp-next .p.ly .fg { position: absolute; left: 50%; top: 50%; height: auto; transform: translate(-50%, -50%); border-radius: 10px; box-shadow: 0 1px 2px rgba(0, 0, 0, .12), 0 18px 44px rgba(0, 0, 0, .26); }
+.sbp-next .p.tw { display: flex; flex-direction: column; gap: 6px; background: #F6F6F4; } .sbp-next .p.tw img:first-child { flex: none; height: auto; } .sbp-next .p.tw img:last-child { flex: 1 1 0; min-height: 0; }
+.sbp-pg .sbp-next .p.na { flex: 0 1 auto; aspect-ratio: var(--na) !important; } .sbp-pg .sbp-next .p.na + .t { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+.sbp-next .p.fit { padding: 34px 26px; box-sizing: border-box; } .sbp-next .p.fit img { object-fit: contain; }
+/* a picture that slides sideways, and the two arrows that say so */
+.sbp-dr.can { touch-action: pan-y; cursor: grab; } .sbp-dr.can:active { cursor: grabbing; } .sbp-next .p { position: relative; }
+.sbp-tip { position: absolute; left: 50%; bottom: 12px; width: 52px; height: 28px; margin-left: -26px; border-radius: 14px; background: rgba(255, 255, 255, .92); color: #111; display: none; place-items: center; pointer-events: none; z-index: 3; transition: opacity .4s; } .sbp-tip svg { width: 30px; height: 11px; } .sbp-dr.can > .sbp-tip { display: grid; } .sbp-dr.used > .sbp-tip { opacity: 0; }
+/* cards on a picture that fills the screen */
+.sbp-bk { position: absolute; left: 0; top: 0; width: 100%; height: 100dvh; z-index: -1; } .sbp-bk img { width: 100%; height: 100%; object-fit: cover; display: block; } .sbp-sl.lay { isolation: isolate; } .sbp-sl.lay > .sbp-row > .sb-c { box-shadow: 0 1px 2px rgba(0, 0, 0, .1), 0 14px 40px rgba(0, 0, 0, .22); }
+/* the brief's pieces lie across the top of the card, with the words under them */
+.sbp .sb-c[data-p="studio"][data-c="say"] .sb-pcs { left: 12px; right: 12px; top: 46px; bottom: 138px; width: auto; display: grid; grid-template: 1.15fr 1fr / 1fr 1fr; gap: 8px; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-pc { border-radius: 10px; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-pc:first-child { grid-column: 1 / 3; } .sbp .sb-c[data-p="studio"][data-c="say"] .sb-st-t { width: auto; right: 16px; }
