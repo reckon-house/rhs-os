@@ -477,20 +477,23 @@
     const nextPic = (nk) => { const s = window.D && window.D.study(nk), f = s && s.lead; return f ? f.t768 || f.t384 || f.src : null; };
     const live = (c) => { Object.values(c.set).forEach((x) => { const d = x.in.querySelector('.sb-dm'); if (!d || d.querySelector('iframe') || still()) return; const f = document.createElement('iframe'); f.tabIndex = -1; f.title = NAMES[c.id]; f.setAttribute('aria-hidden', 'true'); frame(f, d); f.addEventListener('load', () => { try { const s = f.contentDocument.createElement('style'); s.textContent = '#campaignSheetSummary{display:none!important}'; f.contentDocument.head.appendChild(s); } catch (_) {} setTimeout(() => d.classList.add('live'), 350); }); /* the sheet's own note to its editor stays out of the picture */ f.src = d.dataset.src + (q.get('force') ? '&force=1' : ''); d.appendChild(f); }); };
 
+    /* the sound of it (sound.js): when each card has as good as arrived, from the same numbers that move it */
+    const heard = (set, ms, o) => { if (!window.SND || !SND.slide || still()) return; const L = Object.values(set).filter((c) => c.box.w > 20); if (!L.length || !o.clock) return; SND.slide(Object.assign({ cards: L.map((c) => [ms(c), (c.box.x + c.box.w / 2) / W, c.box.w * c.box.h / (W * V)]), left: container.getBoundingClientRect().left, width: W }, o)); };
     /* open a card's board, step between boards, and back */
     const open = async (id, src) => {
       if (dead || at === id) return; const t = ++busy, was = ch; at = id; tint(k, id); hover(null); B.now(null); container.scrollTop = 0;
       if (was) { runs(was.set, false); const n = build(id); ch = n; tops(); const dir = D.order.indexOf(id) > D.order.indexOf(was.id) ? 1 : -1;
         if (!still()) { Object.values(was.set).forEach((c) => { c.el.style.pointerEvents = 'none'; c.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-46 * dir}px)` }], { duration: 260, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }); });
-          Object.values(n.set).forEach((c) => c.el.animate([{ opacity: 0, transform: `translateX(${70 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 170 + (dir > 0 ? c.box.x : W - c.box.x - c.box.w) * .16 + c.box.y * .1, easing: OUT, fill: 'backwards' })); }
+          Object.values(n.set).forEach((c) => c.el.animate([{ opacity: 0, transform: `translateX(${70 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 170 + (dir > 0 ? c.box.x : W - c.box.x - c.box.w) * .16 + c.box.y * .1, easing: OUT, fill: 'backwards' }));
+          heard(n.set, (c) => 320 + (dir > 0 ? c.box.x : W - c.box.x - c.box.w) * .16 + c.box.y * .1, { dir, clock: n.main.el.getAnimations().pop() }); }
         runs(n.set, true); await wait(still() ? 0 : 620); was.host.remove(); if (t === busy) live(n); return; }
       const c = src || cells[id] || cells[HOST[id]] || cells.os; from = c; fromAt = id; runs(cells, false); const n = build(id); ch = n; tops(); sink(cells, c.box, c); c.el.style.visibility = 'hidden'; deal(n.set, n.main.box, n.main, 250); setTimeout(() => { if (ch === n) runs(n.set, true); }, still() ? 0 : 420);
-      await grow(n.main, c.box, n.main.box, c.el); if (t === busy) { rest.hidden = true; live(n); }
+      const gr = grow(n.main, c.box, n.main.box, c.el); heard(n.set, (x) => (x === n.main ? 420 : 400 + dist(x.box, n.main.box) * .32), { slip: 110, clock: n.main.el.getAnimations().pop() }); await gr; if (t === busy) { rest.hidden = true; live(n); }
     };
     const home = async () => {
       if (!at || dead) return; const t = ++busy, was = ch, c = at === fromAt ? from : cells[at] || cells[HOST[at]] || cells.os; T.go(HOST[at] || at); at = null; ch = null; tint(k); tops(); rest.hidden = false; container.scrollTop = 0; runs(was.set, false); was.host.style.pointerEvents = 'none';
       Object.values(cells).forEach((x) => { x.el.getAnimations().forEach((a) => a.cancel()); x.el.style.visibility = ''; }); Object.values(cells).forEach(lay); c.el.style.visibility = 'hidden';
-      sink(was.set, c.box, was.main); deal(cells, c.box, c, 200); await grow(was.main, was.main.box, c.box, c.el, true); c.el.style.visibility = ''; was.host.remove(); if (t === busy) runs(cells, true); else c.el.style.visibility = at ? 'hidden' : '';
+      sink(was.set, c.box, was.main); deal(cells, c.box, c, 200); const gr = grow(was.main, was.main.box, c.box, c.el, true); heard(cells, (x) => (x === c ? 320 : 350 + dist(x.box, c.box) * .32), { slip: 60, dir: -1, v: .8, clock: (Object.values(cells).find((x) => x !== c) || c).el.getAnimations().pop() }); await gr; c.el.style.visibility = ''; was.host.remove(); if (t === busy) runs(cells, true); else c.el.style.visibility = at ? 'hidden' : '';
     };
     const step = (d) => { const L = D.order, i = at ? L.indexOf(at) + d : d > 0 ? 0 : -1; if (i < 0) { if (at) home(); else leave(back); return; } if (i >= L.length) { leave(o.next && o.next.k); return; } open(L[i]); };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));

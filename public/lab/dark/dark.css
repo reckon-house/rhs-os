@@ -1,0 +1,109 @@
+/* dark.css: the whole site at night (31 Dec 2026, his "the sound toggle made me think what would a dark theme look like for the
+   entire site?"). Fetched only when the switch on the first card is used (dark.js, /lab/switches.css), which puts the class on <html>.
+   Nothing here changes the site without it.
+
+   The idea is Braun's own: the same devices in black. The room goes near black, the pale cards become warm graphite, the black
+   cards stay black, so the bento keeps its two tones; ink becomes bone, and the brick, the orange and each picture's own
+   colours stay as they are. Pictures and the film are never dimmed or inverted.
+
+   .dark.dark is there twice because the study boards' sheets load after this one. */
+html.dark.dark { color-scheme: dark; --ground: #0E0D0C; --mark: #F1EDE4; --stg-wire: rgb(241 237 228 / .5);
+  --ink: #F1EDE4; --paper: #1B1A18; --grey: #98938A; --grey2: #98938A; --faint: #5F5B54; --hair: rgb(241 237 228 / .14); --hl: #35322E;
+  --dk-card: #2A2826; --dk-black: #181716; --dk-up: #35322F; --dk-bone: #F1EDE4; --dk-soft: #98938A; }
+html.dark.dark.bskin { --card: #1B1A18; }
+html.dark.dark :is(body, .toc) { background-color: var(--ground); color: var(--ink); }
+
+/* ── the cards ── */
+html.dark.dark .tile:is([data-lk="td"], [data-lk="dots"]) { --dk: 1; }
+html.dark.dark #bx .tile:is([data-g="lines"], [data-g="work"], [data-g="capabilities"], [data-g="credits"]) {
+  --bg: var(--dk-card); --fg: var(--dk-bone); --on: var(--dk-bone); --tone: #8F8A81; --faint: rgb(241 237 228 / .13); --mute: #B5AFA4; --line: rgb(241 237 228 / .13); }
+html.dark.dark #bx .tile:is([data-g="figures"], [data-g="tools"], [data-g="about"]) { --bg: var(--dk-black); }
+/* a hair of light along the top edge, where the window would catch it: a black card on a black ground has no shadow to stand on */
+html.dark.dark #bx .tile { box-shadow: inset 0 1px 0 rgb(255 255 255 / .055), 0 12px 22px -20px #000; }
+html.dark.dark #bx .tile.dp-lift:not(.open):not(.ghost):not(.mini) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), 0 26px 38px -24px #000, 0 8px 14px -10px rgb(0 0 0 / .6); }
+/* the giant word takes the picture's colour; at night a dark one is brought up until it reads */
+html.dark.dark #bx .tile:is([data-g="work"], [data-g="capabilities"], [data-g="lines"], [data-g="credits"]) .dt-huge { color: oklch(from var(--brick) max(l, .6) c h); }
+/* and so do the coloured dots, or a near-black one is a hole in the card */
+html.dark.dark #bx .tile .bu:not(.yr) { background: oklch(from var(--b) max(l, .46) c h); }
+/* What I Make's equalizer: bone where it was black */
+html.dark.dark .td-col { background-image: radial-gradient(circle, rgb(241 237 228 / .085) 0 2.1px, transparent 2.6px); }
+html.dark.dark .td-col b { background-image: radial-gradient(circle, #6C675F 0 2.1px, transparent 2.6px); }
+html.dark.dark .td-c.k .td-col b { background-image: radial-gradient(circle, var(--dk-bone) 0 2.3px, transparent 2.8px); }
+html.dark.dark .td-sun, html.dark.dark .td-rp { --sun: #4A4139; }
+
+/* the raised pieces, in the dark cards' own plastic */
+html.dark.dark.raised #bx .tile { --rzsh: 0 0 0; --rzcast: 1px 2px 2px rgb(0 0 0 / .5), 2px 4px 5px rgb(0 0 0 / .32); --rzplastic: #4A4642; --rzseat: rgb(0 0 0 / .55); --rzlip: rgb(255 255 255 / .13); }
+html.dark.dark.raised #bx .tile > .hd .tg:not(:hover, :focus-visible) { --rzside: #11100f; color: #f2f2f0; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .2), .35px .7px 0 var(--rzside), .7px 1.4px 0 var(--rzside), 0 0 0 .5px #000, var(--rzcast); }
+html.dark.dark.raised #bx .tile.open .body .td-ka, html.dark.dark.raised #bx .tile .face .td-hx .av img { --rzside: #11100f; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .2), .35px .7px 0 var(--rzside), .7px 1.4px 0 var(--rzside), 0 0 0 .5px #000, var(--rzcast), var(--rzhalo, 0 0 0 0 transparent); }
+html.dark.dark.raised #bx .tile[data-g="capabilities"].open .body .ol-th .bu::before { --rzside: #11100f; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .2), .5px 1px 0 var(--rzside), var(--rzcast); }
+html.dark.dark.raised #bx .tile[data-g="lines"].open .body .td-l { --rzside: #161513; background-color: #37342F; box-shadow: inset 1px 1px 0 rgb(255 255 255 / .1), .5px 1px 0 var(--rzside), 1px 2px 0 var(--rzside), 1.5px 3px 0 var(--rzside), 3px 6px 7px rgb(0 0 0 / .4); }
+html.dark.dark.raised #bx .tile[data-g="lines"].open .body .td-l:is(:hover, .xr-self) { background-color: #403C37; }
+html.dark.dark.raised #bx .tile[data-g="lines"].open .body .td-av { --rzside: #171614; box-shadow: .5px 1px 0 var(--rzside), 1px 2px 3px rgb(0 0 0 / .5), var(--rzhalo); }
+html.dark.dark.raised #bx .tile .face .td-wpp { box-shadow: .5px 1px 0 #131210, 1px 2px 0 #131210, 0 20px 30px -16px rgb(0 0 0 / .8), 0 4px 10px -6px rgb(0 0 0 / .5); }
+html.dark.dark .tile .face .td-hx { filter: drop-shadow(0 7px 7px rgb(0 0 0 / .45)); }
+
+/* ── the right side: shelves and pages ── */
+/* the words over the film stay the film's */
+html.dark.dark .layer.dark { --paper: #F6F6F4; --ink: #000; }
+html.dark.dark .layer.dark .hm-foot { --paper: var(--card); --ink: var(--dk-bone); }
+html.dark.dark.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.xk-head, .xg-head) { --hb: var(--dk-card); --hf: var(--dk-bone); --ht: var(--dk-soft); --hc: rgb(241 237 228 / .1); }
+html.dark.dark.bskin[data-xk="dark"] :is(#stage, #focus) :is(.xk-head, .xg-head) { --hb: #0E0D0C; }
+html.dark.dark.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) :is(.sh-foot-hl, .sh-foot-s) { background: var(--dk-card); }
+html.dark.dark.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) :is(.sh-foot-t, .sh-foot-t:not(.stand), .sh-foot-t.stand, .sh-foot-s) { color: var(--dk-bone); }
+html.dark.dark.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) :is(.sh-foot-n, .sh-foot-t.stand .g, .sh-foot-s .g, .sh-foot-see .caps) { color: var(--dk-soft); }
+html.dark.dark.bskin:not([data-xk="off"]) :is(#stage, #focus) :is(.shelf > .sh-foot, a.hm-foot) :is(.sh-foot-n b, .sh-foot-see i) { background: rgb(241 237 228 / .1); color: var(--dk-bone); }
+html.dark.dark :is(.pic, .th, .xk-pic, .tpic) { background-color: #262422; }
+html.dark.dark :is(.sp-pic, .sp-live-stage) { background-color: rgb(241 237 228 / .05); }
+html.dark.dark :is(.sp-xlink, .sp .sp-scard, .sp-car-btn, .sp .sp-cite, .sp-tab:not([aria-selected="true"])) { background: rgb(241 237 228 / .08); }
+html.dark.dark :is(.sp-xlink, .sp .sp-scard, .sp-car-btn, .sp .sp-cite, .sp-tab:not([aria-selected="true"])):hover { background: rgb(241 237 228 / .14); }
+html.dark.dark .sp-black { background: #0E0D0C; }
+html.dark.dark .sp-nx-hl { background: var(--dk-card); }
+html.dark.dark .sp-nx-t { color: var(--dk-bone); }
+html.dark.dark :is(.sp-nx-k, .sp-nx-t .g, .sp-next-card:hover .sp-nx-t, .sp-big-l) { color: var(--dk-soft); }
+html.dark.dark .sp-big-n { color: var(--dk-bone); }
+html.dark.dark .sp-big-i { border-top-color: rgb(241 237 228 / .16); }
+/* the curtains between pages: graphite for the paper one, black for the black one */
+html.dark.dark .pt { --paper: #1B1A18; --ink: #F1EDE4; }
+html.dark.dark .ptw .ptl .sub { color: rgb(241 237 228 / .46); }
+html.dark.dark .ptb { --ink: #0A0909; --paper: #F1EDE4; }
+html.dark.dark .ptw .ptg-wire { box-shadow: inset 0 0 0 .75px rgb(241 237 228 / .7); }
+html.dark.dark .cvr-k { background: #000; }
+
+/* ── the case study boards ── */
+html.dark.dark .roomc.sb-room { background: var(--ground); }
+html.dark.dark .sb { --paper: var(--dk-card); --black: var(--dk-black); color: var(--dk-bone); }
+html.dark.dark .sb-c { box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 12px 22px -20px #000; }
+html.dark.dark .sb-rest > .sb-c:hover, html.dark.dark .sb-c.sb-go:hover { box-shadow: 0 12px 22px -20px #000, 0 0 0 4px rgb(241 237 228 / .12); }
+/* a card on the board's own paper gets bone ink; one with a colour of its own keeps the ink it was given (dark.js marks them) */
+html.dark.dark .sb-c.dk { --fg: var(--dk-bone); --g: rgb(241 237 228 / .52); color: var(--dk-bone); }
+html.dark.dark :is(.sb-c.dk .sb-fc, .sb-c.dk.sb-fc) { color: rgb(241 237 228 / .62); }
+html.dark.dark :is(.sb-c.dk .sb-bk em, .sb-c.dk.sb-bk em) { color: rgb(241 237 228 / .5); }
+html.dark.dark :is(.sb-px, .sb-c:focus-visible) { border-color: var(--dk-bone); outline-color: var(--dk-bone); }
+html.dark.dark .sbw path { stroke: var(--dk-bone); }
+html.dark.dark .sbw circle { fill: var(--dk-bone); }
+/* its round buttons and labels, in the cards' plastic */
+html.dark.dark :is(.sb-x button, .sb-solid, .sb-live > .sb-in > .sb-pl, .sb-os > .sb-in > .sb-pl, .kx-top > .sb-in > .sb-pl, .sb-c[data-c=hub] > .sb-in > .sb-pl) { background: rgb(42 40 38 / .92); color: var(--dk-bone); }
+html.dark.dark :is(.sb-x button:hover, .sb-x button:focus-visible, .sb-solid:hover, .sb-live:hover > .sb-in > .sb-pl) { background: var(--dk-bone); color: #161514; }
+/* the tech spec */
+html.dark.dark .sx { --paper: var(--dk-card); }
+html.dark.dark .sx-c { box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 12px 22px -20px #000; }
+html.dark.dark .sx-c.dk { --fg: var(--dk-bone); color: var(--dk-bone); }
+html.dark.dark .sx-c.dk .sx-co .sx-p, html.dark.dark .sx-c.dk .sx-p { border-color: rgb(241 237 228 / .14); }
+
+/* ── a phone: the same boards in one column, the same cards in the strip ── */
+html.dark.dark .sbp-x span { background: rgb(42 40 38 / .94); color: var(--dk-bone); box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 6px 14px -8px #000; }
+html.dark.dark :is(.sbp-hd, .sbp-next, .sbp .sb-in > .kx-mv + .sb-ft:not(.kx-w), .sbp .sbp-cap > .sb-in > .sb-ft) { background: var(--dk-card); color: var(--dk-bone); }
+html.dark.dark .sbp-next small, html.dark.dark .sbp .sb-in > .kx-mv + .sb-ft:not(.kx-w) em, html.dark.dark .sbp .sbp-cap > .sb-in > .sb-ft em { color: rgb(241 237 228 / .58); }
+html.dark.dark .sbp-next .a { background: var(--dk-bone); color: #161514; }
+html.dark.dark .sbp-rl i { background: rgb(241 237 228 / .28); }
+html.dark.dark .sbp-rl i.on { background: var(--dk-bone); }
+html.dark.dark.tab.bento-m #bx .tile[data-g] { --tone: #9A958C; }
+/* the spec's resting wires, from the dark board down to the steps: pale all the way */
+html.dark.dark .sx linearGradient:first-child stop:nth-child(n + 3) { stop-color: rgb(241 237 228 / .28); }
+/* a card with a colour of its own keeps the day's greys too */
+html.dark.dark :is(.sb-c, .sx-c):not(.dk, .sb-k, .k) { --grey: rgb(0 0 0 / .5); }
+/* a study whose own accent is near black: its arrow is brought up until it shows */
+html.dark.dark .sb-nx .sb-ar { background: oklch(from var(--red) max(l, .42) c h); }
+html.dark.dark.tab .xk-d { color: rgb(241 237 228 / .62); }
+/* the black the film stands on, seen before it loads and with motion turned down: it is written as the page's ink */
+html.dark.dark #field[style*="var(--ink)"] { background: #000; }

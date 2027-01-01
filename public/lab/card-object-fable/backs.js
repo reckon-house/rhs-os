@@ -25,7 +25,11 @@
   const IRIS = DIR + 'iris.webp'; let blades = null;
   // a phone's opened card is half as tall again as the picture, so there each device goes on: vents, fins, ports, faders (foot-*.webp, 670 x 600
   // from y 960, its first and last 40 fading out; the kit: bl/foot.py, 31 Dec 2026)
-  const FOOT = document.documentElement.classList.contains('bento-m');
+  /* the night trial (31 Dec 2026, ?dark; /lab/dark/): the four pale devices have a graphite twin, rendered from the same scene with the same
+     parts in the same places, so every act lines up. The three dark ones are the same pictures day and night */
+  const NIGHT = '/lab/card-object-fable/backs/night/', NBODY = { lines: [66, 64, 60], work: [65, 64, 60], capabilities: [65, 63, 60], credits: [65, 64, 60] }, PALE = { lines: 1, work: 1, capabilities: 1, 'p-jacks': 1, credits: 1, 'p-cone-in': 1, 'p-cone-out': 1 };
+  const dark = () => document.documentElement.classList.contains('dark'), body = (g) => (dark() && NBODY[g]) || BODY[g];
+  const FOOT = document.documentElement.classList.contains('bento-m') && !dark(); // the lower parts are rendered by day only
   const here = {}, used = {}, sets = {}; // sets: a card's picture and its moving parts, for acts.js
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
@@ -71,7 +75,7 @@
   };
 
   /* ── loading ── one at a time, decoded before it is used, a hovered or focused card first */
-  const wait = Object.keys(BODY), url = (g) => DIR + g + '.webp';
+  const wait = Object.keys(BODY), url = (g) => (dark() && PALE[g] ? NIGHT : DIR) + g + '.webp';
   const fetchOne = (g) => { const n = wait.indexOf(g); if (n < 0) return Promise.resolve(); wait.splice(n, 1); const i = new Image(); i.src = url(g); let d = i.decode(); const P = (window.FOACT && FOACT.parts[g]) || {}, S = { I: i }, more = Object.keys(P).map((k) => { const e = new Image(); e.src = url(P[k]); S[k] = e; return e.decode(); });
     if (FOOT) { const e = new Image(); e.src = url('foot-' + g); more.push(e.decode().then(() => { S.foot = e; }, () => {})); }
     if (more.length) d = Promise.all([d, ...more]); sets[g] = S; if (g === 'work') { const b = new Image(); b.src = IRIS; d = Promise.all([d, b.decode().then(() => { blades = b; }, () => {})]); } return d.then(() => { here[g] = i; }, () => {}); };
@@ -94,13 +98,16 @@
       document.addEventListener('pointerover', soon, { passive: true }); document.addEventListener('focusin', soon);
     },
     // the start of a turn: settles whether this turn wears the picture, so it cannot change half way round
-    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: BODY[g] }, g === 'work' ? { ...FLASH, act: 860 } : tm(g)) : null; },
+    use(g) { used[g] = !!here[g]; return used[g] ? Object.assign({ act: ACT, body: body(g) }, g === 'work' ? { ...FLASH, act: 860 } : tm(g)) : null; },
+    relight() { Object.keys(BODY).filter((g) => PALE[g]).forEach((g) => { delete here[g]; if (!wait.includes(g)) wait.push(g); }); setTimeout(next, 300); }, // the lights went on or off: the pale four change pictures
     on: (g) => !!used[g], ready: (g) => !!here[g],
     html: (g) => `<div class="bkp" data-c="${g}"><img alt="" src="${url(g)}">${sets[g] && sets[g].foot ? `<img alt="" class="bk-ext" src="${url('foot-' + g)}">` : ''}${sets[g] && sets[g].foot ? '' : '<i class="bk-foot"></i>'}${g === 'lines' ? `<i class="needle" style="${at(139, 130, 2.6, 76)}"></i>` : ''}</div>`,
     act(a) {
       const p = a.back.querySelector('.bkp'), g = p.dataset.c, k = a.W / 670;
-      if (!DEV[g]) { FOACT.play({ g, tile: a.tile, S: sets[g], obj: a.obj, rig: a.rig, W: a.W, H: a.full, t0: a.t0, dur: a.dur, body: BODY[g], paper: a.paper, radius: a.radius }); return { bg: 'card', fg: '#141210', out: 'own' }; }
+      if (!DEV[g]) { FOACT.play({ g, tile: a.tile, S: sets[g], obj: a.obj, rig: a.rig, W: a.W, H: a.full, t0: a.t0, dur: a.dur, body: body(g), paper: a.paper, radius: a.radius }); return { bg: 'card', fg: '#141210', out: 'own' }; }
       const r = DEV[g]({ p, t0: a.t0, T: a.ACT, A: a.A });
+      // what the camera sounds like (sound.js): the leaves close and meet, open, the flash, and the heat going out of it
+      if (window.SND && g === 'work') SND.act({ tile: a.tile, cues: [...(blades ? [['shut', 90, { x: 0.73 }], ['open', a.ACT - 200, { x: 0.73 }]] : []), ['flash', a.ACT + 8, { x: 0.6 }], ['cool', a.ACT + 40, { long: 1, dead: 1 }]], t0: a.t0, clock: a.obj.getAnimations()[0] });
       return { bg: r.bg || 'card', fg: '#141210', out: r.out || 'fade', fill: r.fill, burn: r.burn, at: { x: r.x * k, y: r.y * k } };
     },
   };

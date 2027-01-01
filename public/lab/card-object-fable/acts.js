@@ -37,7 +37,14 @@
   const A = {};
 
   /* ── What I Make: the radio ─────────────────────────────── */
-  A.lines = { act: 900, cut: 640, jolt: [[900, 2.5]], draw(c) {
+  A.lines = { act: 900, cut: 640, jolt: [[900, 2.5]],
+    cues(H) { // the knob's detents as it is turned (unio undoes its easing), the band going by, two beats, then the last one and the holes opening ring after ring
+      const unio = (y) => 0.5 - Math.sin(Math.asin(1 - 2 * y) / 3), L = [['tune', 10, { x: 0.3 }], ['pump', 330, { x: 0.7 }], ['pump', 610, { x: 0.7 }], ['pump', 900, { x: 0.7, v: 1.25 }]], F = far(474, 238, H) * 1.32;
+      for (let i = 1; i < 8; i++) L.push(['dial', 270 * unio(i / 8), { x: 0.12, v: 0.75 + 0.25 * dice(i) }]);
+      for (let r = 50, i = 0; r < Math.min(F, 1000); r += 46, i++) L.push(['hole', 900 + 620 * Math.pow(r / F, 1 / 1.35), { x: clamp((474 + (i % 2 ? 1 : -1) * r * 0.7) / 670), v: Math.max(0.3, 1 - r / 1100) }]);
+      return L;
+    },
+    draw(c) {
     const { g, t, H } = c, X = 474, Y = 238, PX = 12.4, PY = PX * Math.sqrt(3) / 2, HR = 3.7, beats = [330, 610], z = t - this.act;
     // the knob is turned; the needle is on a cord, so it follows late and overshoots
     const tune = lerp(0, 74, io(seg(t, 0, 270))), ne = 74 * io(seg(t, 25, 290)) + 9 * ring(t - 290, 60, 0.042) * (t > 290 ? Math.sin((t - 290) * 0.042) * 1.2 : 0);
@@ -75,7 +82,11 @@
   // nine keys are pressed, each adds what it says, and they come a little quicker as they go; then equals. 8 + 4 + 9 + 6 + 7 + 5 + 9 + 6 + 8 is 62
   const ADDS = [8, 4, 9, 6, 7, 5, 9, 6, 8], AT = [50, 158, 260, 356, 446, 530, 610, 686, 758], EQ = 910, SUMS = ADDS.reduce((l, v) => [...l, l[l.length - 1] + v], [0]);
   const KEYX = [66, 146, 226, 306], keyAt = (d) => [KEYX[(d - 1) % 3], 204 + (2 - Math.floor((d - 1) / 3)) * 76]; // 7 8 9 on top, as on the pad
-  A.figures = { act: 1130, cut: 780, draw(c) {
+  A.figures = { act: 1130, cut: 780,
+    cues() { // what it sounds like (sound.js): the key, its line on the receipt, equals, and the four displays set down one after the other
+      const x = (d) => keyAt(d)[0] / 670; return [...ADDS.flatMap((d, i) => [['calc', AT[i], { x: x(d) }], ['print', AT[i] + 24, { x: 0.76 }]]), ['equals', EQ, { x: 306 / 670 }], ['lift', 1130 + 30, { x: 0.28 }], ...[0, 1, 2, 3].map((j) => ['set', 1130 + j * 42 + 395, { x: 0.12 + j * 0.25, take: j }])];
+    },
+    draw(c) {
     const { g, t, S, H, paper } = c, z = t - this.act, k = clamp(z / this.cut), n = AT.filter((v) => t >= v + 18).length, land = t - EQ - 45;
     still(c);
     // a key goes down fast, bottoms out, and its spring brings it back
@@ -116,6 +127,12 @@
   /* ── Range: the patch bay ───────────────────────────────── */
   const JX = (i) => 66 + i * 67.25, JY = (j) => 134 + j * 106;
   A.capabilities = { act: 820, cut: 760,
+    cues(H) { // a relay behind the lamps as each wave reaches them (every third, then every fourth and softer), and the dots as they fill, all on the slant they are drawn on
+      const L = [], d = (i, j) => JX(i) / 670 * 0.6 + JY(j) / H * 0.4 + (dice(i, j) - 0.5) * 0.07;
+      for (let j = 0; j < 7 && JY(j) < H; j++) for (let i = 0; i < 9; i++) { const x = JX(i) / 670, v = 0.7 + 0.5 * dice(j, i); if ((i + j * 2) % 3 === 0) L.push(['relay', 50 + d(i, j) * 560, { x, v }]); if ((i * 2 + j) % 4 === 1) L.push(['relay', 550 + d(i, j) * 560, { x, v: v * 0.45, rate: 0.86 }]); }
+      for (let n = 0; n < 16; n++) { const q = (n + 0.5) / 16; L.push(['hole', 660 + 920 * (q * 0.5 + 0.2 + dice(n) * 0.03), { x: clamp(q + (dice(n, 2) - 0.5) * 0.5), v: 0.75 - 0.35 * q, rate: 0.9 }]); }
+      return L;
+    },
     ready(S) { // the lamps on their own: every jack cut out of the lit render with a soft edge; and the colour under every dot of the last wave
       const q = S.I.width / 670, m = (S.lamps = sheet(S.lit.width, S.lit.height)), g = m.getContext('2d'), k = S.lit.width / 670; g.scale(k, k);
       for (let i = 0; i < 9; i++) for (let j = 0; j < 7; j++) { const f = g.createRadialGradient(JX(i), JY(j), 10, JX(i), JY(j), 33); f.addColorStop(0, '#000'); f.addColorStop(0.45, 'rgb(0 0 0 / .8)'); f.addColorStop(1, 'rgb(0 0 0 / 0)'); g.fillStyle = f; g.fillRect(JX(i) - 33, JY(j) - 33, 66, 66); }
@@ -147,7 +164,13 @@
   /* ── Tools: the key pad ─────────────────────────────────── */
   const K = 100.8, KX = 29.8, KY = 229; // the first key's cell
   const TYPED = [[11, 'Figma', 30], [7, 'Claude Code', 200], [31, 'React', 330], [20, 'Next.js', 490], [39, 'Vercel', 700]], BARS = [3, 6, 5, 8, 9, 6, 4, 7, 5];
-  A.tools = { act: 860, cut: 720, draw(c) {
+  A.tools = { act: 860, cut: 720,
+    cues(H) { // the keys down and up again (they come up as their light starts to go); then every key that shows drops, out from Vercel, as it is drawn below
+      const VX = KX + 5 * K, VY = KY + 6.5 * K, R = far(VX, VY, H), L = TYPED.flatMap(([n, , at]) => (n === 39 ? [['bigkey', at, { x: VX / 670 }]] : [['key', at, { x: (KX + (n % 6 + 0.5) * K) / 670 }], ['keyup', at + 104, { x: (KX + (n % 6 + 0.5) * K) / 670 }]]));
+      for (let n = 0; n < 40; n++) { const w = n > 37 ? 2 : 1, i = n > 37 ? 2 + (n - 38) * 2 : n % 6, j = Math.floor(Math.min(n, 38) / 6), x = KX + (i + w / 2) * K, y = KY + (j + 0.5) * K, d = Math.hypot(x - VX, y - VY) / R; L.push(['drop', 860 + 720 * (d * 0.52 + dice(i, j) * 0.05 + 0.1), { x: x / 670, v: 1 - 0.6 * d }]); }
+      return L;
+    },
+    draw(c) {
     const { g, t, S, H } = c, cell = (n) => (n > 37 ? [2 + (n - 38) * 2, 6, 2] : [n % 6, Math.floor(n / 6), 1]), VX = KX + 5 * K, VY = KY + 6.5 * K, ve = t - 700, z = t - this.act;
     const k = S.lit.width / 670, lit = (x, y, w, h, a) => { if (a <= 0.01) return; g.globalAlpha = Math.min(1, a); g.drawImage(S.lit, x * k, y * k, w * k, h * k, x, y, w, h); g.globalAlpha = 1; };
     still(c);
@@ -177,7 +200,11 @@
   } };
 
   /* ── Worked With: the woofer ────────────────────────────── */
-  A.credits = { act: 720, cut: 460, beats: [30, 225], jolt: [[30, 1.6], [225, 1.6], [720, 7]], draw(c) {
+  A.credits = { act: 720, cut: 460, beats: [30, 225], jolt: [[30, 1.6], [225, 1.6], [720, 7]],
+    cues() { // two beats, the breath in, the big one, and the cards around it knocked and settling (jolt)
+      return [['pump', 30], ['pump', 225, { v: 1.1 }], ['draw', 405, { long: 1, dead: 1 }], ['boom', 720], ...[[34, 0.1], [52, 0.95], [71, 0.3], [96, 0.8], [128, 0.02]].map(([ms, x], i) => ['hole', 720 + ms, { x, v: 1 - i * 0.14, rate: 0.85 }])];
+    },
+    draw(c) {
     const { g, t, S, H, paper } = c, X = 335, Y = 316, z = t - this.act;
     // where the cone is: 1 is all the way out. A hit is instant and rings down; the pause is a slow breath in
     let e = 0; for (const b of this.beats) { const q = t - b; if (q > 0) e += 0.95 * (q < 26 ? io(q / 26) : ring(q - 26, 62, 0.047)); }
@@ -203,7 +230,11 @@
   const FX = 170, FY = 268, FR = 111;
   // how far the fan has turned (degrees) and how fast it goes: it takes a second to come up, like the real thing
   const turn = (t) => { const T = 1150, V = 1.05, q = clamp(t / T); return V * T * (q * q * q * (1 - q / 2) * 1.0) + Math.max(0, t - T) * V; }, rate = (t) => (turn(t + 8) - turn(t - 8)) / 16;
-  A.about = { act: 1180, cut: 760, draw(c) {
+  A.about = { act: 1180, cut: 760,
+    cues() { // the switch is the site's own sound switch; a relay for each post as it lights; and the fan, which sound.js turns with the same turn()
+      return [['on', 88, { x: 0.86, dead: 1, v: 0.95 }], ...[0, 1, 2, 3, 4].map((i) => ['relay', 278 + i * 85, { x: (73 + i * 124.5) / 670, v: 1.05, take: i }]), ['fan', 150, { x: 0.32, long: 1, dead: 1 }]];
+    },
+    draw(c) {
     const { g, t, S, H } = c, z = t - this.act, on = t - 90, kn = on > 0 ? Math.exp(-on / 45) : 0;
     g.save(); if (kn > 0.01) g.translate(0.5 * kn, 0.9 * kn);
     still(c);
@@ -247,7 +278,7 @@
       const ck = cv.animate({ opacity: [1, 1] }, { duration: dur, fill: 'both' }), end = a.act + a.cut; let last = null;
       rig.animate({ visibility: ['hidden', 'hidden'] }, { duration: Math.max(1, dur - t0), delay: t0, fill: 'forwards' }); // from the landing on, the canvas is the back
       const step = () => { if (!cv.isConnected) return; const now = +ck.currentTime || 0; if (now !== last) { last = now; const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, cv.width, cv.height); if (t >= 0 && t < end) { g.setTransform(q * k, 0, 0, q * k, 0, 0); a.draw({ g, t, S, H: H / k, body, paper, find, px: q * k }); } } requestAnimationFrame(step); };
-      step(); jolt(a, tile, t0);
+      step(); jolt(a, tile, t0); if (window.SND && a.cues) SND.act({ tile, cues: a.cues(H / k), t0, clock: ck }); // sound.js
     },
   };
 })();

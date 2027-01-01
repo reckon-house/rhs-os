@@ -802,6 +802,7 @@ if (window.FOB && FOB.burn && lit) { FOB.burn(lit, t0 + ACT0, A); return { bg: '
             const top0 = R(bx).top, left0 = R(bx).left; let alive = true;
             const follow = () => { if (!alive) return; if (refresh) refresh(); const r = R(bx); const tr = `${(r.left - left0).toFixed(2)}px ${(r.top - top0).toFixed(2)}px`; o.obj.style.translate = o.ground.style.translate = tr; if (o.pit) o.pit.move(tr); requestAnimationFrame(follow); };
             follow(); MO.then(() => { alive = false; o.remove(); running = null; });
+            if (window.SND) SND.turn({ tile: t, opening, land: opening ? D * FE : D * FL, dur: D, clock: o.obj.getAnimations()[0], steam: !!o.pit }); // sound.js
             FO.last = { card: c.name, move: st.move, dur: D, t1: wk ? T1 : D * FE };
           }
         } catch (e) { console.error(e); running = null; }

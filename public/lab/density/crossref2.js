@@ -3583,6 +3583,18 @@
     return P;
   };
 
+  /* the sound of the right side changing (/lab/sound/sound.js), off the same moves that are drawn: the paper's own clock, and when each
+     picture on the glass is half wiped in. Nothing on a phone, where there is no SND */
+  const sheetSound = (box, up, lit) => {
+    if (!window.SND || !window.SND.sheet || !window.SND.on || still()) return;
+    const r = box.getBoundingClientRect(), pics = [];
+    if (up) box.getAnimations({ subtree: true }).forEach((a) => {
+      const e = a.effect && a.effect.target; if (!e || e === box || !e.matches(".xk-it")) return;
+      const b = e.getBoundingClientRect(), t = a.effect.getTiming(); if (b.width < 20 || b.top > r.bottom - 20 || b.bottom < r.top) return;
+      pics.push([t.delay + t.duration * 0.4, (b.left + b.width / 2 - r.left) / r.width, b.width * b.height / (r.width * r.height)]);
+    });
+    window.SND.sheet({ up, lit, pics, left: r.left, width: r.width, clock: lit ? null : box.getAnimations().pop() });
+  };
   /* open a shelf over whatever the stage holds */
   const openShelf = (o, how) => {
     const old = SH, oldRoom = RM, was = staged();
@@ -3596,6 +3608,7 @@
     keepShelfParam();
     /* from its preview, the shelf is already on the glass: nothing rises */
     if (P) {
+      sheetSound(S.layer, true, true);
       setTimeout(() => {
         if (old && old !== SH) destroyShelf(old);
         takeOffRest(null);
@@ -3641,6 +3654,7 @@
     if (rise) S.layer.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 560, easing: EASE });
     if (slide) shelfEnter(S, { keep: S.body.querySelector("header"), shown: 99 });
     else shelfEnter(S, { delay: rise ? 160 : phone() && !was ? 220 : 60 });
+    if (rise) sheetSound(S.layer, true);
     setTimeout(() => {
       if (old && old !== SH) destroyShelf(old);
       takeOffRest(null);
@@ -3850,6 +3864,7 @@
     if (!TAB()) R.room.el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-12px)" }], { duration: still() ? 0 : 300, easing: EXIT, fill: "forwards" });
     const lower = still() ? R.c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 0, fill: "forwards" })
       : R.c.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 480, delay: 90, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" });
+    sheetSound(R.c, false);
     lower.finished.then(() => takeOff(R), () => takeOff(R));
     takeOffRest(R, true);
   };
@@ -3872,6 +3887,7 @@
       if (slid) { setTimeout(then, still() ? 0 : 640); return; }
       if (still() || phone()) { setTimeout(then, phone() ? 520 : 0); return; }
       node.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(100% 0 0 0)" }], { duration: 460, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" }).finished.then(then);
+      sheetSound(node, false);
     };
     if (R) {
       R.c.style.pointerEvents = "none";
