@@ -2337,7 +2337,7 @@
       const keyed = () => { if (KEY) return; KEY = new Map(Object.keys(WORK).map((k) => [D.study(k) ? D.title(k) : "", k])); KS = [...new Set(CUES.map((c) => KEY.get(c[1])).filter(Boolean))]; };
       const TALL = 1488 / 1680, WIDE = 1632 / 1398;
       const sh = TAB() ? "phone" : FIELD.clientWidth / Math.max(1, FIELD.clientHeight) < Math.sqrt(TALL * WIDE) ? "tall" : "wide";
-      const v = el("video", "cvr-v");
+      const v = el("video", "cvr-v " + sh);
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
       ["muted", "playsinline"].forEach((a) => v.setAttribute(a, "")); v.setAttribute("aria-hidden", "true");
       /* the film's files are asked for once the fonts are in, when the
