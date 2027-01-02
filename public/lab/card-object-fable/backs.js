@@ -29,7 +29,7 @@
   const dark = () => document.documentElement.classList.contains('dark'), body = (g) => (dark() && NBODY[g]) || BODY[g];
   // a phone's opened card is half as tall again as the picture, so there each device goes on: vents, fins, ports, faders (foot-*.webp, 670 x 600
   // from y 960, its first and last 40 fading out; the kit: bl/foot.py, 31 Dec 2026)
-  const FOOT = document.documentElement.classList.contains('bento-m');
+  const FOOT = document.documentElement.classList.contains('bento-m') && !dark(); // the lower parts are rendered by day only
   const here = {}, used = {}, sets = {}; // sets: a card's picture and its moving parts, for acts.js
   const u = (n) => (n / 6.7).toFixed(3) + 'cqw';
   const E = { in: 'cubic-bezier(.5,0,.9,.5)', out: 'cubic-bezier(.2,.8,.2,1)', io: 'cubic-bezier(.6,0,.2,1)' };
