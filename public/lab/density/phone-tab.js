@@ -224,7 +224,7 @@
     if (!w) return;
     const k = Math.max(0, Math.min(1, (w.getBoundingClientRect().top - 44) / 90));
     if (w._k === k) return;
-    w._k = k; w.style.setProperty("--cvw", k.toFixed(2)); w.style.pointerEvents = k < 0.3 ? "none" : "";
+    w._k = k; [w, document.querySelector(".cvr-h")].forEach((x) => x && x.style.setProperty("--cvw", k.toFixed(2))); w.style.pointerEvents = k < 0.3 ? "none" : "";
   }, { capture: true, passive: true });
 
   /* where it opens: at rest the cover, the reel's first glass; ?at=index

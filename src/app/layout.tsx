@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/structured-data";
 
 const SITE_DESCRIPTION =
-  "The portfolio of Jeremy Prasatik, an independent designer and developer in Texas. Apps, ecommerce, campaigns, brand systems, interiors, and AI tools, with case studies for each.";
+  "The portfolio of Jeremy Prasatik, a designer who builds. Creative direction, AI products, apps, ecommerce, campaigns, brands and interiors, with a case study for each project.";
 /* THE SHARE CARD. A NEW FILENAME IS THE WHOLE POINT — overwriting
    og-home.jpg would have changed nothing a reader sees, because social
    scrapers cache by URL for weeks and no amount of redeploying makes
@@ -33,9 +33,10 @@ const DEFAULT_OG_IMAGE = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    // Homepage title leads with the brand so branded ("reckon house") queries
-    // surface it; child pages append the wordmark via the template below.
-    default: "Reckon House · Design & Build",
+    // The homepage leads with him and what he does (31 Dec 2026): "Design &
+    // Build" read as a home builder. The site's name is in siteName below, and
+    // child pages append the wordmark via the template.
+    default: "Jeremy Prasatik · Creative direction, design and AI",
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -48,22 +49,15 @@ export const metadata: Metadata = {
     // (the "·" wordmark stays the title-template suffix for child pages).
     siteName: "Reckon House",
     url: SITE_URL,
-    /* THE UNFURL CAPTION, AND ONLY THAT. Three lines already carry the
-       name in a shared link — the card prints "Reckon House", the site
-       name and the domain both sit under it — so the caption spending
-       itself on the name again said the same thing a fourth time.
-       Two words instead, naming the work.  The <title> says the same
-       two now: Design & Build is what he calls it.
-       The document <title> above is a different job: it is what a search
-       result and a browser tab show, where the brand has to be in the
-       string to be found, so it keeps its wordmark. */
-    title: "Design & Build",
+    /* The caption of a shared link. The card, the site name and the domain
+       already say Reckon House, so it says who he is and what he does. */
+    title: "Jeremy Prasatik · Creative direction, design and AI",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Design & Build",
+    title: "Jeremy Prasatik · Creative direction, design and AI",
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },

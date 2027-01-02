@@ -7,21 +7,21 @@
   const Q = new URLSearchParams(location.search);
   if (Q.get('figs') === 'old' || !window.LOOKS || !LOOKS.defs || !LOOKS.defs.td) return;
   const B = LOOKS.defs.td.bodies;
-  const LEAD = 'Interesting facts and hard numbers.';
+  const LEAD = 'What changed once the work was out in the world, plus a few odd facts about me.';
   /* results first (25 Dec 2026, his "let's elevate these"): what the work saved, sold and took */
   const BOARDS = [
     { k: 'fig/1-5m', w: '$1.5M', n: 'Sally Marketing OS', sen: 'Sally Beauty’s marketing org saves more than this every year on the platform I built. It puts out five times the work.' },
     { k: 'fig/95', w: '95%', n: 'Ivy Park by Beyoncé', sen: 'I led the exclusive US launch. The page took six weeks, and nearly all of the collection was gone within days.' },
-    { k: 'fig/four-setups', w: '1 day', n: 'Neiman Marcus', sen: 'There was budget for one day in the studio. We planned four setups and came back with the whole Robert Rodriguez campaign.' },
-    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'A first idea to the App Store, with me directing and Claude writing the code.' },
+    { k: 'study/jeffrey-ecommerce', w: '$5M', n: 'Jeffrey New York', sen: 'Demand rose by this much after we launched its first online store.' },
+    { k: 'fig/ten-weeks', w: '10 wks', n: 'A.R.C.', sen: 'From an idea to the App Store. I steered the product, the design, the brand and the AI that wrote the code.' },
   ];
   // each project's row: its catch in a sentence, then its numbers (his 18 Dec "a mix of this and what was there before
   // with the dense stats"), minus the ones that only make sense inside the study
   const OWNER = [
-    [/^sally|^you-by-sally|^cosmo-prof/, 'Sally Beauty', 'sally-os', 'One brief becomes the whole campaign, down to the sign in the store window.', [['5x', 'the work'], ['Hundreds of hours', 'back every month'], ['15 minutes', 'to draft the December campaign']]],
-    [/^nordstrom|^loved-by-nordstrom/, 'Nordstrom', 'loved-by-nordstrom', 'Smaller designer labels got the hero spot without paying for a shoot.', [['4%', 'more conversion'], ['12%', 'more adds to bag in four weeks']]],
+    [/^sally|^you-by-sally|^cosmo-prof/, 'Sally Beauty', 'sally-os', 'One brief becomes the whole campaign, down to the sign in the store window.', [['79.5M views', 'in a week for You By Sally'], ['5x', 'the work'], ['Hundreds of hours', 'back every month'], ['15 minutes', 'to draft the December campaign']]],
+    [/^nordstrom|^loved-by-nordstrom/, 'Nordstrom', 'loved-by-nordstrom', 'Smaller designer labels got the hero spot without paying for a shoot.', [['$1.7M', 'in added demand'], ['4%', 'more conversion'], ['12%', 'more adds to bag in four weeks']]],
     [/^ivy-park/, 'Ivy Park by Beyoncé', 'ivy-park', 'Nordstrom kept the launch page’s components in use for two years.'],
-    [/^neiman-marcus/, 'Neiman Marcus', 'neiman-marcus', 'Designer spotlights, all shot in one studio with color standing in for the location.'],
+    [/^neiman-marcus/, 'Neiman Marcus', 'neiman-marcus', 'InSite ran hundreds of stories, and no two were alike.'],
     [/^robert-rodriguez/, 'Robert Rodriguez x Neiman’s', 'robert-rodriguez', 'The reference was Glamour Shots, taken seriously.'],
     [/^arc$/, 'A.R.C.', 'arc', 'Most homeowners have never added up what they own. This does it from the camera.'],
     [/^dsc$/, 'Dallas Sport Collective', 'dsc', 'The owner was paying for several apps a month. Now there’s one, and he talks to it.', [['One sentence', 'schedules a month']]],
@@ -41,19 +41,19 @@
     'fig/400-000', 'fig/200-000-280-000', 'fig/five-years', 'fig/50-000', 'fig/73-items', 'fig/30-minutes', 'fig/128-192-hours', 'fig/four-years', 'fig/2-000-store',
     // counts that fill a row without saying anything (his 24 Dec "does this number actually have meaning or is it filler")
     'fig/20-40-hours', 'fig/8-000', 'fig/300-000-items', 'fig/50-70', 'fig/40-hours', 'fig/thirteen-categories', 'fig/49-630', 'fig/four-months', 'fig/four-channels', 'fig/six-trainers',
-    'fig/eleven-programs', 'fig/seven-days', 'fig/eleven-tools', 'fig/four-photographs', 'fig/four-materials', 'fig/four-finishes', 'fig/eight-feet', 'fig/six-shapes', 'fig/twelve-months',
+    'fig/eleven-programs', 'fig/seven-days', 'fig/eleven-tools', 'fig/four-setups', 'fig/four-materials', 'fig/four-finishes', 'fig/eight-feet', 'fig/six-shapes', 'fig/twelve-months',
     'fig/four-weeks', 'fig/two-years', 'fig/five-clients', 'fig/60', 'fig/twelve-tiles', 'fig/five-logos']);
   // what each number is, so none of them stands bare, and whose row it belongs in when two could have it
-  const SAY = { 'fig/1-5m': ['$1.5M+', 'saved a year'], 'fig/27': ['27%', 'more efficient with creative in-house'], 'fig/three-minutes': ['3 minutes', 'for a deck that took half a day'], 'fig/2-000-stores': ['2,000+', 'stores'],
+  const SAY = { 'fig/1-5m': ['$1.5M+', 'saved a year'], 'fig/27': ['27%', 'more efficient with a new way of working'], 'fig/three-minutes': ['3 minutes', 'for a deck that took half a day'], 'fig/2-000-stores': ['2,000+', 'stores'],
     'fig/3m': ['$3M', 'saved by a new CMS'], 'fig/22': ['22%', 'more engagement'], 'fig/35': ['35%', 'less time to get a page live'], 'fig/eight-years': ['8 years', 'leading digital design'],
-    'fig/six-weeks': ['6 weeks', 'from concept to live'], 'fig/two-weeks': ['2 weeks', 'to build the page'], 'fig/95': ['95%', 'sold in days'], 'fig/four-setups': ['4 setups', 'in one studio day'],
-    'fig/ten-weeks': ['10 weeks', 'to the App Store'], 'fig/8-hours': ['1,168 items', 'cataloged in a day'], 'fig/4-8kb': ['4.8KB', 'for the whole player'],
-    'fig/1-3m': ['$1-3M', 'custom homes'], 'fig/400-square-feet': ['400 sq ft', 'bath in three marbles'], 'fig/16-feet': ['16 feet', 'of sliding glass'], 'fig/30': ['30%', 'more creative output'],
+    'fig/six-weeks': ['6 weeks', 'from concept to live'], 'fig/two-weeks': ['2 weeks', 'to build the page'], 'fig/95': ['95%', 'sold in days'], 'fig/four-photographs': ['4 portraits', 'filled every layout'],
+    'fig/ten-weeks': ['10 weeks', 'to the App Store'], 'fig/2-hours': ['2 hours', 'to document a 16-room house'], 'fig/4-8kb': ['4.8KB', 'for the whole player'],
+    'fig/1-3m': ['$1-3M', 'custom homes'], 'fig/400-square-feet': ['400 sq ft', 'of one marble, cut three ways'], 'fig/16-feet': ['16 feet', 'of sliding glass'], 'fig/30': ['30%', 'more creative output'],
     'fig/four-album-covers': ['4 album covers', 'from folk to a DJ'] };
   const AT = (e) => { const i = Object.keys(SAY).indexOf(e.key); return i < 0 ? 99 : i; };
   const ROW = { 'fig/six-weeks': 'Ivy Park by Beyoncé', 'fig/35': 'Nordstrom', 'fig/1-3m': 'Homes' };
   B.figures = (H) => {
-    const all = H.T.figures.concat(H.T.figureLeads || []), E = (k) => all.find((e) => e.key === k);
+    const all = H.T.figures.concat(H.T.figureLeads || []), E = (k) => all.find((e) => e.key === k) || H.T.work.find((e) => e.key === k);
     const link = (f, cls, inner) => (f.k && E(f.k) ? H.en(E(f.k), cls, inner) : `<span class="${cls}">${inner}</span>`);
     const board = (f, i) => `<div class="td-fb od-fb rw"><div class="td-bd od-bd" aria-hidden="true"><canvas class="od-cv" data-w="${H.esc(f.w)}" data-i="${i}"></canvas></div>
       ${link(f, 'td-fv od-fv', `<b>${H.esc(f.n)}</b>`)}<p class="sen">${H.esc(f.sen)}</p></div>`;

@@ -200,7 +200,7 @@
     if (!tk || !cv || !name || !sen || !X || !kit) return;
     const node = [...name.childNodes].find((n) => n.nodeType === 3);
     const first = { key: name.dataset.key, i: name.dataset.i, label: node ? node.textContent : '', text: sen.textContent };
-    const items = SPOT.map((k) => { const e = X.ENTRIES.find((o) => o.key === k); const line = k === first.key ? first.text : (typeof L[k] === 'string' ? L[k] : L[k] && (L[k].text || L[k].line)); return e && line ? { key: k, i: X.ENTRIES.indexOf(e), label: e.v || e.label, text: line } : null; }).filter(Boolean);
+    const items = SPOT.map((k) => { const e = X.ENTRIES.find((o) => o.key === k); const line = k === first.key ? first.text : (typeof L[k] === 'string' ? L[k] : L[k] && (L[k].text || L[k].line)); return e && line ? { key: k, i: X.ENTRIES.indexOf(e), label: e.label || e.v, text: line } : null; }).filter(Boolean);
     if (items.length < 2) return;
     const show = (it) => {
       if (node) node.textContent = it.label; name.dataset.key = it.key; name.dataset.i = it.i; sen.textContent = it.text;

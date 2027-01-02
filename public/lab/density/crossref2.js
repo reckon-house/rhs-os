@@ -434,7 +434,9 @@
     add("years", { label: String(y), y, rel, make: () => yearReel(y, rel) }, String(y));
   });
   TOOLS.filter((t) => t.service).forEach(({ v, vs, rel, alias }) => add("capabilities", { label: v, v, vs, rel, alias, make: () => capReel(v, rel) }, slug(v)));
-  TOOLS.filter((t) => !t.service).forEach(({ v, vs, rel, alias }) => add("tools", { label: v, v, vs, rel, alias, make: () => toolReel(v, rel) }, slug(v)));
+  /* the name an entry shows, where it is wider than the name the studies list (31 Dec 2026): the key and the studies stay as they are */
+  const TOOL_NAME = { "Claude Code": "Claude Desktop App" };
+  TOOLS.filter((t) => !t.service).forEach(({ v, vs, rel, alias }) => add("tools", { label: TOOL_NAME[v] || v, v, vs, rel, alias, make: () => toolReel(v, rel) }, slug(v)));
   /* figures that are a spec rather than a claim leave the index (27 Sept,
      his "drop them"): A.R.C.'s eight category averages, a frame rate, a
      shelf talker's width, and a search's debounce and page size. They
@@ -2321,12 +2323,16 @@
         return Math.round(k * 50) / 50;
       };
       const mix = (a, b, k) => "rgb(" + a.map((x, i) => Math.round(x + (b[i] - x) * k)).join(",") + ")";
+      const wash = el("div", "cvr-h"); /* behind the words, as tall as they are and 110px to fade in */
+      const fit = () => { const r = document.querySelector("#focus .hm-cover .rest"); if (r && r.offsetHeight) wash.style.height = r.offsetParent.clientHeight - r.offsetTop + 110 + "px"; };
+      addEventListener("resize", fit);
       let ki = 0, kh = 0;
       const tint = (i, h) => {
         if (i !== ki) {
           ki = i;
           [["--cv-c", [246, 246, 244], [25, 25, 25]], ["--cv-g", [222, 222, 219], [51, 51, 50]], ["--cv-l", [140, 140, 138], [120, 120, 118]]]
             .forEach(([n, a, b]) => { if (i) FOCUS.style.setProperty(n, mix(a, b, i)); else FOCUS.style.removeProperty(n); });
+          wash.style.background = i ? mix([14, 14, 14], [244, 244, 242], i) : "";
         }
         if (h !== kh) { kh = h; name.style.color = h ? mix([232, 232, 230], [25, 25, 25], h) : ""; }
       };
@@ -2347,7 +2353,7 @@
       const feed = () => [["av1.mp4", 'video/mp4; codecs="av01.0.12M.10"'], ["mp4", 'video/mp4; codecs="avc1.640032"']].forEach(([x, type]) => {
         const so = document.createElement("source"); so.src = "/lab/density/cover/city1-" + sh + "." + x; so.type = type; v.appendChild(so);
       });
-      box.insertBefore(v, frames);
+      box.insertBefore(v, frames); box.insertBefore(wash, frames);
       /* and only while the cover is the page: a link straight into a
          room (/#study/arc) draws the cover behind the room, and the film
          came down all the same, 17.9 MB on a desk and 5.4 MB on a phone
@@ -2395,7 +2401,7 @@
           const say = document.querySelector("#focus .layer.dark .say"), fr = FIELD.getBoundingClientRect();
           name.style.left = Math.max(20, say ? Math.round(say.getBoundingClientRect().left - fr.left) : 32) + "px";
           if (TAB()) { keyed(); tabReel.run({ line: null }, KS); }
-          said(v.currentTime); box.classList.add("on");
+          said(v.currentTime); fit(); box.classList.add("on");
           try { await v.play(); } catch (e) { if (my === gen) clear(); return; }
           if (my !== gen) { v.pause(); return; }
           tick();
@@ -2787,7 +2793,7 @@
   /* a credit is named by its brand (11 Oct 2026): it has no value of its
      own, so its shelf, its foot and its running head had opened nameless */
   const nameOf = (o) => (o.g.id === "work" ? D.title(o.k) : o.g.id === "lines" ? o.line.name : o.g.id === "about" ? o.about.name
-    : o.g.id === "years" ? String(o.y) : o.g.id === "figures" ? o.fig.s : o.g.id === "credits" ? o.credit.name : o.v);
+    : o.g.id === "years" ? String(o.y) : o.g.id === "figures" ? o.fig.s : o.g.id === "credits" ? o.credit.name : o.g.id === "tools" ? o.label : o.v);
 
   /* ── the flight: a picture showing its whole frame at A becomes the same
      picture cropped to B. The image is sized to cover B, clipped to B,

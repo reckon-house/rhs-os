@@ -47,7 +47,7 @@ window.ENTRY_LINES = {
      family, and a color field make up the campaign. Every piece is some mix
      of those three" */
   /* what it answered: Robert Rodriguez: "shot in one day and run across social, email, the stores, and editorial" */
-  "fig/four-photographs": "The whole Robert Rodriguez campaign for Neiman Marcus is four photographs, one typeface family and a color field. A single studio day had to cover email, social and the stores.",
+  "fig/four-photographs": "Four photographs carry the whole Robert Rodriguez campaign for Neiman Marcus. They were shot in an afternoon and planned to fill every layout, from email to the stores.",
 
   /* the two studies this figure stacks: the Hill Country kitchen ("Sage
      green is on most of what you see, raw white oak adds warmth, Calacatta
@@ -90,19 +90,19 @@ window.ENTRY_LINES = {
   /* what it answered: Nordstrom personalization: "Nordstrom's personalized homepages were all built on three tile shapes"; "The tiles all drew their pictures from one library"; "The tiles resized for every screen, so one picture could be used many ways". The millions-of-customers problem is cap/design-systems' */
   "tool/asset-library": "Every tile on Nordstrom's personalized homepages pulled from one asset library. The same picture could lead a story or sit in a grid, at any screen size.",
   /* what it answered: his note, 27 Sept: "autocad is indutry standard" */
-  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard. It's in all eight interiors projects, from the Hill Country house to the Mountain View chalet.",
+  "tool/autocad": "Every room here was drawn in AutoCAD, the industry standard, from the Hill Country house to the Mountain View chalet.",
   /* Branding, Print & Apparel: "with a film camera for the photography".
      The 4x6 storefront is fig/4x6's. */
   "tool/camera": "The photography in Branding, Print & Apparel was shot on a film camera.",
   /* Robert Rodriguez: "Four photographs, one typeface family, and a color
      field make up the campaign." */
   /* what it answered: Robert Rodriguez lists Capture One in its stack and names no job for it, so the line stays plain: "The Robert Rodriguez label's spring campaign for Neiman Marcus, shot in one day" */
-  "tool/capture-one": "The Robert Rodriguez shoot for Neiman Marcus went through Capture One, start to finish in one studio day.",
+  "tool/capture-one": "The Robert Rodriguez shoot for Neiman Marcus went through Capture One, start to finish in one afternoon.",
   /* Sally OS: "Claude runs the chat and gets the reasoning jobs: turning
      competitive signals into recommendations, drafting the campaign brief
      from raw intel, writing copy in the brand voice." */
   /* what it answered: Sally OS: "Tracking competitors was all manual"; "The information was all there, spread across people and formats, and nobody had pulled it together" */
-  "tool/claude": "In Sally Marketing OS, Claude gets the reasoning jobs. It turns competitive signals into recommendations, drafts the campaign brief and writes in the brand voice. In A.R.C. it reads every photograph.",
+  "tool/claude": "Claude does the reasoning in Sally Marketing OS, from reading the market to drafting the campaign. In A.R.C. it looks at a photo of a room and names what’s in it.",
   /* DSC: "athletes can paste one URL into the AI they already use, whether
      that's Claude, ChatGPT or Gemini, and ask it what's on their schedule,
      which trainer fits a goal, or to book Friday at 10am" */
@@ -115,7 +115,8 @@ window.ENTRY_LINES = {
      Dallas Sport Collective, in his words (2 Oct 2026): "DSC is also a
      claude code project." */
   /* what it answered: A.R.C.: "Claude wrote the code from the start, and A.R.C. launched once I moved everything into Claude Code"; Faux Reel: "Faux Reel took a day to build with Claude Code"; About: "Claude Code is this site's CMS, design tool and build environment at once"; DSC, his word: "DSC is also a claude code project" */
-  "tool/claude-code": "Claude Code is where I build. A.R.C., Sally Marketing OS, Dallas Sport Collective and this site were all made in it, and Faux Reel took a single day.",
+  /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
+  "tool/claude-code": "Most of what I do in a day starts and finishes here. I think an idea through, design it, build it and keep track of the work in one place.",
   /* Faux Reel: "The whole reel runs in one box on the page, with CSS
      animation and no video file anywhere"; "The finished web component
      weighs 4.8KB gzipped" */
@@ -171,7 +172,7 @@ window.ENTRY_LINES = {
      through OpenAI's GPT-Image-2.5" (8 Oct 2026: A.R.C. reads its photos
      with Gemini 2.5 Flash, so it left this line for tool/gemini's) */
   /* what it answered: A.R.C.: "Home inventory apps ask you to type every item in by hand" */
-  "tool/openai": "Sally Marketing OS gets its studio photography from OpenAI's GPT-Image-2.5 in two passes. The first strips the background to white, and the second lights the product like a studio shot.",
+  "tool/openai": "OpenAI’s image model gives product photos a studio finish in Sally Marketing OS. A new product can go into a campaign without waiting for a shoot.",
   /* A.R.C.: "returns a structured read: what the object is, what it is
      made of, its style, its condition, and a rough era or manufacture
      period"; "Each identified object is matched against market replacement
@@ -200,18 +201,18 @@ window.ENTRY_LINES = {
   "tool/sketch": "Jeffrey New York's first online store and the Cosmo Prof refresh both went through Sketch.",
   /* Floor & Decor: "three bathrooms"; "All three rooms use the same
      marble, white oak and classic tile." */
-  "tool/sketchup": "All eight interiors projects were modeled in SketchUp, from the Fairview suite to Floor & Decor's three bathrooms.",
+  "tool/sketchup": "Every interiors project was modeled in SketchUp, from the Fairview suite to Floor & Decor's three bathrooms.",
   /* Jeffrey Spring: "shot entirely in the studio"; "foliage doing the work
      of a location". You By Sally: "ten influencers" */
   /* what it answered: Jeffrey spring: "Jeffrey needed a spring campaign that looked like it had been shot on location, on a studio budget" */
-  "tool/studio-photography": "Jeffrey's spring campaign never left the studio. Monstera leaves and palm fronds, cropped very large, stood in for a location.",
+  "tool/studio-photography": "Jeffrey’s spring campaign set product photography against oversized monstera and palm leaves. At that size, the leaves do the work of a location.",
   /* Sally OS: "An admin review dashboard updates live over Supabase Realtime." */
   "tool/supabase": "Supabase holds the data for A.R.C. and Sally Marketing OS, where an admin dashboard updates live over it.",
   /* Sally OS: "pgvector for a single embedding index that covers documents,
      product photography, and video scenes at once, so one search runs
      across text and pictures" */
   /* what it answered: Sally OS: "Supabase holds all of it, with pgvector for a single embedding index that covers documents, product photography, and video scenes at once, so one search runs across text and pictures." No problem is stated for pgvector, so the line stays plain */
-  "tool/supabase-pgvector": "One search in Sally Marketing OS covers documents, product photography and video scenes. pgvector keeps all of it in a single index on Supabase.",
+  "tool/supabase-pgvector": "One search in Sally Marketing OS covers every document, photo and video. The team can find work it already has and use it again.",
   "tool/typescript": "A.R.C. is written in TypeScript, from the iPhone app to the server. It's also part of Faux Reel, which builds a sizzle reel out of still photographs.",
   /* what it answered: his note, 27 Sept: "next.js and vercel being so flexible of a modern hostion application option" */
   "tool/vercel": "Dallas Sport Collective deploys on Vercel. Three of Sally Marketing OS's apps do as well, the asset hub, the associate site and the scoreboard.",
@@ -219,7 +220,7 @@ window.ENTRY_LINES = {
      every conversation: the brand guidelines, campaign history, product
      catalogs, regional variations, and performance data." */
   /* what it answered: Sally OS: "Loading Sally's knowledge base takes a million-token context window, which Gemini has"; "Gemini loads Sally's internal knowledge base at the start of every conversation" */
-  "tool/gemini": "Gemini loads Sally's whole knowledge base at the start of every conversation in Sally Marketing OS. The brand guidelines, campaign history, product catalogs and performance data are there before anyone types.",
+  "tool/gemini": "Gemini powers search in Sally Marketing OS. The team describes what it needs, and the right guideline, campaign or photo comes up.",
 
   /* ── FIGURES (drafted 27 Sept). What the number is, where it comes from,
      and a way into the study. Figures that share one sentence in a study
@@ -312,7 +313,7 @@ window.ENTRY_LINES = {
      photographs were layered over each other so the same few pictures
      could carry a whole look." */
   /* what it answered: Robert Rodriguez: "The campaign's budget covered one day in the studio"; the section head, "One model and four setups stretched into an entire campaign." The layering is cap/photo-compositing's */
-  "fig/four-setups": "Neiman Marcus had budget for one day in the studio. One model and four setups became the whole Robert Rodriguez campaign.",
+  "fig/four-setups": "Neiman Marcus had one afternoon to shoot the Robert Rodriguez campaign. Every layout was settled before anyone got to the studio.",
   /* Hill Country home */
   /* what it answered: Kitchen: "The kitchen mixes periods on purpose. Shaker cabinet doors come out of traditional American kitchens, the steel-frame windows and open shelving are contemporary, the cremone bolts and schoolhouse pendants are European antique"; "The pantry doors close with cremone bolts, a French mechanism"; "It works as one room because the new and vintage pieces are in the same four finishes" */
   "fig/four-finishes": "The Hill Country kitchen mixes Shaker doors, steel windows and antique European door bolts. They share four finishes, which is what makes them one room.",
@@ -334,7 +335,7 @@ window.ENTRY_LINES = {
   "fig/16-feet": "The living room in the Mountain View chalet opens through sliding glass 16 feet across. Every seat looks into the trees.",
   /* Loved by Nordstrom */
   /* what it answered: Loved by Nordstrom: "a Nordstrom mandate to lift smaller designer labels on the department store floor and the digital storefront at the same time"; "Twelve months of tiles went out across social feeds, email sends, in-store signage, and web landing pages. The template used whatever photography a brand had already licensed" */
-  "fig/twelve-months": "Loved by Nordstrom put smaller designer labels in social, email, in-store signage and web for twelve months. They ran on photography each brand already had.",
+  "fig/twelve-months": "Loved by Nordstrom ran well past its first twelve months. It put smaller designer labels in front of customers for two years, on photography they already had.",
   /* what it answered: Loved by Nordstrom: "The template used whatever photography a brand had already licensed"; "Photography from a 1080-square social post scaled up to a 1440-wide web hero with a crop spec and no new art direction" */
   "fig/1080-square": "Loved by Nordstrom could start from a 1080-square social post. A crop spec took it up to a 1440-wide hero with no new photography.",
   /* what it answered: Loved by Nordstrom: "Loved by Nordstrom on the hero slots"; "scaled up to a 1440-wide web hero with a crop spec and no new art direction" */
@@ -371,7 +372,7 @@ window.ENTRY_LINES = {
   /* what it answered: DSC: "the schedule underneath it all was a pile of texts, handwritten notes, emails, and a Google Sheet nobody fully trusted"; About: "a scheduling system where athletes and trainers book by talking to an AI, and the scheduling underneath stays deterministic" */
   "cap/ai-integration": "Athletes and trainers at Dallas Sport Collective book by talking to an AI. The scheduling underneath runs on fixed rules, and the AI can't bend them.",
   /* what it answered: Sally OS: "The Marketing OS uses five AI providers, each routed to what it is best at: Claude for reasoning, strategy, and copy; Gemini for embeddings and grounded research; Perplexity for live web search"; "strategy work and copywriting run on different Claude models on purpose". The shared-context problem is fig/four-months' */
-  "cap/ai-strategy": "Sally Marketing OS runs on five AI providers, each on the job it does best. Claude does the reasoning and the writing, and Perplexity handles live web search.",
+  "cap/ai-strategy": "I set AI strategy by looking at how a team works and where its time should go. From there I decide what belongs with AI, what stays with people and which tools fit. Sally Marketing OS was built on those decisions.",
   /* what it answered: Branding, Print & Apparel: "The four album covers are each for a different act"; "nothing carries over from one sleeve to the next"; "The folk record's cover uses woodgrain collage and halftone geometry"; "the DJ's cover is a saturated portrait where the color carries the whole thing". The genre run is fig/four-album-covers' */
   "cap/album-art": "Four acts got four covers with nothing in common. The folk record is woodgrain collage, and the DJ's is a saturated portrait.",
   /* what it answered: Capitan Boot Co.: "Stamps blur and embossing flattens out, so every mark had to survive both and still read"; "Each mark has to read whether it's pressed into leather or stitched into denim"; "The buffalo was drawn as a stamp first and an illustration second" */
@@ -408,7 +409,7 @@ window.ENTRY_LINES = {
   /* what it answered: Ivy Park: "The photography was supplied"; "Typography, layout, copy, animation and interaction were all open"; "The copy got written line by line as the pages took shape, in short present-tense sentences that talked straight to the reader" */
   "cap/copywriting": "Ivy Park's photography came supplied, and the copy didn't. It was written line by line as the pages took shape, in short present-tense sentences.",
   /* what it answered: Robert Rodriguez: "Neiman Marcus wanted the Robert Rodriguez campaign to feel current and still keep the brand's romantic side"; "The campaign's budget covered one day in the studio"; "The campaign mixes '80s mall glam with high fashion" */
-  "cap/creative-direction": "The Robert Rodriguez campaign is '80s mall glam by way of high fashion. Neiman Marcus wanted it current, kept the romance and gave us one day in the studio.",
+  "cap/creative-direction": "Ivy Park was backed by one of the biggest names in music, and it came to us as photography with six weeks to launch. We shaped the look, wrote the copy and carried it from the launch experience to the signs in stores.",
   /* what it answered: Nordstrom personalization: "Nordstrom needed personalized content for millions of customers, and it couldn't look like a machine had made it"; "square, hero, and vertical tiles, three shapes that could each resize and restack across phone and desktop"; "The tile rules were strict enough to run for millions of customers, and they're what made the pages come out different from each other" */
   "cap/design-systems": "Nordstrom needed pages for millions of customers, and they couldn't look machine-made. Three tile shapes and strict rules for combining them got us there.",
   /* what it answered: Cosmo Prof: "Cosmo Prof sells salon supplies to working stylists. The site was functional but dated"; "The job was to set a new visual direction and make products easier to find" */
@@ -426,7 +427,7 @@ window.ENTRY_LINES = {
   /* what it answered: Sally design system: "An email or a homepage at Sally Beauty used to take weeks to make"; "The emails stack up from fourteen blocks"; "Four email sets share one chassis"; "The templates are built for Sally's internal AI tool, which fills them from a request form with photography, copy and products" */
   "cap/email-design": "Someone at Sally Beauty fills in a request form, and AI builds the email from a set of fourteen blocks. That was weeks of work before.",
   /* what it answered: Jeffrey spring: "One kit covered email, the homepage and social"; About: "At PetSmart, new site patterns, email templates and AI-assisted product photography lifted creative output 30%" */
-  "cap/email-web-templates": "At PetSmart, new email templates and site patterns helped lift creative output 30%. Jeffrey's spring campaign ran its email, homepage and social off one shoot.",
+  "cap/email-web-templates": "At PetSmart, new email templates and site patterns helped lift creative output 30%. Jeffrey’s spring campaign used one layout for email, the homepage and social.",
   /* what it answered: DSC: "Every booking, whether spoken out loud, requested by an athlete's connected AI, or made with a tap on the calendar, flows through one deterministic engine that checks trainer availability, double-bookings, floor capacity, allowed durations, and cancellation rules"; "The owner can say a whole week out loud". The request-only AI is tool/model-context-protocol's */
   "cap/engineering": "Bookings reach Dallas Sport Collective three ways: the owner says them out loud, an athlete's AI requests them, or someone taps the calendar. One engine checks every one for double-bookings, floor space and cancellation rules.",
   /* what it answered: A.R.C.: "I built A.R.C. end to end"; "Claude wrote the code from the start"; "A.R.C. went from concept to live product in ten weeks"; Faux Reel: "Faux Reel took a day to build with Claude Code, most of it spent finessing the timing" */
@@ -447,7 +448,7 @@ window.ENTRY_LINES = {
   /* what it answered: DSC: "a back office that could keep up"; "Design and full-stack, brand to backend". The brand half is cap/web-design's */
   "cap/full-stack-engineering": "Dallas Sport Collective got a marketing site, an athlete app, an owner console and an MCP server. I designed and built all four.",
   /* what it answered: Mountain View: "The furniture is kept simple on purpose so it doesn't compete with what's outside the glass" */
-  "cap/furniture-curation": "The Mountain View chalet looks straight out into the trees, and I kept the furniture plain on purpose. It's a gray sofa, a woven bench, a walnut dining set and a ladder shelf.",
+  "cap/furniture-curation": "The Mountain View chalet looks straight out into the trees, and I kept the furniture simple and minimal so your eye goes there first.",
   /* what it answered: A.R.C.: "Weeks 9-10 were the brand identity and visual system, the marketing site and the go-to-market work, and then launch" */
   "cap/go-to-market-strategy": "A.R.C.'s last two weeks were all brand, marketing site and launch plan. Ivy Park at Nordstrom had six weeks for everything.",
   /* what it answered: J. Christianson: "The product graphics come from a tree silhouette, drawn once and set over a striped field in the brand colors"; "The tree graphic was designed with apparel, candles, hangtags, and print in mind". The study no longer names a problem, so the line stays plain */
@@ -456,7 +457,7 @@ window.ENTRY_LINES = {
   "cap/homepage-design": "Sally Beauty's homepages all come from one kit. A sale and a beauty editorial can go up in the same month and look nothing alike.",
   /* About and Floor & Decor: Designer of the Quarter, 2023 */
   /* what it answered: Mountain View: "The Mountain View chalet was built in 1968 in the Pacific Northwest and hadn't been rethought since the '90s"; "taken down to the studs and rebuilt inside and out". Kitchen: "The kitchen mixes periods on purpose". Floor & Decor: "named me Designer of the Quarter for three bathrooms". About: "Floor & Decor named me Designer of the Quarter in 2023". Eight interiors studies */
-  "cap/interior-design": "There are eight interiors here, from a 1968 chalet taken down to the studs to a Hill Country kitchen that mixes periods. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
+  "cap/interior-design": "My interiors run from a 1968 chalet taken down to the studs to a Hill Country kitchen that mixes periods. Floor & Decor named me Designer of the Quarter in 2023 for three bathrooms.",
   /* what it answered: J. Christianson: "Its shape stays the same and its colors change with the setting, so the one mark can still be recognized"; Various design: "Five logos went to five clients" */
   "cap/logo-design": "J. Christianson's logo is four circles whose colors change with the setting. It's one of five logos in Branding, Print & Apparel.",
   /* what it answered: Capitan Boot Co.: "on a hangtag or across a banner"; "Capitan's identity is a primary logo, secondary badges, typographic lockups, and a set of illustrations" */
@@ -473,7 +474,7 @@ window.ENTRY_LINES = {
      hand-drawn type"; Robert Rodriguez: "Two frames from the same shoot,
      one tight and one wide, were layered as a double exposure" */
   /* what it answered: Robert Rodriguez: "The photographs were layered over each other so the same few pictures could carry a whole look"; "Two frames from the same shoot, one tight and one wide, were layered as a double exposure, so the overlap made a third picture that neither frame had on its own". The studio day is fig/four-setups' */
-  "cap/photo-compositing": "Two frames, one tight and one wide, make each double exposure in the Robert Rodriguez campaign. The overlap gave us a third picture out of the same studio day.",
+  "cap/photo-compositing": "Two frames, one tight and one wide, make each double exposure in the Robert Rodriguez campaign. Layering the portraits was the concept, and the shoot was planned around it.",
   /* Big Bend: "Photographs from a family trip through Big Bend and the desert
      around Marfa. | The trip was personal, and Capitan Boot Co. later used a
      few of the photographs as backdrops in its campaign." */
@@ -538,9 +539,10 @@ window.ENTRY_LINES = {
 window.ENTRY_LONG = {
   /* About, Process and AI, lifted (25 Dec 2026, his "let's elevate these"). His own threads: "i identify first ... then get into the
      building/using AI", "strategy, workflow, execution on every project", people and agents on one team; examples from the studies */
-  "about/about": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built. Sally Marketing OS began that way. So did the framework Nordstrom’s teams planned their stories around. My degree is in management information systems and my career has been in design, which explains most of it.",
-  "about/design": "The test I hold my work to is whether it solved the problem in a beautiful way. Robert Rodriguez got one studio day and came out of it with a full campaign. Ivy Park’s launch page needed parts Nordstrom’s site didn’t have, and we built them in two weeks. One palette covered three bathrooms for Floor & Decor, which named my studio Designer of the Quarter.",
-  "about/process": "I set the strategy, design the workflow and stay on the work until it ships. At Sally Beauty that began with deciding what goes to AI and what stays with people, and the marketing org now puts out five times the work. Ivy Park went from moodboard to live in six weeks, and Nordstrom kept its components in use for two years. A.R.C. ran as five two-week steps and was on the App Store in ten weeks.",
-  "about/ai": "I lead a team of people and AI agents, working in a platform I built. Sally Marketing OS drafts the plan, the copy and the creative, the team decides what runs, and the org saves more than $1.5 million a year. The owner of a gym in Dallas schedules a month by saying it out loud. A.R.C. turns photographs of a house into an inventory an insurance company can use. AI has pulled design, product and engineering into one job, and that’s simply how I work now.",
-  "tool/claude-code": "Claude Code is where I build. A.R.C., Sally Marketing OS and Dallas Sport Collective were all made in it, and Faux Reel took a single day. It's also my design tool, my thinking partner, this site's CMS and its build environment. It has taken what might have been five to seven other applications and put them in one tool: Figma, animation, research and coding tools, Webflow or Framer, even Jira and project management. It builds and keeps track of all of it.",
+  "about/about": "My best work usually starts before there’s a brief, with a problem I’ve noticed and a first version I’ve already built. My degree is in management information systems and my career has been in design, and I still think about how something works and how it looks at the same time. I’m as much a tinkerer as I am a strategist.",
+  "about/design": "The test I hold my work to is whether it solved the problem in a beautiful way. I start with what a brand, its customers or a family needs, and that decides how it looks. It’s why a website, a campaign and a house from me can look nothing alike.",
+  "about/process": "I like to leave a team with a way of working they can run themselves. I look at how the work gets done today and where it slows down. From there I set the strategy, design the new process and build the tools it needs. I stay with it until the team is running it without me.",
+  "about/ai": "AI pulled design, product and engineering into one job almost overnight. I jumped in early, and now it’s simply how I work. It means I can take an idea from the strategy to a working product myself. In everything I build, AI does the drafting and a person makes the decision.",
+  /* the whole desktop app, not only Claude Code (31 Dec 2026, his "this has become my daily tool where most of everything i do starts and and finishes ... make it about the full desktop app and not just claude code") */
+  "tool/claude-code": "It has become my daily tool, and most of what I do starts and finishes here. I use it to talk through the strategy, do the research, design, write and build, and to keep track of it all. That might have been five to seven separate applications before.",
 };
