@@ -396,7 +396,7 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   var f = ' type="font/woff2" crossorigin';
   if (!/Mac OS X|iPhone|iPad/.test(navigator.userAgent)) say("/fonts/AvenirNext-DemiBold.core.woff2", "font", f);
   if (!tab) say("/fonts/AvenirNext-Medium.core.woff2", "font", f);
-  (window.SHEETS || []).forEach(function (u) { say(u, "style"); });
+  (window.SHEETS || []).forEach(function (u) { say(u, "style", ' fetchpriority="low"'); });
   (window.BX_JS || []).forEach(function (u) { say(u, "script", ' fetchpriority="low"'); });
   document.write(w.join(""));
 })();</script>
@@ -407,20 +407,22 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (document.fonts) Promise.all(w.map(function (x) { return document.fonts.load(x + ' 20px "RH First"'); })).then(on, on); else on(); setTimeout(on, 3000); })();</script>
 <!-- the sheets, here and not in the head so the cover above doesn't wait for them. Their order is the page's: a sheet or a style a script
      adds to the head later still has to come after these, as it did, so the head hands it on to the end of this box -->
+<!-- fetchpriority="low" on these and on the scripts below: the cover is on the glass already, so its picture and its letters go first
+     down the line. It changes what is sent first, not the order anything runs in -->
 <div id="sheets" hidden>
-<link rel="stylesheet" href="/lab/type.css">
-<link rel="stylesheet" href="/lab/density/density.css">
-<link rel="stylesheet" href="/lab/density/study-panel.css">
-<link rel="stylesheet" href="/lab/density/crossref2.css">
-<link rel="stylesheet" href="/lab/density/curtain.css">
-<link rel="stylesheet" href="/lab/density/shelf-stack.css" onerror="this.remove()">
-<link rel="stylesheet" href="/lab/density/phone-tab.css">
-<link rel="stylesheet" href="/lab/density/index-tune.css">
-<link rel="stylesheet" href="/lab/density/burn.css">
+<link rel="stylesheet" href="/lab/type.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/density.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/study-panel.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/crossref2.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/curtain.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/shelf-stack.css" fetchpriority="low" onerror="this.remove()">
+<link rel="stylesheet" href="/lab/density/phone-tab.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/index-tune.css" fetchpriority="low">
+<link rel="stylesheet" href="/lab/density/burn.css" fetchpriority="low">
 <!-- the index's tune and the burn bar across the top (31 Oct 2026, his
      "push this bar and all the type/sizing changes we've made live!"):
      desks only, last so they win where they won in the lab -->
-<script>(function () { (window.SHEETS || []).forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
+<script>(function () { (window.SHEETS || []).forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '" fetchpriority="low">'); });
   if (window.SHEETS && !/[?&]deck\b/.test(location.search)) document.write("<style>.mo[role=toolbar] { display: none !important; }</style>"); /* the toolbar only: a study's article carries .mo too */
   /* the Grid and Spread shelves' sheets come with their scripts, below */
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /[?&](shelf|lab)\b/.test(location.search)) ["/lab/density/shelf-grid.css", "/lab/density/shelf-spread.css"].forEach(function (h) { document.write('<link rel="stylesheet" href="' + h + '">'); });
@@ -444,10 +446,10 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <svg id="wiresBack" aria-hidden="true"></svg>
 <svg id="wires" aria-hidden="true"></svg>
 </div>
-<script src="/lab/density/fragments.js"></script>
-<script src="/lab/density/density.js"></script>
-<script src="/lab/vendor/lenis.min.js" onerror="this.remove()"></script>
-<script src="/lab/density/study-panel.js"></script>
+<script src="/lab/density/fragments.js" fetchpriority="low"></script>
+<script src="/lab/density/density.js" fetchpriority="low"></script>
+<script src="/lab/vendor/lenis.min.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/study-panel.js" fetchpriority="low"></script>
 <!-- the case studies as bentos (22 to 25 Dec 2026, public/lab/study-bento/): on a window 1240 or wider a study opens as a board,
      and on a phone as the same board in one column (sb-phone.js, 30 Dec 2026); windows between the two keep study-panel's page and never load these files. An address that opens a study gets them
      with the page; everyone else gets them once the homepage has loaded, or four seconds in if something on it is stuck, and a
@@ -489,16 +491,16 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   Object.keys(F).forEach(function (k) { var stub = P[k] = function (box, fig, o) { var off = null, gone = false, s = document.createElement("script"); s.src = F[k];
     s.onload = function () { if (!gone && P[k] !== stub) off = P[k](box, fig, o); }; s.onerror = function () { s.remove(); }; document.head.appendChild(s);
     return function () { gone = true; if (off) off(); }; }; }); })();</script>
-<script src="/lab/sizzle-reel.js" onerror="this.remove()"></script>
-<script src="/lab/density/shelf-stack.js" onerror="this.remove()"></script>
-<script src="/lab/density/curtain.js" onerror="this.remove()"></script>
-<script src="/lab/density/entry-lines.js" onerror="this.remove()"></script>
-<script src="/lab/density/entry-reach.js" onerror="this.remove()"></script>
-<script src="/lab/density/credits.js" onerror="this.remove()"></script>
-<script src="/lab/density/features.js" onerror="this.remove()"></script>
-<script src="/lab/density/chapters.js" onerror="this.remove()"></script>
-<script src="/lab/density/edits.js" onerror="this.remove()"></script>
-<script src="/lab/density/signal.js" onerror="this.remove()"></script>
+<script src="/lab/sizzle-reel.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/shelf-stack.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/curtain.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/entry-lines.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/entry-reach.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/credits.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/features.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/chapters.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/edits.js" fetchpriority="low" onerror="this.remove()"></script>
+<script src="/lab/density/signal.js" fetchpriority="low" onerror="this.remove()"></script>
 <!-- the cover's sizzles (16 Oct 2026): six ?cvx= options beside Mix, and their picker -->
 <!-- the Grid and Spread shelves and the cover's options load only when their switch is in the address (23 Dec 2026),
      or on his Mac; no visitor asks for them -->
@@ -508,22 +510,22 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <!-- Signal's drafts, for his read only (6 Oct 2026): /?drafts#study/signal-drafts.
      The file is built by npm run signal and ignored by git, so it never ships -->
 <script>if (/[?&]drafts\b/.test(location.search)) document.write('<script src="/lab/density/signal-drafts.js" onerror="this.remove()"><\/script>');</script>
-<script src="/lab/density/crossref2.js"></script>
+<script src="/lab/density/crossref2.js" fetchpriority="low"></script>
 <!-- a phone's tab and swipe (19 Oct 2026): slide the strip between the
      index and the glass -->
-<script src="/lab/density/phone-tab.js"></script>
-<script src="/lab/density/burn.js"></script>
+<script src="/lab/density/phone-tab.js" fetchpriority="low"></script>
+<script src="/lab/density/burn.js" fetchpriority="low"></script>
 <!-- the site's sounds and their switch on the About card, off until it is pressed (31 Dec 2026): before the bento, whose cards take every click -->
-<script>if (window.BENTO_HOME && !window.BENTO_M && !/[?&]snd=0\b/.test(location.search)) document.write('<script src="/lab/sound/sound.js"><\/script><script src="/lab/sound/reel.js"><\/script>');</script>
+<script>if (window.BENTO_HOME && !window.BENTO_M && !/[?&]snd=0\b/.test(location.search)) document.write('<script src="/lab/sound/sound.js" fetchpriority="low"><\/script><script src="/lab/sound/reel.js" fetchpriority="low"><\/script>');</script>
 <!-- light or dark, and its switch beside the sounds' (31 Dec 2026): before the bento too, for the same reason -->
-<script>if (window.BENTO_HOME && (!window.BENTO_M || document.documentElement.classList.contains("dark"))) document.write('<script src="/lab/dark/dark.js"><\/script>');</script>
+<script>if (window.BENTO_HOME && (!window.BENTO_M || document.documentElement.classList.contains("dark"))) document.write('<script src="/lab/dark/dark.js" fetchpriority="low"><\/script>');</script>
 <!-- the bento, after the homepage's own scripts (see THE BENTO in the head); written only when it is on -->
 <script>if (window.BENTO_HOME) {
 /* the bento's host, in the homepage's index */
 (function () { const i = document.getElementById('idx'); const t = document.createElement('div'); t.className = 'toc'; t.id = 'toc';
   t.innerHTML = '<div class="top"><div class="mark">Reckon*House</div></div><div class="bx" id="bx"></div>'; i.appendChild(t);
   const fx = document.createElement('div'); fx.className = 'bx-fx'; fx.id = 'fx'; document.body.appendChild(fx); })();
-  window.BX_JS.forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+  window.BX_JS.forEach(function (s) { document.write('<script src="' + s + '" fetchpriority="low"><\/script>'); });
 }</script>
 <!-- the type tweaks panel (27 Sept): a lab tool, the "Type" button at the foot;
      loaded only with the lab flag, so a visitor never sees it -->
