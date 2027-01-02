@@ -452,7 +452,7 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
 <script src="/lab/density/phone-tab.js"></script>
 <script src="/lab/density/burn.js"></script>
 <!-- the site's sounds and their switch on the first card and About's (31 Dec 2026), and on a phone the tick under a finger: before the bento, whose cards take every click -->
-<script>if (window.BENTO_M && !window.BENTO_M_V1) document.write('<script src="/lab/sound/tap.js"><\/script>');
+<script>if (window.BENTO_M && !window.BENTO_M_V1) document.write('<script src="/lab/sound/tap.js"><\/script>' + (/[?&]swipe=1\b/.test(location.search) ? '<script src="/lab/sound/swipe.js"><\/script>' : ''));
 if (window.BENTO_HOME && !window.BENTO_M_V1 && !/[?&]snd=0\b/.test(location.search)) document.write('<script src="/lab/sound/sound.js"><\/script>' + (window.BENTO_M ? '' : '<script src="/lab/sound/reel.js"><\/script>'));</script>
 <!-- light or dark, and its switch beside the sounds' (31 Dec 2026): before the bento too, for the same reason -->
 <script>if (window.BENTO_HOME && (!window.BENTO_M || document.documentElement.classList.contains("dark"))) document.write('<script src="/lab/dark/dark.js"><\/script>');</script>

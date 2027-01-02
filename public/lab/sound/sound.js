@@ -284,7 +284,7 @@
   // a finger on a button may be about to pull the page along, so there it is the tap that is heard, when it turns out to be one
   let finger = false; // asked of the press and not of the click: an iPhone's click does not always say
   addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); finger = e.pointerType === 'touch'; if (!finger) press(e); }, { capture: true, passive: true });
-  addEventListener('click', (e) => { if (on && e.isTrusted && finger && !e.target.closest?.('#bx > .tile:not(.open)')) press(e); }, { capture: true, passive: true });
+  addEventListener('click', (e) => { if (on && (e.isTrusted || e.finger) /* handed on by tap.js */ && finger && !e.target.closest?.('#bx > .tile:not(.open)')) press(e); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && C) { groups.forEach((g) => g.stop()); C.suspend().catch(() => {}); } });
   addEventListener('click', () => { if (on && (!C || C.state !== 'running')) wake(); }, { capture: true, passive: true }); // Safari may not count the press as a touch, only the click

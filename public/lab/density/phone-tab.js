@@ -134,7 +134,7 @@
     }
     return false;
   };
-  const mine = (n) => !(nav.contains(n) || (n.closest && n.closest("input, textarea, .pt")) || sideways(n));
+  const mine = (n) => !(nav.contains(n) || (n.closest && n.closest("input:not(.tp-s), textarea, .pt")) || sideways(n));
   const begin = (x, y) => { const W = travel(); return { x, y, t: performance.now(), lock: false, dx: 0, W, base: at === "index" ? 0 : -W }; };
   /* sideways past 10px and more across than down is the strip's; down
      first is the page's scroll (null) */
