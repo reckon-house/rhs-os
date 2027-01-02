@@ -44,7 +44,7 @@ KX.study('neiman-marcus', ({ ph, on, flip, dom, loop, still }) => {
         a: at([0, 12, 0, 2], on('bikat', { pad: 0, bg: '#fff', flat: 1 })), b: at([0, 4, 2, 1], on('bdenim', { pad: .03, bg: '#fff', flat: 1 })), c: at([4, 4, 2, 1], on('sikat', { pad: .03, bg: '#fff', flat: 1 })), d: at([8, 4, 2, 1], on('sdenim', { pad: .03, bg: '#fff', flat: 1 })), s: say([0, 12, 2, 1], 'Ways to wear', 'Each outfit was written as an equation,', 'with the plus signs set oversized.'),
         f1: fact([0, 4, 3, 1], 'The figure sits on one side and the type on the other,', 'so the outfit reads at a glance.'), f2: fact([4, 4, 3, 1], 'Customers could see how the pieces go together', 'and build the outfit themselves.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { names: ['#D8AE45', '#221A08', '#8E6B1A'], color: ['#F0178A'], lap: ['#3B4650'], type: ['#A3232A'], wear: ['#E9E4DC', '#25221E', '#7E6A55'] },
+    hues: { names: ['#D8AE45', '#221A08', '#8E6B1A'], color: ['#F0178A'], lap: ['#3B4650'], type: ['#141414'], wear: ['#E9E4DC', '#25221E', '#7E6A55'] },
     keys: { names: ['Editorial Design', 'Typography Design'], color: ['Art Direction'], type: ['Typography Design', 'Art Direction'], wear: ['Ecommerce'] },
     of: [[/color|pixel|pink|rainbow/, 'color'], [/name|designer|spotlight/, 'names'], [/type|typograph|concept|serif/, 'type'], [/wear|equation|grid|template|merchand/, 'wear']],
   };

@@ -9,6 +9,7 @@
 #bx > .tile > .dk-sw { right: 79px; }
 #bx > .tile:not(:has(> .snd-sw)) > .dk-sw { right: 45px; } /* no sounds here (?snd=0, reduced motion): it takes their place */
 #bx > .tile > :is(.snd-sw, .dk-sw)::before { content: ""; position: absolute; inset: -7px -4px; } /* a finger's worth round it */
+html.bento-m #bx > .tile.m-pair[data-g="lines"] > .snd-sw { display: none; } /* a phone's first card is half as wide and its name needs the room: About, right beside it, has the button */
 #bx > .tile[data-g="about"] > .snd-sw, html.dark #bx > .tile > :is(.snd-sw, .dk-sw) { --rzside: #11100f; --sw-fg: #f2f2f0; box-shadow: inset .75px .75px 0 rgb(255 255 255 / .2), .35px .7px 0 var(--rzside), .7px 1.4px 0 var(--rzside), 0 0 0 .5px #000, var(--rzcast); }
 @media (hover: hover) { #bx > .tile > :is(.snd-sw, .dk-sw):is(:hover, :focus-visible):not(:active) { --sw-bg: var(--fg); --sw-fg: var(--bg); --rzside: color-mix(in srgb, var(--fg), #808080 45%); } }
 #bx > .tile > :is(.snd-sw, .dk-sw):focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }

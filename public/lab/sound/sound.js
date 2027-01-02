@@ -11,15 +11,20 @@
    What makes a sound: a card turning over and back (the flip, then the sparkle), what each device does once it has landed, the 3D
    move, a case study's slides, the right side when it changes, the dots its hero loads in, and a button as it is pressed. Never hover, never scrolling, never reading.
 
+   On a phone (31 Dec, his "let's push desktop like you suggested then do the phone") it is the same set, made again for a speaker with no
+   low end (KITS.phone); a case study's slides are heard as the finger brings them, and a press is heard when the tap is over.
+
    Who calls it: fo.js (a turn), acts.js and backs.js (what a device does; the times come from the act, so they move with the picture) and
-   study-bento/fly/fly.js (the 3D move), sb.js (a slide), tx.js (the hero's dots) and density/crossref2.js (a shelf). Each hands over the clock its picture runs on. ?snd=lab adds the bar in sound-lab.js.
+   study-bento/fly/fly.js (the 3D move), sb.js and sb-phone.js (a slide), tx.js (the hero's dots) and density/crossref2.js (a shelf). Each hands over the clock its picture runs on. ?snd=lab adds the bar in sound-lab.js.
    The first part, MAKE, touches nothing in the page, so node can run it (tools: /mnt/project-files/sound/). */
 (function (root) {
   const P2 = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
   const dice = (seed) => { let s = (seed * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; };
 
   /* three characters; Braun is his pick ("i like braun the most i think!", 31 Dec) and what a visitor gets. dark: where the top is rolled off · click: the hard edge of a contact · body: the case under it */
-  const KITS = { laptop: { dark: 4200, click: 1, body: 1 }, braun: { dark: 5800, click: 1.6, body: 0.8 }, muted: { dark: 1900, click: 0.55, body: 1.2 } };
+  const KITS = { laptop: { dark: 4200, click: 1, body: 1 }, braun: { dark: 5800, click: 1.6, body: 0.8 }, muted: { dark: 1900, click: 0.55, body: 1.2 },
+    /* Braun again, for the speaker in a phone: it plays next to nothing under 500 Hz, which is where the dull half of these sounds is. So that half is taken out before the peak is set, and what is left, the contact, comes up */
+    phone: { dark: 7200, click: 1.5, body: 1, floor: 420, lift: 1.35 } };
 
   /* The first set was built on damped tones, and he heard it: "a little too much like an instrument/drum sound ... more muted clicks like a
      laptop keyboard ... dieter rams audio". So there is not one tone in here now: no sine, nothing that falls in pitch, nothing under
@@ -36,7 +41,7 @@
     // the case under it: the same noise, low and wide, one dull push
     const body = (b, at, amp, f, T, R) => hit(b, at, amp * K.body, T, f, 0.62, R);
     // roll the top off, clear the bottom out, end on nothing, and set the peak
-    const done = (b, peak, dark = K.dark, floor = 110) => { const a = 1 - Math.exp(-P2 * dark / sr), h = Math.exp(-P2 * floor / sr); let y = 0, y2 = 0, x1 = 0, z = 0, m = 0; for (let i = 0; i < b.length; i++) { y += a * (b[i] - y); y2 += Math.min(1, a * 1.6) * (y - y2); z = h * (z + y2 - x1); x1 = y2; b[i] = z; } const fd = Math.min(b.length, N(8)); for (let i = 0; i < fd; i++) b[b.length - 1 - i] *= i / fd; for (const v of b) m = Math.max(m, Math.abs(v)); for (let i = 0; i < b.length; i++) b[i] *= peak / (m || 1); return b; };
+    const done = (b, peak, dark = K.dark, floor = 110) => { dark *= K.lift || 1; floor = Math.max(floor, K.floor || 0); const a = 1 - Math.exp(-P2 * dark / sr), h = Math.exp(-P2 * floor / sr); let y = 0, y2 = 0, x1 = 0, z = 0, m = 0; for (let i = 0; i < b.length; i++) { y += a * (b[i] - y); y2 += Math.min(1, a * 1.6) * (y - y2); z = h * (z + y2 - x1); x1 = y2; b[i] = z; } const fd = Math.min(b.length, N(8)); for (let i = 0; i < fd; i++) b[b.length - 1 - i] *= i / fd; for (const v of b) m = Math.max(m, Math.abs(v)); for (let i = 0; i < b.length; i++) b[i] *= peak / (m || 1); return b; };
     const takes = (name, n, f) => { out[name] = []; for (let i = 0; i < n; i++) out[name].push([f(dice(name.length * 97 + i * 31 + 7), i)]); };
     /* "they dont all have to sound the same - just similar!" (him, same day): one material, a different part for each device. Tools is a
        laptop's keys, Figures a calculator's snap domes, a card is a lid coming down on its catch, the 3D move is tiles laid on a table,
@@ -174,11 +179,11 @@
   if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit, e.data.reel); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
 
   /* ── the page ───────────────────────────────────────────── */
-  const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
-  if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab', PH = H.classList.contains('bento-m');
+  if (Q.get('snd') === '0' || !root.BENTO_HOME || (H.classList.contains('tab') && !PH) || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ME = document.currentScript && document.currentScript.src, KEY = 'rh-sound', mem = { off: () => { try { return localStorage.getItem(KEY) === '0'; } catch (e) { return false; } }, set: (v) => { try { if (v) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '0'); } catch (e) {} } };
-  let on = !mem.off(), kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, making = null, idle = 0, vol = 1, // vol: the bar's
-    LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0, solo = false; // the slide being heard, and which one it is; solo: the reel was asked for, and is heard whatever the switch says
+  let on = !mem.off(), kit = KITS[Q.get('kit')] ? Q.get('kit') : PH ? 'phone' : 'braun', C = null, master, dry, wet, bank = null, making = null, idle = 0, vol = 1, // vol: the bar's
+    LEVEL = PH ? 1.25 : 0.85, groups = new Set(); let SL = null, sn = 0, solo = false; // the slide being heard, and which one it is; solo: the reel was asked for, and is heard whatever the switch says
 
   // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
   const graph = (ctx) => { const m = ctx.createGain(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); wg.gain.value = 0.12; w.normalize = false; d.connect(m); d.connect(w); w.connect(wg); wg.connect(m); m.connect(ctx.destination); return { m, d, w }; };
@@ -190,9 +195,9 @@
   let more = null; const makeReel = () => more || (more = work(1).then((raw) => toBank(null, raw)));
   // the desk has to be at the card's own rate. It is 30 ms of noise, so its samples do as they are
   const desk = () => { const r = bank.room[0], b = new AudioBuffer({ numberOfChannels: 2, length: r.length, sampleRate: C.sampleRate }); for (let i = 0; i < 2; i++) b.copyToChannel(r.getChannelData(i), i); wet.buffer = b; };
-  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on || solo ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
+  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); try { if (PH && navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {} /* an iPhone: under whatever music is playing, and silent when its switch says so */ const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on || solo ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
   // the sound card is only kept awake while there is something to hear; a press comes well before the click that starts anything
-  const wake = () => { if (!on && !solo) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
+  const wake = () => { if (!on && !solo) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, PH ? 45000 : 20000); };
 
   const last = {};
   // the switch's own waves go out with each sound (never closer than 90 ms): what is dropped before it is heard is not shown either
@@ -226,6 +231,11 @@
     slide({ cards, slip = 0, dir = 1, left, width, clock, v = 1 }) { if (!cards.length) return; const n = ++sn; if (SL) { SL.drop(); SL = null; } const at = (x) => clamp(((left + width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5), L = cards.slice().sort((a, b) => b[2] - a[2]), big = L[0], T = []; 
       L.slice(1).sort((a, b) => a[0] - b[0]).forEach((q) => { if (T.length < 3 && T.concat([big]).every((r) => Math.abs(r[0] - q[0]) > 34)) T.push(q); });
       onClock(clock, (z) => { if (n !== sn) return; SL = run([['slip', slip, { pan: at(0.5 + 0.35 * dir), to: at(0.5 - 0.35 * dir), v, must: 1 }], ...T.map(([ms, x, s]) => ['tick', ms, { pan: at(x), v: v * (0.7 + Math.min(0.3, s * 2)), rate: 1.08 - Math.min(0.16, s) }]), ['seat', big[0], { pan: at(big[1]), v, rate: dir > 0 ? 1 : 0.94 }]], z, () => !clock.effect.target.isConnected); }); },
+    /* a swipe on a phone (sb-phone.js), one sound at a time as the slide passes: slip, tick, seat. A sound card still waking says nothing, or the whole swipe would be heard at once */
+    swipe(name, { dir = 1, x = 0.5, v = 1 } = {}) { if (!on) return; wake(); if (!C || C.state !== 'running') return; now(name, { pan: (x - 0.5) * 0.6, v, rate: (name === 'slip' ? 1.05 : 1) * (dir > 0 ? 1 : 0.94) }); },
+    /* a phone's strip going over from the index to the glass or back (phone-tab.js): the same sheet, sideways, and it seats. Let go of by a finger it
+       is already moving and is there sooner (the two curves are phone-tab.css's) */
+    across({ dir, flung }) { if (!on) return; ++sn; if (SL) { SL.drop(); SL = null; } wake(); const z = performance.now(); SL = run([['sheet', flung ? 0 : 95, { pan: 0.4 * dir, to: -0.4 * dir, v: 0.85, must: 1 }], ['seat', flung ? 235 : 430, { v: 0.75, rate: dir > 0 ? 0.96 : 0.9 }]], z); },
     /* the right side of the homepage (crossref2.js). up: a shelf's paper rises, seats, and its pictures tick in (pics, as cards above); else it
        lowers again. lit: a hover had already put it there, so the click only seats it */
     sheet({ up, lit, pics = [], left, width, clock }) { if (!on) return; const n = ++sn, mid = clamp(((left + width / 2) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5), at = (x) => clamp(((left + width * x) / innerWidth * 2 - 1) * 0.5, -0.5, 0.5); if (SL) { SL.drop(); SL = null; } const T = [];
@@ -270,7 +280,11 @@
   // before the card's own click (live-bridge.js), or the card would open
   addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s || s.classList.contains('cvr-sw')) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
-  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
+  const press = (e) => { const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); };
+  // a finger on a button may be about to pull the page along, so there it is the tap that is heard, when it turns out to be one
+  let finger = false; // asked of the press and not of the click: an iPhone's click does not always say
+  addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); finger = e.pointerType === 'touch'; if (!finger) press(e); }, { capture: true, passive: true });
+  addEventListener('click', (e) => { if (on && (e.isTrusted || e.finger) /* handed on by tap.js */ && finger && !e.target.closest?.('#bx > .tile:not(.open)')) press(e); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden && C) { groups.forEach((g) => g.stop()); C.suspend().catch(() => {}); } });
   addEventListener('click', () => { if (on && (!C || C.state !== 'running')) wake(); }, { capture: true, passive: true }); // Safari may not count the press as a touch, only the click

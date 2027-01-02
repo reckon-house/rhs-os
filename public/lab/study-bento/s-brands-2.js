@@ -160,7 +160,7 @@ KX.study('cosmo-prof', ({ num, cam, ph, tall, flip, wall, set }) => {
         a: at([0, 8, 0, 3], set([['mobs-r', { cx: .5, cy: .5, h: .9, ar: .43, ph: 1 }]], { bg: '#F4D9DC' })), b: at([8, 4, 2, 1], num(12, { suf: '%', pre: '+', bg: '#F0C2C9', fg: '#2A0D13', t: 'Engagement, after the redesign' })), s: say([8, 4, 0, 2], 'After the launch', 'Cosmo Prof came away with a new look, its own photo library', 'and one set of templates for everything it publishes.'),
         f1: fact([0, 4, 3, 1], 'The launch image crops to a tall frame', 'and keeps the product in it.'), f2: fact([4, 4, 3, 1], 'Stylists shop from behind the chair,', 'between clients.'), next: end([8, 4, 3, 1]) } },
     }),
-    hues: { photo: ['#D88F5C', '#2C1506', '#A85B28'], quad: ['#E7B5BE', '#2A0D13', '#9C5763'], dollop: ['#F6C6D0', '#2A0D13', '#9C5763'], frame: ['#F0C2C9', '#2A0D13', '#9C5763'], home: ['#E9AFBB', '#2A0D13', '#9C5763'], pros: ['#0E0E0E'], phone: ['#F4D9DC', '#2A0D13', '#9C5763'] },
+    hues: { photo: ['#0E0E0E', '#F6E9EC', '#A85B28'], quad: ['#E7B5BE', '#2A0D13', '#9C5763'], dollop: ['#F6C6D0', '#2A0D13', '#9C5763'], frame: ['#F0C2C9', '#2A0D13', '#9C5763'], home: ['#E9AFBB', '#2A0D13', '#9C5763'], pros: ['#0E0E0E'], phone: ['#F4D9DC', '#2A0D13', '#9C5763'] },
     keys: { photo: ['Photo Direction', 'Photography'], frame: ['Art Direction'], home: ['Ecommerce', 'Personalization'], pros: ['Ecommerce'], phone: ['Responsive Design'], quad: ['Photography'] },
     of: [[/phone|mobile|swipe|column/, 'phone'], [/video|pros/, 'pros'], [/homepage|logged|recommend|template|header/, 'home'], [/thumbnail|jost|neutral|frame/, 'frame'], [/photo|light|shadow|picture/, 'photo']],
   };

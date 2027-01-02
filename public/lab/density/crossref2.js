@@ -3591,7 +3591,7 @@
   };
 
   /* the sound of the right side changing (/lab/sound/sound.js), off the same moves that are drawn: the paper's own clock, and when each
-     picture on the glass is half wiped in. Nothing on a phone, where there is no SND */
+     picture on the glass is half wiped in. On a phone the same, as the strip brings the glass over */
   const sheetSound = (box, up, lit) => {
     if (!window.SND || !window.SND.sheet || !window.SND.on || still()) return;
     const r = box.getBoundingClientRect(), pics = [];
@@ -4091,7 +4091,7 @@
      (after Next, X was a step forward, so Back opened the study again). Every step on a phone carries the trail that led
      to it (t, the addresses in order) and the cards open at the time, so X can go back to where the reader was */
   const trail = () => (history.state && Array.isArray(history.state.t) ? history.state.t : [keyOf(VIEW)]);
-  const openCards = () => [...document.querySelectorAll("#bx > .tile.open")].map((t) => t.dataset.g);
+  const openCards = () => [...document.querySelectorAll("#bx > .tile.open:not(.ghost)")].map((t) => t.dataset.g);
   const alike = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
   let keepCards = false, cardsBusy = false, depth = trail().length;
   const backTo = (key) => {
@@ -4114,7 +4114,7 @@
     cardsBusy = true; l.forEach((g) => { const t = document.querySelector(`#bx > .tile[data-g="${g}"]`); if (t && !BX.isOpen(t)) { BX.toggle(t, true); if (window.MO && MO.flush) MO.flush(); } }); cardsBusy = false;
   };
   const cardsAs = (list) => {
-    if (!keepCards && window.BX && BX.toggle) { cardsBusy = true; document.querySelectorAll("#bx > .tile.open").forEach((t) => { if (!list.includes(t.dataset.g)) BX.toggle(t, false); }); cardsBusy = false; }
+    if (!keepCards && window.BX && BX.toggle) { cardsBusy = true; document.querySelectorAll("#bx > .tile.open:not(.ghost)").forEach((t) => { if (!list.includes(t.dataset.g)) BX.toggle(t, false); }); cardsBusy = false; }
     keepCards = false;
     if (history.state) history.replaceState(Object.assign({}, history.state, { cards: openCards() }), "", location.href);
   };

@@ -75,6 +75,8 @@
     // Unless the closed card goes back to a place above the window: Tools, opened, sits under Range, and closed it
     // goes back beside Say hi, a row up and out of sight; then the index follows it there
     if (y0 >= 0) return { scroll() { const y = yOf(t); if (y < 0) setY(idx.scrollTop + y - TOP); } };
+    // the cards as devices (31 Dec 2026, card-object-fable/fo.js): what is on screen turns over in one piece, so there is no blind to draw
+    if (window.FO) return { scroll() { setY(idx.scrollTop + yOf(t) - TOP); } };
     // from inside the body: where the sticky head is now
     const hd = t.querySelector(".hd"), pad = parseFloat(getComputedStyle(t).paddingTop) || 0;
     const hy = hd ? R(hd).top - R(idx).top : pad, off = hd ? R(hd).top - (R(t).top + pad) : 0;

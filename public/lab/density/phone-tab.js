@@ -71,6 +71,8 @@
   const place = (to) => {
     const was = at; at = to;
     try { sessionStorage.setItem("tab:at", to); } catch (e) {}
+    /* the strip going over is heard (/lab/sound/sound.js), except under the 3D move, which has its own */
+    if (was !== to && STRIP.style.transition !== "none" && window.SND && window.SND.across && !(window.SBMX && window.SBMX.holding)) window.SND.across({ dir: to === "index" ? -1 : 1, flung: HTML.classList.contains("flung") });
     HTML.classList.toggle("at-index", to === "index");
     /* a study come back to shows its X, whichever way it was last scrolled */
     if (to === "glass" && was !== "glass") document.querySelectorAll(".sbp.sbp-dn").forEach((n) => n.classList.remove("sbp-dn"));
@@ -132,7 +134,7 @@
     }
     return false;
   };
-  const mine = (n) => !(nav.contains(n) || (n.closest && n.closest("input, textarea, .pt")) || sideways(n));
+  const mine = (n) => !(nav.contains(n) || (n.closest && n.closest("input:not(.tp-s), textarea, .pt")) || sideways(n));
   const begin = (x, y) => { const W = travel(); return { x, y, t: performance.now(), lock: false, dx: 0, W, base: at === "index" ? 0 : -W }; };
   /* sideways past 10px and more across than down is the strip's; down
      first is the page's scroll (null) */

@@ -9,7 +9,8 @@
    Statement is always Medium. Below it sentences are Medium, names are DemiBold. Outside it on purpose: the giant card word, fitted to its card.
 
    Who reads it: lab/type-home.css hands the styles to the homepage's parts; study-bento/sb.css (--t1 to --t3) and the
-   scripts that fit words to a card there start from the same sizes. The phone keeps its own sizes for now.
+   scripts that fit words to a card there start from the same sizes. A phone wears the same styles and weights at its own
+   three sizes, below (1 Jan 2027, his "let's just match desktop"); its case study slides keep theirs, in sb-phone.css.
 
    --ty-px is one step of growth: 1px in a 1512 by 861 window, never under .92px or over 1.24px. It follows the boards'
    own --u (sb.js), held back when a window is narrow. It is registered as a length so a script can read the number. */
@@ -25,3 +26,6 @@
 
   --ty-sentence: 500; --ty-name: 600; --ty-loud: 800;
 }
+
+/* A phone: the same weights and spacing. Statement is a step smaller, so a line holds a few words. */
+html.tab { --ty-headline: min(56px, 11.2cqw); --ty-statement: 22px; --ty-copy: 15px; }

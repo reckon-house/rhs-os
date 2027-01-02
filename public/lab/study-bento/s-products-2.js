@@ -113,7 +113,7 @@ KX.study('sally-design-system', ({ cam, ph, tall, wall, on, flip, set, reel, sw,
   return {
     name: 'Sally design system', sub: 'Creative strategy, design system', red: '#D01B33', black: I, dot: R, cream: P, front: 'f', wipe: ['up', 'left'],
     names: { ideas: 'Three ideas', frame: 'One homepage', lap: 'The Lookbook', mail: 'The emails', kit: 'The system', ai: 'One request' }, short: { frame: 'Homepage', ai: 'One request' }, host: { lap: 'frame' },
-    open: { word: 'System', pic: ph('phone', .5, .5, 1, { flat: 1 }), bg: P, wc: R, ink: 'none', f: 'KXSatoshi', wt: 700, ls: '-.05em' },
+    open: { word: 'System', pic: ph('phone-pride', .5, .5, 1, { flat: 1 }), bg: P, wc: R, ink: 'none', f: 'KXSatoshi', wt: 700, ls: '-.05em' },
     story: [
       ['os', 'Sally design system', 'I set the creative strategy for Sally Beauty’s emails and homepage', 'and built the design system that people and AI both work from.', ''],
       ['ideas', 'Three ideas', 'The strategy leads with what competitors can’t easily copy,', 'which is color expertise, education and a store for people who color their own hair.', ['kitp', .5, .3]],
