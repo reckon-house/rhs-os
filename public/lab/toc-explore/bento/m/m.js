@@ -100,7 +100,7 @@
     }).observe(H, { attributes: true, attributeFilter: ['class'] });
     /* while a card opens or closes, html.m-moving: figs.js holds the boards' glow for those 0.7s */
     let raf = 0, t0 = 0;
-    const settle = () => { raf = 0; if (window.MO && MO.busy() && performance.now() - t0 < 2500) { raf = requestAnimationFrame(settle); return; } H.classList.remove('m-moving'); };
+    const settle = () => { raf = 0; if (window.MO && MO.busy() && performance.now() - t0 < 4500) { raf = requestAnimationFrame(settle); return; } H.classList.remove('m-moving'); };
     const moving = () => { H.classList.add('m-moving'); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { raf = requestAnimationFrame(settle); }); };
     ['toggle', 'go'].forEach((k) => { const f = BX[k]; if (typeof f === 'function') BX[k] = function () { moving(); return f.apply(this, arguments); }; });
   }

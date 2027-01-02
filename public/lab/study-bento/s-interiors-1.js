@@ -42,7 +42,7 @@ KX.study('hill-country-bath', ({ cam, ph, sw, flip, wall }) => ({
       a: at([0, 8, 0, 3], ['his', .5, .1, 1]), b: at([8, 4, 2, 1], ['sink', .45, .3, 1]), s: say([8, 4, 0, 2], 'His vanity', 'His side is mostly antiques,', 'and hers has the light.', ['#2B2A25', '#EFE8DC']),
       f1: fact([0, 5, 3, 1], 'The sconces match hers', 'and make the two sides a pair.'), f2: fact([5, 4, 3, 1], 'An old mirror between new sconces', 'keeps the wall from looking ordered from a catalog.'), next: next([9, 3, 3, 1], 'house') } },
     house: { main: 'a', cells: {
-      a: at([0, 7, 0, 3], cam('her', [[.5, .25, 1, 2000], [.5, .8, 1, 1700]])), s: say([7, 5, 0, 2], 'Two rooms over', 'The kitchen is two rooms away.', 'I took its green a few shades lighter in here.', ['#C9C2B4', '#24231F']), b: at([7, 5, 2, 1], ph(KXU('hill-country-kitchen/wide'), .3, .4, 1.05, { ar: 3080 / 2052, t: 'The kitchen', w: 1 })),
+      a: at([0, 7, 0, 3], cam('her', [[.5, .25, 1, 2000], [.5, .8, 1, 1700]])), s: say([7, 5, 0, 2], 'Two rooms over', 'The kitchen is two rooms away.', 'I took its green a few shades lighter in here.', ['#C9C2B4', '#24231F']), b: at([7, 5, 2, 1], ph(KXU('hill-country-kitchen/main'), .5, .5, 1, { ar: 2982 / 2066, t: 'The kitchen', w: 1 })),
       f1: fact([0, 4, 3, 1], 'The kitchen’s brass becomes polished nickel in here,', 'and one marble becomes three.'), f2: fact([4, 4, 3, 1], 'The shiplap and the wood ceiling', 'carry over from the kitchen.'), next: end([8, 4, 3, 1]) } },
   }),
   hues: { lived: ['#8A6A4E'], marble: ['#CFC8BE', '#25231F', '#7A6E60'], morning: ['#C9A97A', '#231A0E', '#8A6A3E'], hers: ['#6F6D60'], his: ['#2F2E29'], house: ['#8B8A7A', '#17170F', '#5F6350'] },
@@ -82,7 +82,7 @@ KX.study('hill-country-living', ({ cam, ph, sw, flip, dom, loop }) => {
         a: at([0, 12, 0, 2], cam('sym', [[.5, .28, 1, 2200], [.5, .9, 1, 1700]])), s: say([0, 7, 2, 1], ...line('wall')), b: at([7, 5, 2, 1], ['sym', .62, .31, 3.2, { t: 'The Eisenhower', w: 1 }]),
         f1: fact([0, 5, 3, 1], 'Around it are landscapes,', 'hung close in gilded frames.'), f2: fact([5, 4, 3, 1], 'The limestone runs floor to ceiling,', 'and the sofa faces it.'), next: next([9, 3, 3, 1], 'age') } },
       age: { main: 'a', cells: {
-        a: at([0, 3, 0, 2], ['sym', .57, .53, 3.2, { t: 'Limestone', w: 1 }]), b: at([3, 3, 0, 2], ['kit', .5, .06, 1.8, { t: 'Reclaimed pine', w: 1 }]), c: at([6, 3, 0, 2], ['sym', .465, .155, 3.2, { t: 'Brass', w: 1 }]), d: at([9, 3, 0, 2], ['kit', .43, .78, 2.2, { t: 'Cognac leather', w: 1 }]),
+        a: at([0, 3, 0, 2], ['sym', .57, .53, 3.2, { t: 'Limestone', w: 1 }]), b: at([3, 3, 0, 2], ['floor', .5, .7, 1, { t: 'Reclaimed pine', w: 1 }]), c: at([6, 3, 0, 2], ['sym', .465, .155, 3.2, { t: 'Brass', w: 1 }]), d: at([9, 3, 0, 2], ['kit', .43, .78, 2.2, { t: 'Cognac leather', w: 1 }]),
         s: say([0, 12, 2, 1], ...line('age'), ['#8B4F32', '#F6EADB']),
         f1: fact([0, 5, 3, 1], 'The pine is from the 1950s,', 'on the floor and in the beams.'), f2: fact([5, 4, 3, 1], 'I chose the leather and the brass', 'because they darken with age.'), next: next([9, 3, 3, 1], 'shelf') } },
       shelf: { main: 'a', cells: {
