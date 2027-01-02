@@ -24,7 +24,7 @@
   /* The first set was built on damped tones, and he heard it: "a little too much like an instrument/drum sound ... more muted clicks like a
      laptop keyboard ... dieter rams audio". So there is not one tone in here now: no sine, nothing that falls in pitch, nothing under
      about 110 Hz, nothing that rings. Every sound is noise that stops almost at once, through a band too wide to have a note. */
-  function MAKE(sr, kit) {
+  function MAKE(sr, kit, reel) {
     const K = KITS[kit] || KITS.braun, N = (ms) => Math.ceil(ms / 1000 * sr), out = {};
     const buf = (ms) => new Float32Array(N(ms));
     // each part is made on its own and set to a peak of 1 first, so how loud it is in a sound is the number beside it and nothing else
@@ -72,6 +72,48 @@
 
     /* air: noise in a band that opens and lifts with the speed of what moves through it, a different one in each ear. Barely there */
     const air = (ms, speed, lo, hi, peak, R) => { const L = [0, 1].map(() => { const b = buf(ms); let a = 0, c = 0, d = 0, e = 0, pk = 0; for (let i = 0; i < b.length; i++) { const v = speed(i / b.length); const f = lerp(lo, hi, v), g = 2 * Math.sin(Math.PI * f / sr), w = R() * 2 - 1; pk = 0.97 * pk + 0.03 * w; const x = pk * 1.5 + w * 0.4, h = x - a - 1.3 * c; c += g * h; a += g * c; const h2 = c - d - 1.4 * e; e += g * h2; d += g * e; b[i] = (e + 0.5 * d) * Math.pow(v, 1.5); } return b; }); let m = 0; L.forEach((b) => b.forEach((v) => { m = Math.max(m, Math.abs(v)); })); L.forEach((b) => { for (let i = 0; i < b.length; i++) b[i] *= peak / m; }); return L; };
+    /* the homepage reel's own (reel.js), made only if it is asked for. First its two long ones: a picture leaves for the city, the lens goes over the
+       roofs and comes down on the next one, 1.8 s; and the long way, up over the whole of it, 2.73 s. The 3D move's air, its swells where the lens is fastest.
+       Then what its clicks are paired with and its groove is played on (1 Jan 2027, his "just richer ... a sound or two paired with it to really bring it
+       to life"). Mallets and wood came first and were "instrument/childlike": now it is "more structural dieter rams meets teenage eng with some
+       rythymn": housings, a latch, a motor, a hat. They are the reel's only: the site's clicks stay as they are */
+    if (reel) { const bell = (x, c, w) => Math.exp(-Math.pow((x - c) / w, 2)), edge = (x) => clamp(x / 0.04) * clamp((1 - x) / 0.06), set = (n, f) => { out[n] = f; };
+      // a small warm room round it, different in each ear: what makes one dry hit sit beside another
+      const roomy = (b, ms, wet, peak, dark, floor, seed) => [0, 1].map((c) => { const R = dice(seed * 2 + c), o = new Float32Array(b.length + N(ms)); let y = 0; for (let j = 0; j < 26; j++) { const x = (j + R()) / 26, d = N(7 + (ms - 8) * x), g = (R() < 0.5 ? -1 : 1) * Math.exp(-3.4 * x) * 0.36; for (let i = 0; i < b.length; i++) o[i + d] += b[i] * g; } for (let i = 0; i < o.length; i++) { y += 0.3 * (o[i] - y); o[i] = y * wet + (b[i] || 0); } return done(o, peak, dark, floor); });
+      set('rush', [air(1800, (x) => (0.9 * bell(x, 0.23, 0.1) + 0.5 * bell(x, 0.49, 0.18) + bell(x, 0.75, 0.1)) * edge(x), 170, 560, 0.06, dice(211))]);
+      set('rush2', [air(2730, (x) => (0.9 * bell(x, 0.165, 0.08) + 0.5 * bell(x, 0.38, 0.17) + 0.85 * bell(x, 0.62, 0.13)) * edge(x), 160, 520, 0.06, dice(212))]);
+      /* His notes, sound by sound (1 Jan 2027): the housing "like someone beating on a congo drum", the shell "a kids xylophone", the latch "a kids toy", the blip "a
+         little sci fi", and "let's try and make them not sound like instruments across the board". Measured: each of those held one pitch (0.9 and up of a pure
+         note) where the clicks he likes hold none (0.3 to 0.67). So nothing in here rings and nothing falls in pitch: it is all contacts, like the rest of the set */
+      const T6 = [0, 1, 2, 3, 4, 5], few = (n, seed, f) => set(n, T6.map((k) => roomy(f(dice(seed + k)), ...ROOM[n], seed + 40 + k))), ROOM = { case: [60, 0.25, 0.32, 3000, 130], shell: [40, 0.2, 0.22, 9000, 420], latch: [60, 0.25, 0.2, 9000, 260], catch: [50, 0.25, 0.14, 5200, 260], wheel: [40, 0.2, 0.12, 7000, 400] };
+      // the housing: two halves of a case pushed shut, one edge and then the other
+      few('case', 221, (R) => { const b = buf(44), d = 3 + 2.5 * R(); hit(b, 0, 0.5, 1.1, 1300, 0.7, R); body(b, 0.2, 0.55, 520, 2.4, R); hit(b, d, 0.7, 1.5, 850, 0.65, R); body(b, d + 0.2, 0.8, 360, 3, R); return b; });
+      // the shell: a small cap pressed home, hardly there
+      few('shell', 241, (R) => { const b = buf(24); clack(b, 0, 0.6, 3100, R, 3, 0.8); hit(b, 0.3, 0.45, 0.9, 1700, 0.75, R); return b; });
+      // the latch: it rides up, grates over the edge, and is in
+      few('latch', 261, (R) => { const b = buf(60), d = 15 + 5 * R(); hit(b, 0, 0.3, 0.6, 2600, 0.8, R); hit(b, 2, 0.1, d / 3, 3000, 0.6, R); clack(b, d, 0.6, 3000, R, 3, 1.2); hit(b, d + 0.2, 0.55, 1.2, 1400, 0.7, R); body(b, d + 0.4, 0.3, 600, 2, R); return b; });
+      // the groove's own: a switch under felt, one push and the small stop behind it
+      few('catch', 481, (R) => { const b = buf(50), d = 9 + 3 * R(); hit(b, 0, 0.6, 1.6, 1100, 0.65, R); hit(b, 1, 0.14, 4, 2400, 0.6, R); hit(b, d, 0.45, 0.9, 2000, 0.7, R); return b; });
+      // a counter's wheel going on by one: two teeth, 21 ms apart
+      few('wheel', 501, (R) => { const b = buf(42), d = 19 + 4 * R(); hit(b, 0, 0.5, 0.5, 2900, 0.8, R); hit(b, d, 0.8, 0.6, 2400, 0.8, R); hit(b, d + 0.3, 0.3, 1.1, 1300, 0.7, R); return b; });
+      // weight, and no drum: the low end of a push, a different one each time. Under a hit; under the city; and the groove's own, with a switch on the front of it
+      const push = (ms, f, T, peak, front, seed, n = 5) => T6.slice(0, n).map((k) => { const R = dice(seed + k), b = buf(ms); hit(b, 0, 1, T, f, 0.55, R); hit(b, T * 0.5, 0.7, T * 0.8, f * 1.5, 0.55, R); hit(b, 0, front, 0.9, 1500, 0.7, R); return [done(b, peak, 2600, 48)]; });
+      set('thump', push(60, 210, 6, 0.28, 0.16, 521)); set('boomy', push(170, 130, 17, 0.38, 0.12, 531, 3));
+      // a card the size of the screen set down flat: its edge, its face and its weight in the same millisecond, over in 80 ms. All contacts, none of them long enough to ring
+      set('slam', [1, 9, 13].map((k) => roomy((() => { const R = dice(571 + k), b = buf(110); hit(b, 0, 1, 13, 130, 0.55, R); hit(b, 0, 1, 9, 260, 0.55, R); hit(b, 0.2, 0.6, 4, 560, 0.6, R); hit(b, 0, 0.35, 1.2, 1500, 0.7, R); clack(b, 0, 0.22, 3000, R, 3, 0.5); return b; })(), 45, 0.15, 0.62, 6000, 55, 575 + k))); set('kick', push(80, 165, 8, 0.34, 0.3, 541));
+      // the machine under it: a small motor given a moment of current. Its brushes, and only a little of its hum; the same for longer, for the end
+      const turn = (ms, soft, peak, seed) => { const b = buf(ms), R = dice(seed); let l = 0, p = 0, l2 = 0, p2 = 0; const g = 2 * Math.sin(Math.PI * 190 / sr), g2 = 2 * Math.sin(Math.PI * 900 / sr); for (let i = 0; i < b.length; i++) { const t = i / sr * 1000, e = clamp(t / 4) * Math.pow(clamp((ms - t) / soft), 1.3), w = R() * 2 - 1, h = w - l - 1.1 * p, h2 = w - l2 - 1.3 * p2; p += g * h; l += g * p; p2 += g2 * h2; l2 += g2 * p2; b[i] = (l * 3.2 + l2 * 0.35 * (0.55 + 0.45 * Math.sin(P2 * 47 * i / sr)) + 0.1 * Math.sin(P2 * 87.3 * i / sr)) * e; } return [done(b, peak, 2400, 60)]; };
+      set('pulse', T6.map((k) => turn(118, 70, 0.3, 551 + k))); set('pulse2', [turn(620, 520, 0.3, 561)]);
+      // the motor, one turn of it held: mains hum and its bearing, for the city. In and out by itself
+      set('motor', [[0, 1].map((c) => { const b = buf(2200), R = dice(281 + c); let l = 0, p = 0; const g = 2 * Math.sin(Math.PI * 640 / sr); for (let i = 0; i < b.length; i++) { const x = i / b.length, t = i / sr, h = (R() * 2 - 1) - l - 0.5 * p; p += g * h; l += g * p; b[i] = (Math.sin(P2 * 87.307 * t) + 0.5 * Math.sin(P2 * 174.614 * t + c) + 0.22 * Math.sin(P2 * 349.228 * t + 2 * c) + 0.35 * p * (0.6 + 0.4 * Math.sin(P2 * 15.9 * t))) * clamp(x / 0.25) * clamp((1 - x) / 0.06); } return done(b, 0.07, 2200, 60); })]);
+      // the back beat: a plate let go, noise cut off square at 58 ms; and a hat, the smallest switch there is
+      set('gate', T6.slice(0, 4).map((k) => [0, 1].map((c) => { const R = dice(291 + k * 2 + c), Z = dice(299 + k), b = buf(95); hit(b, 0, 1, 2.2, 800, 0.6, Z); clack(b, 0, 0.5, 2200, Z, 3, 1.4); hit(b, 1, 0.5, 5, 480, 0.6, Z); let l = 0, p = 0; const g = 2 * Math.sin(Math.PI * 2900 / sr); for (let i = 0; i < b.length; i++) { const t = i / sr * 1000, h = (R() * 2 - 1) * (t < 58 ? Math.exp(-t / 60) : Math.exp(-58 / 60 - (t - 58) / 3)) - l - 1.1 * p; p += g * h; l += g * p; b[i] += 0.45 * p; } return done(b, 0.2, 9000, 160); })));
+      set('hat', [0, 1, 2].map((k) => [0, 1].map((c) => { const R = dice(341 + k * 2 + c), b = buf(40); let l = 0, p = 0; const g = 2 * Math.sin(Math.PI * 6600 / sr); for (let i = 0; i < b.length; i++) { const t = i / sr * 1000, h = (R() * 2 - 1) * Math.exp(-t / (4 + 2 * k)) * Math.min(1, t / 0.2) - l - 0.9 * p; p += g * h; l += g * p; b[i] = p; } return done(b, 0.08, 14000, 3000); })));
+      // cards run under a thumb, for a picture that is pushed through: nine edges, quicker and quicker
+      set('riffle', [0, 1, 2].map((k) => [0, 1].map((c) => { const R = dice(301 + k), b = buf(260); for (let j = 0; j < 11; j++) { const x = j / 10, q = (c ? x : 1 - x) * 0.5 + 0.5; hit(b, 4 + 205 * Math.pow(x, 0.8), (0.3 + 0.7 * x) * (0.8 + 0.3 * R()) * q, 0.9, 3400 + 1600 * x + 500 * R(), 0.8, R); } return done(b, 0.12, 13000, 600); })));
+      // the top edge of a click, which the site's own set leaves off on purpose: four specks of it, a little different in each ear
+      set('crisp', [0, 1, 2, 3, 4, 5].map((k) => [0, 1].map((c) => { const R = dice(311 + k), Z = dice(321 + k * 2 + c), b = buf(46); [0, 2.2, 5.5, 13 + 9 * R()].forEach((t, q) => hit(b, t + 0.5 * Z(), [1, 0.6, 0.45, 0.3][q] * (0.7 + 0.5 * Z()), [0.9, 1.2, 2, 1.5][q], 4200 + 2200 * R(), 0.9, Z)); return done(b, 0.3, 14000, 1500); })));
+      return Object.fromEntries(['crisp', 'rush', 'rush2', 'case', 'shell', 'latch', 'catch', 'wheel', 'pulse', 'pulse2', 'motor', 'kick', 'thump', 'boomy', 'slam', 'gate', 'hat', 'riffle'].map((n) => [n, out[n]])); }
     /* the flip was one long breath of this, and he heard "windy in the trees": he asked for two sounds, a tighter flip, "then when the
        sparkle steam blows out that could be a second, subtle sound as well". So: a flick, a quarter of a second, no gusts in it, and it hardly rises, or it is a whip; */
     out.flick = [[0, 1].map((c) => { const R = dice(41 + c), T = 230, b = buf(T); let l = 0, p = 0, l2 = 0, p2 = 0; for (let i = 0; i < b.length; i++) { const x = i / b.length, v = x < 0.44 ? Math.pow(x / 0.44, 2.2) : Math.pow(1 - (x - 0.44) / 0.56, 2.6), g = 2 * Math.sin(Math.PI * lerp(420, 980, v) / sr), h = (R() * 2 - 1) - l - 1.1 * p; p += g * h; l += g * p; const h2 = p - l2 - 1.3 * p2; p2 += g * h2; l2 += g * p2; b[i] = (p2 + 0.3 * l2) * v; } return done(b, 0.062, 3600, 160); })];
@@ -129,31 +171,33 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { MAKE, KITS }; return; }
   // the same file as a worker: 200 ms of sums that would otherwise stop the page's first film
-  if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
+  if (typeof document === 'undefined') { root.onmessage = (e) => { const o = MAKE(e.data.sr, e.data.kit, e.data.reel); root.postMessage(o, [...new Set(Object.values(o).flat(2).map((c) => c.buffer))]); }; return; }
 
   /* ── the page ───────────────────────────────────────────── */
   const H = document.documentElement, Q = new URLSearchParams(location.search), LAB = Q.get('snd') === 'lab';
   if (Q.get('snd') === '0' || !root.BENTO_HOME || H.classList.contains('tab') || !(root.AudioContext) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ME = document.currentScript && document.currentScript.src, KEY = 'rh-sound', mem = { off: () => { try { return localStorage.getItem(KEY) === '0'; } catch (e) { return false; } }, set: (v) => { try { if (v) localStorage.removeItem(KEY); else localStorage.setItem(KEY, '0'); } catch (e) {} } };
   let on = !mem.off(), kit = KITS[Q.get('kit')] ? Q.get('kit') : 'braun', C = null, master, dry, wet, bank = null, making = null, idle = 0, vol = 1, // vol: the bar's
-    LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0; // the slide being heard, and which one it is
+    LEVEL = 0.85, groups = new Set(); let SL = null, sn = 0, solo = false; // the slide being heard, and which one it is; solo: the reel was asked for, and is heard whatever the switch says
 
   // straight through, with the desk under it. No limiter: a browser's own adds 4 dB back and the peaks here are set where they are made
   const graph = (ctx) => { const m = ctx.createGain(), d = ctx.createGain(), w = ctx.createConvolver(), wg = ctx.createGain(); wg.gain.value = 0.12; w.normalize = false; d.connect(m); d.connect(w); w.connect(wg); wg.connect(m); m.connect(ctx.destination); return { m, d, w }; };
   const SR = 48000, toBank = (ctx, raw) => Object.fromEntries(Object.entries(raw).map(([k, L]) => [k, L.map((ch) => { const b = new AudioBuffer({ numberOfChannels: ch.length, length: ch[0].length, sampleRate: ctx ? ctx.sampleRate : SR }); ch.forEach((c, i) => b.copyToChannel(c, i)); return b; })]));
   /* the set is made once and kept; the sound card itself is opened at the first touch of the page, because the browser holds it shut until then */
   const touched = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
-  const make = () => making || (making = new Promise((ok) => { const here = () => ok(MAKE(SR, kit)); try { const w = new Worker(ME); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage({ sr: SR, kit }); } catch (e) { here(); } }).then((raw) => { bank = toBank(null, raw); if (C) desk(); }));
+  const work = (reel) => new Promise((ok) => { const here = () => ok(MAKE(SR, kit, reel)); try { const w = new Worker(ME); w.onmessage = (e) => { w.terminate(); ok(e.data); }; w.onerror = () => { w.terminate(); here(); }; w.postMessage({ sr: SR, kit, reel }); } catch (e) { here(); } });
+  const make = () => making || (making = work().then((raw) => { bank = toBank(null, raw); if (C) desk(); }));
+  let more = null; const makeReel = () => more || (more = work(1).then((raw) => toBank(null, raw)));
   // the desk has to be at the card's own rate. It is 30 ms of noise, so its samples do as they are
   const desk = () => { const r = bank.room[0], b = new AudioBuffer({ numberOfChannels: 2, length: r.length, sampleRate: C.sampleRate }); for (let i = 0; i < 2; i++) b.copyToChannel(r.getChannelData(i), i); wet.buffer = b; };
-  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
+  const ready = () => { make(); if (!touched()) return false; if (!C) { C = new AudioContext({ latencyHint: 'interactive' }); const g = graph(C); master = g.m; dry = g.d; wet = g.w; master.gain.value = on || solo ? vol * LEVEL : 0; if (bank) desk(); } return !!bank; };
   // the sound card is only kept awake while there is something to hear; a press comes well before the click that starts anything
-  const wake = () => { if (!on) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
+  const wake = () => { if (!on && !solo) return; ready(); if (!C) return; if (C.state !== 'running') C.resume().catch(() => {}); clearTimeout(idle); idle = setTimeout(function nap() { if (groups.size) { idle = setTimeout(nap, 4000); return; } C.suspend().catch(() => {}); }, 20000); };
 
   const last = {};
   // the switch's own waves go out with each sound (never closer than 90 ms): what is dropped before it is heard is not shown either
-  let beat = 0; const kick = (s, ms, v) => { const k = setTimeout(() => { const t = performance.now(); if (!on || t - beat < 90) return; beat = t; SW.forEach((e) => e.querySelectorAll('.sw-w').forEach((w, i) => w.animate({ transform: ['scale(.72)', `scale(${1.1 + 0.16 * Math.min(1, v)})`, 'none'], opacity: [0.3, 1, 1], offset: [0, 0.35, 1] }, { duration: 320, delay: i * 45, easing: 'ease-out' }))); }, Math.max(0, ms)); s.addEventListener('ended', () => clearTimeout(k)); };
-  const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.start(when, o.from || 0); if (ctx === C) kick(s, (when - ctx.currentTime) * 1000, o.v == null ? 1 : o.v); return s; };
+  let beat = 0; const kick = (s, ms, v) => { const k = setTimeout(() => { const t = performance.now(); if (!(on || solo) || t - beat < 90) return; beat = t; (solo ? [...SW, solo] : SW).forEach((e) => e.classList.contains('on') && e.querySelectorAll('.sw-w').forEach((w, i) => w.animate({ transform: ['scale(.72)', `scale(${1.1 + 0.16 * Math.min(1, v)})`, 'none'], opacity: [0.3, 1, 1], offset: [0, 0.35, 1] }, { duration: 320, delay: i * 45, easing: 'ease-out' }))); }, Math.max(0, ms)); s.addEventListener('ended', () => clearTimeout(k)); };
+  const voice = (ctx, to, B, name, when, o = {}) => { const L = B[name]; if (!L) return null; let i = o.take != null ? o.take % L.length : Math.floor(Math.random() * L.length); if (L.length > 1 && i === last[name]) i = (i + 1) % L.length; last[name] = i; const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = L[i]; s.playbackRate.value = (o.rate || 1) * (o.dead ? 1 : 1 + (Math.random() - 0.5) * 0.05); g.gain.value = (o.v == null ? 1 : o.v) * (o.dead ? 1 : 0.9 + Math.random() * 0.2); p.pan.value = clamp(o.pan || 0, -1, 1); if (o.to != null) { p.pan.setValueAtTime(clamp(o.pan || 0, -1, 1), when); p.pan.linearRampToValueAtTime(clamp(o.to, -1, 1), when + s.buffer.duration); } s.connect(g); g.connect(p); p.connect(to); s.g = g; s.start(when, o.from || 0); if (ctx === C) kick(s, (when - ctx.currentTime) * 1000, o.v == null ? 1 : o.v); return s; };
   const now = (name, o) => { if (!on) return; wake(); if (!C || !bank) return; voice(C, dry, bank, name, C.currentTime, o); };
 
   /* a run of sounds on somebody else's clock. zero: when, on the page's own time (performance.now), its 0 was. What is heard is late by
@@ -194,8 +238,25 @@
       to(p) { const k = Math.floor(p * 15); if (k <= n) return; n = k; if (on && p < 1) now('lamp', { pan: pan(k / 15), v: 0.7 + 0.3 * p }); },
       over(ms) { if (on) { wake(); run([['ripple', 0, { pan: pan(0.5), dead: 1, rate: 600 / ms, must: 1 }], ['sparkle', ms * 0.88, { pan: pan(0.85), dead: 1, v: 0.85 }]], performance.now(), () => !el.isConnected); } } }; },
     set(v) { if (v === on) return; if (v) { on = true; wake(); if (!C) { mem.set(on); show(); return; } master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); make().then(() => now('on', { dead: 1, pan: panOf(sw || document.body) })); } else if (!C) on = false; else { now('off', { dead: 1, pan: panOf(sw || document.body) }); on = false; groups.forEach((g) => g.stop()); master.gain.setTargetAtTime(0, C.currentTime + 0.17, 0.02); clearTimeout(idle); idle = setTimeout(() => C.suspend().catch(() => {}), 600); } mem.set(on); show(); },
+    /* the homepage's reel (reel.js), the one thing that is heard because it was asked for: on its own button, also with the site's sounds off.
+       at(): one sound at a time on the page's clock, so the caller can follow a film that stalls. over(): something else ended it */
+    solo({ button, over }) { const v = []; let G = null, B = null, live = true, tune = null; solo = button; clearTimeout(idle); wake(); if (C && !on) { master.gain.cancelScheduledValues(0); master.gain.setTargetAtTime(vol * LEVEL, C.currentTime, 0.004); }
+      Promise.all([make(), makeReel()]).then(([, b]) => { B = { ...bank, ...b }; });
+      const pan = () => { const r = button.parentNode.getBoundingClientRect(); return (x) => clamp(((r.left + r.width * x) / innerWidth * 2 - 1) * 0.6, -0.6, 0.6); }; const at = pan();
+      const quiet = (q) => { if (!tune) return; const t = C.currentTime, g = tune.g.gain; g.cancelAndHoldAtTime ? g.cancelAndHoldAtTime(t) : g.cancelScheduledValues(t); g.setTargetAtTime(0, t, q); tune.stop(t + q * 7); tune = null; };
+      const hush = () => { const t = C ? C.currentTime : 0; quiet(0.03); v.splice(0).forEach((q) => { try { if (q.at > t) q.stop(); else if (q.long) { const g = q.g.gain; g.cancelAndHoldAtTime ? g.cancelAndHoldAtTime(t) : g.cancelScheduledValues(t); g.setTargetAtTime(0, t, 0.05); q.stop(t + 0.3); } } catch (e) {} }); };
+      G = { stop() { if (live) { G.end(); over(); } }, end() { if (!live) return; live = false; hush(); groups.delete(G); if (solo === button) solo = false; if (!on && C) { master.gain.setTargetAtTime(0, C.currentTime + 0.35, 0.03); clearTimeout(idle); idle = setTimeout(() => { if (!on && !solo) C.suspend().catch(() => {}); }, 900); } },
+        /* the finished song, laid under the film: zero, when the film's first frame was (performance.now); from, where the song begins in the file. Called on every frame:
+           it starts the first time, and is only moved if it is a good way off for several frames running, which is a film that stopped for the network */
+        sing(buf, zero, from) { if (!live || !C || !master) return; const z = C.currentTime + (zero - performance.now() - G.lag) / 1000; if (tune) { tune.off = Math.abs(z - tune.z) > 0.04 ? (tune.off || 0) + 1 : 0; if (tune.off < 8) return; quiet(0.004); }
+          const s = C.createBufferSource(), g = C.createGain(), w = Math.max(C.currentTime + 0.02, z); if (w - z > buf.duration - from) return; s.buffer = buf; g.gain.setValueAtTime(0, w); g.gain.linearRampToValueAtTime(1 / LEVEL, w + 0.008); s.connect(g); g.connect(master); s.start(w, from + w - z); s.g = g; s.z = z; tune = s; },
+        beat(ms, x) { kick({ addEventListener() {} }, ms - performance.now(), x); }, // the speaker on the button moves with it
+        get ready() { return !!(B && C && C.state === 'running'); }, get lag() { return C ? Math.min(0.25, C.outputLatency || C.baseLatency || 0) * 1000 : 0; }, hush,
+        at(name, ms, { x = 0.5, to, v: vol1 = 1, rate = 1, long, dead, len, pull } = {}) { if (!live || !B || !C) return; const w = C.currentTime + (ms - performance.now() - G.lag) / 1000, late = C.currentTime - w; if (late > 0.06 && !long) return; const s = voice(C, dry, B, name, Math.max(C.currentTime, w), { pan: long && !dead ? at(x) * 0.4 : at(x), to: to == null ? null : at(to), v: vol1, rate, dead: long || dead ? 1 : 0, from: long ? Math.max(0, late) : 0 }); if (s) { s.at = Math.max(C.currentTime, w); s.long = !!long; if (len) { const q = s.g.gain, z = Math.max(w + len, s.at + 0.02), f = q.value; if (pull) { q.setValueAtTime(f * 0.7, s.at); q.linearRampToValueAtTime(f * 1.5, z - 0.008); } else q.setValueAtTime(f, z - 0.008); q.linearRampToValueAtTime(0, z); s.stop(z + 0.01); } v.push(s); if (v.length > 160) v.splice(0, 60); } } };
+      groups.add(G); return G; },
+    makeReel: () => make().then(makeReel),
     /* for the bar and the checks */
-    lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { if (k === kit && bank) return; kit = k; bank = toBank(null, MAKE(SR, k)); making = Promise.resolve(); if (C) desk(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
+    get icon() { return ICON; }, lab: { KITS, MAKE, graph, toBank, voice, LEVEL, play: now, get kit() { return kit; }, set kit(k) { if (k === kit && bank) return; kit = k; bank = toBank(null, MAKE(SR, k)); making = Promise.resolve(); if (C) desk(); }, get vol() { return vol; }, set vol(v) { vol = v; if (C && on) master.gain.value = v * LEVEL; }, get ctx() { return C; }, log: null },
   };
 
   /* ── the switch ── on the front of the first card and of the About card ("i say we put a sound toggle in the very first card too"), left of
@@ -207,7 +268,7 @@
     T.forEach((t) => { if (SW.some((e) => e.parentNode === t)) return; const e = document.createElement('button'); e.type = 'button'; e.className = 'snd-sw'; e.title = 'Sound'; e.setAttribute('role', 'switch'); e.setAttribute('aria-label', 'Sound effects'); e.innerHTML = ICON; t.appendChild(e); SW.push(e); }); show(); return true; };
   let tries = 0; const boot = () => { if (!place() && ++tries < 200) setTimeout(boot, 100); }; boot(); addEventListener('resize', () => setTimeout(place, 500));
   // before the card's own click (live-bridge.js), or the card would open
-  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
+  addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.snd-sw'); if (!s || s.classList.contains('cvr-sw')) return; e.preventDefault(); e.stopImmediatePropagation(); if (SW.includes(s)) { sw = s; SND.set(!on); } }, true);
   // a button gives under the finger. A card that is about to turn has its own sound
   addEventListener('pointerdown', (e) => { if (!on || e.button) return; wake(); const b = e.target.closest && e.target.closest('button, a[href], [role=button], summary, #bx > .tile.open .e, #stage .shelf .xk-it'); if (b && !b.closest('.snd-sw, .dk-sw, .snd-lab') && !b.disabled) now('press', { pan: panOf(b) }); }, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (on && !e.repeat) wake(); }, { capture: true, passive: true });
