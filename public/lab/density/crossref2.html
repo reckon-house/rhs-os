@@ -355,8 +355,8 @@ document.documentElement.dataset.ix = ((/[?&]index=([abcd])\b/i.exec(location.se
   if (!window.BENTO_M_V1 && q.get("accent") !== "0") css.push("/lab/toc-explore/bento/accent.css");
   /* buttons, displays, keys and frames stand a little off the cards, like the rendered backs (25 Dec 2026), a desk only; ?raised=0 for flat */
   if (!window.BENTO_M_V1 && q.get("raised") !== "0") { H.classList.add("raised"); css.push("/lab/toc-explore/bento/raised.css"); }
-  /* the five type styles from /lab/type.css, handed to the cards and shelves (25 Dec 2026), a desk only; ?type=old for the sizes before */
-  if (!M && q.get("type") !== "old") css.push("/lab/type-home.css");
+  /* the five type styles from /lab/type.css, handed to the cards and shelves (25 Dec 2026), phones too since 1 Jan 2027; ?type=old for the sizes before */
+  if (q.get("type") !== "old") css.push("/lab/type-home.css");
   /* the cards' round switches (31 Dec 2026): light or dark, a desk only, and Sound, a phone too */
   css.push("/lab/switches.css");
   /* light or dark (31 Dec 2026), off until the switch beside Sound is pressed and then kept for the next visit: /lab/dark/dark.js.
