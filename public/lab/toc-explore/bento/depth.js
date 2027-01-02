@@ -36,7 +36,7 @@
     ['.dt-fv .stk-i', 0.94], ['.td-cn .stk-i', 0.9]];
 
   const cards = new Map(); // tile -> { layers: [{ el, z, x, y }], x, y, tx, ty, ph }
-  let hover = null, raf = 0, last = 0, frames = 0, deck = null;
+  let nap = 0, hover = null, raf = 0, last = 0, frames = 0, deck = null;
 
   const tiles = () => [...document.querySelectorAll('#bx .tile:not(.ghost)')];
   const find = (t, sel) => [...t.querySelectorAll(sel)].filter((el) => !el.closest('.body'));
@@ -57,6 +57,8 @@
 
   const tick = (now) => {
     raf = 0; if (mode === 'flat') return;
+    // while a study is open the left rests (sb.js, .sb-calm), and so does the drift: 32 layers moved every frame behind it (2 Jan 2027)
+    if (H.classList.contains('sb-calm')) { last = 0; raf = -1; nap = setTimeout(() => { raf = requestAnimationFrame(tick); }, 250); return; }
     const dt = Math.min(64, last ? now - last : 16.7); last = now;
     if (++frames % 90 === 0) resolve();
     const k = 1 - Math.pow(1 - 0.085, dt / 16.7), A = AMP[mode], still = RM.matches, s = now / 1000;
@@ -116,7 +118,7 @@
     mode = m; H.dataset.depth = m; H.classList.toggle('dp', m !== 'flat');
     const u = new URL(location.href); if (m === 'depth') u.searchParams.delete('depth'); else u.searchParams.set('depth', m);
     history.replaceState(history.state, '', u);
-    if (m === 'flat') { if (raf) cancelAnimationFrame(raf); raf = 0; clear(); beat.disconnect(); }
+    if (m === 'flat') { clearTimeout(nap); if (raf) cancelAnimationFrame(raf); raf = 0; clear(); beat.disconnect(); }
     else {
       resolve(); run();
       beat.disconnect();

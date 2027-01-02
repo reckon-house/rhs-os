@@ -451,7 +451,8 @@
 
     /* ── the buttons at the top right ── */
     const btn = (n, svg, fn) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n); b.title = n; b.innerHTML = svg; b.addEventListener('click', (e) => { e.stopPropagation(); fn(); }); return b; };
-    const tops = () => { top.innerHTML = ''; if (at) top.append(btn('Previous', arr(180), () => step(-1)), btn('Next', arr(0), () => step(1)), btn('Back to the board', cross, home)); else top.append(...(back ? [btn('Back to ' + (BOARDS[back].NAMES.os || 'the last case study'), arr(180), () => leave(back))] : []), btn('Close', cross, () => o.onClose && o.onClose())); };
+    const tops = () => { const was = [...top.querySelectorAll('button')].indexOf(document.activeElement); if (was >= 0 && at) setTimeout(() => { const b = top.querySelectorAll('button')[was]; if (b && !dead && document.activeElement === document.body) b.focus({ preventScroll: true }); }, 0); /* the buttons are made again at every page: a reader on the keys stays on theirs */
+      top.innerHTML = ''; if (at) top.append(btn('Previous', arr(180), () => step(-1)), btn('Next', arr(0), () => step(1)), btn('Back to the board', cross, home)); else top.append(...(back ? [btn('Back to ' + (BOARDS[back].NAMES.os || 'the last case study'), arr(180), () => leave(back))] : []), btn('Close', cross, () => o.onClose && o.onClose())); };
 
     const play1 = (on) => { if (!cells.os.loop) cells.os.loop = cells.os.d.run(cells.os.in, B); on ? (cells.os.loop.on(), T.on()) : (T.off(), cells.os.loop.off()); };
     const runs = (set, on) => (set === cells ? play1(on) : 0) || Object.values(set === cells ? {} : set).forEach((c) => { if (!c.d.run) return; if (!c.loop) { if (!on) return; c.loop = c.d.run(c.in, B); } on ? c.loop.on() : c.loop.off(); });
@@ -491,9 +492,9 @@
       const gr = grow(n.main, c.box, n.main.box, c.el); heard(n.set, (x) => (x === n.main ? 420 : 400 + dist(x.box, n.main.box) * .32), { slip: 110, clock: n.main.el.getAnimations().pop() }); await gr; if (t === busy) { rest.hidden = true; live(n); }
     };
     const home = async () => {
-      if (!at || dead) return; const t = ++busy, was = ch, c = at === fromAt ? from : cells[at] || cells[HOST[at]] || cells.os; T.go(HOST[at] || at); at = null; ch = null; tint(k); tops(); rest.hidden = false; container.scrollTop = 0; runs(was.set, false); was.host.style.pointerEvents = 'none';
+      if (!at || dead) return; const keyed = top.contains(document.activeElement) && document.activeElement.matches(':focus-visible'), t = ++busy, was = ch, c = at === fromAt ? from : cells[at] || cells[HOST[at]] || cells.os; T.go(HOST[at] || at); at = null; ch = null; tint(k); tops(); rest.hidden = false; container.scrollTop = 0; runs(was.set, false); was.host.style.pointerEvents = 'none';
       Object.values(cells).forEach((x) => { x.el.getAnimations().forEach((a) => a.cancel()); x.el.style.visibility = ''; }); Object.values(cells).forEach(lay); c.el.style.visibility = 'hidden';
-      sink(was.set, c.box, was.main); deal(cells, c.box, c, 200); const gr = grow(was.main, was.main.box, c.box, c.el, true); heard(cells, (x) => (x === c ? 320 : 350 + dist(x.box, c.box) * .32), { slip: 60, dir: -1, v: .8, clock: (Object.values(cells).find((x) => x !== c) || c).el.getAnimations().pop() }); await gr; c.el.style.visibility = ''; was.host.remove(); if (t === busy) runs(cells, true); else c.el.style.visibility = at ? 'hidden' : '';
+      sink(was.set, c.box, was.main); deal(cells, c.box, c, 200); const gr = grow(was.main, was.main.box, c.box, c.el, true); heard(cells, (x) => (x === c ? 320 : 350 + dist(x.box, c.box) * .32), { slip: 60, dir: -1, v: .8, clock: (Object.values(cells).find((x) => x !== c) || c).el.getAnimations().pop() }); await gr; c.el.style.visibility = ''; if (keyed && t === busy && !dead && document.activeElement === document.body) c.el.focus({ preventScroll: true }); was.host.remove(); if (t === busy) runs(cells, true); else c.el.style.visibility = at ? 'hidden' : '';
     };
     const step = (d) => { const L = D.order, i = at ? L.indexOf(at) + d : d > 0 ? 0 : -1; if (i < 0) { if (at) home(); else leave(back); return; } if (i >= L.length) { leave(o.next && o.next.k); return; } open(L[i]); };
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -504,8 +505,10 @@
       const se = ev.target.closest('[data-go]'); if (se) { open(se.dataset.go); return; }
       const c = ch && ch.set[id]; if (!c) return; if (c.d.study) { leave(o.next && o.next.k); return; } if (c.d.go) open(c.d.go); });
     const key = (ev) => { if (dead || ev.metaKey || ev.ctrlKey || ev.altKey || /INPUT|TEXTAREA/.test((ev.target || {}).tagName || '')) return;
-      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('.sb-c')) { ev.preventDefault(); ev.target.click(); return; }
-      if (!at && !(back && ev.key === 'ArrowLeft')) return; const f = { Escape: home, ArrowRight: () => step(1), ArrowLeft: () => step(-1) }[ev.key]; if (f && !document.querySelector('#bx .tile.open') || (f && ev.key !== 'Escape')) { ev.preventDefault(); ev.stopImmediatePropagation(); f(); } };
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('.sb-c')) { ev.preventDefault(); ev.target.click();
+        /* the card the keys were on is put away as its page opens: on to Back to the board */
+        setTimeout(() => { const b = top.querySelectorAll('button'); if (!dead && at && b.length && document.activeElement === document.body) b[b.length - 1].focus({ preventScroll: true }); }, 700); return; }
+      if (!at && !(back && ev.key === 'ArrowLeft')) return; const f = { Escape: home, ArrowRight: () => step(1), ArrowLeft: () => step(-1) }[ev.key]; if (f) { ev.preventDefault(); ev.stopImmediatePropagation(); f(); } };
     addEventListener('keydown', key, true);
     /* the swipe that left the study before keeps sending for a second or two on a trackpad, and those pushes used to open the first page of this
        one by themselves (23 Dec 2026). Nothing counts until the board is up and the hand has paused */

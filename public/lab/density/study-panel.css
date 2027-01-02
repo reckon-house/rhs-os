@@ -31,9 +31,12 @@
 .sp-caps { font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; color: var(--grey); }
 
 /* ── the bar: the study's name once the title has gone, and Close ── */
-.sp-bar { position: sticky; top: 0; height: 0; z-index: 5; }
+/* the blend sits on the bar itself: its z-index makes a stacking context, and a blend inside one has only the empty bar to
+   work against, so Close was white on white wherever a page opened pale (2 Jan 2027) */
+.sp-bar { position: sticky; top: 0; height: 0; z-index: 5; mix-blend-mode: difference; }
+.sp.sp-past .sp-bar { mix-blend-mode: normal; }
 .sp-bar-in { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px var(--m) 0;
-  color: #fff; mix-blend-mode: difference; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; line-height: 1.2; pointer-events: none; }
+  color: #fff; font-size: 12px; font-weight: 600; letter-spacing: -0.004em; line-height: 1.2; pointer-events: none; }
 .sp-bar-t { opacity: 0; transition: opacity 0.25s ease; white-space: nowrap; overflow: hidden; text-overflow: clip; }
 /* the section the reader is in, beside the study's name, and a rule of
    ink along the hairline as far as they have read */
