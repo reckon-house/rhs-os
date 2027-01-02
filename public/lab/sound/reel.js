@@ -3,7 +3,12 @@
    The reel stays silent. A speaker at its top right, the cards' own round button, plays it from the first frame with sound, once; when it comes round
    again it is silent. It was asked for, so it is heard with the site's sounds off too, and it does not turn them on.
 
-   There is no soundtrack file: the film's own moves, played on the site's Braun set (sound.js, MAKE), each paired with a sound or two more, over a light
+   Since 1 Jan 2027 it plays a song: "The desk", written to this film and mixed by him on its faders ("let's push it live! i want to live with it for a few
+   days"). One file to each shape of the film, public/lab/density/cover/city1-song1-*.m4a, with the clicks below already in it. It is made in code too, by
+   /mnt/project-files/sound/directions/ (song.py, song-clicks.cjs, song-mix.cjs, song-file.py). ?song=0 plays the version without it, which is also what is
+   heard if the file does not come. Change a cue below and the song's file has to be made again.
+
+   Without the song there is no soundtrack file: the film's own moves, played on the site's Braun set (sound.js, MAKE), each paired with a sound or two more, over a light
    groove written to the film's cuts (?track=0 leaves it out). A chapter's word lands letter by letter,
    its cards go down like tiles, the word is set with one key; the lens goes over the city on the 3D move's air; a picture that is pushed in is flicked and seats; a cut is a
    click. Held pictures are left quiet. Where each one falls comes from the numbers the film was rendered with, or was read off its frames
@@ -137,22 +142,31 @@
   b.type = 'button'; b.className = 'snd-sw cvr-sw'; b.innerHTML = S.icon;
   const say = (on) => { b.classList.toggle('on', on); b.title = on ? 'Stop the sound' : 'Play with sound'; b.setAttribute('aria-pressed', on); }; b.setAttribute('aria-label', 'Play the reel with sound'); say(false); F.focus.appendChild(b);
 
-  let G = null, Q = [], i = 0, last = 0, begun = false, guard = 0, zero = null;
+  /* the song: fetched quietly once the film runs, unpacked when the pointer is on the button. A mark in the file says where it starts, as browsers differ on it */
+  const SONG = !/[?&](song|track)=0/.test(location.search), file = {}, sound = {}, shape = () => /-wide\./.test(V.currentSrc) ? 'wide' : 'tall';
+  const get = (k) => file[k] || (file[k] = fetch(`/lab/density/cover/city1-song1-${k}.m4a`, { priority: 'low' }).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).catch(() => { file[k] = null; return null; }));
+  const open = (k) => sound[k] || (sound[k] = get(k).then((a) => a && new OfflineAudioContext(2, 1, 48000).decodeAudioData(a.slice(0))).then((buf) => { if (!buf) throw 0; const d = buf.getChannelData(0), n = Math.round(0.16 * buf.sampleRate); let at = 0; for (let j = 0; j < n; j++) if (Math.abs(d[j]) > Math.abs(d[at])) at = j; return { buf, from: at / buf.sampleRate + 0.1495 }; }).catch(() => { sound[k] = null; return null; }));
+
+  let T = null, Z = [], G = null, Q = [], i = 0, last = 0, begun = false, guard = 0, zero = null;
   const off = () => { const g = G; G = null; clearTimeout(guard); say(false); if (g) g.end(); };
   const tick = (now, m) => { const g = G; if (!g) return; V.requestVideoFrameCallback(tick); const t = m.mediaTime;
     if (!begun) { if (t > 1) return; begun = true; clearTimeout(guard); } // a frame from before it went back to the top
-    else if (t < last - 0.5) { off(); return; } // it has come round: silent again
+    else if (t < last - 0.5) { if (T && last > 35.5) setTimeout(() => { if (G === g) off(); }, 650); else off(); return; } // it has come round: silent again, once the song's last note is over
     last = t; const z = (m.expectedDisplayTime || now) - t * 1000; zero = zero == null || Math.abs(z - zero) > 45 ? z : zero + (z - zero) * 0.06; // frames come a few ms early or late, and a beat must not
     const to = t + AHEAD + g.lag / 1000;
-    for (; i < Q.length && Q[i][0] < to; i++) { const [at, name, x, v, rate, o] = Q[i]; g.at(name, zero + at * 1000, { x, v, rate, ...o }); } };
+    // the film's first frames come unevenly, so the song is laid by the middle one of the last eleven, from the fourth on: it opens on nothing but the record's own noise
+    if (T) { Z.push(z); if (Z.length > 11) Z.shift(); if (Z.length > 3) g.sing(T.buf, [...Z].sort((a, c) => a - c)[Z.length >> 1], T.from); }
+    for (; i < Q.length && Q[i][0] < to; i++) { const [at, name, x, v, rate, o] = Q[i]; if (T) { if (v > 0.5) g.beat(zero + at * 1000, v); } else g.at(name, zero + at * 1000, { x, v, rate, ...o }); } };
   const start = async () => { say(true); begun = false; i = last = 0; const g = G = S.solo({ button: b, over: off });
-    Q = compose(/-wide\./.test(V.currentSrc) ? 'wide' : 'tall', !/[?&]track=0/.test(location.search)); zero = null;
+    Q = compose(shape(), !/[?&]track=0/.test(location.search)); zero = null; Z = [];
     for (let k = 0; k < 90 && !g.ready; k++) { await new Promise((r) => setTimeout(r, 16)); if (G !== g) return; } // the set, if nothing has been heard yet
+    T = SONG ? await Promise.race([open(shape()), new Promise((r) => setTimeout(r, 3000, null))]) : null; if (G !== g) return;
     g.at('on', performance.now() + g.lag, { x: 0.9 }); V.requestVideoFrameCallback(tick); if (!F.top()) { off(); return; } guard = setTimeout(() => { if (G === g && !begun) off(); }, 12000); };
   b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); if (G) { S.lab.play('off', { pan: 0.4 }); off(); } else start(); });
-  V.addEventListener('pause', () => { if (G && begun && V.paused) off(); });
-  V.addEventListener('waiting', () => { if (!G || !begun) return; G.hush(); while (i > 0 && Q[i - 1][0] > V.currentTime) i--; });
+  V.addEventListener('pause', () => { const g = G; if (!g || !begun || !V.paused) return; if (T && V.ended) setTimeout(() => { if (G === g) off(); }, 650); else off(); }); // at the very end what rings is let ring
+  V.addEventListener('waiting', () => { if (!G || !begun) return; G.hush(); Z = []; while (i > 0 && Q[i - 1][0] > V.currentTime) i--; });
   new MutationObserver(() => { if (G && !F.field.classList.contains('on')) off(); }).observe(F.field, { attributes: true, attributeFilter: ['class'] });
   // its two long sounds are made once the film is running, so the first press has them
-  V.addEventListener('playing', () => (window.requestIdleCallback || setTimeout)(() => S.makeReel()), { once: true });
+  V.addEventListener('playing', () => (window.requestIdleCallback || setTimeout)(() => { S.makeReel(); if (SONG && !(navigator.connection && navigator.connection.saveData)) get(shape()); }), { once: true });
+  if (SONG) ['pointerenter', 'focus'].forEach((e) => b.addEventListener(e, () => open(shape())));
 })();
