@@ -2220,7 +2220,7 @@
        brings back the reels below, ?cover=off the plain black; reduced
        motion or a data saver keeps the black */
     const FILM = on && cover !== "reel" && !phone() && !new URLSearchParams(location.search).has("cvx") && !(navigator.connection && navigator.connection.saveData);
-    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {}, nap() {} };
+    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return { sync() {}, nap() {}, wall() {} };
     const HOLD = 3500, PER = 6;
     /* how a picture arrives (12 Oct, his "maybe it's a tiny bit too fast?
        or, do we work some quick transition in like faux reel has or some
@@ -2398,6 +2398,7 @@
           said(v.currentTime); box.classList.add("on");
           try { await v.play(); } catch (e) { if (my === gen) clear(); return; }
           if (my !== gen) { v.pause(); return; }
+          if (wall) { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => unwall(60)); else unwall(300); }
           tick();
         },
         /* under a room or a shelf the field is clipped away, and the film
@@ -2409,7 +2410,7 @@
            after one room, measured) */
         nap() { if (my === gen && !v.paused) { slept = performance.now(); v.pause(); uncue(); } },
         wake() {
-          if (!slept) return true;
+          if (away || !slept) return true;
           slept = 0;
           if (my !== gen) { v.currentTime = 0; return false; }
           v.play().then(() => { if (my === gen) tick(); else v.pause(); }, () => {});
@@ -2418,6 +2419,12 @@
         halt() { slept = 0; v.pause(); uncue(); tint(0, 0); },
       };
     })() : null;
+    /* the first paint's picture (crossref2.html, THE FIRST PAINT) is the film's own first frame. It is put in the field as the page
+       takes over, so the card never goes black in between, and goes once the film stands in its place, or with the field */
+    let wall = null;
+    const unwall = (ms) => { if (!wall) return; const w = wall; wall = null; setTimeout(() => w.remove(), ms || 0); };
+    /* on a phone the strip slides the field away to the index: the film waits there too */
+    let away = false;
     let t = null, live = false, gen = 0, li = 0, lap = 0, napT = 0;
     /* the studies the last two runs showed: a study sits in several lines,
        and the same picture twice running reads as a mistake */
@@ -2454,6 +2461,10 @@
     });
     const clear = () => { if (TAB()) tabReel.run(null); if (XR) XR.halt(); if (film) film.halt(); box.classList.remove("on"); frames.replaceChildren(); name.textContent = ""; box.querySelectorAll(".cvr-k, .cvr-p, .cvr-w").forEach((x) => x.remove()); };
     const stop = () => { live = false; gen++; clearTimeout(t); t = null; clear(); };
+    if (film && HTML.classList.contains("bento-m") && window.IntersectionObserver) {
+      film.video.addEventListener("playing", () => { if (away) film.nap(); });
+      new IntersectionObserver(([e]) => { away = !e.isIntersecting; if (away) film.nap(); else if (live && ok()) film.wake(); }).observe(FIELD);
+    }
     const sizzle = () => (XR ? XR.get(mode) : null);
     /* a sizzle's next run is planned the same way twice, so its pictures
        can be fetched and decoded during the black before it */
@@ -2548,8 +2559,10 @@
       play: playNow,
     });
     return {
+      wall(im) { if (!film || !im) return; wall = im; im.className = "cvr-0"; FIELD.insertBefore(im, FIELD.firstChild); },
       /* the field at rest or not, from render */
       sync(rest) {
+        if (!rest) unwall(400);
         if (rest && film) film.want();
         if (XR) XR.rest(rest && !phone());
         /* a sizzle works on the statement it found, so a fresh one (a
@@ -3102,6 +3115,8 @@
   };
   const footEl = (nx, label) => {
     const a = el("a", "sh-foot"); a.href = "#" + nx.key; a.dataset.key = nx.key;
+    /* out of the Tab order: focus scrolls it into view, and reaching it carries on into the next shelf, so a Tab changed the page */
+    a.tabIndex = -1;
     const ns = shelfSentence(nx), n = shelfOrder(nx).length;
     /* under ?shelfhead=run a capability, tool, figure or About comes as
        the run its shelf sets, from the shelf's own words (entryInfo, so a
@@ -4028,8 +4043,10 @@
   };
 
   /* ── addresses: one per depth, and the back button steps through them ── */
+  /* an address with a broken escape in it ("#%") is no address, not an error */
+  const undo = (s) => { try { return decodeURIComponent(s); } catch (e) { return ""; } };
   const parse = (h) => {
-    const s = decodeURIComponent(String(h || "").replace(/^#/, ""));
+    const s = undo(String(h || "").replace(/^#/, ""));
     if (!s) return { v: "rest" };
     if (s.startsWith("study/")) { const k = s.slice(6); return D.study(k) ? { v: "study", k, from: null } : { v: "rest" }; }
     /* an old address (a spelling since merged) opens the entry it joined */
@@ -4324,10 +4341,23 @@
 
   buildIndex();
   const start = () => {
+    /* the cover the page came with (crossref2.html, THE FIRST PAINT) gives way to this one, which is set just where it was: nothing
+       rises or fades on this first draw, and the two are never seen apart */
+    const first = document.getElementById("first");
+    if (first) { HTML.classList.add("first"); const im = first.querySelector("img"); if (im) CVR.wall(im.cloneNode()); }
     fit(true); render(); HTML.classList.add("ready");
+    if (first && layerOf()) layerOf().classList.add("still");
+    if (first) {
+      const af = () => new Promise((r) => requestAnimationFrame(r)), say = document.querySelector("#focus .say"), c = say && getComputedStyle(say);
+      const wall = document.querySelector(".cvr-0"), word = (s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+      /* the words are written in both places: on his machine the console says when one was changed and not the other */
+      if (/^(localhost|127\.)/.test(location.hostname) && word("#first p") !== word("#focus .say")) console.warn("The first paint's statement (crossref2.html) is not the cover's (fragments.js)");
+      const faces = document.fonts && c ? ["600", c.fontWeight].map((w) => document.fonts.load(w + " 20px " + c.fontFamily).catch(() => {})) : [];
+      Promise.race([Promise.all([...faces, wall && wall.decode ? wall.decode().catch(() => {}) : 0]), new Promise((r) => setTimeout(r, 1500))]).then(af).then(af).then(() => { first.remove(); return af(); }).then(() => HTML.classList.remove("first", "boot"));
+    }
     /* an address opens its depth directly */
     const st = history.state && history.state.v ? (history.state.v === "study" ? { v: "study", k: history.state.k, from: history.state.from } : history.state.v === "shelf" ? { v: "shelf", key: history.state.key } : { v: "rest" }) : parse(location.hash);
-    if (keyOf(st) !== decodeURIComponent(location.hash.replace(/^#/, ""))) Object.assign(st, parse(location.hash));
+    if (keyOf(st) !== undo(location.hash.replace(/^#/, ""))) Object.assign(st, parse(location.hash));
     history.replaceState({ v: st.v, key: st.key || null, k: st.k || null, from: st.from || null, back: history.state ? history.state.back : undefined, t: (history.state && history.state.t) || [keyOf(st)], cards: (history.state && history.state.cards) || [], pc: (history.state && history.state.pc) || null }, "", keyOf(st) ? "#" + keyOf(st) : location.pathname + location.search);
     /* an address opened cold rises as it did: the page's own arrival is
        the curtain there */

@@ -17,14 +17,12 @@ export const revalidate = 60;
 export async function GET() {
   try {
     const track = await getRecentlyPlayedTrack();
-    return NextResponse.json({ track });
+    /* the edge keeps it for the minute: the fetch to Apple is no-store, so
+       without this every open page asked Apple for itself */
+    return NextResponse.json({ track }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
   } catch (err) {
-    return NextResponse.json(
-      {
-        track: null,
-        error: err instanceof Error ? err.message : "Unknown error",
-      },
-      { status: 500 }
-    );
+    /* the reason is for the log, not the reader: it names the keys */
+    console.warn("[now-playing]", err instanceof Error ? err.message : err);
+    return NextResponse.json({ track: null }, { headers: { "Cache-Control": "public, s-maxage=60" } });
   }
 }

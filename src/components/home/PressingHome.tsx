@@ -186,7 +186,7 @@ export function PressingHome() {
               <textarea className="cmpf cmpbody" id="cmpBody" name="body" rows={4}
                 placeholder="What are you working on?" maxLength={4000} required />
             </div>
-            <input className="cmphp" id="cmpCo" type="text" name="company"
+            <input className="cmphp" id="cmpCo" type="text" name="rh_x"
               tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="cmpfoot">
               <span />

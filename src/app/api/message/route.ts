@@ -53,6 +53,7 @@ export async function POST(req: Request) {
   let raw: Record<string, unknown>;
   try {
     raw = (await req.json()) as Record<string, unknown>;
+    if (!raw || typeof raw !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, why: "Malformed request." }, { status: 400 });
   }

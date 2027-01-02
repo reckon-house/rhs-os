@@ -2295,7 +2295,7 @@
            scrolling the frame out of view hands it back. Opening the page in
            a new tab moves to the caption. Other frames still open on a click */
         const isScroll = f.mode === "scroll";
-        const srcOf = (t) => (t.src || f.src).replace(/[?&]framed=1/, "");
+        const srcOf = (t) => (t.src || f.src).replace(/([?&])framed=1(&|$)/, (m, a, b) => (b ? a : ""));
         const open = el(isScroll ? "button" : "a", "sp-live-open");
         if (isScroll) {
           open.type = "button";

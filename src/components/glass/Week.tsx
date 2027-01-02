@@ -52,7 +52,7 @@ const firstOpen = (days: Day[]) => days.find((d) => d.slots.some((s) => s.open))
 /** The month the week belongs to: the first day with an opening, as
  *  the spine has always named it. */
 export function monthOf(days: Day[], fmt?: Intl.DateTimeFormat) {
-  const f = fmt ?? new Intl.DateTimeFormat("en-US", { month: "short" });
+  const f = fmt ?? new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
   const first = days.find((d) => d.slots.some((s) => s.open)) ?? days[0];
   return first ? f.format(new Date(`${first.date}T12:00:00Z`)) : "";
 }
@@ -148,10 +148,15 @@ export function Week({
       }),
     [tz]
   );
-  const wd = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "short" }), []);
-  const wd1 = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "narrow" }), []);
-  const dd = useMemo(() => new Intl.DateTimeFormat("en-US", { day: "2-digit" }), []);
-  const mo = useMemo(() => new Intl.DateTimeFormat("en-US", { month: "short" }), []);
+  /* The headings are the house's dates, at noon UTC, so they are read in
+     UTC: in the reader's own zone New Zealand saw every one a day late,
+     and not what the server had sent. `mine` is the reader's own day, for
+     a time of theirs. */
+  const mine = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "short", ...(tz ? {} : { timeZone: HOUSE_TZ }) }), [tz]);
+  const wd = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" }), []);
+  const wd1 = useMemo(() => new Intl.DateTimeFormat("en-US", { weekday: "narrow", timeZone: "UTC" }), []);
+  const dd = useMemo(() => new Intl.DateTimeFormat("en-US", { day: "2-digit", timeZone: "UTC" }), []);
+  const mo = useMemo(() => new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }), []);
   const differs = Boolean(tz && tz !== HOUSE_TZ);
 
   const submit = async (e: React.FormEvent) => {
@@ -175,7 +180,7 @@ export function Week({
           name,
           email,
           note: fd.get("note"),
-          company: fd.get("company"),
+          company: fd.get("rh_x"),
         }),
       });
       const j = await res.json();
@@ -264,7 +269,9 @@ export function Week({
               <div className={styles.times}>
                 {d.slots.map((s) => {
                   const taken = gone.includes(s.at);
-                  const label = local.format(new Date(s.at)).replace(" ", "");
+                  /* Monday afternoon here is Tuesday in Sydney: the time says so */
+                  const day = mine.format(new Date(s.at));
+                  const label = local.format(new Date(s.at)).replace(" ", "") + (day === wd.format(dt) ? "" : ` ${day}`);
                   return s.open && !taken ? (
                     <button
                       key={s.at}
@@ -352,7 +359,8 @@ export function Week({
         {/* the honeypot, same as the contact form */}
         <input
           className={styles.hp}
-          name="company"
+          /* not "company": a browser fills that in for people, and a filled trap is a booking thrown away */
+          name="rh_x"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -363,7 +371,7 @@ export function Week({
             {state === "sending"
               ? "Booking"
               : picked
-                ? `Book ${wd.format(new Date(picked))} ${local.format(new Date(picked)).replace(" ", "")}`
+                ? `Book ${mine.format(new Date(picked))} ${local.format(new Date(picked)).replace(" ", "")}`
                 : `Book ${minutes} minutes`}
           </button>
           {why ? (

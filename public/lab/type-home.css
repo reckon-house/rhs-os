@@ -37,3 +37,10 @@ html.bento-home:not(.tab) #bx .tile[data-g="about"] .dt-ab > .en { font-size: mi
 html.bento-home:not(.tab) #bx .tile[data-g="about"] .dt-ab > .en + .en { margin-left: .4em; }
 @container (max-width: 620px) { html.bento-home:not(.tab) #bx .td-tl { grid-template-columns: 140px minmax(0, 1fr) 162px; gap: 14px; } } /* Tools: a wider middle on a small laptop */
 html.bento-home:not(.tab) #bx .dt-tools > .en { margin-top: 6px; line-height: 1; } /* Tools at rest: the name clear of the list under it */
+
+/* A narrow desk window (935 to 1100, 2 Jan 2027): the cards are narrower than these two sizes, and "Process & Workflow" and
+   "Campaigns" ran past their cards and under their dots */
+@media (max-width: 1100px) {
+  html.bento-home:not(.tab) #idx .td-ba .td-aw > .en { font-size: 42px; }
+  html.bento-home:not(.tab) #idx .td-l .td-lh > .en { font-size: 16px; }
+}

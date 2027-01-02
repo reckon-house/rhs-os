@@ -6,7 +6,7 @@ import { PressingTransition } from "@/components/shell/PressingTransition";
 import { FilmOverlay } from "@/components/fx/FilmOverlay";
 import { VisibilityPause } from "@/components/fx/VisibilityPause";
 import { CustomCursor } from "@/components/fx/CustomCursor";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { siteGraph } from "@/lib/structured-data";
@@ -173,14 +173,6 @@ export default function RootLayout({
               "}catch(e){}})()",
           }}
         />
-        {/* Preload the primary body font so the first paint doesn't flash in fallback. */}
-        <link
-          rel="preload"
-          href="/fonts/Satoshi-Variable.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         {/* Person + WebSite structured data — sitewide author entity. */}
         <JsonLd data={siteGraph()} />
       </head>
@@ -209,7 +201,7 @@ export default function RootLayout({
             it properly means giving it data-film-ground first. */}
         <VisibilityPause />
         <CustomCursor />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

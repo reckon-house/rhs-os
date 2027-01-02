@@ -107,3 +107,4 @@ html.dark.dark .sb-nx .sb-ar { background: oklch(from var(--red) max(l, .42) c h
 html.dark.dark.tab .xk-d { color: rgb(241 237 228 / .62); }
 /* the black the film stands on, seen before it loads and with motion turned down: it is written as the page's ink */
 html.dark.dark #field[style*="var(--ink)"] { background: #000; }
+html.dark.dark .sp { --grey2: #98938A; } /* the panel sets its own, black at 30%: Signal's year could not be seen */

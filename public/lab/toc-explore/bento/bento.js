@@ -316,7 +316,7 @@
     const t = e.target.closest('.tile'); if (!t || t.classList.contains('ghost')) return;
     if (e.target.closest('.tg') || !BX.isOpen(t) || t.classList.contains('mini')) BX.toggle(t);
   });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') BX.closeAll(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) BX.closeAll(); });
   MO.replay = () => {
     const t = BX.last || tiles[1];
     if (BX.isOpen(t)) { BX.toggle(t, false); MO.flush(); }
@@ -335,7 +335,8 @@
     MO.palette = () => { const L = LOOKS.order, q = new URLSearchParams(location.search); q.set('look', L[(L.indexOf(LOOK) + 1) % L.length]); location.search = q.toString(); };
   }
 
-  addEventListener('resize', () => { MO.flush(); BX.layout(); BX.fxRect(); });
+  addEventListener('resize', () => { MO.flush(); BX.layout(); BX.fxRect();
+    requestAnimationFrame(() => { BX.layout(); BX.fxRect(); }); }); // and once more when the grid has its new columns: a window snapped from four to two kept an open card at its old height
   BX.start = () => {
     BX.layout(); BX.fxRect();
     const want = Q.get('open'); const t = want && tiles.find((x) => x.dataset.g === want);

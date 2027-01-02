@@ -76,6 +76,7 @@ export async function POST(req: NextRequest) {
   let raw: Record<string, unknown>;
   try {
     raw = (await req.json()) as Record<string, unknown>;
+    if (!raw || typeof raw !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, why: "Malformed request." }, { status: 400 });
   }
@@ -151,10 +152,10 @@ export async function POST(req: NextRequest) {
     });
     if (!conf.ok) console.warn("[book] confirmation not sent:", conf.why);
 
-    if (token) {
-      const sent = await notifyNewMessage({ name, email, body, transcript, token });
-      if (!sent.ok) console.warn("[book] alert not sent:", sent.why);
-    }
+    /* With or without a thread: a booking whose thread would not open
+       used to reach the visitor's inbox and not his. */
+    const sent = await notifyNewMessage({ name, email, body, transcript, token, held: true });
+    if (!sent.ok) console.warn("[book] alert not sent:", sent.why);
   });
 
   return NextResponse.json({ ok: true, token, when });

@@ -79,18 +79,18 @@ const parts = html.split(/(<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<li
 const kind = (p) => { let m;
   if (/^\s*$/.test(p)) return ["gap"];
   if (p.startsWith("<!--")) return [p === "<!--card-->" ? "stop" : "gap"];
-  if ((m = /^<script src="(\/lab\/[^"?]+\.js)"(?: onerror="this\.remove\(\)")?><\/script>$/.exec(p))) return ["js", m[1]];
-  if ((m = /^<link rel="stylesheet" href="(\/lab\/[^"?]+\.css)"(?: onerror="this\.remove\(\)")?>$/.exec(p))) return ["css", m[1]];
+  if ((m = /^<script src="(\/lab\/[^"?]+\.js)"( fetchpriority="low")?(?: onerror="this\.remove\(\)")?><\/script>$/.exec(p))) return ["js", m[1], m[2] || ""];
+  if ((m = /^<link rel="stylesheet" href="(\/lab\/[^"?]+\.css)"( fetchpriority="low")?(?: onerror="this\.remove\(\)")?>$/.exec(p))) return ["css", m[1], m[2] || ""];
   return [/^<script>/.test(p) ? "inline" : "stop"]; };
 const out = []; let run = null, n = 0, tags = 0;
-const flush = () => { if (!run) return; const { k, list, gaps } = run; run = null;
+const flush = () => { if (!run) return; const { k, list, low, gaps } = run; run = null;
   const b = bundle(list, (k === "js" ? "s" : "c") + ++n + "-" + stem(list[list.length - 1]));
   const tag = (u, x) => (k === "js" ? `<script src="${u}"${x}></script>` : `<link rel="stylesheet" href="${u}"${x}>`);
-  out.push(b ? tag(b, "") : list.map((u) => tag(u, "")).join("\n"), ...gaps); };
-for (const p of parts) { const [k, u] = kind(p);
+  out.push(b ? tag(b, low) : list.map((u) => tag(u, low)).join("\n"), ...gaps); };
+for (const p of parts) { const [k, u, low] = kind(p);
   if (k === "gap") { run ? run.gaps.push(p) : out.push(p); continue; }
-  if (run && run.k !== k) flush();
-  if (k === "js" || k === "css") { tags++; run ? run.list.push(u) : (run = { k, list: [u], gaps: [] }); continue; }
+  if (run && (run.k !== k || run.low !== low)) flush(); /* a file asked for quietly is joined with its own kind */
+  if (k === "js" || k === "css") { tags++; run ? run.list.push(u) : (run = { k, list: [u], low, gaps: [] }); continue; }
   /* a list in an inline script becomes a list of one; then the names left standing alone */
   if (k === "inline") { const str = `"/lab/[^"?]+\\.(?:js|css)"`;
     out.push(p.replace(new RegExp(`(\\[|\\.push\\()\\s*(${str}(?:\\s*,\\s*${str})*)\\s*(\\]|\\))`, "g"), (m, a, l, z) => { const u = [...new Set(urls(l))], b = bundle(u, "x-" + stem(u[u.length - 1])); return b ? a + '"' + b + '"' + z : m; })

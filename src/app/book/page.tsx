@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import { availability } from "@/lib/booking";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookBoard } from "./BookBoard";
 
+const TITLE = "Book a call";
+const DESCRIPTION =
+  "Thirty minutes with Jeremy Prasatik. Pick a time and tell me what you're working on.";
+
+/* The site's own share card, as /custom's is. */
+const CARD = { url: "/og-home-clean.jpg", width: 2400, height: 1260, alt: "Reckon House" };
+
+/* Its own address in a shared link: without these it took the layout's, and
+   apps that read og:url sent the click to the homepage. */
 export const metadata: Metadata = {
-  title: "Book a call",
-  description:
-    "Thirty minutes with Jeremy Prasatik. Pick a time and tell me what you're working on.",
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/book` },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: "website", siteName: SITE_NAME, url: `${SITE_URL}/book`, images: [CARD] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [CARD.url] },
 };
 
 /* Availability is read per request, not baked: a slot claimed a minute

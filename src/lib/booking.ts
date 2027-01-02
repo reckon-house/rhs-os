@@ -197,6 +197,9 @@ export function isOfferable(iso: string, now = new Date()): boolean {
   const { date, time } = houseFields(at);
   if (!upcomingDates(now).includes(date)) return false;
   if (!windowTimes().includes(time)) return false;
+  /* To the second: the fields above stop at the minute, and 3:30:01 is a
+     different instant to the unique index that keeps a slot to one person. */
+  if (at.getTime() % 60_000 !== 0) return false;
   return offeredOn(date).has(time);
 }
 
