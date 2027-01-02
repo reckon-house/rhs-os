@@ -2383,7 +2383,7 @@
       v.addEventListener("ended", () => { if (my !== gen) return; clear(); v.currentTime = 0; if (ok()) later(); else stop(); });
       const uncue = () => { if (cb) { if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(cb); else cancelAnimationFrame(cb); cb = 0; } };
       return {
-        want,
+        want, video: v,
         async run(g) {
           my = g; feedOnce();
           /* TAB: a phone fetches a film on play(), not on preload, so a
@@ -2528,6 +2528,13 @@
       }, at);
     };
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (ok()) { live = true; later(); } });
+    /* for the reel's sound (/lab/sound/reel.js): its film, and a way to play it from its first frame, now, whatever it was at */
+    if (film) window.CVR_FILM = { video: film.video, field: FIELD, focus: FOCUS, top() {
+      if (!ok()) return false;
+      film.video.currentTime = 0;
+      if (!(live && box.classList.contains("on") && !film.video.paused)) { stop(); live = true; run(); }
+      return true;
+    } };
     /* the picker: on this machine, or with ?cvx= in the address. A pick
        plays at once and goes in the address, so a reload keeps it */
     const playNow = () => { if (!ok()) return; stop(); live = true; run(); };
