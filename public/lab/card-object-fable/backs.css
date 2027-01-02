@@ -4,6 +4,7 @@
 .fo-back.bk::after { display: none; }
 .fo-back.bk > .bkp { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; border-radius: inherit; }
 .bkp img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; max-width: none; }
+.bkp > .bk-ext { top: 143.28cqw; }
 .bkp > .bk-foot { position: absolute; left: 0; right: 0; top: 143.3cqw; height: 6.1cqw; background: linear-gradient(transparent, var(--body)); }
 .bkp > i, .bkp > b, .bkp > div { position: absolute; }
 .bkp .cr { background-repeat: no-repeat; background-size: 100cqw auto; }

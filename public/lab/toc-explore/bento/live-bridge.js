@@ -51,7 +51,7 @@
     const t = ev.target.closest && ev.target.closest('#bx .tile'); if (!t || t.classList.contains('ghost')) return;
     const one = window.BX_TAP && window.BX_TAP(ev, t); // a phone: a tap that means a project and not its card (m/m.js)
     if (one) { ev.stopPropagation(); ev.preventDefault(); X.go({ v: 'study', k: one.slice(6), from: null }, { push: true }); return; }
-    if (ev.target.closest('.tg') || !BX.isOpen(t) || t.classList.contains('mini')) { ev.stopPropagation(); ev.preventDefault(); BX.toggle(t); setTimeout(remap, 50); }
+    if (ev.target.closest('.tg') || !BX.isOpen(t) || t.classList.contains('mini')) { ev.stopPropagation(); if (!ev.target.classList.contains('tp-l')) ev.preventDefault(); /* a label on a phone's card goes on to its switch, which ticks: sound/tap.js */ BX.toggle(t); setTimeout(remap, 50); }
   }, true);
   // Enter and Space on an entry press it. A card opened or closed by its button from the keyboard hides that button while it
   // turns, and the focus fell back to the top of the page: it goes back to the button once the card has settled

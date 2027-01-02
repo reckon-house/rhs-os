@@ -123,12 +123,14 @@ KX.study('j-christianson', ({ ph, on, flip, field, svg }) => {
   const LG = [['#FFFFFF', [T, O, R, B], B], [B, [Y, O, R, T], W], [T, [W, Y, B, R], '#3A2310']];
   const logo = (o = {}) => svg((w, h) => { const r = Math.min(w / 6.4, h / 5.4) * (o.z || .6), g = r * 1.07, x = w / 2, n = 6 * r / 2000, y = h / 2 - 1.42 * r + g - r * .65; return `<rect class="jcn" width="${w}" height="${h}"/>${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => `<circle class="jcn" cx="${x + a * g}" cy="${y + b * g}" r="${r}"/>`).join('')}<path class="jcn" fill-rule="evenodd" d="${NAME}" transform="translate(${x - 3 * r} ${y + g + r * 1.85}) scale(${n})"/>`; }, { bg: '#FFFFFF', fg: B, go: (s, k) => { const [b, c, t] = LG[k % 3]; s.querySelector('rect').style.fill = b; s.querySelector('path').style.fill = t; s.querySelectorAll('circle').forEach((x, i) => { x.style.fill = c[i]; x.style.transitionDelay = i * 70 + 'ms'; }); }, ms: 2300, ...o });
   /* the logo and the tree on things the label could sell, rendered in Blender. two to a picture: kraft over canvas, cotton over leather */
-  const SW = { kraft: ['brown', .25], canvas: ['brown', .75], tee: ['olive', .25], hide: ['olive', .75] }, made = (k, o = {}) => ph(SW[k][0], .5, SW[k][1], o.z || 1.06, { flat: 1, ...o });
+  const SW = { kraft: ['brown', .2415], canvas: ['brown', .7455], tee: ['olive', .25], hide: ['olive', .746] }, made = (k, o = {}) => ph(SW[k][0], .5, SW[k][1], o.z || 1.06, { flat: 1, ...o });
   /* the palette on its own: four plain stripes that change the way the logo does */
   const stripes = (o = {}) => svg((w, h) => [0, 1, 2, 3].map((i) => `<rect class="jcn" x="${w * i / 4 - .5}" width="${w / 4 + 1}" height="${h}"/>`).join(''), { bg: W, go: (s, k) => { const c = CO[k % CO.length][1]; s.querySelectorAll('rect').forEach((x, i) => { x.style.fill = c[i]; x.style.transitionDelay = i * 70 + 'ms'; }); }, ms: 1500, ...o });
   /* the dot pattern: four colours in one cluster, the rest brown or olive */
   const dots = (cols, o = {}) => field((x, y, k, c, r) => { const P = [[c - 3, r - 2], [Math.max(0, Math.floor(c / 4)), 0], [Math.floor(c / 2), Math.floor(r / 2)], [0, r - 2]], [a, b] = P[k % 4], i = x - a, j = y - b, on = i >= 0 && i < 2 && j >= 0 && j < 2; return { bg: on ? [[Y, R], [O, T]][j][i] : k % 2 ? V : B, sc: .88, br: '50%' }; }, { cols, bg: '#FFFFFF', ms: 1700, wave: (x, y) => (x + y) * 26, ...o });
   return {
+    /* on a phone each made thing has a square of its own, with its mark in the middle */
+    phone: { 'mark/b': made('kraft'), 'mark/c': made('tee'), 'mark/d': made('canvas'), 'mark/e': made('hide') },
     name: 'J. Christianson', sub: 'Brand development, design', black: '#2D2418', dot: O, cream: '#FAF2E2', front: 'f', wipe: ['up', 'left'],
     names: { mark: 'Four circles', shop: 'On the street', tree: 'One tree', window: 'Framed', land: 'Four landscapes', fit: 'Signs and billboards' }, short: { mark: 'Four circles', land: 'Landscapes', fit: 'Signs' }, host: { shop: 'mark', window: 'tree' },
     open: { word: 'Christianson', pic: ph('bill', .5, .45, 1, { flat: 1 }), bg: '#D9D2C2', wc: '#FBF4E4', ink: 'w', shade: .5, ls: '-.055em' },
