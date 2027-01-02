@@ -4349,7 +4349,9 @@
     if (first && layerOf()) layerOf().classList.add("still");
     if (first) {
       const af = () => new Promise((r) => requestAnimationFrame(r)), say = document.querySelector("#focus .say"), c = say && getComputedStyle(say);
-      const wall = document.querySelector(".cvr-0");
+      const wall = document.querySelector(".cvr-0"), word = (s) => { const e = document.querySelector(s); return e ? e.textContent.replace(/\s+/g, " ").trim() : ""; };
+      /* the words are written in both places: on his machine the console says when one was changed and not the other */
+      if (/^(localhost|127\.)/.test(location.hostname) && word("#first p") !== word("#focus .say")) console.warn("The first paint's statement (crossref2.html) is not the cover's (fragments.js)");
       const faces = document.fonts && c ? ["600", c.fontWeight].map((w) => document.fonts.load(w + " 20px " + c.fontFamily).catch(() => {})) : [];
       Promise.race([Promise.all([...faces, wall && wall.decode ? wall.decode().catch(() => {}) : 0]), new Promise((r) => setTimeout(r, 1500))]).then(af).then(af).then(() => { first.remove(); return af(); }).then(() => HTML.classList.remove("first", "boot"));
     }

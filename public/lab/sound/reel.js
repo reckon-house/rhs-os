@@ -142,7 +142,7 @@
   b.type = 'button'; b.className = 'snd-sw cvr-sw'; b.innerHTML = S.icon;
   const say = (on) => { b.classList.toggle('on', on); b.title = on ? 'Stop the sound' : 'Play with sound'; b.setAttribute('aria-pressed', on); }; b.setAttribute('aria-label', 'Play the reel with sound'); say(false); F.focus.appendChild(b);
 
-  /* the song: fetched quietly once the film runs, unpacked when the pointer is on the button. A mark in the file says where it starts, as browsers differ on it */
+  /* the song: fetched quietly once the pointer is over the film, unpacked when the pointer is on the button. A mark in the file says where it starts, as browsers differ on it */
   const SONG = !/[?&](song|track)=0/.test(location.search), file = {}, sound = {}, shape = () => /-wide\./.test(V.currentSrc) ? 'wide' : 'tall';
   const get = (k) => file[k] || (file[k] = fetch(`/lab/density/cover/city1-song1-${k}.m4a`, { priority: 'low' }).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).catch(() => { file[k] = null; return null; }));
   const open = (k) => sound[k] || (sound[k] = get(k).then((a) => a && new OfflineAudioContext(2, 1, 48000).decodeAudioData(a.slice(0))).then((buf) => { if (!buf) throw 0; const d = buf.getChannelData(0), n = Math.round(0.16 * buf.sampleRate); let at = 0; for (let j = 0; j < n; j++) if (Math.abs(d[j]) > Math.abs(d[at])) at = j; return { buf, from: at / buf.sampleRate + 0.1495 }; }).catch(() => { sound[k] = null; return null; }));
@@ -167,6 +167,8 @@
   V.addEventListener('waiting', () => { if (!G || !begun) return; G.hush(); Z = []; while (i > 0 && Q[i - 1][0] > V.currentTime) i--; });
   new MutationObserver(() => { if (G && !F.field.classList.contains('on')) off(); }).observe(F.field, { attributes: true, attributeFilter: ['class'] });
   // its two long sounds are made once the film is running, so the first press has them
-  V.addEventListener('playing', () => (window.requestIdleCallback || setTimeout)(() => { S.makeReel(); if (SONG && !(navigator.connection && navigator.connection.saveData)) get(shape()); }), { once: true });
+  V.addEventListener('playing', () => (window.requestIdleCallback || setTimeout)(() => S.makeReel()), { once: true });
+  // the song is 1 MB, and came down for every visitor whether they pressed or not: asked for now as the pointer comes onto the film, which a press needs first (2 Jan 2027)
+  if (SONG && !(navigator.connection && navigator.connection.saveData)) F.focus.addEventListener('pointerover', () => get(shape()), { once: true, passive: true });
   if (SONG) ['pointerenter', 'focus'].forEach((e) => b.addEventListener(e, () => open(shape())));
 })();

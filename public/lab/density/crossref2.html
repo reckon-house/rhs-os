@@ -55,12 +55,12 @@
   #first .by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; margin: 0 0 17.5px; font-size: 12.5px; font-weight: 600; letter-spacing: -.005em; line-height: 1.24; color: #DEDEDB; }
   #first a { color: #F6F6F4; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .28); }
   #first p { margin: 0; text-wrap: pretty; font-weight: 500; font-size: calc(25 * clamp(.92px, min(100vh / 861, 100vw / 1512), 1.24px)); letter-spacing: -.032em; line-height: 1.13;
-    max-width: round(18 * clamp(24px, 4.8 * (100vw - 68px - min(46vw, 760px)) / 100, 40px), 1px); }
+    max-width: calc(18 * clamp(24px, 4.8 * (100vw - 68px - min(46vw, 760px)) / 100, 40px)); max-width: round(18 * clamp(24px, 4.8 * (100vw - 68px - min(46vw, 760px)) / 100, 40px), 1px); }
   #first p span { display: block; color: #DEDEDB; }
   html.tab #first { inset: 14px; border-radius: 12px; }
   html.tab #first > div { left: 14px; right: 14px; bottom: 80px; }
   html.tab #first .by { gap: 6px 20px; line-height: 1.3; } html.tab #first .by > span { flex: 0 0 100%; } html.tab #first a.em { letter-spacing: 0; }
-  html.tab #first p { font-weight: 700; font-size: clamp(24px, 4.8vw, 40px); letter-spacing: -.045em; line-height: 1.1; max-width: round(18 * clamp(24px, 4.8vw, 40px), 1px); }
+  html.tab #first p { font-weight: 700; font-size: clamp(24px, 4.8vw, 40px); letter-spacing: -.045em; line-height: 1.1; max-width: calc(18 * clamp(24px, 4.8vw, 40px)); max-width: round(18 * clamp(24px, 4.8vw, 40px), 1px); }
   html.tab #first p span { display: inline; }
   @media (max-height: 560px) { #first > div { display: none; } } /* too short for the statement at its size: the page fits it down */
 </style>
