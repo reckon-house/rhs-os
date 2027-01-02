@@ -172,7 +172,7 @@ export function StaplesBoard() {
               <NowPlaying />
             </div>
 
-            {items.map((item) =>
+            {items.map((item, i) =>
               item.kind === "image" ? (
                 (() => {
                   /* Real dimensions from the manifest let next/image
@@ -188,7 +188,8 @@ export function StaplesBoard() {
                         width={w}
                         height={h}
                         sizes="(min-width: 860px) 28vw, 46vw"
-                        loading="lazy"
+                        /* the first row is on screen at once */
+                        loading={i < 3 ? "eager" : "lazy"}
                       />
                     </div>
                   );

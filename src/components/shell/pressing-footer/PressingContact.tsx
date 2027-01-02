@@ -272,7 +272,7 @@ export function PressingContact({ className }: PressingContactProps) {
           name: fd.get("name"),
           email: fd.get("email"),
           body,
-          company: fd.get("company"),
+          company: fd.get("rh_x"),
         }),
       });
       const j = await res.json();
@@ -503,7 +503,7 @@ export function PressingContact({ className }: PressingContactProps) {
               display:none is not caught by a field it cannot see. */}
           <input
             className={styles.hp}
-            name="company"
+            name="rh_x"
             type="text"
             tabIndex={-1}
             autoComplete="off"

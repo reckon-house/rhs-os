@@ -22,8 +22,8 @@ const PREVIEW = `<meta property="og:image" content="https://reckon.house/og-home
 <script>if (location.pathname === "/card") history.replaceState(history.state, "", "/" + location.search + location.hash);</script>`;
 
 export async function GET(req: Request) {
-  const res = await fetch(new URL("/lab/density/crossref2.html", req.url), { cache: "no-store" });
-  if (!res.ok) return Response.redirect(new URL("/", req.url), 307);
+  const res = await fetch(new URL("/lab/density/crossref2.html", req.url), { cache: "no-store" }).catch(() => null);
+  if (!res || !res.ok) return Response.redirect(new URL("/", req.url), 307);
   const html = (await res.text())
     .replace("<!--card-->", PREVIEW)
     .replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')

@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { appendVisitorMessage, cleanIntake, readThread, storeReady } from "@/lib/messages";
+import { notifyNewMessage } from "@/lib/notify";
 
 /* ── /api/thread/[token] ────────────────────────────────────────────
  * GET reads a thread, POST adds a visitor message to it.
@@ -59,6 +60,7 @@ export async function POST(
   let raw: Record<string, unknown>;
   try {
     raw = (await req.json()) as Record<string, unknown>;
+    if (!raw || typeof raw !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ ok: false, why: "Malformed request." }, { status: 400 });
   }
@@ -74,6 +76,21 @@ export async function POST(
   if (!parsed.ok) return NextResponse.json({ ok: false, why: parsed.why }, { status: 400 });
 
   const done = await appendVisitorMessage(token, parsed.value.body);
-  if (!done) return NextResponse.json(GONE, { status: 404 });
+  if (!done) {
+    /* the hourly limit refuses the same way a wrong link does: only the
+       second is "no such thread" */
+    if (!(await readThread(token))) return NextResponse.json(GONE, { status: 404 });
+    return NextResponse.json(
+      { ok: false, why: "That didn't send. Try again shortly, or use hello@reckon.house." },
+      { status: 429 }
+    );
+  }
+  /* The page and the confirmation both promise this reaches him the way a
+     first message does, and it only sat in the table. */
+  after(async () => {
+    const thread = await readThread(token);
+    const sent = await notifyNewMessage({ name: thread?.name ?? null, email: null, body: parsed.value.body, transcript: [], token });
+    if (!sent.ok) console.warn("[thread] alert not sent:", sent.why);
+  });
   return NextResponse.json({ ok: true });
 }

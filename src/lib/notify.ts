@@ -129,6 +129,8 @@ export async function notifyNewMessage(args: {
      of what someone wrote, so it has to carry the whole message and say
      plainly that replying by hand is the only way back. */
   token: string | null;
+  /* A booking with no thread IS saved, in the bookings table. */
+  held?: boolean;
 }): Promise<MailResult> {
   if (!KEY) return { ok: false, why: "No Resend key in the environment" };
 
@@ -148,6 +150,10 @@ npm run inbox -- reply ${args.token} "your answer"
 
 Their view of the thread (the box on this page posts as THEM, not you):
 ${SITE}/thread/${args.token}
+`
+    : args.held
+    ? `The time is held, but no thread opened for it, so there is nothing to
+reply into. ${args.email ? `Reply to this email and it goes straight to them.` : ""}
 `
     : `NOT SAVED. The message store could not be reached, so this email is
 the only copy and there is no thread to reply into.

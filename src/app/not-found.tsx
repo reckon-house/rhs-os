@@ -13,6 +13,9 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
+    <>
+    {/* the one page still set in Satoshi, so the one page that asks early */}
+    <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <main className="relative z-10 flex min-h-dvh w-full flex-col items-center justify-center px-6 pb-32 text-center">
       <span className="mb-6 inline-block rounded-full bg-[#141414]/[0.06] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.06em] text-[#141414] md:text-[13px]">
         Error 404
@@ -57,5 +60,6 @@ export default function NotFound() {
         ))}
       </div>
     </main>
+    </>
   );
 }

@@ -199,7 +199,7 @@ function Offers({ go, pauseRoot }: { go: (col: string) => void; pauseRoot: RefOb
    curtain's label (.lbl), so leaving says the study's name. */
 function Tile({ p }: { p: PieceT }) {
   return (
-    <Link className={`${glass.tile} ${glass.rise}`} href={p.href} data-col={`piece-${p.id}`}>
+    <Link prefetch={false} className={`${glass.tile} ${glass.rise}`} href={p.href} data-col={`piece-${p.id}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={p.image.src}
@@ -434,7 +434,7 @@ function Ask({ cinRef }: { cinRef: RefObject<HTMLDivElement | null> }) {
             {chips.length ? (
               <p className={own.chips}>
                 {chips.map((h) => (
-                  <Link key={h} className={glass.chip} href={h}>
+                  <Link key={h} prefetch={false} className={glass.chip} href={h}>
                     <span className="lbl">{TITLE_OF.get(h) ?? h}</span>
                     <span className={glass.arr} aria-hidden="true" />
                   </Link>
